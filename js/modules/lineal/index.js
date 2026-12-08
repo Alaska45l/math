@@ -5,7 +5,7 @@
  */
 
 import { h, qsa, chalkIcon } from '../../core/dom.js';
-import { renderNav, initLessonDock } from '../../core/nav.js';
+import { renderNav, initLessonDock, initBoardAnchors } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import {
   annotatedLinearFormula,
@@ -98,7 +98,7 @@ export const CHECKS_DATA = {
       prompt:
         'Calculá la pendiente m de la recta que pasa por los puntos P(−2; 1) y Q(−3; −2):',
       expected: 3,
-      placeholder: 'Ej: 3',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'slope', p1: { x: -2, y: 1 }, p2: { x: -3, y: -2 } },
       hints: [
         'Usá la definición de pendiente m = (y₂ − y₁) / (x₂ − x₁), cuidando los signos de las coordenadas negativas.',
@@ -122,7 +122,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dada la función lineal f(x) = 5 − (3/2)x, hallá el valor exacto de x (como fracción reducida p/q) para el cual f(x) = −12:',
       expected: '34/3',
-      placeholder: 'Ej: 34/3',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'equation', m: -1.5, b: 5 },
       hints: [
         'Planteá la ecuación 5 − (3/2)x = −12 y aislá el término que contiene a x.',
@@ -146,7 +146,7 @@ export const CHECKS_DATA = {
       prompt:
         'Para f(x) = −(8/3)x + 4, determiná su conjunto de positividad C⁺ en notación de intervalo de Exactas:',
       expected: '(-inf; 3/2)',
-      placeholder: 'Ej: (-inf; 3/2)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'sign_set', yIntercept: '4' },
       hints: [
         'Primero hallá la raíz C₀ resolviendo −(8/3)x + 4 = 0 para ubicar dónde la recta cruza al eje X.',
@@ -211,7 +211,7 @@ export const CHECKS_DATA = {
       prompt:
         'Escribí en forma segmentaria x/a + y/b = 1 la recta que corta al eje X en 4 y al eje Y en −2:',
       expected: 'x/4 + y/(-2) = 1',
-      placeholder: 'Ej: x/4 + y/(-2) = 1',
+      placeholder: 'Ej: x/7 + y/(-4) = 1',
       diagContext: { target: 'segmentary', expectedA: 4, expectedB: -2 },
       hints: [
         'En la forma segmentaria x/a + y/b = 1, "a" es siempre el corte con el eje X y "b" el corte con el eje Y.',
@@ -236,7 +236,7 @@ export const CHECKS_DATA = {
       prompt:
         'Convertí la ecuación implícita 2x + 3y + 4 = 0 a su forma explícita y = mx + b:',
       expected: 'y = -2/3 x - 4/3',
-      placeholder: 'Ej: y = -2/3 x - 4/3',
+      placeholder: 'Ej: y = 7/2 x - 4',
       diagContext: { target: 'equation', m: -2 / 3, b: -4 / 3 },
       hints: [
         'Para llegar a la forma explícita dejá aislado el término con y en el primer miembro: 3y = −2x − 4.',
@@ -261,7 +261,7 @@ export const CHECKS_DATA = {
       prompt:
         'Hallá la ecuación explícita de la recta que pasa por P(−1; 1) y forma un ángulo de 45° con el semieje positivo de las abscisas (+X):',
       expected: 'y = x + 2',
-      placeholder: 'Ej: y = x + 2',
+      placeholder: 'Ej: y = 7/2 x - 4',
       diagContext: { target: 'equation', m: 1, b: 2 },
       hints: [
         'La pendiente vinculada al ángulo de inclinación α es m = tg(α).',
@@ -331,7 +331,7 @@ export const CHECKS_DATA = {
       prompt:
         'Escribí en forma explícita la recta paralela a 2x + 3y + 4 = 0 que pasa por el punto A(−2; 4):',
       expected: 'y = -2/3 x + 8/3',
-      placeholder: 'Ej: y = -2/3 x + 8/3',
+      placeholder: 'Ej: y = 7/2 x - 4',
       diagContext: { target: 'equation', m: -2 / 3, b: 8 / 3 },
       hints: [
         'Despejá y de 2x + 3y + 4 = 0 para conocer la pendiente compartida por las rectas paralelas.',
@@ -356,7 +356,7 @@ export const CHECKS_DATA = {
       prompt:
         'Escribí en forma explícita la recta perpendicular a y + 2x − 6 = 0 que pasa por el punto B(2; 3):',
       expected: 'y = 1/2 x + 2',
-      placeholder: 'Ej: y = 1/2 x + 2',
+      placeholder: 'Ej: y = 7/2 x - 4',
       diagContext: { target: 'parallel_perp', refSlope: -2 },
       hints: [
         'Primero pasá y + 2x − 6 = 0 a forma explícita (y = −2x + 6) para no confundir el signo de m₁.',
@@ -380,7 +380,7 @@ export const CHECKS_DATA = {
       prompt:
         'Hallá el valor de k para que las rectas r₁: 4y − 5x − 2 = 0 y r₂: 3x + ky + 7 = 0 sean perpendiculares (expresalo como fracción p/q):',
       expected: '15/4',
-      placeholder: 'Ej: 15/4',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'perp_param', expectedK: 15 / 4 },
       hints: [
         'Despejá ambas pendientes: de 4y − 5x − 2 = 0 sale m₁ = 5/4, y de 3x + ky + 7 = 0 sale m₂ = −3/k.',
@@ -405,7 +405,7 @@ export const CHECKS_DATA = {
       prompt:
         'Escribí la ecuación de la recta perpendicular a la recta horizontal y = 4 que pasa por el punto P(−3; 7):',
       expected: 'x = -3',
-      placeholder: 'Ej: x = -3',
+      placeholder: 'Ej: x = 7/2',
       diagContext: { target: 'vertical_or_horizontal' },
       hints: [
         'La recta y = 4 es horizontal (m₁ = 0). Intentar hacer −1/0 no tiene sentido numérico.',
@@ -432,7 +432,7 @@ export const CHECKS_DATA = {
       prompt:
         'Calculá las coordenadas del punto medio M del segmento determinado por P(1; 0) y Q(−1; 6) usando notación de Exactas (x; y):',
       expected: '(0; 3)',
-      placeholder: 'Ej: (0; 3)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { target: 'midpoint' },
       hints: [
         'El punto medio promedia las abscisas por un lado y las ordenadas por el otro: M = ((x₁+x₂)/2; (y₁+y₂)/2).',
@@ -457,7 +457,7 @@ export const CHECKS_DATA = {
       prompt:
         'Hallá la ecuación explícita de la mediatriz del segmento PQ con P(1; 0) y Q(−1; 6):',
       expected: 'y = 1/3 x + 3',
-      placeholder: 'Ej: y = 1/3 x + 3',
+      placeholder: 'Ej: y = 7/2 x - 4',
       diagContext: { target: 'mediatriz', p1: { x: 1, y: 0 }, p2: { x: -1, y: 6 } },
       hints: [
         'La mediatriz debe ser perpendicular al segmento PQ Y pasar por su punto medio M(0; 3).',
@@ -481,7 +481,7 @@ export const CHECKS_DATA = {
       prompt:
         'Calculá la distancia exacta desde el punto P(4; 2) hasta la recta y = 2x − 1 (escribila como radical exacto, ej. sqrt(5) o √5):',
       expected: 'sqrt(5)',
-      placeholder: 'Ej: sqrt(5)',
+      placeholder: 'Ej: sqrt(13)',
       diagContext: { target: 'distance', numeratorAbs: 5, expectedSquared: 5 },
       hints: [
         'Pasá primero la recta a forma implícita 2x − y − 1 = 0 para aplicar d(P; r) = |Ax₀ + By₀ + C| / √(A² + B²).',
@@ -545,7 +545,7 @@ export const CHECKS_DATA = {
       prompt:
         'Una represa tiene 1056 millones de litros y pierde 12 millones por día por una filtración: y = 1056 − 12x. ¿Después de cuántos días quedarán exactamente 144 millones de litros?',
       expected: 76,
-      placeholder: 'Ej: 76',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'modeling' },
       hints: [
         'Identificá qué variable representa el dato conocido: 144 millones de litros es el volumen restante y.',
@@ -570,7 +570,7 @@ export const CHECKS_DATA = {
       prompt:
         'El boleto de tren sigue un modelo lineal p(x) = mx + b según la distancia x (en km). Para 120 km cuesta $15, y al viajar 210 km sube un 60% respecto de ese precio (cuesta $24). Escribí la fórmula explícita usando y en lugar de p(x):',
       expected: 'y = 1/10 x + 3',
-      placeholder: 'Ej: y = 1/10 x + 3',
+      placeholder: 'Ej: y = 7/2 x - 4',
       diagContext: { target: 'equation', m: 0.1, b: 3 },
       hints: [
         'Traducí ambos datos a pares ordenados (distancia; precio): (120; 15) y (210; 24).',
@@ -594,7 +594,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dada f(x) = −2x − 1 si x < 0; 3 si 0 ≤ x < 4; (1/2)x + 3 si x ≥ 4, escribí el conjunto Imagen Im(f) en notación de Exactas:',
       expected: '(-1; +inf)',
-      placeholder: 'Ej: (-1; +inf)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'piecewise_image', openBoundary: '-1' },
       hints: [
         'Analizá la imagen de cada tramo por separado: el tramo izquierdo (x < 0) toma alturas mayores a −1 sin incluir −1.',
@@ -618,7 +618,7 @@ export const CHECKS_DATA = {
       prompt:
         'Para la misma función por tramos f(x) = −2x − 1 (x < 0); 3 (0 ≤ x < 4); (1/2)x + 3 (x ≥ 4), escribí el conjunto de positividad C⁺ en notación de Exactas:',
       expected: '(-inf; -1/2) U [0; +inf)',
-      placeholder: 'Ej: (-inf; -1/2) U [0; +inf)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'piecewise_sign', closedBoundary: '0' },
       hints: [
         'En el primer tramo (x < 0), resolvé −2x − 1 > 0: obtenés x < −1/2 (para −1/2 < x < 0 la curva queda negativa).',
@@ -799,10 +799,11 @@ export function initBlackboardController() {
       if (window.innerWidth < 1280 && !isCollapsed) setSidebar(true, false);
       else if (window.innerWidth >= 1280 && isCollapsed && !savedSidebar) setSidebar(false, false);
     });
-    const initial = location.hash.slice(1);
     const validIds = [...LESSON_SECTIONS.map((s) => s.id), 'sec-retos', 'sec-repaso'];
-    activate(validIds.includes(initial) ? initial : LESSON_SECTIONS[0].id, false);
     content.classList.add('mode-blackboard');
+    if (!initBoardAnchors(validIds, (id) => activate(id, false))) {
+      activate(LESSON_SECTIONS[0].id, false);
+    }
   }
 }
 

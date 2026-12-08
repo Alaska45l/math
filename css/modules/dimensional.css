@@ -307,3 +307,313 @@
   border-left-color: var(--green);
 }
 
+/* ---------- Lección Teórica de Pizarrón (2 Bloques de Estudio · Unidades) ---------- */
+.dim-theory-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(236, 232, 220, 0.02);
+  align-items: center;
+}
+
+.dim-theory-nav__label {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--yellow);
+  margin-right: 4px;
+}
+
+.dim-theory-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.dim-theory-nav__link:hover,
+.dim-theory-nav__link:focus-visible {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  background: rgba(230, 211, 138, 0.08);
+}
+
+.dim-theory-nav__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(155, 191, 217, 0.16);
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.dim-theory-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 28px 0 26px;
+}
+
+.dim-theory-block {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 600px) {
+  .dim-theory-block {
+    padding: 15px 13px;
+  }
+}
+
+.dim-theory-block__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.dim-theory-block__kicker {
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 0;
+}
+
+.dim-theory-block__title {
+  margin: 4px 0 0;
+  color: var(--yellow);
+}
+
+.dim-theory-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dim-curriculum-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  background: rgba(236, 232, 220, 0.05);
+}
+
+.dim-curriculum-badge--core {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: rgba(155, 191, 217, 0.1);
+}
+
+.dim-curriculum-badge--ext {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  background: rgba(230, 211, 138, 0.1);
+}
+
+.dim-theory-prose p {
+  max-width: 72ch;
+}
+
+.dim-theory-prose ul,
+.dim-theory-prose ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  max-width: 72ch;
+  line-height: 1.6;
+}
+
+.dim-theory-prose li + li {
+  margin-top: 6px;
+}
+
+.dim-eq-block {
+  display: block;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--yellow);
+  background: rgba(230, 211, 138, 0.06);
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.dim-curriculum-badge {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dim-repr-table th,
+.dim-repr-table td {
+  overflow-wrap: break-word;
+}
+
+.dim-theory-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+@media (max-width: 780px) {
+  .dim-theory-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dim-step-box {
+  margin: 14px 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  background: rgba(155, 191, 217, 0.05);
+}
+
+.dim-step-box h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  color: var(--blue);
+}
+
+.dim-worked-example {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--yellow);
+  background: rgba(230, 211, 138, 0.05);
+}
+
+.dim-worked-example__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dim-worked-example__title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--yellow);
+}
+
+.dim-worked-example__tag {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+}
+
+.dim-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+@media (max-width: 780px) {
+  .dim-contrast-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dim-contrast-col {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+.dim-contrast-col--wrong {
+  border-left: 3px solid var(--pink);
+  background: rgba(227, 161, 161, 0.06);
+}
+
+.dim-contrast-col--right {
+  border-left: 3px solid var(--green);
+  background: rgba(174, 209, 162, 0.06);
+}
+
+.dim-contrast-col__title {
+  margin: 0 0 6px;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.dim-contrast-col--wrong .dim-contrast-col__title {
+  color: var(--pink);
+}
+
+.dim-contrast-col--right .dim-contrast-col__title {
+  color: var(--green);
+}
+
+.dim-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+}
+
+.dim-repr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.dim-repr-table th,
+.dim-repr-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.dim-repr-table th {
+  color: var(--yellow);
+  font-family: var(--font-hand);
+  font-size: 1.04rem;
+  background: rgba(230, 211, 138, 0.06);
+}
+
+.dim-repr-table tr:last-child td {
+  border-bottom: none;
+}
+
+.dim-sim-bridge {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border: 1px dashed var(--yellow);
+  background: rgba(230, 211, 138, 0.05);
+}
+
+.dim-sim-bridge strong {
+  color: var(--yellow);
+}

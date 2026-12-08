@@ -193,6 +193,26 @@
               </div>
             </div>
 
+            <div class="lesson" id="estudio">
+              <h3 id="angulo-y-representante">Medir un giro y conservar su clase</h3>
+              <p>En <a href="razones-trigonometricas.html#sec-4">Razones trigonométricas</a>, el radián es el cociente arco/radio: una vuelta de longitud 2πr mide 2π. Acá usamos el signo para indicar el sentido, positivo antihorario y negativo horario.</p>
+              <p>Dos ángulos son congruentes si terminan sobre el mismo rayo. Restar una vuelta entera modifica la cantidad de recorrido, pero conserva el rayo terminal.</p>
+              <ol class="lesson-steps">
+                <li>Para reducir −17π/6 a [0; 2π), expresá cada vuelta como 12π/6.</li>
+                <li>Al sumar una vuelta obtenés −5π/6, que aún es negativo. Sumá otra: −17π/6 + 24π/6 = 7π/6.</li>
+                <li>Verificá que 0 ≤ 7π/6 &lt; 12π/6 y que la diferencia con el ángulo original es 4π, dos vueltas exactas.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El intervalo [0; 2π) usa un solo extremo cerrado, porque 0 y 2π tienen el mismo rayo. La clase C<sub>α</sub> contiene α + 2kπ para todo entero k.</p>
+              <p class="lesson-contrast">Predecí el rayo terminal para −17π/6, observá su recorrido en el explorador y explicá por qué el representante principal conserva la posición aunque el giro total haya cambiado.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá el paso.</strong> Para −510°, ya decidimos sumar dos vueltas. Calculá el representante en [0°; 360°) y escribí su equivalente en radianes.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>−510° + 720° = 210°. Como 180° equivalen a π rad, 210° = 7π/6 rad.</p>
+                </details>
+              </div>
+            </div>
+
             <div data-check="sec-1"></div>
           </section>
 
@@ -244,6 +264,25 @@
               <strong>Cuidado con intercambiar abs y ord:</strong> <span class="eq">sen(&alpha;)</span> siempre usa la coordenada vertical (<span class="eq">ord</span>) y <span class="eq">cos(&alpha;)</span> siempre usa la horizontal (<span class="eq">abs</span>). Nunca omitas dividir por <span class="eq">r.v. = &radic;(abs&sup2; + ord&sup2;)</span> cuando <span class="eq">r.v. &ne; 1</span>.
             </div>
 
+            <div class="lesson">
+              <h3 id="coordenadas-normalizadas">Del triángulo rectángulo a las coordenadas con signo</h3>
+              <p>Las proyecciones horizontal y vertical de un rayo se escriben (u; v). Si r = √(u² + v²) &gt; 0, dividir cada coordenada por r lleva a la circunferencia unitaria: P = (u/r; v/r). Por definición, P = (cos α; sen α). En el primer cuadrante, esas fracciones recuperan adyacente/hipotenusa y opuesto/hipotenusa.</p>
+              <ol class="lesson-steps">
+                <li>Si el rayo terminal pasa por (−3; 4), el radio vector vale √(9 + 16) = 5.</li>
+                <li>Así cos α = −3/5 y sen α = 4/5. Como tg α = sen α/cos α, obtenés −4/3.</li>
+                <li>Si tomás (−6; 8) en el mismo rayo, r = 10. Las coordenadas normalizadas coinciden y los valores quedan fijos.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El origen no determina un rayo. En el círculo unitario, las proyecciones pueden valer cero, pero los cocientes correspondientes se definen únicamente con denominador distinto de cero.</p>
+              <p class="lesson-contrast">Antes de mover el radio del círculo, predicí si cambian coseno y seno al duplicar el radio. Después reconstruí los signos a partir de las coordenadas, sin mirar las etiquetas del widget.</p>
+              <div class="lesson-practice">
+                <p><strong>Traducí en sentido inverso.</strong> En la circunferencia unitaria, sen α = −√3/2 y cos α = 1/2. Ubicá el punto y hallá el primer ángulo no negativo.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>El punto es (1/2; −√3/2), en el cuadrante IV. Su ángulo de referencia es π/3 y su representante principal es 2π − π/3 = 5π/3.</p>
+                </details>
+              </div>
+            </div>
+
             <div data-check="sec-2"></div>
           </section>
 
@@ -263,8 +302,8 @@
             <div class="trigf-prose">
               <p>
                 <span class="trigf-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Para <span class="eq">f(x) = sen x</span>: <span class="eq">Dom = &Ropf;</span>, <span class="eq">Im = [&minus;1; 1]</span>, ceros en <span class="eq">C<sub>0</sub> &cup; C<sub>&pi;</sub></span>, positiva en <span class="eq">(0; &pi;)</span> y negativa en <span class="eq">(&pi;; 2&pi;)</span>.
-                Para <span class="eq">g(x) = cos x</span>: <span class="eq">Dom = &Ropf;</span>, <span class="eq">Im = [&minus;1; 1]</span>, ceros en <span class="eq">C<sub>&pi;/2</sub> &cup; C<sub>3&pi;/2</sub></span>, positiva en <span class="eq">[0; &pi;/2) &cup; (3&pi;/2; 2&pi;)</span> y negativa en <span class="eq">(&pi;/2; 3&pi;/2)</span>.
+                Para <span class="eq">f(x) = sen x</span>: <span class="eq">Dom = &Ropf;</span>, <span class="eq">Im = [&minus;1; 1]</span>, ceros en <span class="eq">C<sub>0</sub> &cup; C<sub>&pi;</sub></span>, en una vuelta es positiva en <span class="eq">(0; &pi;)</span> y negativa en <span class="eq">(&pi;; 2&pi;)</span>.
+                Para <span class="eq">g(x) = cos x</span>: <span class="eq">Dom = &Ropf;</span>, <span class="eq">Im = [&minus;1; 1]</span>, ceros en <span class="eq">C<sub>&pi;/2</sub> &cup; C<sub>3&pi;/2</sub></span>, en una vuelta es positiva en <span class="eq">[0; &pi;/2) &cup; (3&pi;/2; 2&pi;)</span> y negativa en <span class="eq">(&pi;/2; 3&pi;/2)</span>.
               </p>
 
               <div class="trigf-extension-box">
@@ -284,6 +323,26 @@
 
             <div class="pr-workbench">
               <div class="pr-widget" data-widget="sincronizador-graficas"></div>
+            </div>
+
+            <div class="lesson">
+              <h3 id="leer-una-oscilacion">Construir e interpretar una onda sinusoidal</h3>
+              <p>Al dar una vuelta en la circunferencia unitaria, la coordenada vertical pasa por 0, 1, 0, −1 y 0 en los giros 0, π/2, π, 3π/2 y 2π. Para construir sen x, cada giro se vuelve una entrada horizontal y cada coordenada vertical, una salida. Para cos x usá la coordenada horizontal.</p>
+              <p><strong>Ampliación.</strong> Supongamos que H(t) = 7 + 3·sen(π(t − 1)/4) modela la altura en metros, con t en segundos. El modelo transforma la onda vertical del círculo.</p>
+              <ol class="lesson-steps">
+                <li>El seno recorre [−1; 1]. Al multiplicar por 3 y sumar 7, la amplitud es 3, la línea media es 7 y la imagen es [4; 10].</li>
+                <li>El argumento avanza π/4 rad por segundo. Una vuelta de 2π exige T = 2π/(π/4) = 8 segundos. La frecuencia es 1/T = 1/8 ciclos por segundo.</li>
+                <li>En t = 1, el argumento es 0 y H = 7 en el tramo ascendente. Un cuarto de período después, en t = 3, la altura es máxima: H = 10.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> En A·sen(Bx − C) + D, la amplitud es |A|, el período fundamental es 2π/|B| y el corrimiento horizontal es C/B, con A y B distintos de cero. Si A = 0 o B = 0 la función es constante y no hay un período positivo mínimo.</p>
+              <p class="lesson-contrast">En el sincronizador, predecí dónde aparecerá el primer máximo tras cruzar la línea media, y observá cómo se mueve al duplicar B. Explicá el resultado con una vuelta completa del argumento.</p>
+              <div class="lesson-practice">
+                <p><strong>Leé un modelo desde los datos.</strong> Una rueda alcanza una altura mínima de 2 m y una máxima de 14 m. Entre dos máximos pasan 20 segundos y el primer máximo ocurre en t = 4 s. Proponé una función y justificá los parámetros.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>La línea media es 8, la amplitud es 6 y el argumento debe recorrer 2π en 20 s. Un modelo es H(t) = 8 + 6·cos(π(t − 4)/10), ya que cos 0 = 1 en el máximo.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-3"></div>
@@ -332,7 +391,26 @@
             </div>
 
             <div class="trigf-warning-box">
-              <strong>Cuidado con la trampa del período y el dominio:</strong> ni <span class="eq">tg x</span> tiene período <span class="eq">2&pi;</span> (es <span class="eq">&pi;</span>), ni todas las funciones con asíntotas fallan en los mismos puntos (<span class="eq">tg(0) = 0</span> existe, pero <span class="eq">cosec(0)</span> y <span class="eq">cotg(0)</span> no existen).
+              <strong>Cuidado con la trampa del período y el dominio:</strong> el período fundamental de <span class="eq">tg x</span> es <span class="eq">&pi;</span>, y las funciones con asíntotas pueden excluir puntos distintos (<span class="eq">tg(0) = 0</span> existe, pero <span class="eq">cosec(0)</span> y <span class="eq">cotg(0)</span> no existen).
+            </div>
+
+            <div class="lesson">
+              <h3 id="estudio-de-cocientes">Deducir dominios, períodos e imágenes</h3>
+              <p>Al sumar π al ángulo del círculo, seno y coseno cambian de signo. Sus cocientes conservan el valor; los recíprocos de seno y coseno cambian de signo. Esa diferencia explica por qué los cocientes se repiten cada medio giro y secante y cosecante necesitan la vuelta completa.</p>
+              <ol class="lesson-steps">
+                <li>Para tg x = sen x/cos x, cos x = 0 excluye π/2 + kπ. El seno se anula en kπ y allí el coseno es ±1: esos son los ceros.</li>
+                <li>Al comparar tg(x + π) = (−sen x)/(−cos x) = tg x, ves que π es un período. Como el siguiente cero positivo después de 0 ocurre en π, no puede haber un período positivo menor.</li>
+                <li>Para sec x = 1/cos x, se excluyen los mismos puntos. Como 0 &lt; |cos x| ≤ 1, el módulo de la secante es al menos 1. Cada valor real de módulo al menos 1 se obtiene al buscar el coseno recíproco, que pertenece a [−1; 1] y no es cero.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La igualdad cotg x = 1/tg x solo vale donde el seno y el coseno son distintos de cero. En π/2, cotg x = cos x/sen x = 0, pero tg x no existe.</p>
+              <p class="lesson-contrast">tg y sec comparten polos, pero tg tiene ceros y sec no. Una función puede tener muchos períodos: 2π también es período de tg, aunque π sea el menor positivo.</p>
+              <div class="lesson-practice">
+                <p><strong>Deducí sin mirar la tabla.</strong> Determiná las exclusiones, la imagen y el período fundamental de cosec x, justificando con el seno.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>Se excluyen kπ. Al tomar recíprocos de sen x ≠ 0, la imagen es (−∞; −1] ∪ [1; +∞). Una traslación de π cambia el signo y una de 2π deja el mismo valor. Los máximos positivos del seno ocurren solo cada 2π, y en sus entradas la cosecante vale 1, así que 2π es el menor período positivo.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-4"></div>
@@ -374,7 +452,7 @@
             </div>
 
             <div class="trigf-worked-fading">
-              <h4>Ejemplo con retiro gradual · Dado sen(&alpha;) = &minus;3/4 y tg(&alpha;) &gt; 0, hallar las 6 exactas</h4>
+              <h4>Ejemplo con retiro gradual · Dado sen(&alpha;) = &minus;2/3 y tg(&alpha;) &gt; 0, hallar las 6 exactas</h4>
               <div class="pr-chip-row">
                 <button type="button" class="pr-chip is-active" data-fade-btn="1">Nivel 1 · Completo</button>
                 <button type="button" class="pr-chip" data-fade-btn="2">Nivel 2 · Paso faltante</button>
@@ -383,7 +461,7 @@
               </div>
               <div class="trigf-fade-panel" data-fade-panel="1">
                 <p><strong>1. Cuadrante:</strong> <span class="eq">sen &alpha; &lt; 0</span> (III o IV) y <span class="eq">tg &alpha; &gt; 0</span> (I o III) &rArr; <span class="eq">&alpha; &isin; III</span> (<span class="eq">cos &alpha; &lt; 0</span>).</p>
-                <p><strong>2. Pitagórica y recíprocas racionalizadas:</strong> <span class="eq">cos &alpha; = &minus;&radic;(1 &minus; 9/16) = &minus;&radic;7/4</span> &rArr; <span class="eq">sec &alpha; = &minus;4/&radic;7 = &minus;4&radic;7/7</span>, <span class="eq">cosec &alpha; = &minus;4/3</span>, <span class="eq">tg &alpha; = 3&radic;7/7</span>, <span class="eq">cotg &alpha; = &radic;7/3</span>.</p>
+                <p><strong>2. Pitagórica y recíprocas racionalizadas:</strong> <span class="eq">cos &alpha; = &minus;&radic;(1 &minus; 4/9) = &minus;&radic;5/3</span> &rArr; <span class="eq">sec &alpha; = &minus;3/&radic;5 = &minus;3&radic;5/5</span>, <span class="eq">cosec &alpha; = &minus;3/2</span>, <span class="eq">tg &alpha; = 2&radic;5/5</span>, <span class="eq">cotg &alpha; = &radic;5/2</span>.</p>
               </div>
               <div class="trigf-fade-panel" data-fade-panel="2" hidden>
                 <p><strong>Tu paso faltante:</strong> Si <span class="eq">cos &alpha; = &minus;1/5</span> en el II cuadrante, <span class="eq">sen &alpha; = +&radic;(1 &minus; 1/25) = ____</span>.</p>
@@ -393,6 +471,26 @@
               </div>
               <div class="trigf-fade-panel" data-fade-panel="4" hidden>
                 <p><strong>Desafío autónomo:</strong> Resolvé los tres chequeos de valores exactos y reducción al I cuadrante.</p>
+              </div>
+            </div>
+
+            <div class="lesson">
+              <h3 id="justificar-identidades">Usar Pitágoras para demostrar una identidad</h3>
+              <p>De <a href="razones-trigonometricas.html#sec-1">Razones trigonométricas</a> recuperá la relación entre catetos e hipotenusa. En la circunferencia unitaria los cuadrados de las dos coordenadas suman 1. Esto prueba sen²x + cos²x = 1 para todo x, incluso sobre los ejes.</p>
+              <p>Para probar una identidad, anotá primero el dominio común. Las reglas de fracciones ayudan cuando aparecen cocientes y recíprocas; la relación pitagórica ayuda cuando aparecen cuadrados.</p>
+              <ol class="lesson-steps">
+                <li>Probemos 1 + tg²x = sec²x. El dominio común exige cos x ≠ 0.</li>
+                <li>Unificá el denominador: 1 + sen²x/cos²x = (cos²x + sen²x)/cos²x.</li>
+                <li>El numerador vale 1, así que el resultado es 1/cos²x = sec²x por definición. Cada paso es válido para cualquier x del dominio.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Verificar casos numéricos sirve para detectar errores; la deducción simbólica demuestra la igualdad para todos los valores admisibles. Las equivalencias algebraicas conservan las restricciones de las expresiones originales.</p>
+              <p class="lesson-contrast">Para hallar un valor exacto, reflejá el punto del círculo al primer cuadrante y restituí su signo. Un triángulo equilátero partido en dos da sen(π/6) = 1/2 y cos(π/6) = √3/2; en 5π/6 el seno se conserva y el coseno es negativo.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá la deducción.</strong> Para probar 1 + cotg²x = cosec²x ya llegaste a (sen²x + cos²x)/sen²x. Terminá y explicá qué valores quedan afuera.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>El numerador vale 1 y el cociente es cosec²x. Se excluyen las raíces del seno, x = kπ.</p>
+                </details>
               </div>
             </div>
 
@@ -415,7 +513,7 @@
             <div class="trigf-prose">
               <p>
                 <span class="trigf-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Según el dominio pedido, expresamos las soluciones como un valor en <span class="eq">[0; &pi;/2]</span>, un conjunto finito en <span class="eq">[0; 2&pi;)</span>,
+                Según el intervalo pedido, expresamos las soluciones como un conjunto de los valores admisibles en <span class="eq">[0; &pi;/2]</span> o en <span class="eq">[0; 2&pi;)</span>,
                 o una unión de clases de congruencia <span class="eq">C<sub>&alpha;<sub>1</sub></sub> &cup; C<sub>&alpha;<sub>2</sub></sub> &cup; &dots;</span> en <span class="eq">&Ropf;</span>.
                 En ecuaciones con fracciones o <span class="eq">tg, cotg, sec, cosec</span>, es obligatorio verificar la <strong>condición de existencia</strong>
                 (ej. <span class="eq">cos x &ne; 0</span> o <span class="eq">sen x &ne; 0</span>) antes de aceptar cualquier raíz.
@@ -432,7 +530,7 @@
             </div>
 
             <div class="trigf-worked-fading">
-              <h4>Ejemplo con retiro gradual · Resolver 4cos&sup2; x &minus; 1 = 0 y [(1 &minus; sen x)(&radic;3 &minus; tg x)]/cos x = 0</h4>
+              <h4>Ejemplo con retiro gradual · Resolver 2cos&sup2; x &minus; 1 = 0 y [(1 &minus; sen x)(1 &minus; tg x)]/cos x = 0</h4>
               <div class="pr-chip-row">
                 <button type="button" class="pr-chip is-active" data-fade-btn="1">Nivel 1 · Completo</button>
                 <button type="button" class="pr-chip" data-fade-btn="2">Nivel 2 · Paso faltante</button>
@@ -440,17 +538,38 @@
                 <button type="button" class="pr-chip" data-fade-btn="4">Nivel 4 · Resolución autónoma</button>
               </div>
               <div class="trigf-fade-panel" data-fade-panel="1">
-                <p><strong>1. Ecuación cuadrática <span class="eq">4cos&sup2; x &minus; 1 = 0</span>:</strong> <span class="eq">cos x = &plusmn;1/2</span> aporta 4 ángulos en <span class="eq">[0; 2&pi;)</span>: <span class="eq">{&pi;/3; 2&pi;/3; 4&pi;/3; 5&pi;/3}</span>.</p>
-                <p><strong>2. Aduana de polos en <span class="eq">[(1 &minus; sen x)(&radic;3 &minus; tg x)]/cos x = 0</span>:</strong> <span class="eq">1 &minus; sen x = 0</span> da <span class="eq">x = &pi;/2</span>, pero como <span class="eq">cos(&pi;/2) = 0</span> anula el denominador, se descarta. Solo sobrevive <span class="eq">tg x = &radic;3 &rArr; C<sub>&pi;/3</sub> &cup; C<sub>4&pi;/3</sub></span>.</p>
+                <p><strong>1. Ecuación cuadrática <span class="eq">2cos&sup2; x &minus; 1 = 0</span>:</strong> <span class="eq">cos x = &plusmn;&radic;2/2</span> aporta 4 ángulos en <span class="eq">[0; 2&pi;)</span>: <span class="eq">{&pi;/4; 3&pi;/4; 5&pi;/4; 7&pi;/4}</span>.</p>
+                <p><strong>2. Aduana de polos en <span class="eq">[(1 &minus; sen x)(1 &minus; tg x)]/cos x = 0</span>:</strong> <span class="eq">1 &minus; sen x = 0</span> da <span class="eq">x = &pi;/2</span>, pero como <span class="eq">cos(&pi;/2) = 0</span> anula el denominador, se descarta. Solo sobrevive <span class="eq">tg x = 1 &rArr; C<sub>&pi;/4</sub> &cup; C<sub>5&pi;/4</sub></span>.</p>
               </div>
               <div class="trigf-fade-panel" data-fade-panel="2" hidden>
                 <p><strong>Tu paso faltante:</strong> En <span class="eq">2sen&sup2; x + cos x = 1</span>, al reemplazar <span class="eq">sen&sup2; x = 1 &minus; cos&sup2; x</span> obtenés <span class="eq">2cos&sup2; x &minus; cos x &minus; 1 = 0</span>, cuyas raíces para <span class="eq">cos x</span> son <span class="eq">1</span> y <span class="eq">____</span>.</p>
               </div>
               <div class="trigf-fade-panel" data-fade-panel="3" hidden>
-                <p><strong>Esqueleto guiado:</strong> En <span class="eq">2cosec x &minus; 2sen x = cotg x</span>, multiplicá por <span class="eq">sen x</span> (recordando <span class="eq">sen x &ne; 0</span>), factorizá en <span class="eq">cos x</span> y verificá que ninguna raíz anule el seno.</p>
+                <p><strong>Esqueleto guiado:</strong> En <span class="eq">3cosec x &minus; 3sen x = cotg x</span>, multiplicá por <span class="eq">sen x</span> (recordando <span class="eq">sen x &ne; 0</span>), factorizá en <span class="eq">cos x</span> y verificá que ninguna raíz anule el seno.</p>
               </div>
               <div class="trigf-fade-panel" data-fade-panel="4" hidden>
                 <p><strong>Desafío autónomo:</strong> Resolvé las tres ecuaciones con control de ramas y polos abajo.</p>
+              </div>
+            </div>
+
+            <div class="lesson">
+              <h3 id="estrategia-y-soluciones">Elegir una sustitución y leer todas las soluciones</h3>
+              <p>Si se repite la misma razón con distintas potencias, probá una sustitución. Si hay varias razones, buscá una identidad que las lleve a una sola. Si hay denominadores, conservá las exclusiones de entrada antes de multiplicar.</p>
+              <p>Resolvamos en ℝ 2sen²x − 3sen x + 1 = 0.</p>
+              <ol class="lesson-steps">
+                <li>Tomá u = sen x. La ecuación se factoriza como (2u − 1)(u − 1) = 0, así que u = 1/2 o u = 1.</li>
+                <li>Ambos valores están en [−1; 1]. En [0; 2π), sen x = 1/2 tiene dos representantes, π/6 y 5π/6, porque los puntos reflejados sobre el eje vertical comparten altura.</li>
+                <li>Para sen x = 1 hay un solo representante, π/2, porque la recta horizontal y = 1 toca la circunferencia en un único punto. Sumá 2kπ a cada representante, con k entero.</li>
+                <li>Verificá sustituyendo las alturas 1/2 y 1 en el polinomio original. Si el problema restringiera a [0; π/2], conservarías solo π/6 y π/2.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si una simplificación puede perder casos, tratá esos casos aparte. Por ejemplo, dividir sen x·cos x = 0 por sen x dejaría afuera todas las soluciones x = kπ.</p>
+              <p class="lesson-contrast">Con las soluciones periódicas, predecí cuántas intersecciones da y = 1/2, luego observá el cambio al mover la altura a 1 y a un número mayor que 1. Justificá con la imagen de la función.</p>
+              <div class="lesson-practice">
+                <p><strong>Modelá el umbral.</strong> Una señal registra V(t) = 3 + 2·sen(πt/6). ¿Cuándo alcanza 4 por primera vez durante el ciclo [0; 12)? ¿Cuándo vuelve a ese nivel antes del final del ciclo?</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>sen(πt/6) = 1/2. En el ciclo, los argumentos son π/6 y 5π/6: t = 1 y t = 5.</p>
+                </details>
               </div>
             </div>
 
@@ -491,6 +610,25 @@
 
             <div class="trigf-warning-box">
               <strong>Cuidado con la biyectividad de <span class="eq">cotg x</span> vs. <span class="eq">cosec x</span>:</strong> aunque <span class="eq">Im(cotg) = &Ropf;</span> vuelve suryectiva a <span class="eq">cotg: Dom &rarr; &Ropf;</span>, NO es inyectiva hasta restringirla a <span class="eq">(0; &pi;)</span>. Por su parte, <span class="eq">cosec: Dom &rarr; &Ropf;</span> no es ni inyectiva ni suryectiva.
+            </div>
+
+            <div class="lesson">
+              <h3 id="inversa-principal">Entender qué devuelve la inversa principal</h3>
+              <p>La <a href="funciones.html#estudio">función inversa</a> requiere una entrada única por salida. En la circunferencia, el seno de π/6 y el de 5π/6 coinciden, por lo que hay que elegir una rama para definir una inversa.</p>
+              <ol class="lesson-steps">
+                <li>Restringí sen x a [−π/2; π/2]. La altura recorre [−1; 1] en orden estrictamente creciente. Con esa imagen como codominio, cada altura tiene una entrada.</li>
+                <li>Por eso arcsen(1/2) = π/6. La igualdad sen(arcsen u) = u vale para u en [−1; 1].</li>
+                <li>Para el orden inverso, arcsen(sen(5π/6)) = π/6. Se recupera la entrada original solo cuando pertenece a la rama elegida.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Arccos devuelve valores en [0; π] y arctg en (−π/2; π/2). La tangente no está definida en los extremos de su rama, por eso el paréntesis es abierto.</p>
+              <p class="lesson-contrast">Una tecla inversa devuelve el representante de una rama. Resolver una ecuación trigonométrica general también exige encontrar el resto de las ramas y respetar el intervalo pedido.</p>
+              <div class="lesson-practice">
+                <p><strong>Comprobá las dos lecturas.</strong> Calculá arccos(cos(5π/3)) y luego resolvé cos x = 1/2 en [0; 2π).</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>arccos devuelve π/3 porque su rama está en [0; π]. La ecuación en una vuelta completa tiene π/3 y 5π/3.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-7"></div>

@@ -1,5 +1,5 @@
 import { h, mount, qsa } from "../../core/dom.js";
-import { renderNav, initLessonDock } from "../../core/nav.js";
+import { renderNav, initLessonDock, initBoardAnchors } from "../../core/nav.js";
 import { initGlossary } from "../../core/glossary.js";
 import { isMigrationNeeded, migrateLegacyProgress } from "../../core/learning/migrations.js";
 import { initRetosModule } from "./retos.js";
@@ -540,25 +540,25 @@ const RAW_CHECKS_DATA = {
     },
     {
       type: "choice",
-      prompt: "¿Qué afirmación describe la trampa de (−2)^(2·1/2) = 2?",
+      prompt: "¿Qué falla al calcular (−2)^(2·1/2) como si fuera √((−2)²) = 2?",
       options: [
-        "El paso intermedio exige √(−2), que no existe en ℝ",
+        "El exponente 2·1/2 vale 1, pero la raíz principal de (−2)² devuelve |−2|",
         "Toda potencia de base negativa es inválida",
         "La raíz cuadrada de 4 vale −2",
       ],
       expected: 0,
       diagnosis: "neg_base_precedence",
       diagnosisMessage:
-        "La potencia de potencia se aplicó fuera de sus condiciones: al invertir el orden aparece la raíz par de un negativo.",
+        "La potencia de una potencia no permite combinar estos exponentes sobre una base negativa.",
       hints: [
-        "No alcanza con multiplicar 2 por 1/2: auditá qué operación intermedia exige esa reagrupación sobre la base negativa −2.",
-        "Al invertir el orden aparece (−2)^(1/2), que significa √(−2). Una raíz cuadrada real necesita un radicando no negativo y acá no lo tiene.",
-        "Elegí la opción que señala √(−2) como el bloqueo. La base negativa no prohíbe todas las potencias; prohíbe esta raíz par dentro de ℝ.",
+        "Calculá primero 2·1/2 para determinar qué potencia de −2 aparece del lado izquierdo.",
+        "Del lado derecho, elevá −2 al cuadrado y tomá la raíz principal, que es no negativa.",
+        "La izquierda vale −2 y la derecha vale 2. La identidad √(x²) = |x| explica la diferencia.",
       ],
       solution: [
         "La expresión inicial (−2)¹ sí vale −2.",
-        "La regla transforma la potencia racional en [ (−2)^(1/2) ]².",
-        "La raíz √(−2) no está definida en ℝ; por eso no se puede concluir que −2 = 2.",
+        "Calcular primero (−2)² y después la raíz cuadrada da √4 = 2: ese procedimiento devuelve la raíz principal, |−2|.",
+        "Concatenar los exponentes cambia el valor. Invertir el orden tampoco arregla el paso: √(−2) no está definida en ℝ.",
       ],
     },
     {
@@ -936,13 +936,11 @@ export function initBlackboardController() {
       activate(LESSON_SECTIONS[next].id);
     }
   });
-  const initial = location.hash.slice(1);
-  activate(
-    LESSON_SECTIONS.some((item) => item.id === initial) ? initial : "sec-1",
-    false,
-  );
   content.classList.add("mode-blackboard");
-  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  const boardIds = LESSON_SECTIONS.map(({ id }) => id);
+  if (!initBoardAnchors(boardIds, (id) => activate(id, false))) {
+    activate("sec-1", false);
+  }
 }
 
 export function initPotenciasRaicesPage() {

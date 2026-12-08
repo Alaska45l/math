@@ -910,7 +910,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
   // 10. Modelos temporales y escala de Richter
   const modelKind = rng();
   if (modelKind < 0.45) {
-    // Richter: cuántas veces más potente es M2 que M1 (10^(M2 - M1))
+    // Modelo de magnitudes decimales: razón de amplitudes ajustadas 10^(M2 - M1)
     const m1 = randChoice(rng, [3.5, 4.0, 4.1, 5.2]);
     const delta = randChoice(rng, [2, 3, 4]);
     const m2 = Math.round((m1 + delta) * 10) / 10;
@@ -927,7 +927,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       transferDistance: 'far',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 10 · Escala de Richter',
-      prompt: `En la escala de Richter \`M = log(p)\`, ¿cuántas veces más potente es un terremoto de magnitud \`${fmt(m2)}\` respecto de otro de magnitud \`${fmt(m1)}\`?`,
+      prompt: `En un modelo de magnitudes decimales \`M = log(A/A₀)\`, con amplitud ajustada A, la segunda magnitud es \`${fmt(m2)}\` y la primera es \`${fmt(m1)}\`. ¿Cuál es el cociente A₂ / A₁?`,
       inputKind: 'number',
       expected: ratio,
       displayAnswer: `${fmt(ratio)} veces`,
@@ -938,15 +938,15 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         expected: ratio,
       },
       hints: [
-        'Restá ambas magnitudes: ΔM = M₂ − M₁ = log(p₂) − log(p₁) = log(p₂ / p₁).',
-        `Como ΔM = ${fmt(delta)}, la ecuación queda log₁₀(p₂ / p₁) = ${fmt(delta)}.`,
-        'Convertí ese logaritmo decimal a potencia de base 10 para hallar el cociente p₂ / p₁ (no dividas magnitudes linealmente).',
+        'Restá ambas magnitudes: ΔM = M₂ − M₁ = log(A₂/A₀) − log(A₁/A₀) = log(A₂ / A₁).',
+        `Como ΔM = ${fmt(delta)}, la ecuación queda log₁₀(A₂ / A₁) = ${fmt(delta)}.`,
+        'Convertí ese logaritmo decimal a potencia de base 10 para hallar el cociente A₂ / A₁ (no dividas magnitudes linealmente).',
       ],
       solution: [
-        `Planteamos M₂ − M₁ = log(p₂) − log(p₁) = log(p₂/p₁) = ${fmt(delta)}.`,
-        `Convertimos a exponencial: p₂ / p₁ = 10^${fmt(delta)} = ${fmt(ratio)} veces.`,
+        `Planteamos M₂ − M₁ = log(A₂/A₀) − log(A₁/A₀) = log(A₂/A₁) = ${fmt(delta)}.`,
+        `Convertimos a exponencial: A₂ / A₁ = 10^${fmt(delta)} = ${fmt(ratio)} veces.`,
       ],
-      explanation: `En escala logarítmica decimal, subir ${fmt(delta)} grados multiplica la potencia por 10^${fmt(delta)} = ${fmt(ratio)}.`,
+      explanation: `En escala logarítmica decimal, subir ${fmt(delta)} unidades multiplica la amplitud ajustada por 10^${fmt(delta)} = ${fmt(ratio)}.`,
     };
   }
 

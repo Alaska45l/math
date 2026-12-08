@@ -79,7 +79,7 @@ export const DIAGNOSE_REACTIONS = {
   linear_ratio_confusion_in_log_scale: line(
     "unamused",
     "Escala No Lineal",
-    `¡No apliques regla de tres directa sobre una escala logarítmica! Cuando una magnitud sube de cuatro coma uno a ocho coma dos en la escala de Richter, la potencia del sismo no se duplica: el exponente crece en cuatro coma uno, lo que multiplica la energía liberada por diez elevado a esa diferencia, más de doce mil quinientas veces.`
+    `¿Querés comparar amplitudes en una escala logarítmica decimal? Restá las magnitudes. Si suben de cuatro coma uno a seis coma uno, el exponente crece en dos y la amplitud ajustada se multiplica por diez al cuadrado.`
   ),
 };
 
@@ -470,12 +470,12 @@ export const VN_SCRIPTS = {
     line(
       "pensativa",
       "Comprimir potencias de diez en escalones suaves",
-      `La escala logarítmica resuelve eso midiendo el exponente en lugar del número gigante. Si un sismo libera cien veces la potencia base, su logaritmo en base diez es dos; si libera un millón de veces, su logaritmo es apenas seis. Así podés comparar ambos en la misma tabla.`
+      `La escala logarítmica resuelve eso midiendo el exponente en lugar del número gigante. Si una amplitud ajustada es cien veces la de referencia, su logaritmo en base diez es dos. Si la razón es un millón, su logaritmo es seis. Así podés comparar ambos en la misma tabla.`
     ),
     line(
       "explicando",
       "El precio de comprimir: cada punto vale por diez",
-      `Pero esa comodidad trae una trampa mental: en nuestra cabeza seis parece apenas el triple de dos, cuando en potencia real diez a la sexta es diez mil veces más fuerte que diez al cuadrado. Cada unidad que subís en una escala logarítmica multiplica por la base.`
+      `En la tabla, seis es el triple de dos. En amplitudes, diez a la sexta es diez mil veces diez al cuadrado. Cada unidad que subís multiplica la amplitud ajustada por diez.`
     ),
     line(
       "complice",

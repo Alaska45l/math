@@ -26,6 +26,818 @@
     <p class="intro">Cada desigualdad es un interruptor que conduce cuando es verdadera para el x elegido.
       Serie = AND (intersección), paralelo = OR (unión). El ámbar marca hasta dónde llega la corriente.</p>
 
+    <p>Recuperá en <a href="lenguaje-matematico.html">Lenguaje matemático</a> qué significa que dos condiciones sean equivalentes.
+      En este laboratorio vas a conservar el conjunto de soluciones, incluso cuando cambie la forma de escribir la desigualdad.</p>
+
+    <nav id="estudio" class="circ-theory-nav" aria-label="Índice de bloques teóricos de Desigualdades e Intervalos">
+      <span class="circ-theory-nav__label">Guía teórica de estudio:</span>
+      <a class="circ-theory-nav__link" href="#teoria-intervalos">
+        <span class="circ-theory-nav__num">1</span>Orden en ℝ, Intervalos y Recta Numérica
+      </a>
+      <a class="circ-theory-nav__link" href="#teoria-compuestas">
+        <span class="circ-theory-nav__num">2</span>Conjuntos, AND / OR y Leyes de De Morgan
+      </a>
+      <a class="circ-theory-nav__link" href="#teoria-inecuaciones">
+        <span class="circ-theory-nav__num">3</span>Inecuaciones Lineales, Dobles y Cuadráticas Factorizadas
+      </a>
+      <a class="circ-theory-nav__link" href="#circ-checks">
+        <span class="circ-theory-nav__num">4</span>Chequeos Graduales
+      </a>
+    </nav>
+
+    <!-- ======================================================================
+         LECCIÓN TEÓRICA COMPLETA — UNIDAD 01 · INTERVALOS E INECUACIONES
+         Ubicada antes de los hosts interactivos (#circuit, #number-line,
+         #circ-poe, #circ-checks-*) para preservar intacto el contrato mount().
+         ====================================================================== -->
+    <div class="circ-theory-guide" aria-label="Lección teórica completa de Intervalos, Operaciones con Conjuntos e Inecuaciones">
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 1 · VINCULADO A #sec-intervalos
+           Competencia 6: inequalities.intervals_and_number_line
+           ==================================================================== -->
+      <article id="teoria-intervalos" class="circ-theory-block" aria-labelledby="teoria-intervalos-title">
+        <header class="circ-theory-block__header">
+          <div>
+            <p class="circ-theory-block__kicker">Bloque Teórico 1 · Vinculado a Sección 1 (#sec-intervalos)</p>
+            <h2 id="teoria-intervalos-title" class="circ-theory-block__title">
+              1. Fundamentos del Orden en ℝ, Intervalos Reales y Representación en la Recta
+            </h2>
+          </div>
+          <div class="circ-theory-badges">
+            <span class="circ-curriculum-badge circ-curriculum-badge--core">NÚCLEO OBLIGATORIO UNMDP · Cap. 1 p. 13 (Ej. 22)</span>
+          </div>
+        </header>
+
+        <div class="circ-theory-prose">
+          <h3>1.1. La relación de orden en los números reales y la recta numérica</h3>
+          <p>
+            A diferencia de una ecuación como <span class="math">2x − 6 = 0</span>, que suele aislar uno o unos pocos puntos sobre la recta real,
+            una condición de desigualdad como <span class="math">x ≥ 1</span> o <span class="math">−3 &lt; x ≤ 2</span> selecciona un
+            <strong>continuo de infinitos números reales</strong>. Para describir esos subconjuntos de <span class="math">ℝ</span> sin ambigüedad
+            necesitamos comprender primero cómo está ordenada la recta real.
+          </p>
+          <p>
+            Dados dos números reales cualesquiera <span class="math">a, b ∈ ℝ</span>, decimos que <strong><span class="math">a</span> es menor que <span class="math">b</span></strong>
+            (<span class="math">a &lt; b</span>) si y sólo si la diferencia <span class="math">b − a</span> es un número real estrictamente positivo
+            (<span class="math">b − a &gt; 0</span>). Geométricamente, sobre la recta horizontal orientada de izquierda a derecha,
+            <strong><span class="math">a &lt; b</span> significa que el punto <span class="math">a</span> está ubicado a la izquierda del punto <span class="math">b</span></strong>.
+          </p>
+          <ul>
+            <li>
+              <strong>Ley de Tricotomía:</strong> para todo par <span class="math">a, b ∈ ℝ</span> se cumple exactamente una de tres posibilidades:
+              <span class="math">a &lt; b</span>, <span class="math">a = b</span> o <span class="math">a &gt; b</span>.
+            </li>
+            <li>
+              <strong>Transitividad del orden:</strong> si <span class="math">a &lt; b</span> y <span class="math">b &lt; c</span>, entonces
+              <span class="math">a &lt; c</span>. Esta propiedad es la que nos habilita a escribir desigualdades dobles o encadenadas
+              <span class="math">a &lt; x &lt; b</span> siempre que <span class="math">a &lt; b</span>.
+            </li>
+            <li>
+              <strong>Densidad de <span class="math">ℝ</span>:</strong> entre dos números reales distintos <span class="math">a &lt; b</span> existen infinitos
+              números reales (tanto racionales como irracionales). Por eso no podemos listar los elementos de un tramo de la recta uno por uno entre llaves,
+              ni escribir «el siguiente real después de <span class="math">2</span>»: debemos utilizar la <strong>notación de intervalos</strong>.
+            </li>
+          </ul>
+
+          <h3>1.2. Clasificación oficial de intervalos reales acotados e infinitos</h3>
+          <p>
+            Dados dos números reales <span class="math">a, b ∈ ℝ</span> con <strong><span class="math">a &lt; b</span></strong> (el extremo menor va
+            siempre a la izquierda y el mayor a la derecha, separados por punto y coma <code>;</code> para no confundirse con la coma decimal),
+            el cuadernillo oficial de la cátedra FCEyN-UNMDP (Cap. 1 p. 13) define los cuatro <strong>intervalos acotados</strong> (segmentos de la recta real)
+            y los cuatro <strong>intervalos infinitos</strong> (semirrectas):
+          </p>
+
+          <div class="circ-table-wrap">
+            <table class="circ-repr-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de intervalo</th>
+                  <th scope="col">Notación de Exactas</th>
+                  <th scope="col">Definición por comprensión</th>
+                  <th scope="col">Huella en la recta numérica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Intervalo abierto</strong></td>
+                  <td><span class="math">(a; b)</span></td>
+                  <td><span class="math">{ x ∈ ℝ / a &lt; x &lt; b }</span></td>
+                  <td>Segmento entre <span class="math">a</span> y <span class="math">b</span> con <strong>ambos extremos huecos</strong> (excluidos).</td>
+                </tr>
+                <tr>
+                  <td><strong>Intervalo cerrado</strong></td>
+                  <td><span class="math">[a; b]</span></td>
+                  <td><span class="math">{ x ∈ ℝ / a ≤ x ≤ b }</span></td>
+                  <td>Segmento entre <span class="math">a</span> y <span class="math">b</span> con <strong>ambos extremos rellenos</strong> (incluidos).</td>
+                </tr>
+                <tr>
+                  <td><strong>Semiabierto (o semicerrado) a derecha</strong></td>
+                  <td><span class="math">[a; b)</span></td>
+                  <td><span class="math">{ x ∈ ℝ / a ≤ x &lt; b }</span></td>
+                  <td>Segmento con extremo izquierdo <span class="math">a</span> <strong>relleno</strong> y extremo derecho <span class="math">b</span> <strong>hueco</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semiabierto (o semicerrado) a izquierda</strong></td>
+                  <td><span class="math">(a; b]</span></td>
+                  <td><span class="math">{ x ∈ ℝ / a &lt; x ≤ b }</span></td>
+                  <td>Segmento con extremo izquierdo <span class="math">a</span> <strong>hueco</strong> y extremo derecho <span class="math">b</span> <strong>relleno</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semirrecta abierta a derecha</strong></td>
+                  <td><span class="math">(a; +∞)</span></td>
+                  <td><span class="math">{ x ∈ ℝ / x &gt; a }</span></td>
+                  <td>Semirrecta desde <span class="math">a</span> <strong>hueco</strong> hacia la derecha sin tope.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semirrecta cerrada a izquierda</strong></td>
+                  <td><span class="math">[a; +∞)</span></td>
+                  <td><span class="math">{ x ∈ ℝ / x ≥ a }</span></td>
+                  <td>Semirrecta desde <span class="math">a</span> <strong>relleno</strong> hacia la derecha sin tope.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semirrecta abierta a izquierda</strong></td>
+                  <td><span class="math">(−∞; a)</span></td>
+                  <td><span class="math">{ x ∈ ℝ / x &lt; a }</span></td>
+                  <td>Semirrecta desde la izquierda sin tope hasta <span class="math">a</span> <strong>hueco</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Semirrecta cerrada a derecha</strong></td>
+                  <td><span class="math">(−∞; a]</span></td>
+                  <td><span class="math">{ x ∈ ℝ / x ≤ a }</span></td>
+                  <td>Semirrecta desde la izquierda sin tope hasta <span class="math">a</span> <strong>relleno</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>¿Por qué <span class="math">−∞</span> y <span class="math">+∞</span> llevan siempre paréntesis abierto?</strong>
+            Porque <span class="math">+∞</span> y <span class="math">−∞</span> <strong>no son números reales</strong>: son símbolos que indican que el conjunto
+            no tiene cota superior o inferior. Como ningún <span class="math">x ∈ ℝ</span> puede «ser igual a <span class="math">+∞</span>», escribir un corchete
+            cerrado como <span class="math">[1; +∞]</span> o <span class="math">[−∞; 4)</span> es un error conceptual y sintáctico grave.
+          </p>
+
+          <div class="circ-contrast-grid" aria-label="Contrastes sobre notación de intervalos">
+            <div class="circ-contrast-col circ-contrast-col--wrong">
+              <p class="circ-contrast-col__title">Tres trampas de notación (Diagnósticos del bloque 1)</p>
+              <ul>
+                <li>
+                  <strong><code>swapped_open_closed_bracket</code>:</strong> traducir <span class="math">−3 ≤ x &lt; 1/2</span> como
+                  <span class="math">(−3; 1/2]</span> (invirtiendo paréntesis y corchete) o reemplazar un extremo excluido real <span class="math">x &lt; 4</span>
+                  por el entero anterior <span class="math">(−∞; 3]</span>, olvidando todos los reales entre <span class="math">3</span> y <span class="math">4</span>
+                  (como <span class="math">3,5</span> o <span class="math">3,99</span>).
+                </li>
+                <li>
+                  <strong><code>closed_bracket_on_infinity</code>:</strong> cerrar el infinito con corchete: <span class="math">[1; +∞]</span>.
+                </li>
+                <li>
+                  <strong><code>swapped_interval_bounds</code>:</strong> escribir el extremo mayor a la izquierda del menor, como
+                  <span class="math">[2; −3]</span> o <span class="math">(4; −∞)</span>.
+                </li>
+              </ul>
+            </div>
+            <div class="circ-contrast-col circ-contrast-col--right">
+              <p class="circ-contrast-col__title">Criterio exacto de escritura en Exactas</p>
+              <ul>
+                <li>
+                  <strong>Desigualdad estricta (<span class="math">&lt;</span> o <span class="math">&gt;</span>) ⟺ paréntesis abierto <code>( )</code>:</strong>
+                  el extremo marca la frontera exacta donde se corta el conjunto, sin comerse los decimales intermedios.
+                </li>
+                <li>
+                  <strong>Desigualdad amplia (<span class="math">≤</span> o <span class="math">≥</span>) en un número real ⟺ corchete cerrado <code>[ ]</code>.</strong>
+                </li>
+                <li>
+                  <strong>Orden izquierda → derecha obligatorio:</strong> siempre <span class="math">extremo_menor ; extremo_mayor</span>,
+                  y en <span class="math">−∞</span> o <span class="math">+∞</span> siempre paréntesis abierto: <span class="math">[−3; 1/2)</span>,
+                  <span class="math">[1; +∞)</span>, <span class="math">(−∞; 4)</span>.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="circ-worked-example">
+            <div class="circ-worked-example__head">
+              <h4 class="circ-worked-example__title">Ejemplo Resuelto 1.A · Traducción en tres registros (estilo Ejercicio 22 UNMDP p. 13)</h4>
+              <span class="circ-worked-example__tag">Andamiaje completo</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Expresá en notación de intervalo y describí su representación en la recta real para:
+              <strong>(a)</strong> <span class="math">P = { x ∈ ℝ / −3 ≤ x &lt; 1/2 }</span> y
+              <strong>(b)</strong> <span class="math">Q = { x ∈ ℝ / x ≥ −4 }</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Inciso (a) — Orden de extremos:</strong> comparamos las cotas: <span class="math">−3 &lt; 1/2</span>, por lo que
+                <span class="math">−3</span> es el extremo izquierdo y <span class="math">1/2</span> es el extremo derecho.
+              </li>
+              <li>
+                <strong>Inciso (a) — Cierre de cada frontera:</strong> en <span class="math">−3 ≤ x</span> aparece el signo «menor o igual», por lo que
+                <span class="math">−3 ∈ P</span> y lleva <strong>corchete cerrado</strong> <code>[</code>. En <span class="math">x &lt; 1/2</span> la desigualdad es
+                estricta, por lo que <span class="math">1/2 ∉ P</span> y lleva <strong>paréntesis abierto</strong> <code>)</code>:
+                <code class="circ-eq-block">P = [−3; 1/2)</code>
+                En la recta real es el segmento que une <span class="math">−3</span> (extremo relleno) con <span class="math">0,5</span> (extremo hueco).
+              </li>
+              <li>
+                <strong>Inciso (b) — Semirrecta sin cota superior:</strong> la condición <span class="math">x ≥ −4</span> admite a <span class="math">−4</span>
+                (corchete cerrado <code>[</code>) y a todos los reales a su derecha sin tope superior (<span class="math">+∞</span> con paréntesis abierto):
+                <code class="circ-eq-block">Q = [−4; +∞)</code>
+              </li>
+            </ol>
+          </div>
+
+          <section class="lesson" id="estudio-extremos" aria-labelledby="estudio-extremos-titulo">
+            <h3 id="estudio-extremos-titulo">Leer extremos antes de escribir símbolos</h3>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Un registro admite todas las marcas desde <span class="math">−2</span> hasta antes de <span class="math">5</span>. Ya
+                sabemos que el extremo izquierdo va cerrado. Escribí la condición de pertenencia, decidí cómo marcar el extremo derecho y
+                comprobá con <span class="math">x = 5</span>.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>La condición es <span class="math">−2 ≤ x &lt; 5</span>, el intervalo es <span class="math">[−2; 5)</span> y en la recta
+                  va un círculo abierto en <span class="math">5</span>. Ese valor falla porque <span class="math">5 &lt; 5</span> es falso.</p>
+              </details>
+            </div>
+          </section>
+
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 2 · VINCULADO A #sec-compuestas Y AL SIMULADOR DE CIRCUITO
+           Competencia 7: inequalities.compound_and_or_sets
+           ==================================================================== -->
+      <article id="teoria-compuestas" class="circ-theory-block" aria-labelledby="teoria-compuestas-title">
+        <header class="circ-theory-block__header">
+          <div>
+            <p class="circ-theory-block__kicker">Bloque Teórico 2 · Vinculado al Simulador de Circuito y Sección 2 (#sec-compuestas)</p>
+            <h2 id="teoria-compuestas-title" class="circ-theory-block__title">
+              2. Operaciones con Conjuntos, Desigualdades Compuestas (AND / OR) y Leyes de De Morgan
+            </h2>
+          </div>
+          <div class="circ-theory-badges">
+            <span class="circ-curriculum-badge circ-curriculum-badge--core">NÚCLEO OBLIGATORIO UNMDP · Cap. 1 pp. 14–16 (Ej. 23, 27–33)</span>
+            <span class="circ-curriculum-badge circ-curriculum-badge--ext">AMPLIACIÓN DIDÁCTICA · Metáfora de Circuito Serie / Paralelo</span>
+          </div>
+        </header>
+
+        <div class="circ-theory-prose">
+          <h3>2.1. Las cuatro operaciones entre subconjuntos de ℝ (UNMDP Cap. 1 p. 14)</h3>
+          <p>
+            Cuando un problema impone dos condiciones sobre <span class="math">x</span>, cada condición define un subconjunto de la recta real
+            (<span class="math">A ⊆ ℝ</span> y <span class="math">B ⊆ ℝ</span>). El cuadernillo oficial de FCEyN-UNMDP (p. 14) define las cuatro
+            operaciones conjuntistas fundamentales con sus conectivos lógicos exactos:
+          </p>
+
+          <code class="circ-eq-block">
+            INTERSECCIÓN:  A ∩ B = { x ∈ ℝ / x ∈ A  ∧  x ∈ B }     (Conjunción «y» / AND)
+          </code>
+          <code class="circ-eq-block">
+            UNIÓN:         A ∪ B = { x ∈ ℝ / x ∈ A  ∨  x ∈ B }     (Disyunción «o» / OR)
+          </code>
+          <code class="circ-eq-block">
+            DIFERENCIA:    A − B = { x ∈ ℝ / x ∈ A  ∧  x ∉ B }     ·     COMPLEMENTO:  Aᶜ = ℝ − A = { x ∈ ℝ / x ∉ A }
+          </code>
+
+          <div class="circ-theory-grid-2">
+            <div class="circ-step-box">
+              <h4>Conjunción (∧ / AND) → Intersección A ∩ B (Circuito en Serie)</h4>
+              <p>
+                Exige que un mismo número <span class="math">x</span> cumpla <strong>ambas condiciones simultáneamente</strong>.
+                En la recta numérica es únicamente la <strong>zona donde se superponen los dos trazos</strong>.
+                Un punto frontera pertenece a <span class="math">A ∩ B</span> sólo si está incluido en <span class="math">A</span> <strong>y también</strong> en <span class="math">B</span>.
+                Si los dos intervalos no tienen ningún punto en común, su intersección es el <strong>conjunto vacío <span class="math">∅</span></strong>
+                (contradicción, como en <span class="math">x &lt; −3 ∧ x ≥ −1</span>, Ej. 27a UNMDP p. 15).
+              </p>
+            </div>
+            <div class="circ-step-box">
+              <h4>Disyunción (∨ / OR) → Unión A ∪ B (Circuito en Paralelo)</h4>
+              <p>
+                Basta con que <span class="math">x</span> cumpla <strong>al menos una de las dos condiciones</strong> (la primera, la segunda o ambas).
+                En la recta numérica reúne todo punto cubierto por cualquiera de los dos trazos:
+                si se solapan o se tocan sin dejar fuera el punto de contacto, forman un único intervalo. Por ejemplo, <span class="math">[0; 1) ∪ [1; 2] = [0; 2]</span>.
+                Si queda un hueco, se expresan como unión disjunta
+                <span class="math">I₁ ∪ I₂</span>; y si entre ambos cubren toda la recta (como <span class="math">x &gt; −7 ∨ x ≤ −3</span>),
+                su unión es una <strong>tautología sobre <span class="math">ℝ</span></strong> (<span class="math">A ∪ B = ℝ</span>).
+              </p>
+            </div>
+          </div>
+
+          <h3>2.2. Ampliación didáctica: el circuito eléctrico y el hueco por Leyes de De Morgan</h3>
+          <p>
+            <em>[Nota curricular: La representación como interruptores en serie/paralelo y la lectura explícita del hueco mediante Leyes de De Morgan son
+            una ampliación didáctica del laboratorio para visualizar las operaciones de conjunto de las pp. 14–16 del cuadernillo].</em>
+          </p>
+          <p>
+            Cuando dos semirrectas en paralelo (<span class="math">OR / ∪</span>) apuntan en sentidos opuestos sin solaparse —por ejemplo,
+            <span class="math">x ≤ −2 ∨ x &gt; 4</span>—, el conjunto solución es <span class="math">(−∞; −2] ∪ (4; +∞)</span>.
+            ¿Para qué valores de <span class="math">x</span> <strong>se apaga la lámpara</strong> (es decir, cuál es el complemento del conjunto solución)?
+            Para que un circuito en paralelo no conduzca, deben estar abiertos <strong>ambos interruptores a la vez</strong>:
+          </p>
+          <ul>
+            <li>
+              La negación de <span class="math">x ≤ −2</span> es la desigualdad estricta opuesta: <strong><span class="math">x &gt; −2</span></strong>
+              (si el extremo <span class="math">−2</span> estaba cerrado en la solución, en el hueco queda abierto).
+            </li>
+            <li>
+              La negación de <span class="math">x &gt; 4</span> es la desigualdad amplia opuesta: <strong><span class="math">x ≤ 4</span></strong>
+              (si el extremo <span class="math">4</span> estaba abierto en la solución, en el hueco queda cerrado).
+            </li>
+            <li>
+              Por las <strong>Leyes de De Morgan</strong>, la negación de una disyunción es la conjunción de las negaciones:
+              <span class="math">¬(A ∨ B) ⟺ (¬A) ∧ (¬B)</span>, lo que define exactamente el hueco <span class="math">x &gt; −2 ∧ x ≤ 4</span>, es decir,
+              el intervalo <strong><span class="math">(−2; 4]</span></strong>.
+            </li>
+          </ul>
+
+          <div class="circ-contrast-grid" aria-label="Contraste entre intersección y unión">
+            <div class="circ-contrast-col circ-contrast-col--wrong">
+              <p class="circ-contrast-col__title">Error frecuente (Diagnóstico: confused_and_with_or)</p>
+              <p>
+                <strong>Confundir intersección (<span class="math">∩ / ∧</span>) con unión (<span class="math">∪ / ∨</span>) o cerrar un extremo que sólo pertenece a uno de los conjuntos:</strong>
+                Dados <span class="math">A = [−2; 2)</span> y <span class="math">B = (0; 5)</span>, responder que <span class="math">A ∩ B = [−2; 5)</span>
+                (calculando la unión en lugar de la intersección), o bien escribir <span class="math">A ∩ B = [0; 2]</span> sin advertir que
+                <span class="math">0 ∉ B</span> y <span class="math">2 ∉ A</span>.
+              </p>
+            </div>
+            <div class="circ-contrast-col circ-contrast-col--right">
+              <p class="circ-contrast-col__title">Test de pertenencia en los bordes</p>
+              <p>
+                <strong>Para <span class="math">A ∩ B</span> preguntá «¿está en los dos?»; para <span class="math">A ∪ B</span> preguntá «¿está en alguno?»:</strong>
+                Entre <span class="math">A = [−2; 2)</span> y <span class="math">B = (0; 5)</span>, la zona común va de <span class="math">0</span> a <span class="math">2</span>.
+                Como <span class="math">0 ∈ A</span> pero <span class="math">0 ∉ B</span>, el <span class="math">0</span> no está en ambos y va abierto; como
+                <span class="math">2 ∉ A</span>, también va abierto: <strong><span class="math">A ∩ B = (0; 2)</span></strong> (UNMDP Ej. 23a–b pp. 14 y 20).
+                En cambio, en la unión basta con que esté en uno, soldando ambos tramos en <strong><span class="math">A ∪ B = [−2; 5)</span></strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="circ-worked-example">
+            <div class="circ-worked-example__head">
+              <h4 class="circ-worked-example__title">Ejemplo Resuelto 2.A · Operaciones combinadas entre intervalos (estilo Ejercicio 23 UNMDP p. 14)</h4>
+              <span class="circ-worked-example__tag">Andamiaje completo</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Dados los subconjuntos de <span class="math">ℝ</span> del Ejercicio 23 del cuadernillo:
+              <span class="math">A = [−2; 2)</span>, <span class="math">B = (0; 5)</span> y <span class="math">C = (−∞; 1]</span>, hallá analítica y
+              gráficamente: <strong>(a)</strong> <span class="math">B ∩ C</span>, <strong>(b)</strong> <span class="math">A − B</span> y
+              <strong>(c)</strong> el complemento <span class="math">Cᶜ</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Inciso (a) — Intersección <span class="math">B ∩ C = (0; 5) ∩ (−∞; 1]</span>:</strong>
+                buscamos los reales que cumplen simultáneamente <span class="math">0 &lt; x &lt; 5</span> <strong>y</strong> <span class="math">x ≤ 1</span>.
+                La superposición comienza en <span class="math">0</span> (abierto, porque <span class="math">0 ∉ B</span>) y termina en <span class="math">1</span>
+                (cerrado, porque <span class="math">1 ∈ B</span> ya que <span class="math">0 &lt; 1 &lt; 5</span>, y además <span class="math">1 ∈ C</span>).
+                Por lo tanto:
+                <code class="circ-eq-block">B ∩ C = (0; 1]</code>
+              </li>
+              <li>
+                <strong>Inciso (b) — Diferencia <span class="math">A − B = [−2; 2) − (0; 5)</span>:</strong>
+                por definición, <span class="math">A − B</span> reúne los elementos que pertenecen a <span class="math">A</span> y <strong>no</strong> pertenecen a
+                <span class="math">B</span>. Al intervalo <span class="math">[−2; 2)</span> le recortamos todos los números mayores estrictos que <span class="math">0</span>.
+                ¿Qué ocurre exactamente en la frontera <span class="math">x = 0</span>? Como <span class="math">0 ∈ A</span> y <span class="math">0 ∉ B</span>
+                (porque <span class="math">B = (0; 5)</span> es abierto en <span class="math">0</span>), el número <span class="math">0</span> <em>no es quitado</em> por
+                <span class="math">B</span> y sobrevive cerrado en la diferencia:
+                <code class="circ-eq-block">A − B = [−2; 0]</code>
+              </li>
+              <li>
+                <strong>Inciso (c) — Complemento <span class="math">Cᶜ = ℝ − (−∞; 1]</span>:</strong>
+                reúne todos los reales que no cumplen <span class="math">x ≤ 1</span>. La negación de <span class="math">x ≤ 1</span> es la desigualdad estricta
+                <span class="math">x &gt; 1</span>, por lo que:
+                <code class="circ-eq-block">Cᶜ = (1; +∞)</code>
+              </li>
+            </ol>
+          </div>
+
+          <section class="lesson" id="estudio-universo" aria-labelledby="estudio-universo-titulo">
+            <h3 id="estudio-universo-titulo">El complemento necesita un universo</h3>
+            <p>Si el contexto limita los valores a un conjunto <span class="math">U</span>, el complemento de <span class="math">A</span> se
+              lee como <span class="math">U ∖ A</span>. Para <span class="math">U = [0; 10]</span> y <span class="math">A = [3; 7)</span>,
+              queda <span class="math">[0; 3) ∪ [7; 10]</span>: el <span class="math">3</span> ya pertenece a <span class="math">A</span>,
+              mientras que <span class="math">7</span> queda disponible.</p>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Con el mismo universo, una segunda regla admite <span class="math">B = (5; 10]</span>. Ya tenemos <span class="math">A ∩ B =
+                (5; 7)</span>. Identificá los valores para los que falla al menos una regla. Explicá qué ocurre en <span class="math">5</span>
+                y en <span class="math">7</span>.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>De Morgan da <span class="math">U ∖ (A ∩ B) = [0; 5] ∪ [7; 10]</span>. En <span class="math">5</span> falla
+                  <span class="math">B</span> y en <span class="math">7</span> falla <span class="math">A</span>. Ambos pertenecen al
+                  complemento.</p>
+              </details>
+            </div>
+          </section>
+
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 3 · VINCULADO A #sec-inecuaciones
+           Competencia 8: inequalities.linear_and_factored_solving
+           ==================================================================== -->
+      <article id="teoria-inecuaciones" class="circ-theory-block" aria-labelledby="teoria-inecuaciones-title">
+        <header class="circ-theory-block__header">
+          <div>
+            <p class="circ-theory-block__kicker">Bloque Teórico 3 · Vinculado a Sección 3 (#sec-inecuaciones)</p>
+            <h2 id="teoria-inecuaciones-title" class="circ-theory-block__title">
+              3. Resolución Algebraica de Inecuaciones Lineales, Dobles y Cuadráticas Factorizadas
+            </h2>
+          </div>
+          <div class="circ-theory-badges">
+            <span class="circ-curriculum-badge circ-curriculum-badge--core">NÚCLEO OBLIGATORIO UNMDP · Cap. 1 pp. 14–16 (Ej. 24, 25, 30–33)</span>
+          </div>
+        </header>
+
+        <div class="circ-theory-prose">
+          <h3>3.1. Transformaciones equivalentes: ¿en qué se diferencia una desigualdad de una igualdad?</h3>
+          <p>
+            Resolver una inecuación significa transformarla paso a paso en inecuaciones <strong>equivalentes</strong> (que posean exactamente el mismo
+            conjunto solución) hasta aislar la variable <span class="math">x</span>. Al operar miembro a miembro, las desigualdades comparten dos leyes con
+            las ecuaciones, pero presentan <strong>una diferencia estructural crítica</strong> al multiplicar o dividir:
+          </p>
+          <ol>
+            <li>
+              <strong>Monotonía de la suma y resta (conserva el sentido para cualquier <span class="math">c ∈ ℝ</span>):</strong>
+              sumar o restar un mismo número real <span class="math">c</span> (positivo o negativo) a ambos miembros traslada los dos puntos en bloque sobre
+              la recta real sin cambiar cuál está a la izquierda y cuál a la derecha:
+              <code class="circ-eq-block">a &lt; b  ⟺  a + c &lt; b + c     (∀ c ∈ ℝ)</code>
+            </li>
+            <li>
+              <strong>Multiplicación o división por un número POSITIVO (<span class="math">c &gt; 0</span>, conserva el sentido):</strong>
+              si <span class="math">a &lt; b</span>, sabemos por definición que <span class="math">b − a &gt; 0</span>. Si multiplicamos por
+              <span class="math">c &gt; 0</span>, el producto de dos reales positivos sigue siendo positivo:
+              <span class="math">c · (b − a) = cb − ca &gt; 0 ⟺ ca &lt; cb</span>.
+            </li>
+            <li>
+              <strong>Multiplicación o división por un número NEGATIVO (<span class="math">c &lt; 0</span>, INVIERTE obligatoriamente el sentido):</strong>
+              ¿por qué se da vuelta el signo de desigualdad? Veamos la demostración algebraica y geométrica:
+              <ul>
+                <li>
+                  <em>Demostración algebraica desde el orden en <span class="math">ℝ</span>:</em>
+                  si <span class="math">a &lt; b</span>, entonces la diferencia <span class="math">(b − a)</span> es positiva (<span class="math">b − a &gt; 0</span>).
+                  Al multiplicar esa diferencia positiva por un número negativo <span class="math">c &lt; 0</span>, por regla de los signos el producto de un
+                  negativo por un positivo resulta <strong>estrictamente negativo</strong>:
+                  <code class="circ-eq-block">
+                    a &lt; b  ∧  c &lt; 0  ⟹  c · (b − a) &lt; 0  ⟹  cb − ca &lt; 0  ⟺  ca − cb &gt; 0  ⟺  ca &gt; cb
+                  </code>
+                </li>
+                <li>
+                  <em>Interpretación geométrica en la recta real:</em>
+                  multiplicar por <span class="math">−1</span> refleja toda la recta numérica como un espejo respecto del origen <span class="math">0</span>.
+                  Por ejemplo, <span class="math">2 &lt; 5</span> (<span class="math">2</span> está a la izquierda de <span class="math">5</span>), pero al multiplicar
+                  por <span class="math">−1</span> sus opuestos son <span class="math">−2</span> y <span class="math">−5</span>, y en la semirrecta negativa
+                  <span class="math">−2</span> queda a la derecha de <span class="math">−5</span> (<strong><span class="math">−2 &gt; −5</span></strong>).
+                </li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="circ-contrast-grid" aria-label="Contraste sobre inversión del sentido al dividir por negativos">
+            <div class="circ-contrast-col circ-contrast-col--wrong">
+              <p class="circ-contrast-col__title">Dos errores opuestos (Diagnóstico: forgot_flip_on_negative_div)</p>
+              <p>
+                <strong>1) Olvidar invertir al dividir por un coeficiente negativo:</strong> en <span class="math">−3x ≤ 12</span>, pasar dividiendo el
+                <span class="math">−3</span> y dejar <span class="math">x ≤ −4</span>.<br>
+                <strong>2) Invertir por falso reflejo cuando el divisor es positivo pero el otro miembro es negativo:</strong> en
+                <span class="math">3x ≤ −12</span>, dividir por <span class="math">+3</span> e invertir erróneamente a <span class="math">x ≥ −4</span> solo porque
+                el <span class="math">−12</span> tiene signo menos.
+              </p>
+            </div>
+            <div class="circ-contrast-col circ-contrast-col--right">
+              <p class="circ-contrast-col__title">Regla exacta: manda el signo de lo que multiplica o divide a toda la desigualdad</p>
+              <p>
+                <strong>Sólo se invierte el sentido cuando el factor por el que multiplicás o dividís ambos miembros es negativo:</strong>
+                en <span class="math">−3x ≤ 12</span> dividís por <strong><span class="math">−3 &lt; 0</span></strong>, así que se invierte a
+                <strong><span class="math">x ≥ −4</span></strong>. En cambio, en <span class="math">3x ≤ −12</span> dividís por
+                <strong><span class="math">+3 &gt; 0</span></strong>, por lo que el sentido se conserva intacto: <strong><span class="math">x ≤ −4</span></strong>.
+                (<em>Nota:</em> sumar o restar un número, como pasar <span class="math">+ 5</span> restando como <span class="math">− 5</span>, jamás invierte la desigualdad).
+              </p>
+            </div>
+          </div>
+
+          <div class="circ-worked-example">
+            <div class="circ-worked-example__head">
+              <h4 class="circ-worked-example__title">Ejemplo Resuelto 3.A · Inecuación lineal con inversión de sentido (Ejercicio 30a UNMDP p. 15)</h4>
+              <span class="circ-worked-example__tag">Ejemplo obligatorio 1 · Paso a paso justificado</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Resolvé en <span class="math">ℝ</span> la inecuación
+              <span class="math">−(3x − 6) / (−3) ≤ −5</span> —o análogamente la inecuación con coeficiente negativo
+              <span class="math">1 − 2x ≤ 5</span> (Ej. 24e UNMDP p. 14)— y verificá el resultado con un valor de prueba.
+              Resolvamos ambas con justificación completa:
+            </p>
+            <ol>
+              <li>
+                <strong>Caso A (<span class="math">1 − 2x ≤ 5</span>, Ej. 24e UNMDP p. 14):</strong>
+                <ul>
+                  <li>
+                    <em>Paso 1 (monotonía de la suma):</em> restamos <span class="math">1</span> a ambos miembros (sumar <span class="math">−1</span> conserva el sentido
+                    <span class="math">≤</span>):
+                    <span class="math">1 − 2x − 1 ≤ 5 − 1 ⟺ −2x ≤ 4</span>.
+                  </li>
+                  <li>
+                    <em>Paso 2 (división por un número negativo):</em> dividimos ambos miembros por <strong><span class="math">−2 &lt; 0</span></strong>.
+                    Como el divisor es negativo, <strong>invertimos <span class="math">≤</span> a <span class="math">≥</span></strong>:
+                    <span class="math">(−2x) / (−2) ≥ 4 / (−2) ⟺ x ≥ −2</span>.
+                  </li>
+                  <li>
+                    <em>Conjunto solución y verificación:</em> <strong><span class="math">S = [−2; +∞)</span></strong> (respuesta oficial UNMDP p. 20 Ej. 24e).
+                    Si probamos <span class="math">x = 0 ∈ [−2; +∞)</span> en la original: <span class="math">1 − 2(0) = 1 ≤ 5</span> (verdadero).
+                    Si hubiéramos olvidado invertir (<span class="math">x ≤ −2</span>) y probáramos <span class="math">x = −3</span>:
+                    <span class="math">1 − 2(−3) = 7 ≤ 5</span> (falso).
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Caso B (<span class="math">(−3x + 6) / 3 ≤ −5</span>, con signo menos delante de la fracción):</strong>
+                multiplicando ambos miembros por <span class="math">3 &gt; 0</span> (conserva el sentido) queda <span class="math">−3x + 6 ≤ −15</span>;
+                restando <span class="math">6</span> (conserva el sentido) queda <span class="math">−3x ≤ −21</span>; y al dividir por
+                <strong><span class="math">−3 &lt; 0</span></strong> se invierte el sentido dando <span class="math">x ≥ 7</span>, es decir
+                <strong><span class="math">S = [7; +∞)</span></strong>.
+              </li>
+            </ol>
+          </div>
+
+          <h3>3.2. Inecuaciones dobles o encadenadas como intersección</h3>
+          <p>
+            Una expresión encadenada de la forma <strong><span class="math">L ≤ ax + b &lt; R</span></strong> es una abreviatura simbólica de la
+            <strong>conjunción (AND / intersección)</strong> de dos inecuaciones simultáneas:
+          </p>
+
+          <code class="circ-eq-block">
+            L ≤ ax + b &lt; R   ⟺   (L ≤ ax + b)  ∧  (ax + b &lt; R)
+          </code>
+
+          <p>
+            Cuando la variable <span class="math">x</span> aparece únicamente en el miembro central (como en <span class="math">−2 ≤ 4x − 6 &lt; 10</span>,
+            Ej. 24d UNMDP p. 14), podemos despejar simultáneamente operando en los tres miembros a la vez. En cambio, si la variable <span class="math">x</span>
+            aparece también en los extremos (como en <span class="math">5x − 3 ≤ 3x + 1 ≤ x + 9</span>, Ej. 24f UNMDP p. 14), conviene separar
+            las dos inecuaciones, resolver cada una por su cuenta y calcular la <strong>intersección <span class="math">S = S₁ ∩ S₂</span></strong>.
+          </p>
+
+          <div class="circ-worked-example">
+            <div class="circ-worked-example__head">
+              <h4 class="circ-worked-example__title">Ejemplo Resuelto 3.B · Desigualdad compuesta encadenada con variable en los tres miembros (Ejercicio 24f UNMDP p. 14)</h4>
+              <span class="circ-worked-example__tag">Ejemplo obligatorio 3 · Conjunción e intersección</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Resolvé en <span class="math">ℝ</span> la desigualdad compuesta
+              <span class="math">5x − 3 ≤ 3x + 1 ≤ x + 9</span> y expresá el conjunto solución.
+            </p>
+            <ol>
+              <li>
+                <strong>Descomponer la cadena en una conjunción explícita (<span class="math">∧</span>):</strong>
+                la escritura <span class="math">5x − 3 ≤ 3x + 1 ≤ x + 9</span> exige que <span class="math">x</span> cumpla al mismo tiempo la desigualdad
+                izquierda (Condición I) <strong>y</strong> la desigualdad derecha (Condición II):
+                <code class="circ-eq-block">(I)  5x − 3 ≤ 3x + 1     ∧     (II)  3x + 1 ≤ x + 9</code>
+              </li>
+              <li>
+                <strong>Resolver la Condición (I):</strong> restamos <span class="math">3x</span> y sumamos <span class="math">3</span> a ambos miembros
+                (operaciones aditivas, conservan <span class="math">≤</span>):
+                <span class="math">5x − 3x ≤ 1 + 3 ⟺ 2x ≤ 4</span>. Dividiendo por <span class="math">2 &gt; 0</span>:
+                <span class="math">x ≤ 2</span>, es decir, <strong><span class="math">S₁ = (−∞; 2]</span></strong>.
+              </li>
+              <li>
+                <strong>Resolver la Condición (II):</strong> restamos <span class="math">x</span> y restamos <span class="math">1</span> a ambos miembros:
+                <span class="math">3x − x ≤ 9 − 1 ⟺ 2x ≤ 8</span>. Dividiendo por <span class="math">2 &gt; 0</span>:
+                <span class="math">x ≤ 4</span>, es decir, <strong><span class="math">S₂ = (−∞; 4]</span></strong>.
+              </li>
+              <li>
+                <strong>Intersección de ambas soluciones (<span class="math">S = S₁ ∩ S₂</span>):</strong>
+                como el conectivo es <span class="math">∧</span> (circuito en serie), buscamos los números reales que cumplen <span class="math">x ≤ 2</span>
+                <strong>y también</strong> <span class="math">x ≤ 4</span>. Todo número menor o igual que <span class="math">2</span> es automáticamente menor
+                o igual que <span class="math">4</span> (pero un número como <span class="math">3</span> cumple la segunda y falla la primera). Por lo tanto, la
+                superposición de ambas semirrectas es la más restrictiva:
+                <code class="circ-eq-block">S = S₁ ∩ S₂ = (−∞; 2] ∩ (−∞; 4] = (−∞; 2]</code>
+              </li>
+            </ol>
+          </div>
+
+          <h3>3.3. Inecuaciones cuadráticas y productos factorizados: puntos críticos y por qué funciona el cuadro de signos</h3>
+          <p>
+            ¿Cómo resolvemos una inecuación no lineal como <span class="math">(2x − 1)(x + 3) &gt; 0</span>, <span class="math">−5(x + 1)(x − 2) ≤ 0</span>
+            (Ejercicio 25 UNMDP p. 14) o una cuadrática <span class="math">ax² + bx + c ≶ 0</span> que primero factorizamos como
+            <span class="math">a(x − r₁)(x − r₂) ≶ 0</span>?
+            <strong>Jamás podemos «repartir la desigualdad» diciendo simplemente <span class="math">A · B &gt; 0 ⟹ A &gt; 0 ∧ B &gt; 0</span></strong>,
+            porque en los números reales el producto de dos factores es positivo o negativo según la <strong>regla de los signos de la multiplicación</strong>:
+          </p>
+
+          <code class="circ-eq-block">
+            A · B &gt; 0  ⟺  [ (A &gt; 0  ∧  B &gt; 0)  ∨  (A &lt; 0  ∧  B &lt; 0) ]     (mismo signo: (+)(+) o (−)(−))
+          </code>
+          <code class="circ-eq-block">
+            A · B &lt; 0  ⟺  [ (A &gt; 0  ∧  B &lt; 0)  ∨  (A &lt; 0  ∧  B &gt; 0) ]     (signos opuestos: (+)(−) o (−)(+))
+          </code>
+
+          <p>
+            <strong>¿Por qué las raíces (puntos críticos) dividen la recta en intervalos de signo constante?</strong>
+            Un factor lineal de la forma <span class="math">L(x) = mx + q</span> (con <span class="math">m ≠ 0</span>) representa una recta continua que
+            se anula en una única raíz o <strong>punto crítico <span class="math">x = r</span></strong>:
+          </p>
+          <ul>
+            <li>
+              Si el coeficiente de <span class="math">x</span> es positivo (<span class="math">m &gt; 0</span>, como en <span class="math">x − 2</span> o
+              <span class="math">2x − 1</span>), el factor es creciente: vale <strong>negativo (<span class="math">−</span>)</strong> para todo
+              <span class="math">x &lt; r</span>, vale <strong>cero (<span class="math">0</span>)</strong> exactamente en <span class="math">x = r</span>, y vale
+              <strong>positivo (<span class="math">+</span>)</strong> para todo <span class="math">x &gt; r</span>.
+            </li>
+            <li>
+              Si el coeficiente de <span class="math">x</span> es negativo (<span class="math">m &lt; 0</span>, como en <span class="math">−6x + 12</span> del
+              Ej. 30g UNMDP p. 15), el factor es decreciente: vale <strong>positivo (<span class="math">+</span>)</strong> a la izquierda de su raíz y
+              <strong>negativo (<span class="math">−</span>)</strong> a la derecha.
+            </li>
+            <li>
+              Como ningún factor lineal puede cambiar de signo sin pasar primero por cero, si ordenamos todas las raíces
+              <span class="math">r₁ &lt; r₂</span> sobre la recta real, quedan determinados tres intervalos abiertos
+              <span class="math">(−∞; r₁)</span>, <span class="math">(r₁; r₂)</span> y <span class="math">(r₂; +∞)</span> dentro de los cuales
+              <strong>cada factor individual conserva un signo invariable</strong>. El cuadro de signos no es un truco mágico: es una tabla lógica que
+              resume el signo de cada factor en esos tramos y aplica la regla de los signos columna por columna.
+            </li>
+          </ul>
+
+          <div class="circ-contrast-grid" aria-label="Contrastes sobre inecuaciones cuadráticas y factorizadas">
+            <div class="circ-contrast-col circ-contrast-col--wrong">
+              <p class="circ-contrast-col__title">Tres errores clásicos en inecuaciones factorizadas</p>
+              <ul>
+                <li>
+                  <strong>1) Olvidar el caso <span class="math">(−) · (−) = (+)</span> (Diagnóstico: <code>factored_assumed_both_positive_only</code>):</strong>
+                  en <span class="math">(x + 4)(x − 1) &gt; 0</span>, plantear sólo <span class="math">x + 4 &gt; 0 ∧ x − 1 &gt; 0</span> y responder
+                  únicamente <span class="math">(1; +∞)</span>, perdiendo toda la rama izquierda <span class="math">(−∞; −4)</span> donde ambos factores son negativos.
+                </li>
+                <li>
+                  <strong>2) Confundir las raíces con el intervalo solución:</strong>
+                  hallar las raíces <span class="math">r₁ = −4</span> y <span class="math">r₂ = 1</span> y escribir mecánicamente <span class="math">(−4; 1)</span>
+                  sin mirar si la inecuación original pide <span class="math">&gt; 0</span> o <span class="math">&lt; 0</span> ni el signo del coeficiente principal.
+                </li>
+                <li>
+                  <strong>3) Ignorar un factor constante negativo delante del producto:</strong>
+                  en <span class="math">−5(x + 1)(x − 2) ≤ 0</span>, armar el cuadro solo con <span class="math">(x + 1)</span> y <span class="math">(x − 2)</span>
+                  olvidando la fila del factor <span class="math">−5 &lt; 0</span>, lo que invierte todos los signos del producto.
+                </li>
+              </ul>
+            </div>
+            <div class="circ-contrast-col circ-contrast-col--right">
+              <p class="circ-contrast-col__title">Protocolo seguro de 4 pasos</p>
+              <ol>
+                <li>
+                  <strong>Paso 1:</strong> Comparar siempre contra <strong>cero</strong> (<span class="math">P(x) ≶ 0</span>) y factorizar por completo.
+                </li>
+                <li>
+                  <strong>Paso 2:</strong> Hallar la raíz (punto crítico) de cada factor igualándolo a <span class="math">0</span> y ubicar las raíces ordenadas
+                  de menor a mayor en la recta real.
+                </li>
+                <li>
+                  <strong>Paso 3:</strong> Incluir una fila para <em>cada</em> factor (incluidos los coeficientes numéricos negativos o dividir previamente por ellos
+                  invirtiendo la desigualdad) y multiplicar signos en cada tramo.
+                </li>
+                <li>
+                  <strong>Paso 4:</strong> Seleccionar sólo las columnas que cumplen la condición pedida (<span class="math">+</span> para <span class="math">&gt; 0</span>
+                  o <span class="math">≥ 0</span>; <span class="math">−</span> para <span class="math">&lt; 0</span> o <span class="math">≤ 0</span>), cerrando con
+                  corchete las raíces únicamente si la desigualdad incluye el igual (<span class="math">≤</span> o <span class="math">≥</span>).
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="circ-worked-example">
+            <div class="circ-worked-example__head">
+              <h4 class="circ-worked-example__title">Ejemplo Resuelto 3.C · Inecuación cuadrática factorizada por ambos métodos (Ejercicio 25a y 25c UNMDP p. 14)</h4>
+              <span class="circ-worked-example__tag">Ejemplo obligatorio 2 · Raíces, cuadro de signos y análisis de casos</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Resolvé en <span class="math">ℝ</span> la inecuación cuadrática factorizada
+              <strong><span class="math">(2x − 1)(x + 3) &gt; 0</span></strong> (Ejercicio 25a UNMDP p. 14) justificando el signo de cada intervalo,
+              y comparala con <strong><span class="math">−5(x + 1)(x − 2) ≤ 0</span></strong> (Ejercicio 25c UNMDP p. 14).
+            </p>
+            <ol>
+              <li>
+                <strong>Identificación de puntos críticos (raíces) de <span class="math">(2x − 1)(x + 3) &gt; 0</span>:</strong>
+                <ul>
+                  <li>
+                    El primer factor se anula cuando <span class="math">2x − 1 = 0 ⟺ 2x = 1 ⟺ x = 1/2</span>. Como su pendiente es <span class="math">2 &gt; 0</span>,
+                    vale <span class="math">2x − 1 &lt; 0</span> a la izquierda de <span class="math">1/2</span> y <span class="math">2x − 1 &gt; 0</span> a la derecha de <span class="math">1/2</span>.
+                  </li>
+                  <li>
+                    El segundo factor se anula cuando <span class="math">x + 3 = 0 ⟺ x = −3</span>. Como su pendiente es <span class="math">1 &gt; 0</span>,
+                    vale <span class="math">x + 3 &lt; 0</span> a la izquierda de <span class="math">−3</span> y <span class="math">x + 3 &gt; 0</span> a la derecha de <span class="math">−3</span>.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Partición de la recta real y construcción razonada del cuadro de signos:</strong>
+                ordenamos las dos raíces de menor a mayor: <strong><span class="math">−3 &lt; 1/2</span></strong>. Estas dos fronteras parten a
+                <span class="math">ℝ</span> en tres subintervalos abiertos y dos puntos críticos:
+                <div class="circ-table-wrap">
+                  <table class="circ-repr-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Factor / Expresión</th>
+                        <th scope="col">Tramo 1: (−∞; −3)</th>
+                        <th scope="col">x = −3</th>
+                        <th scope="col">Tramo 2: (−3; 1/2)</th>
+                        <th scope="col">x = 1/2</th>
+                        <th scope="col">Tramo 3: (1/2; +∞)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Factor A: <span class="math">x + 3</span></strong> (raíz en <span class="math">−3</span>)</td>
+                        <td><strong>−</strong> (pues <span class="math">x &lt; −3</span>)</td>
+                        <td><strong>0</strong></td>
+                        <td><strong>+</strong> (pues <span class="math">x &gt; −3</span>)</td>
+                        <td><strong>+</strong></td>
+                        <td><strong>+</strong> (pues <span class="math">x &gt; −3</span>)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Factor B: <span class="math">2x − 1</span></strong> (raíz en <span class="math">1/2</span>)</td>
+                        <td><strong>−</strong> (pues <span class="math">x &lt; 1/2</span>)</td>
+                        <td><strong>−</strong></td>
+                        <td><strong>−</strong> (pues <span class="math">x &lt; 1/2</span>)</td>
+                        <td><strong>0</strong></td>
+                        <td><strong>+</strong> (pues <span class="math">x &gt; 1/2</span>)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Producto <span class="math">(2x − 1)(x + 3)</span></strong></td>
+                        <td><strong>(−) · (−) = +</strong></td>
+                        <td><strong>0</strong></td>
+                        <td><strong>(+) · (−) = −</strong></td>
+                        <td><strong>0</strong></td>
+                        <td><strong>(+) · (+) = +</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+              <li>
+                <strong>Selección de intervalos según la condición original (<span class="math">&gt; 0</span>):</strong>
+                la inecuación pide que el producto sea <strong>estrictamente positivo (<span class="math">+</span>)</strong>. Mirando la última fila del cuadro,
+                eso ocurre en el <strong>Tramo 1</strong> (donde ambos factores son negativos y su producto es positivo) <strong>o</strong> en el
+                <strong>Tramo 3</strong> (donde ambos factores son positivos). Como la desigualdad es estricta (<span class="math">&gt; 0</span>), las raíces
+                <span class="math">−3</span> y <span class="math">1/2</span> (donde el producto vale <span class="math">0</span>) quedan excluidas con paréntesis:
+                <code class="circ-eq-block">S = (−∞; −3) ∪ (1/2; +∞)</code>
+                (Notá cómo esto coincide exactamente con resolver por conectivos lógicos
+                <span class="math">[(2x − 1 &gt; 0 ∧ x + 3 &gt; 0) ∨ (2x − 1 &lt; 0 ∧ x + 3 &lt; 0)] ⟺ [(x &gt; 1/2 ∧ x &gt; −3) ∨ (x &lt; 1/2 ∧ x &lt; −3)] ⟺ [x &gt; 1/2 ∨ x &lt; −3]</span>).
+              </li>
+              <li>
+                <strong>Contraste con factor negativo y desigualdad amplia (<span class="math">−5(x + 1)(x − 2) ≤ 0</span>, Ej. 25c UNMDP):</strong>
+                si antes de armar el cuadro dividimos ambos miembros por <strong><span class="math">−5 &lt; 0</span></strong>, el sentido <span class="math">≤</span>
+                se invierte a <span class="math">≥</span> y la inecuación se transforma en la equivalente <strong><span class="math">(x + 1)(x − 2) ≥ 0</span></strong>,
+                cuyas raíces son <span class="math">r₁ = −1</span> y <span class="math">r₂ = 2</span>. Como ahora incluye el igual (<span class="math">≥ 0</span>),
+                las raíces sí pertenecen a la solución y llevan corchetes cerrados:
+                <strong><span class="math">S = (−∞; −1] ∪ [2; +∞)</span></strong> (respuesta oficial UNMDP p. 20 Ej. 25c).
+              </li>
+            </ol>
+          </div>
+
+          <section class="lesson" id="estudio-casos-inecuaciones" aria-labelledby="estudio-casos-inecuaciones-titulo">
+            <h3 id="estudio-casos-inecuaciones-titulo">Demostración del cambio de signo y casos degenerados</h3>
+            <p>Si <span class="math">a &lt; b</span>, entonces <span class="math">b − a &gt; 0</span>. Para un multiplicador
+              <span class="math">k &lt; 0</span>, <span class="math">−k &gt; 0</span>. El producto de dos positivos da <span class="math">(−k)(b
+              − a) &gt; 0</span>. Al distribuir queda <span class="math">ka − kb &gt; 0</span>, de donde <span class="math">ka &gt; kb</span>.
+              Como <span class="math">1/k</span> también es negativo, podés invertir el camino y conservar equivalencia.</p>
+            <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Multiplicar por cero elimina la información de orden.
+              Por ejemplo, <span class="math">1 &lt; 3</span> es verdadera pero <span class="math">0 · 1 &lt; 0 · 3</span> es falsa. Si el
+              factor depende de <span class="math">x</span>, separá cuándo es positivo, negativo o cero antes de usarlo en una
+              transformación.</p>
+            <ol class="lesson-steps">
+              <li>En <span class="math">2(x + 1) ≤ 2x + 2</span>, distribuí el 2. Al restar <span class="math">2x</span> en ambos miembros
+                queda <span class="math">2 ≤ 2</span>. La condición es verdadera para todo real y <span class="math">S = ℝ</span>.</li>
+              <li>En <span class="math">2(x + 1) &lt; 2x + 2</span> hacé las mismas operaciones. Ahora queda <span class="math">2 &lt; 2</span>,
+                siempre falsa. La solución es <span class="math">∅</span>.</li>
+              <li>Si aparece <span class="math">x(x − 2) ≥ 0</span>, resolvé por signos: los factores comparten signo para
+                <span class="math">x &lt; 0</span> o <span class="math">x &gt; 2</span>. Los puntos <span class="math">0</span> y
+                <span class="math">2</span> dan cero y se incluyen. Dividir por <span class="math">x</span> en toda la recta perdería el caso
+                <span class="math">x = 0</span> y trataría del mismo modo signos opuestos.</li>
+            </ol>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Distribuí en <span class="math">4(x − 3) ≥ 4x − 11</span>. Restá <span class="math">4x</span> en los dos miembros, completá
+                la proposición que queda y decidí el conjunto solución.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>Queda <span class="math">−12 ≥ −11</span>, siempre falsa. El conjunto solución es <span class="math">∅</span>.</p>
+              </details>
+            </div>
+            <p>El <a href="polinomios.html">laboratorio de Polinomios</a> enseña a obtener los factores cuando todavía no aparecen en la
+              expresión. El <a href="racionales-irracionales.html">laboratorio de Racionales e Irracionales</a> añade al cuadro de signos los
+              puntos donde un denominador vale cero: cortan intervalos, pero jamás se incluyen.</p>
+          </section>
+
+          <div class="circ-sim-bridge">
+            <strong>Puente al Simulador de Circuito y a los Chequeos Graduales:</strong>
+            Probá ahora abajo el simulador en modo <strong>Serie · AND ∧</strong> y <strong>Paralelo · OR ∨</strong>, deslizá el valor de <span class="math">x</span>
+            para ver cómo se abren o cierran las llaves en tiempo real, resolvé los 5 retos del selector, verificá la caja POE y completá los
+            <strong>9 Chequeos graduales</strong> en las secciones 1, 2 y 3.
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p>Antes de probar el circuito, predecí en qué valores se cumple <span class="math">x ≥ 1</span> a la vez que <span class="math">x &lt; 4</span>. Ajustá A y B con esos límites y probá <span class="math">x = 1</span> y <span class="math">x = 4</span> en serie. Después reconstruí el intervalo solo a partir de las dos condiciones.</p>
     <h2 class="sr-only">Simulador de circuito: dos desigualdades como interruptores conectados en serie (AND) o en
       paralelo (OR), con recta numérica y conjunto solución.</h2>
 
@@ -114,6 +926,24 @@
       <div id="sec-inecuaciones" class="circ-check-group">
         <h3>3. Inecuaciones lineales, dobles y factorizadas</h3>
         <div id="circ-checks-inecuaciones"></div>
+      </div>
+    </section>
+
+    <section class="lesson" id="transferencia-desigualdades" aria-labelledby="transferencia-desigualdades-titulo">
+      <h2 id="transferencia-desigualdades-titulo">Horarios y presupuesto de ensayo</h2>
+      <div class="lesson-practice">
+        <h3>Resolvé sin el circuito y autocorregite</h3>
+        <p>Podés iniciar un ensayo entre las 8 y las 18 horas. Si lo empezás <span class="math">t</span> horas después de las 8, consume
+          <span class="math">24 − 2t</span> unidades de energía y debe consumir como máximo <span class="math">12</span>. Por mantenimiento,
+          el equipo solo está disponible desde las 8 hasta antes de las 15, o desde las 16 hasta las 18. ¿A qué horas podés empezar?
+          Justificá el estado de cada extremo.</p>
+        <details>
+          <summary>Comparar con mi respuesta</summary>
+          <p>El presupuesto exige <span class="math">24 − 2t ≤ 12</span>. Restá 24 y dividí por <span class="math">−2</span>:
+            <span class="math">t ≥ 6</span>. Intersectá con <span class="math">[0; 7) ∪ [8; 10]</span>, que representa disponibilidad y
+            horario. Resulta <span class="math">[6; 7) ∪ [8; 10]</span>: desde las 14 hasta antes de las 15, y desde las 16 hasta las 18
+            inclusive.</p>
+        </details>
       </div>
     </section>
 

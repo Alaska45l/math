@@ -7,6 +7,8 @@
 **Proyecto:** [Alaska Math Lab](https://github.com/Alaska45l/math)  
 **Principio rector:** el juego consigue que el estudiante quiera volver; el diseño instruccional hace que cada regreso produzca aprendizaje durable.
 
+La [arquitectura instruccional](INSTRUCTIONAL_ARCHITECTURE.md) describe cómo se introduce y desarrolla cada concepto. La [auditoría de instrucción](INSTRUCTIONAL_AUDIT.md) vincula las competencias con las lecciones y distingue la práctica de la evidencia evaluada.
+
 ---
 
 ## 1. Propósito
@@ -638,7 +640,7 @@ Las 88 competencias del currículo se distribuyen en un grafo acíclico único v
 | U10 · Razones trigonométricas | `razones-trigonometricas` | 4 | `razones-trigonometricas.html` |
 | U11 · Funciones trigonométricas | `funciones-trigonometricas` | 4 | `funciones-trigonometricas.html` |
 
-Cada competencia posee correspondencia directa entre sección instruccional, widget manipulable POE, chequeos/retos generativos, taxonomía diagnóstica y criterios de dominio. A modo de referencia extendida se detallan las matrices de Exponenciales y Función Cuadrática:
+Cada competencia tiene una sección de referencia y mecanismos de evidencia declarados en su mapa. La auditoría instruccional indica qué enseñanza, práctica y evaluación concretas existen en esas secciones. A modo de referencia extendida se detallan las matrices de Exponenciales y Función Cuadrática:
 
 #### Módulo de Exponenciales (`exponenciales.html`)
 | Competencia | Sección & Widget | Familia Retos PRNG | Diagnósticos Clave | Evidencia de Dominio |
@@ -924,9 +926,9 @@ La lista diferencia revisiones y metaanálisis de estudios experimentales. Los e
 1. **Roediger, H. L., & Karpicke, J. D. (2006).** Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science, 17*(3), 249–255. [https://doi.org/10.1111/j.1467-9280.2006.01693.x](https://doi.org/10.1111/j.1467-9280.2006.01693.x). Evidencia experimental sobre recuperación activa y retención demorada.
 2. **Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006).** Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354–380. [https://doi.org/10.1037/0033-2909.132.3.354](https://doi.org/10.1037/0033-2909.132.3.354). Metaanálisis de 317 experimentos y 839 evaluaciones; el intervalo depende de la demora de retención buscada.
 3. **Rawson, K. A., & Dunlosky, J. (2011).** Optimizing schedules of retrieval practice for durable and efficient learning: How much is enough? *Journal of Experimental Psychology: General, 140*(3), 283–302. [https://doi.org/10.1037/a0023956](https://doi.org/10.1037/a0023956). Estudia cómo combinar criterio de aprendizaje inicial y reaprendizaje.
-4. **Rohrer, D., & Taylor, K. (2007).** The shuffling of mathematics practice problems boosts learning. *Instructional Science, 35*, 481–498. [https://doi.org/10.1007/s11251-007-9015-8](https://doi.org/10.1007/s11251-007-9015-8). Experimentos sobre práctica distribuida e intercalada en matemática.
+4. **Rohrer, D., & Taylor, K. (2007).** The shuffling of mathematics problems improves learning. *Instructional Science, 35*, 481–498. [https://doi.org/10.1007/s11251-007-9015-8](https://doi.org/10.1007/s11251-007-9015-8). Experimentos sobre práctica distribuida e intercalada en matemática.
 5. **Carpenter, S. K., Pan, S. C., & Butler, A. C. (2022).** The science of effective learning with spacing and retrieval practice. *Nature Reviews Psychology, 1*, 496–511. [https://doi.org/10.1038/s44159-022-00089-1](https://doi.org/10.1038/s44159-022-00089-1). Revisión sobre recuperación, espaciado y metacognición.
-6. **Ruitenburg, S. K., Goos, M., Lambert, G., Kirschner, P. A., Jarodzka, H., et al. (2026).** A meta-analysis of the effectiveness and boundary conditions of retrieval practice, distributed practice, and interleaved practice in authentic school classrooms. *Educational Psychology Review, 38*, Article 137. [https://doi.org/10.1007/s10648-026-10225-5](https://doi.org/10.1007/s10648-026-10225-5). Publicada el 29 de octubre de 2026; 53 estudios, 7.303 participantes y 233 tamaños de efecto en educación primaria y secundaria. Sus autores destacan moderadores y recomiendan adaptar el diseño al contexto.
+6. **Ruitenburg, S. K., Goos, M., Lambert, G., Kirschner, P. A., Jarodzka, H., & Camp, G. (2026).** A meta-analysis of the effectiveness and boundary conditions of retrieval practice, distributed practice, and interleaved practice in authentic school classrooms. *Educational Psychology Review, 38*, Article 137. [https://doi.org/10.1007/s10648-026-10225-5](https://doi.org/10.1007/s10648-026-10225-5). Publicada el 29 de octubre de 2026. Abarca estudios de primaria y secundaria. Sus autores destacan moderadores y recomiendan adaptar el diseño al contexto.
 7. **Agarwal, P. K., Nunes, L. D., & Blunt, J. R. (2021).** Retrieval practice consistently benefits student learning: A systematic review of applied research in schools and classrooms. *Educational Psychology Review, 33*, 1409–1453. [https://doi.org/10.1007/s10648-021-09595-9](https://doi.org/10.1007/s10648-021-09595-9). Revisión sistemática de 50 experimentos en contextos educativos reales.
 8. **Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017).** Rethinking the use of tests: A meta-analysis of practice testing. *Review of Educational Research, 87*(3), 659–701. [https://doi.org/10.3102/0034654316689306](https://doi.org/10.3102/0034654316689306). Metaanálisis sobre los efectos de la práctica de pruebas.
 
@@ -940,6 +942,8 @@ La lista diferencia revisiones y metaanálisis de estudios experimentales. Los e
 14. **Rittle-Johnson, B., & Star, J. R. (2007).** Does comparing solution methods facilitate conceptual and procedural knowledge? An experimental study on learning to solve equations. *Journal of Educational Psychology, 99*(3), 561–574. [https://doi.org/10.1037/0022-0663.99.3.561](https://doi.org/10.1037/0022-0663.99.3.561). Experimento sobre comparación de métodos para resolver ecuaciones.
 15. **Durkin, K., Star, J. R., & Rittle-Johnson, B. (2017).** Using comparison of multiple strategies in the mathematics classroom: Lessons learned and next steps. *ZDM Mathematics Education, 49*, 585–597. [https://doi.org/10.1007/s11858-017-0853-9](https://doi.org/10.1007/s11858-017-0853-9). Revisión de investigación sobre comparación de estrategias en matemática.
 16. **Richland, L. E., Kornell, N., & Kao, L. S. (2009).** The pretesting effect: Do unsuccessful retrieval attempts enhance learning? *Journal of Experimental Psychology: Applied, 15*(3), 243–257. [https://doi.org/10.1037/a0016496](https://doi.org/10.1037/a0016496). Cinco experimentos sobre preguntas antes del estudio; un intento fallido puede preparar el aprendizaje posterior.
+
+**Chen, O., Retnowati, E., Chan, B. K. Y., & Kalyuga, S. (2023).** The effect of worked examples on learning solution steps and knowledge transfer. *Educational Psychology, 43*(8), 914–928. [https://doi.org/10.1080/01443410.2023.2273762](https://doi.org/10.1080/01443410.2023.2273762). Experimento sobre pasos de distinta complejidad en álgebra.
 
 ### Feedback, metacognición y rendimiento durable
 

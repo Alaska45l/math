@@ -24,9 +24,32 @@
   <main class="page page--wide">
     <h1>Laboratorio de Funciones</h1>
     <p class="intro">
-      Cuatro simuladores interactivos para desarmar la Unidad 02 de Precálculo e Ingreso a Exactas con rigor:
-      existencia y unicidad, conjuntos sobre el eje X, tasa de cambio promedio con unidades e inversión por propiedad uniforme.
+      Cuatro simuladores interactivos y su lección completa de pizarrón para desarmar la Unidad 02 de Precálculo e Ingreso a Exactas (FCEyN-UNMDP) con rigor:
+      concepto de función, existencia y unicidad, dominio, codominio e imagen, conjuntos sobre el eje X, monotonía, extremos, continuidad y asíntotas,
+      tasa de cambio promedio con unidades y clasificación (inyectividad, suryectividad, biyectividad) e inversión por propiedad uniforme.
     </p>
+
+    <p>Antes de empezar, recuperá la diferencia entre pertenecer a un conjunto y resolver una ecuación.
+      Tenés un repaso en <a href="lenguaje-matematico.html">Lenguaje matemático</a> y otro sobre
+      <a href="desigualdades.html#teoria-intervalos">intervalos y extremos</a>.</p>
+
+    <nav id="estudio" class="fn-theory-nav" aria-label="Índice de bloques teóricos de la Unidad 02">
+      <span class="fn-theory-nav__label">Guía teórica de estudio:</span>
+      <a class="fn-theory-nav__link" href="#teoria-scanner">
+        <span class="fn-theory-nav__num">1</span>Concepto, Existencia, Unicidad, Dominio e Imagen
+      </a>
+      <a class="fn-theory-nav__link" href="#teoria-radiografia">
+        <span class="fn-theory-nav__num">2</span>Conjuntos de Signos, Monotonía, Extremos y Continuidad
+      </a>
+      <a class="fn-theory-nav__link" href="#teoria-secante">
+        <span class="fn-theory-nav__num">3</span>Tasa de Cambio Promedio y Recta Secante
+      </a>
+      <a class="fn-theory-nav__link" href="#teoria-inversa">
+        <span class="fn-theory-nav__num">4</span>Inyectividad, Suryectividad, Biyectividad e Inversa
+      </a>
+      <a href="#estudio-composicion">Composición y transformaciones</a>
+      <a href="#transferencia-funciones">Problema de aplicación</a>
+    </nav>
 
     <div class="tabs" role="tablist" aria-label="Módulos del Laboratorio de Funciones">
       <button type="button" class="tab" role="tab" id="tab-scanner" aria-controls="panel-scanner" aria-selected="true">
@@ -47,6 +70,1089 @@
     <section id="panel-radiografia" class="tabpanel" role="tabpanel" aria-labelledby="tab-radiografia" hidden></section>
     <section id="panel-secante" class="tabpanel" role="tabpanel" aria-labelledby="tab-secante" hidden></section>
     <section id="panel-inversa" class="tabpanel" role="tabpanel" aria-labelledby="tab-inversa" hidden></section>
+
+    <!-- ======================================================================
+         LECCIÓN TEÓRICA COMPLETA — UNIDAD 02 · FUNCIONES (4 BLOQUES ESTÁTICOS)
+         Ubicada fuera de los nodos #panel-* para preservar intacto el contrato
+         de montaje mount() de los cuatro simuladores.
+         ====================================================================== -->
+    <div class="fn-theory-guide" aria-label="Lección teórica completa de la Unidad 02: Funciones">
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 1 · VINCULADO A PESTAÑA 1 (#panel-scanner)
+           Competencias:
+           - functions.concept_and_uniqueness
+           - functions.domain_image_and_sign_sets (Dominio, codominio, imagen y preimagen)
+           ==================================================================== -->
+      <article id="teoria-scanner" class="fn-theory-block" aria-labelledby="teoria-scanner-title">
+        <header class="fn-theory-block__header">
+          <div>
+            <p class="fn-theory-block__kicker">Bloque Teórico 1 · Vinculado a Pestaña 1: Escáner de Unicidad y Dominio</p>
+            <h2 id="teoria-scanner-title" class="fn-theory-block__title">
+              1. Concepto de Función, Existencia, Unicidad, Dominio e Imagen
+            </h2>
+          </div>
+          <div class="fn-theory-badges">
+            <span class="fn-curriculum-badge fn-curriculum-badge--core">NÚCLEO OBLIGATORIO UNMDP · Cap. 2 pp. 21–24</span>
+          </div>
+        </header>
+
+        <div class="fn-theory-prose">
+          <h3>1.1. De relación general a función: las dos leyes de contrato</h3>
+          <p>
+            En matemática y en ciencias experimentales relacionamos constantemente magnitudes de dos conjuntos:
+            el instante del día con la temperatura registrada, la longitud de la arista de un cubo con su volumen,
+            o un número real <span class="math">x</span> con otro número real <span class="math">y</span>.
+            Sin embargo, no cualquier vínculo o curva dibujada en el plano cartesiano es una <strong>función</strong>.
+            Si al consultar un sensor en el instante <span class="math">t = 2</span> el sistema devolviera simultáneamente
+            dos temperaturas distintas (<span class="math">15 °C</span> y <span class="math">28 °C</span>), el modelo sería ambiguo
+            e inútil para predecir.
+          </p>
+          <p>
+            Dados dos conjuntos no vacíos <span class="math">A</span> (conjunto de partida) y <span class="math">B</span> (conjunto de llegada),
+            una relación <span class="math">f</span> de <span class="math">A</span> en <span class="math">B</span> —que simbolizamos
+            <strong><span class="math">f: A → B</span></strong>— es una <strong>función</strong> si y sólo si a <em>cada</em> elemento
+            <span class="math">x ∈ A</span> le hace corresponder un <em>único</em> elemento <span class="math">y ∈ B</span>, denotado
+            <span class="math">y = f(x)</span>. Esta definición oficial de la cátedra encierra dos condiciones simultáneas e innegociables:
+          </p>
+
+          <code class="fn-eq-block">
+            f: A → B es función  ⟺  (∀ x ∈ A)(∃! y ∈ B) / y = f(x)
+          </code>
+
+          <div class="fn-theory-grid-2">
+            <div class="fn-step-box">
+              <h4>1. Condición de Existencia (∀ x ∈ A, ∃ y ∈ B)</h4>
+              <p>
+                <strong>Todo</strong> elemento del conjunto de partida <span class="math">A</span> debe tener salida asignada en <span class="math">B</span>.
+                Ningún valor declarado en el conjunto de partida puede quedar «huérfano» o sin imagen.
+                Si declarás <span class="math">f: ℝ → ℝ</span> con la fórmula <span class="math">f(x) = 1/x</span>, falla la existencia en
+                <span class="math">x = 0</span> porque la división por cero no existe en <span class="math">ℝ</span>; para que sea función,
+                el conjunto de partida debe declararse como <span class="math">A = ℝ − {0}</span>.
+              </p>
+            </div>
+            <div class="fn-step-box">
+              <h4>2. Condición de Unicidad (y₁ = f(x) ∧ y₂ = f(x) ⟹ y₁ = y₂)</h4>
+              <p>
+                Para cada entrada <span class="math">x ∈ A</span> puede existir <strong>a lo sumo una</strong> salida <span class="math">y ∈ B</span>.
+                Una misma entrada <span class="math">x</span> jamás puede ramificarse en dos o más salidas distintas.
+                En cambio, dos entradas distintas (<span class="math">x₁ ≠ x₂</span>) <strong>sí pueden</strong> compartir la misma salida
+                (por ejemplo, en <span class="math">f(x) = x²</span> tanto <span class="math">x = −2</span> como <span class="math">x = 2</span>
+                producen la única salida <span class="math">y = 4</span>).
+              </p>
+            </div>
+          </div>
+
+          <section class="lesson" id="estudio-correspondencia" aria-labelledby="estudio-correspondencia-titulo">
+            <h3 id="estudio-correspondencia-titulo">De pares a una regla y al revés</h3>
+            <p>En <span class="math">f: A → B</span>, <span class="math">f</span> nombra la función y <span class="math">f(x)</span> nombra
+              la salida que le corresponde a la entrada <span class="math">x</span>. Por ejemplo, en <span class="math">f(x) = 2x + 1</span>,
+              <span class="math">f(3) = 2 · 3 + 1 = 7</span>. El punto <span class="math">(3; 7)</span> guarda ese mismo dato.</p>
+            <ol class="lesson-steps">
+              <li>Considerá <span class="math">A = {0, 1, 2}</span> y <span class="math">B = {0, 1, 2, 3}</span>. Supongamos que el registro
+                tiene los pares <span class="math">(0; 1), (1; 1), (2; 3)</span>.</li>
+              <li>Recorré las primeras coordenadas: cada miembro de <span class="math">A</span> aparece una vez con una salida en
+                <span class="math">B</span>. Entonces los pares definen una función. Que dos entradas tengan salida <span class="math">1</span>
+                es compatible con la unicidad.</li>
+              <li>La imagen es <span class="math">{1, 3}</span> porque solo esas salidas aparecen. Las preimágenes de <span class="math">1</span>
+                son <span class="math">0</span> y <span class="math">1</span>. Si ubicás los pares en el plano, esos dos puntos quedan a la
+                misma altura.</li>
+            </ol>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Sustituí <span class="math">(2; 3)</span> por el par <span class="math">(1; 3)</span>. Completá dos pruebas: ¿qué falla al
+                inspeccionar la entrada <span class="math">2</span>? ¿Y al inspeccionar la entrada <span class="math">1</span>?</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>Para la entrada <span class="math">2</span> falla la existencia. Para la entrada <span class="math">1</span> falla la
+                  unicidad, porque las salidas serían <span class="math">1</span> y <span class="math">3</span>. La vertical por
+                  <span class="math">x = 1</span> encuentra dos puntos.</p>
+              </details>
+            </div>
+          </section>
+
+          <h3>1.2. La Prueba de la Recta Vertical: traducción geométrica de la unicidad</h3>
+          <p>
+            Cuando una relación entre números reales se representa en el plano cartesiano, cada par relacionado
+            <span class="math">(x; y)</span> es un punto cuya abscisa horizontal es la entrada <span class="math">x</span>
+            y cuya ordenada vertical es la salida <span class="math">y</span>. Fijar un valor de entrada <span class="math">x = c</span>
+            equivale geométricamente a trazar una <strong>recta vertical</strong> de ecuación <span class="math">x = c</span>:
+          </p>
+          <ul>
+            <li>
+              Si para todo <span class="math">c ∈ A</span> la recta vertical <span class="math">x = c</span> corta a la gráfica en
+              <strong>exactamente un punto</strong>, se cumplen simultáneamente existencia (la corta al menos una vez) y unicidad
+              (la corta a lo sumo una vez): la gráfica <strong>es función</strong> de <span class="math">A</span> en <span class="math">B</span>.
+            </li>
+            <li>
+              Si existe al menos una abscisa <span class="math">x = c</span> donde la recta vertical corta a la curva en
+              <strong>dos o más puntos</strong> —por ejemplo, en <span class="math">(c; y₁)</span> y <span class="math">(c; y₂)</span> con
+              <span class="math">y₁ ≠ y₂</span>—, esa entrada única reclama dos salidas distintas: <strong>se viola la unicidad y la curva NO es función</strong>.
+            </li>
+            <li>
+              En un <strong>salto por tramos</strong> (como en <span class="math">x = 1</span> del Escáner), el punto relleno
+              indica qué altura vale realmente <span class="math">f(1)</span> y el punto hueco o abierto indica que ese extremo está excluido.
+              Si en la misma vertical <span class="math">x = 1</span> hay un punto cerrado en <span class="math">(1; 1)</span> y un punto abierto en
+              <span class="math">(1; 3)</span>, la recta vertical <span class="math">x = 1</span> toma <strong>un solo valor efectivo</strong>
+              (<span class="math">f(1) = 1</span>) y <strong>sí cumple unicidad</strong>. Sólo dejaría de ser función si ambos extremos en
+              <span class="math">x = 1</span> estuvieran cerrados (rellenos) a la vez.
+            </li>
+          </ul>
+
+          <div class="fn-contrast-grid" aria-label="Contraste entre unicidad e inyectividad">
+            <div class="fn-contrast-col fn-contrast-col--wrong">
+              <p class="fn-contrast-col__title">Error frecuente (Diagnóstico: vertical_line_two_outputs_ignored)</p>
+              <p>
+                <strong>Confundir unicidad (ser función) con inyectividad (uno a uno):</strong>
+                Creer que una curva con forma de «V» como <span class="math">f(x) = |x| − 1</span> o una parábola <span class="math">y = x²</span>
+                «no es función porque la altura <span class="math">y = 2</span> se repite en dos puntos», o bien aceptar la parábola acostada
+                <span class="math">x = y² − 2</span> como función porque es una línea suave y continua.
+              </p>
+            </div>
+            <div class="fn-contrast-col fn-contrast-col--right">
+              <p class="fn-contrast-col__title">Criterio exacto de examen</p>
+              <p>
+                <strong>Unicidad mira rectas verticales (<span class="math">x = c</span>); inyectividad mira rectas horizontales (<span class="math">y = k</span>):</strong>
+                En <span class="math">f(x) = |x| − 1</span> toda recta vertical corta una sola vez (<strong>es función</strong>, aunque no sea inyectiva).
+                En cambio, en <span class="math">x = y² − 2</span> la recta vertical <span class="math">x = 2</span> corta en dos puntos:
+                <span class="math">(2; 2)</span> y <span class="math">(2; −2)</span>. Al tener dos salidas para <span class="math">x = 2</span>,
+                <strong>no es función</strong>.
+              </p>
+            </div>
+          </div>
+
+          <h3>1.3. Vocabulario estructural: Dominio, Codominio, Imagen y Preimagen</h3>
+          <p>
+            Una vez garantizado que <span class="math">f: A → B</span> es función, distinguimos cuatro conceptos con precisión:
+          </p>
+          <ul>
+            <li>
+              <strong>Dominio (<span class="math">Dom(f) = A</span>):</strong> es el conjunto de partida, formado por todos los valores de la variable
+              independiente <span class="math">x</span> para los cuales la función está definida. Gráficamente, es la <strong>sombra o proyección
+              ortogonal de la curva sobre el eje horizontal X</strong>.
+            </li>
+            <li>
+              <strong>Codominio (<span class="math">Codom(f) = B</span>):</strong> es el conjunto de llegada declarado en la definición de la función
+              (habitualmente <span class="math">ℝ</span> en las funciones reales de variable real, salvo que se especifique otro subconjunto).
+            </li>
+            <li>
+              <strong>Imagen de un elemento y Preimagen:</strong> si <span class="math">y = f(x)</span>, decimos que <span class="math">y ∈ B</span> es
+              la <em>imagen</em> de <span class="math">x</span> por <span class="math">f</span>, y recíprocamente que <span class="math">x ∈ A</span> es una
+              <em>preimagen</em> de <span class="math">y</span>. Mientras la imagen de un <span class="math">x ∈ Dom(f)</span> es siempre única, un valor
+              <span class="math">y ∈ B</span> puede tener una, varias o ninguna preimagen en <span class="math">A</span>.
+            </li>
+            <li>
+              <strong>Conjunto Imagen (<span class="math">Im(f)</span>):</strong> es el subconjunto del codominio formado exclusivamente por las alturas
+              <span class="math">y ∈ B</span> que efectivamente son alcanzadas por al menos un <span class="math">x ∈ Dom(f)</span>.
+              Gráficamente, es la <strong>sombra o proyección ortogonal de la curva sobre el eje vertical Y</strong>:
+            </li>
+          </ul>
+
+          <code class="fn-eq-block">
+            Im(f) = { y ∈ B / ∃ x ∈ Dom(f) con f(x) = y } ⊆ Codom(f)
+          </code>
+
+          <h3>1.4. Restricciones algebraicas del dominio natural en ℝ</h3>
+          <p>
+            Cuando un ejercicio da únicamente la fórmula algebraica de <span class="math">f(x)</span> sin declarar explícitamente el conjunto
+            <span class="math">A</span>, asumimos por convención el <strong>dominio natural o maximal en <span class="math">ℝ</span></strong>:
+            el mayor subconjunto de números reales donde todas las operaciones de la fórmula producen un número real válido. En las Unidades 01 a 07
+            del programa, las dos aduanas algebraicas principales son:
+          </p>
+          <ol>
+            <li>
+              <strong>Denominadores no nulos:</strong> en toda expresión fraccionaria <span class="math">P(x) / Q(x)</span>, está prohibido dividir
+              por cero. Debemos exigir <strong><span class="math">Q(x) ≠ 0</span></strong> y excluir del dominio todas las raíces del denominador.
+            </li>
+            <li>
+              <strong>Radicandos de índice par no negativos:</strong> en toda raíz de índice par <span class="math">²ⁿ√(g(x))</span> (como la
+              <span class="gloss-term" data-gloss="raiz_principal">raíz principal</span> cuadrada <span class="math">√(g(x))</span>), el
+              <span class="gloss-term" data-gloss="radicando">radicando</span> debe cumplir <strong><span class="math">g(x) ≥ 0</span></strong>
+              para que el resultado sea real. (Si el <span class="gloss-term" data-gloss="indice_raiz">índice de la raíz</span> es impar, como en
+              <span class="math">∛(g(x))</span>, no impone restricción de signo).
+            </li>
+            <li>
+              <strong>Combinación de restricciones:</strong> si una raíz de índice par está en el denominador, como en
+              <span class="math">1 / √(g(x))</span>, deben cumplirse ambas condiciones a la vez (<span class="math">g(x) ≥ 0</span> y
+              <span class="math">√(g(x)) ≠ 0</span>), lo que exige la desigualdad estricta <strong><span class="math">g(x) &gt; 0</span></strong>.
+            </li>
+          </ol>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 1.A · Dominio algebraico combinado (paso a paso)</h4>
+              <span class="fn-worked-example__tag">Andamiaje completo</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Determiná analíticamente el dominio natural en <span class="math">ℝ</span> de la función
+              <span class="math">f(x) = √(x + 4) / (x − 1)</span> y verificá si existe la imagen de <span class="math">x = 5</span> y la de <span class="math">x = 1</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Identificar las aduanas de existencia:</strong> la fórmula contiene una raíz cuadrada en el numerador y una división por
+                <span class="math">(x − 1)</span> en el denominador. Ambas operaciones deben existir simultáneamente en <span class="math">ℝ</span>.
+              </li>
+              <li>
+                <strong>Plantear el sistema de condiciones:</strong>
+                <span class="math">x + 4 ≥ 0</span> (por el radicando de índice par <span class="math">n = 2</span>) <strong>y</strong>
+                <span class="math">x − 1 ≠ 0</span> (por el denominador no nulo).
+              </li>
+              <li>
+                <strong>Despejar cada condición por propiedad uniforme:</strong> de la primera inecuación obtenemos <span class="math">x ≥ −4</span>,
+                que corresponde al intervalo <span class="math">[−4; +∞)</span>. De la segunda condición obtenemos <span class="math">x ≠ 1</span>.
+              </li>
+              <li>
+                <strong>Intersectar sobre la recta real:</strong> al intervalo <span class="math">[−4; +∞)</span> debemos perforarle el punto
+                <span class="math">x = 1</span> (que cae dentro del intervalo porque <span class="math">1 &gt; −4</span>). Expresado en notación de intervalos
+                con punto y coma:
+                <code class="fn-eq-block">Dom(f) = [−4; 1) ∪ (1; +∞)</code>
+              </li>
+              <li>
+                <strong>Evaluación de imágenes:</strong> para <span class="math">x = 5 ∈ Dom(f)</span>, existe imagen única:
+                <span class="math">f(5) = √(5 + 4) / (5 − 1) = √9 / 4 = 3/4</span>. En cambio, <span class="math">x = 1 ∉ Dom(f)</span>, por lo que
+                <span class="math">f(1)</span> no existe.
+              </li>
+            </ol>
+          </div>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 1.B · Lectura gráfica de Dominio e Imagen con salto y hueco</h4>
+              <span class="fn-worked-example__tag">Retirada gradual de ayuda</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Considerá la función por tramos (Curva C del Escáner): para <span class="math">x ∈ [−4; 1]</span> vale la recta
+              <span class="math">f(x) = 0,5x + 0,5</span> (con puntos cerrados en <span class="math">(−4; −1,5)</span> y <span class="math">(1; 1)</span>),
+              y para <span class="math">x ∈ (1; 4]</span> vale <span class="math">f(x) = 3 − 0,25(x − 1)²</span> (con punto abierto en
+              <span class="math">(1; 3)</span> y punto cerrado en <span class="math">(4; 0,75)</span>). Hallá <span class="math">Dom(f)</span> e <span class="math">Im(f)</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Proyección sobre el eje X (Dominio):</strong> el primer tramo cubre todas las abscisas de <span class="math">[−4; 1]</span>
+                (incluyendo <span class="math">x = 1</span> por el punto cerrado en <span class="math">(1; 1)</span>). El segundo tramo continúa inmediatamente
+                en <span class="math">(1; 4]</span>. Al unir ambas sombras horizontales no queda ningún hueco sobre el eje X:
+                <span class="math">Dom(f) = [−4; 1] ∪ (1; 4] = [−4; 4]</span>.
+              </li>
+              <li>
+                <strong>Proyección de cada tramo sobre el eje Y:</strong>
+                en el tramo 1, cuando <span class="math">x</span> recorre <span class="math">[−4; 1]</span>, la altura <span class="math">y</span> sube
+                continuamente desde <span class="math">y = −1,5</span> (cerrado) hasta <span class="math">y = 1</span> (cerrado), cubriendo el intervalo vertical
+                <span class="math">[−1,5; 1]</span>.
+              </li>
+              <li>
+                <strong>Completá el tramo 2 y la unión vertical (tu turno de verificar):</strong> en el tramo 2, cuando <span class="math">x</span> avanza de
+                <span class="math">1⁺</span> a <span class="math">4</span>, las alturas bajan desde <span class="math">y = 3</span> (abierto, porque el punto
+                <span class="math">(1; 3)</span> es hueco y ninguna otra <span class="math">x</span> alcanza altura <span class="math">3</span>) hasta
+                <span class="math">y = 0,75</span> (cerrado en <span class="math">x = 4</span>), cubriendo <span class="math">[0,75; 3)</span>.
+                Como <span class="math">[−1,5; 1]</span> y <span class="math">[0,75; 3)</span> se solapan entre <span class="math">0,75</span> y <span class="math">1</span>,
+                su unión completa el conjunto imagen:
+                <code class="fn-eq-block">Im(f) = [−1,5; 1] ∪ [0,75; 3) = [−1,5; 3)</code>
+                Observá por qué el extremo superior <span class="math">3</span> lleva paréntesis abierto <span class="math">)</span>: la altura <span class="math">y = 3</span>
+                es un punto excluido de la gráfica.
+              </li>
+            </ol>
+          </div>
+
+          <div class="fn-sim-bridge">
+            <strong>Puente al Simulador 1 (Pestaña «Escáner de Unicidad y Dominio»):</strong>
+            Seleccioná las curvas A, B, C y D en el Escáner y arrastrá la recta láser vertical <span class="math">x = c</span>.
+            Antes de pulsar «Revelar diagnóstico», comprometé tu predicción en la caja POE sobre la Curva B y luego resolvé de forma
+            independiente los <strong>Chequeos 1, 2 y 3</strong> al pie del panel.
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 2 · VINCULADO A PESTAÑA 2 (#panel-radiografia)
+           Competencias:
+           - functions.domain_image_and_sign_sets (C₀, C⁺, C⁻ y Candado del eje X)
+           - functions.monotonicity_extrema_and_continuity (I↑, I↓, extremos, continuidad, discontinuidades y asíntotas)
+           ==================================================================== -->
+      <article id="teoria-radiografia" class="fn-theory-block" aria-labelledby="teoria-radiografia-title">
+        <header class="fn-theory-block__header">
+          <div>
+            <p class="fn-theory-block__kicker">Bloque Teórico 2 · Vinculado a Pestaña 2: Radiografía Cartesiana</p>
+            <h2 id="teoria-radiografia-title" class="fn-theory-block__title">
+              2. Conjuntos de Ceros y Signos, Monotonía, Extremos, Continuidad y Asíntotas
+            </h2>
+          </div>
+          <div class="fn-theory-badges">
+            <span class="fn-curriculum-badge fn-curriculum-badge--core">NÚCLEO OBLIGATORIO UNMDP · Cap. 2 pp. 25–30</span>
+          </div>
+        </header>
+
+        <div class="fn-theory-prose">
+          <h3>2.1. El «Candado del eje X» y los conjuntos de ceros, positividad y negatividad</h3>
+          <p>
+            Uno de los errores más persistentes al ingresar a la universidad consiste en mezclar coordenadas horizontales (<span class="math">x</span>)
+            con alturas verticales (<span class="math">y</span>) cuando se escriben los conjuntos de análisis de una función. Para blindar tu lectura,
+            aplicá siempre la regla de oro del laboratorio: <strong>salvo el conjunto imagen <span class="math">Im(f)</span> y el valor de las alturas
+            máximas o mínimas, todos los conjuntos de signos (<span class="math">C₀, C⁺, C⁻</span>) y todos los intervalos de monotonía
+            (<span class="math">I↑, I↓</span>) son subconjuntos del dominio y se leen exclusivamente sobre el eje horizontal X</strong>.
+          </p>
+          <p>
+            El eje horizontal de abscisas tiene ecuación <span class="math">y = 0</span> y divide el plano cartesiano en tres regiones de altura:
+            los puntos sobre el eje (<span class="math">f(x) = 0</span>), el semiplano superior (<span class="math">f(x) &gt; 0</span>) y el semiplano
+            inferior (<span class="math">f(x) &lt; 0</span>). Las definiciones oficiales del cuadernillo FCEyN-UNMDP (p. 25) son:
+          </p>
+
+          <code class="fn-eq-block">
+            C₀ = { x ∈ Dom(f) / f(x) = 0 }   ·   C⁺ = { x ∈ Dom(f) / f(x) &gt; 0 }   ·   C⁻ = { x ∈ Dom(f) / f(x) &lt; 0 }
+          </code>
+
+          <ul>
+            <li>
+              <strong>Conjunto de ceros o raíces (<span class="math">C₀</span>):</strong> reúne las abscisas <span class="math">x</span> donde la gráfica
+              corta o toca al eje X. Si son puntos aislados, se escriben entre <strong>llaves</strong> <span class="math">{r₁; r₂; ...}</span> (jamás con
+              paréntesis ni corchetes de intervalo). Si no corta al eje X, se escribe el conjunto vacío <span class="math">C₀ = ∅</span>.
+            </li>
+            <li>
+              <strong>Conjunto de positividad (<span class="math">C⁺</span>) y negatividad (<span class="math">C⁻</span>):</strong> reúnen los intervalos de
+              <span class="math">x ∈ Dom(f)</span> donde la gráfica queda estrictamente por encima (<span class="math">f(x) &gt; 0</span>) o estrictamente
+              por debajo (<span class="math">f(x) &lt; 0</span>) del eje X.
+            </li>
+            <li>
+              <strong>¿Por qué las raíces llevan siempre paréntesis abiertos en <span class="math">C⁺</span> y <span class="math">C⁻</span>, pero un borde del dominio puede llevar corchete?</strong>
+              Porque el número <span class="math">0</span> no es positivo ni negativo. En una raíz <span class="math">x = r</span> vale <span class="math">f(r) = 0</span>,
+              así que <span class="math">r ∉ C⁺</span> y <span class="math">r ∉ C⁻</span> (va con paréntesis abierto). En cambio, si el dominio termina en un borde
+              cerrado como <span class="math">x = −4</span> y allí la curva tiene altura <span class="math">f(−4) = 2,5 &gt; 0</span>, esa abscisa <span class="math">−4</span>
+              cumple estrictamente la definición <span class="math">f(−4) &gt; 0</span> y por lo tanto <strong>sí lleva corchete cerrado</strong> en <span class="math">C⁺</span>.
+            </li>
+          </ul>
+
+          <h3>2.2. Intervalos de crecimiento (<span class="math">I↑</span>) y decrecimiento (<span class="math">I↓</span>)</h3>
+          <p>
+            Para estudiar la monotonía recorremos el eje X siempre de <strong>izquierda a derecha</strong> (es decir, tomando dos entradas
+            cualesquiera <span class="math">a &lt; b</span> dentro de un mismo intervalo del dominio) y observamos qué ocurre con las alturas
+            <span class="math">f(a)</span> y <span class="math">f(b)</span> (UNMDP Cap. 2 p. 28):
+          </p>
+          <ul>
+            <li>
+              <strong>Función creciente en un intervalo <span class="math">I ⊆ Dom(f)</span>:</strong> si para todo par <span class="math">a, b ∈ I</span> se cumple que
+              <strong><span class="math">a &lt; b ⟹ f(a) &lt; f(b)</span></strong> (al aumentar <span class="math">x</span>, la altura <span class="math">f(x)</span> sube;
+              la relación conserva el orden).
+            </li>
+            <li>
+              <strong>Función decreciente en un intervalo <span class="math">I ⊆ Dom(f)</span>:</strong> si para todo par <span class="math">a, b ∈ I</span> se cumple que
+              <strong><span class="math">a &lt; b ⟹ f(a) &gt; f(b)</span></strong> (al aumentar <span class="math">x</span>, la altura <span class="math">f(x)</span> baja;
+              la relación invierte el orden).
+            </li>
+          </ul>
+          <p>
+            Siguiendo la convención de la cátedra (UNMDP p. 34, respuestas del ej. 8 y 11), los intervalos de crecimiento y decrecimiento se escriben con
+            <strong>paréntesis abiertos</strong> en los puntos de giro (máximos y mínimos) y en las discontinuidades, separando cada tramo monótono.
+          </p>
+
+          <div class="fn-contrast-grid" aria-label="Contrastes sobre signos, monotonía y lectura de ejes">
+            <div class="fn-contrast-col fn-contrast-col--wrong">
+              <p class="fn-contrast-col__title">Trampa 1 (Diagnóstico: confused_negative_with_decreasing)</p>
+              <p>
+                <strong>Confundir «ser negativa» (<span class="math">C⁻</span>) con «ser decreciente» (<span class="math">I↓</span>):</strong>
+                Al ver la curva debajo del eje X en el tramo <span class="math">x ∈ (−1,8; 0)</span>, afirmar que «decrece porque es negativa».
+                O bien (<strong>Diagnóstico: read_y_axis_instead_of_x_for_sets</strong>) escribir <span class="math">I↑ = (−3; 4)</span> copiando las
+                alturas del eje Y en lugar de las abscisas del eje X.
+              </p>
+            </div>
+            <div class="fn-contrast-col fn-contrast-col--right">
+              <p class="fn-contrast-col__title">Regla del submarino y Candado del eje X</p>
+              <p>
+                <strong>Signo = ubicación respecto del nivel del mar; Monotonía = dirección de marcha:</strong>
+                Imaginá un submarino a <span class="math">−3</span> metros bajo el nivel del mar que asciende hacia la superficie (<span class="math">0</span> metros)
+                cuando <span class="math">x</span> va de <span class="math">−1,8</span> a <span class="math">0</span>: sigue bajo el agua
+                (<strong>es negativa, <span class="math">x ∈ C⁻</span></strong>), pero su profundidad sube de <span class="math">−3</span> a <span class="math">0</span>
+                (<strong>es creciente, <span class="math">x ∈ I↑</span></strong>). Y al proyectar el valle <span class="math">(−1,8; −3)</span> y la cima
+                <span class="math">(2; 4)</span> sobre el eje X, resulta <strong><span class="math">I↑ = (−1,8; 2)</span></strong>.
+              </p>
+            </div>
+          </div>
+
+          <h3>2.3. Máximos y mínimos relativos (locales) frente a extremos absolutos</h3>
+          <p>
+            Una función <span class="math">f: A → B</span> alcanza un <strong>máximo relativo o local</strong> en <span class="math">x = c</span>
+            si <span class="math">c ∈ A</span> y en algún intervalo abierto <span class="math">(a; b)</span> que contiene a
+            <span class="math">c</span> cumple <span class="math">f(c) ≥ f(x)</span> para todo
+            <span class="math">x ∈ A ∩ (a; b)</span>. Para un mínimo local se pide <span class="math">f(c) ≤ f(x)</span> en ese mismo tipo de vecindad.
+            Esta convención, relativa al dominio, admite extremos locales en sus bordes. Si se exige una vecindad completa dentro de
+            <span class="math">A</span>, solo se llaman locales a los extremos interiores.
+          </p>
+          <p>
+            Un extremo <strong>absoluto o global</strong> compara con todo el dominio. En el simulador, la cima <span class="math">(2; 4)</span>
+            es un máximo local y absoluto. El valle <span class="math">(−1,8; −3)</span> es un mínimo local: su vecindad queda arriba,
+            mientras que la curva llega más abajo en el extremo <span class="math">(5; −5)</span>, que es el mínimo absoluto.
+          </p>
+
+          <section class="lesson" id="estudio-cotas" aria-labelledby="estudio-cotas-titulo">
+            <h3 id="estudio-cotas-titulo">Una cota puede quedar fuera de la imagen</h3>
+            <p>Una cota superior de <span class="math">f</span> es un número <span class="math">M</span> tal que <span class="math">f(x) ≤ M</span>
+              para toda entrada. La cota inferior cumple <span class="math">m ≤ f(x)</span>. Un máximo o mínimo absoluto además debe
+              alcanzarse: existe una entrada que devuelve esa altura.</p>
+            <ol class="lesson-steps">
+              <li>Tomá <span class="math">f(x) = x</span> para <span class="math">0 ≤ x &lt; 2</span>. La imagen es <span class="math">[0; 2)</span>
+                porque cada entrada sale con el mismo valor.</li>
+              <li>La salida <span class="math">0</span> se alcanza en <span class="math">x = 0</span>. Es a la vez cota inferior y mínimo.</li>
+              <li>Todas las salidas son menores que <span class="math">2</span>, así que <span class="math">2</span> es cota superior. Dada
+                cualquier salida <span class="math">y &lt; 2</span>, elegí <span class="math">x = (y + 2)/2</span>: sigue dentro del dominio
+                y devuelve un valor mayor que <span class="math">y</span>. Ninguna salida es máxima.</li>
+            </ol>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Para la misma fórmula sobre <span class="math">(0; 2]</span>, decidí cuál de las alturas <span class="math">0</span> y
+                <span class="math">2</span> se alcanza. Usá ese dato para clasificar las dos cotas.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>Se alcanza <span class="math">2</span> y es el máximo. La altura <span class="math">0</span> queda fuera de la imagen.
+                  Cualquier salida <span class="math">y &gt; 0</span> admite otra menor, tomando <span class="math">x = y/2</span>.</p>
+              </details>
+            </div>
+          </section>
+
+          <h3>2.4. Continuidad, clasificación de discontinuidades y tendencias asintóticas</h3>
+          <p>
+            En el curso de ingreso y Precálculo (UNMDP Cap. 2 pp. 26–27 y 30), decimos intuitivamente que una función es <strong>continua</strong> en un intervalo
+            si su gráfica puede trazarse «sin levantar la tiza del pizarrón», y que es <strong>discontinua</strong> en <span class="math">x = x₀</span> cuando el
+            trazo se interrumpe allí. El programa distingue dos familias de discontinuidad y el análisis de asíntotas:
+          </p>
+          <ul>
+            <li>
+              <strong>1. Discontinuidad evitable (<span class="gloss-term" data-gloss="discontinuidad_evitable_agujero">agujero o punto vacío</span>):</strong>
+              al acercarnos a <span class="math">x₀</span> tanto por la izquierda (<span class="math">x → x₀⁻</span>) como por la derecha
+              (<span class="math">x → x₀⁺</span>), la curva apunta hacia una misma altura finita <span class="math">L</span>, pero en <span class="math">x = x₀</span>
+              falta el punto (<span class="math">x₀ ∉ Dom(f)</span>) o está desplazado a otra altura aislada. Se llama <em>evitable</em> porque bastaría rellenar
+              ese único punto hueco <span class="math">(x₀; L)</span> para soldar el trazo.
+            </li>
+            <li>
+              <strong>2. Discontinuidad no evitable (o inevitable):</strong> el trazo no puede repararse redefiniendo un solo punto. Se presenta en dos formas:
+              <ul>
+                <li>
+                  <em>De salto finito:</em> al llegar a <span class="math">x₀</span> por izquierda (<span class="math">x → x₀⁻</span>) la curva se acerca a una altura
+                  <span class="math">L₁</span>, y por derecha (<span class="math">x → x₀⁺</span>) arranca desde otra altura distinta <span class="math">L₂ ≠ L₁</span>
+                  (como en la Curva C del Escáner en <span class="math">x = 1</span>, donde salta de <span class="math">y = 1</span> a <span class="math">y = 3</span>).
+                </li>
+                <li>
+                  <em>Asintótica (salto infinito):</em> al acercarse a <span class="math">x₀</span> por al menos uno de sus lados (<span class="math">x → x₀⁻</span> o
+                  <span class="math">x → x₀⁺</span>), las alturas se disparan sin tope hacia <span class="math">+∞</span> o <span class="math">−∞</span>.
+                  La recta vertical de ecuación <strong><span class="math">x = x₀</span></strong> es entonces una
+                  <span class="gloss-term" data-gloss="asintota_vertical">asíntota vertical (A.V.)</span>.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>3. <span class="gloss-term" data-gloss="asintota_horizontal">Asíntota horizontal (A.H.)</span> y tendencias en el infinito:</strong>
+              cuando <span class="math">x</span> crece sin tope hacia la derecha (<span class="math">x → +∞</span>) o decrece hacia la izquierda
+              (<span class="math">x → −∞</span>), si la altura <span class="math">y = f(x)</span> se aproxima indefinidamente a un valor constante
+              <span class="math">c</span>, la recta horizontal de ecuación <strong><span class="math">y = c</span></strong> es una asíntota horizontal
+              (por ejemplo, en el ejercicio 11 de UNMDP p. 30 y 35, cuando <span class="math">x → −∞</span> e <span class="math">x → +∞</span>,
+              <span class="math">y → −1</span>, por lo que <span class="math">A.H.: y = −1</span>). Recordá siempre escribir las asíntotas como
+              <strong>ecuaciones de rectas</strong> (<span class="math">x = a</span> para verticales, <span class="math">y = c</span> para horizontales), nunca como números sueltos.
+            </li>
+          </ul>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 2.A · Radiografía completa de signos, monotonía y extremos</h4>
+              <span class="fn-worked-example__tag">Andamiaje completo</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Analizá otra curva continua formada por segmentos que unen, de izquierda a derecha,
+              <span class="math">(−5; 2), (−4; 0), (−2; −3), (−1; 0), (1; 3), (3; 0)</span> y
+              <span class="math">(4; −4)</span>. Dibujá los puntos y uní pares consecutivos.
+            </p>
+            <ol>
+              <li>
+                <strong>Dominio e imagen.</strong> Los segmentos cubren todas las entradas de <span class="math">−5</span> a
+                <span class="math">4</span>, incluidos los extremos. La altura más baja es <span class="math">−4</span> en el punto
+                <span class="math">(4; −4)</span> y la más alta es <span class="math">3</span> en <span class="math">(1; 3)</span>.
+                La línea continua pasa por todas las alturas intermedias, por lo que <span class="math">Im(f) = [−4; 3]</span>.
+              </li>
+              <li>
+                <strong>Ceros y signos.</strong> Las entradas que llevan a una altura nula son <span class="math">C₀ = {−4; −1; 3}</span>.
+                La curva está sobre el eje horizontal en <span class="math">C⁺ = [−5; −4) ∪ (−1; 3)</span> y debajo en
+                <span class="math">C⁻ = (−4; −1) ∪ (3; 4]</span>. Incluí <span class="math">−5</span> y <span class="math">4</span>
+                en los conjuntos correspondientes porque sus puntos existen y conservan el signo requerido.
+              </li>
+              <li>
+                <strong>Monotonía y extremos.</strong> En la convención de tramos abiertos de la radiografía, la curva crece en
+                <span class="math">(−2; 1)</span> y decrece en <span class="math">(−5; −2)</span> y <span class="math">(1; 4)</span>.
+                El cambio de decreciente a creciente identifica un mínimo local en <span class="math">(−2; −3)</span>.
+                Comparando con <span class="math">f(4) = −4</span> ves por qué ese mínimo es solo local.
+              </li>
+            </ol>
+          </div>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 2.B · Diagnóstico de discontinuidades y ecuaciones de asíntotas</h4>
+              <span class="fn-worked-example__tag">Estilo Ejercicio 7 y 11 UNMDP</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Sea la función racional <span class="math">g(x) = (x − 2) / [(x − 2)(x − 1)]</span>.
+              Determiná su dominio, clasificá sus puntos de discontinuidad y escribí las ecuaciones de sus asíntotas vertical y horizontal.
+            </p>
+            <ol>
+              <li>
+                <strong>Dominio antes de simplificar (regla inviolable):</strong> el denominador se anula cuando
+                <span class="math">(x − 2)(x − 1) = 0</span>, es decir en <span class="math">x = 2</span> y en <span class="math">x = 1</span>.
+                Por lo tanto, <span class="math">Dom(g) = ℝ − {1; 2}</span>.
+              </li>
+              <li>
+                <strong>Simplificación algebraica para <span class="math">x ≠ 2</span>:</strong> para todo <span class="math">x ∈ Dom(g)</span>,
+                el factor <span class="math">(x − 2)</span> es distinto de cero y puede cancelarse entre numerador y denominador, quedando
+                <span class="math">g(x) = 1 / (x − 1)</span> con la condición <span class="math">x ≠ 2</span>.
+              </li>
+              <li>
+                <strong>Clasificación de cada punto excluido:</strong>
+                <ul>
+                  <li>
+                    En <strong><span class="math">x = 2</span></strong>, al acercarnos por izquierda y por derecha la expresión reducida
+                    <span class="math">1 / (x − 1)</span> tiende al valor finito <span class="math">1 / (2 − 1) = 1</span>. La gráfica tiene un punto hueco en
+                    <span class="math">(2; 1)</span>: es una <strong>discontinuidad evitable en <span class="math">x = 2</span></strong>.
+                  </li>
+                  <li>
+                    En <strong><span class="math">x = 1</span></strong>, el denominador reducido tiende a <span class="math">0</span> mientras el numerador vale
+                    <span class="math">1 ≠ 0</span>: cuando <span class="math">x → 1⁺</span>, <span class="math">g(x) → +∞</span>; cuando
+                    <span class="math">x → 1⁻</span>, <span class="math">g(x) → −∞</span>. Es una <strong>discontinuidad no evitable (asintótica) en <span class="math">x = 1</span></strong>,
+                    y la recta <strong><span class="math">A.V.: x = 1</span></strong> es su única asíntota vertical.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Tendencia en el infinito:</strong> cuando <span class="math">x → +∞</span> o <span class="math">x → −∞</span>, el cociente
+                <span class="math">1 / (x − 1)</span> se acerca a <span class="math">0</span> sin anularse nunca. Por lo tanto, posee asíntota horizontal
+                de ecuación <strong><span class="math">A.H.: y = 0</span></strong> (y su imagen es <span class="math">Im(g) = ℝ − {0; 1}</span>).
+              </li>
+            </ol>
+          </div>
+
+          <div class="fn-sim-bridge">
+            <strong>Puente al Simulador 2 (Pestaña «Radiografía Cartesiana»):</strong>
+            Activá una por una las cuatro lentes de la Radiografía (Lente 1: <span class="math">C₀, C⁺, C⁻</span>; Lente 2: <span class="math">I↑, I↓</span>;
+            Lente 3: Extremos; Lente 4: Sombras de Dominio e Imagen). Observá el Candado encendido sobre el eje X, respondé el desafío del submarino
+            y completá los <strong>Chequeos 4, 5 y 6</strong>.
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 3 · VINCULADO A PESTAÑA 3 (#panel-secante)
+           Competencia:
+           - functions.average_rate_of_change
+           ==================================================================== -->
+      <article id="teoria-secante" class="fn-theory-block" aria-labelledby="teoria-secante-title">
+        <header class="fn-theory-block__header">
+          <div>
+            <p class="fn-theory-block__kicker">Bloque Teórico 3 · Vinculado a Pestaña 3: El Puente Secante (TCP)</p>
+            <h2 id="teoria-secante-title" class="fn-theory-block__title">
+              3. Tasa de Cambio Promedio (TCP) y Deducción de la Pendiente Secante
+            </h2>
+          </div>
+          <div class="fn-theory-badges">
+            <span class="fn-curriculum-badge fn-curriculum-badge--bridge">PUENTE CURRICULAR · Hacia Unidad 03 (Pendiente Lineal) y Análisis Matemático I</span>
+          </div>
+        </header>
+
+        <div class="fn-theory-prose">
+          <h3>3.1. ¿Por qué necesitamos medir la velocidad de cambio de una función?</h3>
+          <p>
+            Saber que una función es creciente en un intervalo <span class="math">[x₁; x₂]</span> nos dice que la salida sube, pero no nos dice
+            <strong>cuán rápido</strong> sube por cada unidad que avanza la variable independiente. No es lo mismo que la temperatura de un reactor
+            suba <span class="math">4 °C</span> en <span class="math">2</span> horas a que suba esos mismos <span class="math">4 °C</span> en
+            <span class="math">0,1</span> horas. Para cuantificar esa rapidez media de variación en cualquier función <span class="math">f</span>
+            (aunque su gráfica sea curva) construimos la <strong>Tasa de Cambio Promedio (TCP)</strong>, que sirve como puente directo entre la
+            lectura funcional de la Unidad 02, la <span class="gloss-term" data-gloss="pendiente_recta">pendiente de una recta</span> de la Unidad 03
+            y el cociente incremental de Análisis Matemático I.
+          </p>
+
+          <h3>3.2. Deducción geométrica desde la recta secante y el triángulo de incrementos</h3>
+          <p>
+            Tomemos dos valores distintos del dominio, <span class="math">x₁</span> y <span class="math">x₂</span> (con <span class="math">x₁ ≠ x₂</span>),
+            que determinan sobre la gráfica de <span class="math">f</span> los puntos <span class="math">P₁ = (x₁; f(x₁))</span> y
+            <span class="math">P₂ = (x₂; f(x₂))</span>. La recta que une <span class="math">P₁</span> con <span class="math">P₂</span> corta a la curva
+            y se denomina <strong>recta secante</strong>. Si trazamos por <span class="math">P₁</span> una paralela al eje X y por <span class="math">P₂</span>
+            una paralela al eje Y, se forma un triángulo rectángulo cuyos catetos dirigidos son:
+          </p>
+          <ul>
+            <li>
+              <strong>Incremento horizontal (variación de entrada):</strong> <span class="math">Δx = x₂ − x₁</span> (con <span class="math">Δx ≠ 0</span>).
+            </li>
+            <li>
+              <strong>Incremento vertical (variación neta de salida):</strong> <span class="math">Δy = y₂ − y₁ = f(x₂) − f(x₁)</span>.
+            </li>
+          </ul>
+          <p>
+            Definimos la <strong>Tasa de Cambio Promedio de <span class="math">f</span> en el intervalo <span class="math">[x₁; x₂]</span></strong> como el
+            <strong>cociente incremental</strong> entre la variación vertical de salida y la variación horizontal de entrada, que coincide exactamente
+            con la pendiente <span class="math">m<sub>sec</sub></span> de la recta secante que pasa por <span class="math">P₁</span> y <span class="math">P₂</span>:
+          </p>
+
+          <code class="fn-eq-block">
+            TCP_[x₁; x₂] = m_sec = Δy / Δx = (f(x₂) − f(x₁)) / (x₂ − x₁)     (con x₁ ≠ x₂)
+          </code>
+
+          <div class="fn-theory-grid-2">
+            <div class="fn-step-box">
+              <h4>Análisis dimensional: las unidades mandan</h4>
+              <p>
+                Como la TCP divide una resta de salidas <span class="math">Δy</span> por una resta de entradas <span class="math">Δx</span>, su unidad
+                física es siempre el cociente <strong><span class="math">[unidad de y] / [unidad de x]</span></strong>:
+                si <span class="math">T</span> se mide en <span class="math">°C</span> y <span class="math">t</span> en horas (<span class="math">h</span>),
+                la TCP se mide en <strong><span class="math">°C/h</span></strong>; si la posición <span class="math">x</span> se mide en metros (<span class="math">m</span>)
+                y el tiempo en segundos (<span class="math">s</span>), la TCP es la velocidad media en <strong><span class="math">m/s</span></strong>.
+                Las unidades te avisan inmediatamente qué magnitud va en el numerador y cuál en el denominador.
+              </p>
+            </div>
+            <div class="fn-step-box">
+              <h4>Significado del signo de la TCP y caso Δy = 0 vs. Δx = 0</h4>
+              <p>
+                Si <span class="math">x₂ &gt; x₁</span> (<span class="math">Δx &gt; 0</span>):
+                <strong><span class="math">TCP &gt; 0</span></strong> indica que en promedio la función subió (<span class="math">f(x₂) &gt; f(x₁)</span>, secante ascendente);
+                <strong><span class="math">TCP &lt; 0</span></strong> indica que en promedio bajó (<span class="math">f(x₂) &lt; f(x₁)</span>, secante descendente);
+                <strong><span class="math">TCP = 0</span></strong> ocurre cuando <span class="math">Δy = 0</span> (<span class="math">f(x₂) = f(x₁)</span>, secante horizontal:
+                el cambio neto entre ambos extremos fue nulo, aunque la curva haya subido y bajado en el medio).
+                En cambio, si <strong><span class="math">Δx = 0</span></strong> (<span class="math">x₁ = x₂</span>), el denominador se anula y la TCP
+                <strong>no está definida</strong> en <span class="math">ℝ</span>.
+              </p>
+            </div>
+          </div>
+
+          <div class="fn-contrast-grid" aria-label="Contraste sobre el cociente incremental de la TCP">
+            <div class="fn-contrast-col fn-contrast-col--wrong">
+              <p class="fn-contrast-col__title">Error frecuente (Diagnóstico: inverted_tcp_ratio_dx_over_dy)</p>
+              <p>
+                <strong>Invertir el cociente como <span class="math">Δx / Δy</span> o cruzar el orden de resta:</strong>
+                Calcular <span class="math">(x₂ − x₁) / (f(x₂) − f(x₁))</span> (que tendría unidades invertidas <span class="math">h/°C</span> en vez de
+                <span class="math">°C/h</span>), o bien restar <span class="math">f(x₂) − f(x₁)</span> arriba y <span class="math">x₁ − x₂</span> abajo,
+                invirtiendo por accidente el signo de la pendiente.
+              </p>
+            </div>
+            <div class="fn-contrast-col fn-contrast-col--right">
+              <p class="fn-contrast-col__title">Control dimensional y coherencia de subíndices</p>
+              <p>
+                <strong>Salida arriba, entrada abajo, mismo orden de puntos:</strong>
+                Verificá siempre la unidad pedida (<span class="math">°C/h = ΔT / Δt</span>) y mantené la columna de cada punto alineada:
+                si arriba empezás por el punto <span class="math">2</span> (<span class="math">f(x₂) − f(x₁)</span>), abajo debés empezar obligatoriamente
+                por el mismo punto <span class="math">2</span> (<span class="math">x₂ − x₁</span>).
+              </p>
+            </div>
+          </div>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 3.A · Cálculo e interpretación física de la TCP en tres intervalos</h4>
+              <span class="fn-worked-example__tag">Andamiaje + comparación de casos</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> La temperatura de un invernadero entre las <span class="math">0 h</span> y las <span class="math">8 h</span> sigue el modelo
+              <span class="math">T(t) = −0,5 · (t − 4)² + 26</span> (con <span class="math">t</span> en horas y <span class="math">T</span> en <span class="math">°C</span>).
+              Calculá e interpretá la TCP: <strong>(a)</strong> en <span class="math">[1; 3]</span>, <strong>(b)</strong> en <span class="math">[4; 8]</span> y
+              <strong>(c)</strong> en <span class="math">[2; 6]</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Tramo (a) <span class="math">[1; 3]</span>:</strong> evaluamos la función en ambos extremos:
+                <span class="math">T(1) = −0,5 · (1 − 4)² + 26 = −0,5 · 9 + 26 = 21,5 °C</span> y
+                <span class="math">T(3) = −0,5 · (3 − 4)² + 26 = −0,5 · 1 + 26 = 25,5 °C</span>.
+                Calculamos los incrementos: <span class="math">ΔT = 25,5 − 21,5 = +4 °C</span> y <span class="math">Δt = 3 − 1 = 2 h</span>.
+                Dividiendo salida sobre entrada:
+                <code class="fn-eq-block">TCP_[1; 3] = ΔT / Δt = (+4 °C) / (2 h) = +2 °C/h</code>
+                <em>Interpretación:</em> entre la hora 1 y la hora 3, la temperatura subió a razón promedio de <span class="math">2 °C</span> por cada hora.
+              </li>
+              <li>
+                <strong>Tramo (b) <span class="math">[4; 8]</span>:</strong> en <span class="math">t₁ = 4</span> la parábola alcanza su vértice
+                <span class="math">T(4) = 26 °C</span>; en <span class="math">t₂ = 8</span> vale
+                <span class="math">T(8) = −0,5 · (8 − 4)² + 26 = −8 + 26 = 18 °C</span>.
+                Entonces <span class="math">ΔT = 18 − 26 = −8 °C</span> y <span class="math">Δt = 8 − 4 = 4 h</span>, de donde
+                <strong><span class="math">TCP_[4; 8] = (−8 °C) / (4 h) = −2 °C/h</span></strong> (en promedio se enfrió <span class="math">2 °C</span> por hora).
+              </li>
+              <li>
+                <strong>Tramo (c) <span class="math">[2; 6]</span> (verificá el cambio neto nulo):</strong>
+                <span class="math">T(2) = −0,5 · (−2)² + 26 = 24 °C</span> y <span class="math">T(6) = −0,5 · 2² + 26 = 24 °C</span>.
+                Aquí <span class="math">ΔT = 24 − 24 = 0 °C</span> y <span class="math">Δt = 6 − 2 = 4 h ≠ 0</span>, por lo que
+                <strong><span class="math">TCP_[2; 6] = 0 / 4 = 0 °C/h</span></strong>. La recta secante entre <span class="math">(2; 24)</span> y
+                <span class="math">(6; 24)</span> es horizontal: aunque la temperatura subió hasta <span class="math">26 °C</span> a las <span class="math">4 h</span>
+                y luego bajó, la variación neta entre los extremos del intervalo fue cero.
+              </li>
+            </ol>
+          </div>
+
+          <section class="lesson" id="estudio-secantes" aria-labelledby="estudio-secantes-titulo">
+            <h3 id="estudio-secantes-titulo">Un cambio medio puede ocultar cambios intermedios</h3>
+            <p>Una lectura baja de <span class="math">20 a 12 L</span> entre los minutos <span class="math">0</span> y <span class="math">4</span>.
+              Restá salida final menos inicial para obtener <span class="math">12 − 20 = −8 L</span>. El tiempo transcurrido es
+              <span class="math">4 − 0 = 4 min</span>. La tasa promedio es <span class="math">−8 L / 4 min = −2 L/min</span>.</p>
+            <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Las dos entradas deben pertenecer al dominio y ser
+              distintas. Los mismos extremos pueden corresponder a trayectorias intermedias muy diferentes.</p>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Otro tanque marca <span class="math">12 L</span> al minuto <span class="math">4</span> y <span class="math">6 L</span> al
+                minuto <span class="math">7</span>. Completá los dos incrementos y calculá la tasa. ¿Podés deducir cuánto había al minuto
+                <span class="math">5</span>?</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p><span class="math">ΔV = −6 L</span> y <span class="math">Δt = 3 min</span>, luego la tasa es <span class="math">−2 L/min</span>.
+                  Para saber el volumen del minuto <span class="math">5</span> hace falta una medición o una hipótesis sobre cómo cambia el
+                  volumen entre los extremos.</p>
+              </details>
+            </div>
+          </section>
+
+          <div class="fn-sim-bridge">
+            <strong>Puente al Simulador 3 (Pestaña «El Puente Secante (TCP)»):</strong>
+            Arrastrá los puntos azules <span class="math">P₁</span> y <span class="math">P₂</span> sobre la curva (con el mouse o con las flechas del teclado),
+            probá qué ocurre al superponerlos (<span class="math">Δt = 0</span>), verificá tu hipótesis POE sobre <span class="math">[2; 6]</span> y resolvé los
+            <strong>Chequeos 7 y 8</strong>.
+          </div>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 4 · VINCULADO A PESTAÑA 4 (#panel-inversa)
+           Competencia:
+           - functions.bijectivity_and_inverse
+           ==================================================================== -->
+      <article id="teoria-inversa" class="fn-theory-block" aria-labelledby="teoria-inversa-title">
+        <header class="fn-theory-block__header">
+          <div>
+            <p class="fn-theory-block__kicker">Bloque Teórico 4 · Vinculado a Pestaña 4: Máquina Inversa y Espejo</p>
+            <h2 id="teoria-inversa-title" class="fn-theory-block__title">
+              4. Clasificación (Inyectividad, Suryectividad, Biyectividad), Redefinición e Inversa
+            </h2>
+          </div>
+          <div class="fn-theory-badges">
+            <span class="fn-curriculum-badge fn-curriculum-badge--core">NÚCLEO OBLIGATORIO UNMDP · Cap. 2 pp. 23–24, 31</span>
+            <span class="fn-curriculum-badge fn-curriculum-badge--bridge">AMPLIACIÓN DIDÁCTICA / PUENTE · Tubería f⁻¹ hacia Unidad 09</span>
+          </div>
+        </header>
+
+        <div class="fn-theory-prose">
+          <h3>4.1. Clasificación de funciones: Inyectiva, Suryectiva y Biyectiva</h3>
+          <p>
+            Para que una función <span class="math">f: A → B</span> pueda «rebobinarse» sin ambigüedad desde el conjunto de llegada <span class="math">B</span>
+            hacia el conjunto de partida <span class="math">A</span>, debemos analizar cómo se comportan las salidas en <span class="math">B</span>.
+            Las tres definiciones oficiales del cuadernillo FCEyN-UNMDP (Cap. 2 p. 23) son:
+          </p>
+
+          <code class="fn-eq-block">
+            1) Inyectiva: (∀ x₁, x₂ ∈ A) [ x₁ ≠ x₂ ⟹ f(x₁) ≠ f(x₂) ]   (equiv.: f(x₁) = f(x₂) ⟹ x₁ = x₂)
+          </code>
+          <code class="fn-eq-block">
+            2) Suryectiva (o sobreyectiva): Im(f) = Codom(f) = B   (equiv.: ∀ y ∈ B, ∃ x ∈ A / f(x) = y)
+          </code>
+          <code class="fn-eq-block">
+            3) Biyectiva: f es inyectiva y suryectiva simultáneamente
+          </code>
+
+          <ul>
+            <li>
+              <strong>Lectura geométrica de la inyectividad (Prueba de la Recta Horizontal):</strong>
+              <span class="math">f</span> es inyectiva si y sólo si toda recta horizontal <span class="math">y = k</span> corta a la gráfica de
+              <span class="math">f</span> en <strong>a lo sumo un punto</strong>. Si una recta horizontal corta a la curva en dos o más puntos
+              —por ejemplo, en <span class="math">f(x) = x² − 4</span> donde <span class="math">f(−5) = 21</span> y <span class="math">f(5) = 21</span>
+              con <span class="math">−5 ≠ 5</span> (UNMDP p. 35 ej. 13b)—, dos entradas distintas colapsan en la misma salida y la función
+              <strong>no es inyectiva</strong>. Toda función estrictamente creciente o estrictamente decreciente en todo su dominio es inyectiva.
+            </li>
+            <li>
+              <strong>Lectura geométrica de la suryectividad:</strong>
+              <span class="math">f: A → B</span> es suryectiva cuando la sombra vertical de la gráfica sobre el eje Y (<span class="math">Im(f)</span>)
+              cubre íntegramente el codominio declarado <span class="math">B</span>, sin dejar ninguna altura de <span class="math">B</span> vacante.
+            </li>
+          </ul>
+
+          <h3>4.2. Cómo redefinir dominio y/o codominio para lograr biyectividad (Ejercicios 5, 12, 13 y 14 UNMDP)</h3>
+          <p>
+            Cuando una función <span class="math">f: A → ℝ</span> no es biyectiva, el programa oficial pide <strong>redefinir su dominio y/o su codominio</strong>
+            para construir una restricción biyectiva <span class="math">f*: A* → B*</span>:
+          </p>
+          <ol>
+            <li>
+              <strong>Para corregir la falta de inyectividad (recorte del dominio <span class="math">A* ⊆ Dom(f)</span>):</strong>
+              restringimos el dominio a un subintervalo <span class="math">A*</span> donde la función sea <strong>monótona en un solo sentido</strong>
+              (una sola rama sin ida y vuelta, de modo que toda recta horizontal la corte una única vez).
+            </li>
+            <li>
+              <strong>Para corregir la falta de suryectividad (ajuste del codominio <span class="math">B* = Im(f*)</span>):</strong>
+              reemplazamos el codominio original <span class="math">B</span> exactamente por el conjunto imagen <span class="math">Im(f*)</span>
+              que alcanza la rama elegida.
+            </li>
+          </ol>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 4.A · Clasificación y redefinición de dominio y codominio</h4>
+              <span class="fn-worked-example__tag">Foco curricular UNMDP pp. 23–24, 31–36</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Sea <span class="math">f: ℝ → ℝ</span> dada por <span class="math">f(x) = (x − 1)² + 2</span>, cuyo gráfico es una
+              parábola con vértice mínimo en <span class="math">V = (1; 2)</span>.
+              <strong>(a)</strong> Hallá <span class="math">Dom(f)</span> e <span class="math">Im(f)</span>.
+              <strong>(b)</strong> Analizá si <span class="math">f: ℝ → ℝ</span> es inyectiva, suryectiva y biyectiva, justificando formalmente.
+              <strong>(c)</strong> Redefiní dominio y codominio para que resulte biyectiva.
+            </p>
+            <ol>
+              <li>
+                <strong>Dominio e Imagen:</strong> al ser polinómica no tiene restricciones de entrada: <span class="math">Dom(f) = ℝ</span>.
+                Como para todo <span class="math">x ∈ ℝ</span> el cuadrado verifica <span class="math">(x − 1)² ≥ 0</span>, sumando <span class="math">2</span>
+                a ambos miembros resulta <span class="math">f(x) ≥ 2</span>, con mínimo alcanzado en <span class="math">f(1) = 2</span>.
+                Por lo tanto, <strong><span class="math">Im(f) = [2; +∞)</span></strong>.
+              </li>
+              <li>
+                <strong>Análisis de biyectividad de <span class="math">f: ℝ → ℝ</span>:</strong>
+                <ul>
+                  <li>
+                    <em>¿Es inyectiva?</em> <strong>No</strong>, pues existen entradas distintas con igual imagen: por ejemplo,
+                    <span class="math">0 ≠ 2</span> pero <span class="math">f(0) = (0 − 1)² + 2 = 3</span> y <span class="math">f(2) = (2 − 1)² + 2 = 3</span>.
+                  </li>
+                  <li>
+                    <em>¿Es suryectiva?</em> <strong>No</strong>, pues <span class="math">Im(f) = [2; +∞) ≠ Codom(f) = ℝ</span> (por ejemplo, la altura
+                    <span class="math">y = 0 ∈ ℝ</span> no posee preimagen real).
+                  </li>
+                  <li>
+                    <em>Conclusión:</em> como falla al menos una de las dos condiciones, <span class="math">f: ℝ → ℝ</span> <strong>no es biyectiva</strong>.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <strong>Redefinición para lograr biyectividad:</strong>
+                <ul>
+                  <li>
+                    <em>Paso 1 (lograr inyectividad):</em> el eje de simetría en <span class="math">x = 1</span> separa la rama decreciente
+                    <span class="math">(−∞; 1]</span> de la rama creciente <span class="math">[1; +∞)</span>. Si elegimos la rama derecha
+                    <strong><span class="math">A* = [1; +∞)</span></strong>, allí la función es estrictamente creciente y por lo tanto inyectiva.
+                    (Nota: como observa el ej. 12e de UNMDP p. 31 y 35, declarar <span class="math">f: [1; +∞) → ℝ</span> ya la vuelve <em>inyectiva</em>,
+                    pero todavía no es suryectiva porque el codominio sigue siendo <span class="math">ℝ</span>).
+                  </li>
+                  <li>
+                    <em>Paso 2 (lograr suryectividad):</em> ajustamos el codominio a la imagen de esa rama,
+                    <strong><span class="math">B* = Im(f*) = [2; +∞)</span></strong>. Así, la función redefinida
+                    <code class="fn-eq-block">f*: [1; +∞) → [2; +∞)   (o bien con la rama izquierda f**: (−∞; 1] → [2; +∞))</code>
+                    es inyectiva y suryectiva a la vez, resultando <strong>biyectiva</strong>.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <h3>4.3. Función inversa <span class="math">f⁻¹</span>, inversión de la tubería por propiedad uniforme y espejo <span class="math">y = x</span></h3>
+          <p>
+            <em>[Nota curricular: En el programa FCEyN-UNMDP la clasificación y redefinición de biyectividad pertenece a la Unidad 02, mientras que el cálculo
+            explícito de funciones inversas se retoma en la Unidad 09 para conectar exponenciales y logarítmicas. Aquí presentamos la máquina inversa lineal
+            como puente didáctico para que comprendas por qué la biyectividad es la llave de toda inversión].</em>
+          </p>
+          <p>
+            Una función <span class="math">f: A → B</span> admite <strong>función inversa <span class="math">f⁻¹: B → A</span></strong> si y sólo si
+            <span class="math">f</span> es <strong>biyectiva</strong>:
+          </p>
+          <ul>
+            <li>
+              Si <span class="math">f</span> no fuera <em>suryectiva</em>, habría elementos <span class="math">y ∈ B</span> sin preimagen en <span class="math">A</span>,
+              violando la condición de <strong>existencia</strong> de <span class="math">f⁻¹</span>.
+            </li>
+            <li>
+              Si <span class="math">f</span> no fuera <em>inyectiva</em>, habría una salida <span class="math">y ∈ B</span> proveniente de dos entradas distintas
+              <span class="math">x₁ ≠ x₂</span>; al invertir la flecha, esa entrada <span class="math">y</span> de <span class="math">f⁻¹</span> reclamaría dos salidas
+              distintas, violando la condición de <strong>unicidad</strong> de <span class="math">f⁻¹</span>. (Por eso la función constante
+              <span class="math">f(x) = b</span> con pendiente <span class="math">m = 0</span> no tiene inversa: colapsa todas las <span class="math">x</span> en un
+              solo valor <span class="math">b</span>, y su reflejo geométrico es la recta vertical <span class="math">x = b</span>, que falla la prueba de la recta vertical).
+            </li>
+          </ul>
+
+          <code class="fn-eq-block">
+            f⁻¹(y) = x  ⟺  f(x) = y     ·     Dom(f⁻¹) = Im(f)   ∧   Im(f⁻¹) = Dom(f)
+          </code>
+
+          <p>
+            <strong>Simetría respecto de la bisectriz <span class="math">y = x</span>:</strong>
+            si el punto <span class="math">P = (a; b)</span> pertenece a la gráfica de <span class="math">f</span> (porque <span class="math">f(a) = b</span>),
+            entonces <span class="math">f⁻¹(b) = a</span>, lo que significa que el punto con coordenadas permutadas
+            <strong><span class="math">P' = (b; a)</span></strong> pertenece a la gráfica de <span class="math">f⁻¹</span>. Geométricamente, permutar abscisa y
+            ordenada refleja cada punto de forma perpendicular a través de la recta espejo <strong><span class="math">y = x</span></strong>.
+          </p>
+
+          <div class="fn-contrast-grid" aria-label="Contraste sobre el orden de operaciones al despejar la función inversa">
+            <div class="fn-contrast-col fn-contrast-col--wrong">
+              <p class="fn-contrast-col__title">Error frecuente (Diagnóstico: inverted_inverse_operations_wrong_order)</p>
+              <p>
+                <strong>Invertir las operaciones sin invertir el orden de la tubería:</strong>
+                En <span class="math">f(x) = 2x − 1</span>, ver que <span class="math">f</span> «multiplica por <span class="math">2</span> y resta <span class="math">1</span>»
+                y escribir mecánicamente <span class="math">f⁻¹(x) = x/2 + 1</span> (dividiendo primero por <span class="math">2</span> y sumando <span class="math">1</span> al final).
+                Si probás con <span class="math">x = 3</span>, <span class="math">f(3) = 5</span>, pero <span class="math">5/2 + 1 = 3,5 ≠ 3</span>: no recupera la entrada original.
+              </p>
+            </div>
+            <div class="fn-contrast-col fn-contrast-col--right">
+              <p class="fn-contrast-col__title">Regla de las medias y las zapatillas (Propiedad Uniforme)</p>
+              <p>
+                <strong>Para deshacer una cadena de operaciones, empezá por la última operación aplicada:</strong>
+                A la mañana te ponés primero las medias y después las zapatillas; a la noche debés sacarte <em>primero las zapatillas y después las medias</em>.
+                Si <span class="math">f</span> primero multiplica por <span class="math">2</span> y al final resta <span class="math">1</span>, entonces
+                <span class="math">f⁻¹</span> debe <strong>primero sumar <span class="math">1</span> y al final dividir todo por <span class="math">2</span></strong>:
+                <strong><span class="math">f⁻¹(x) = (x + 1)/2 = 0,5x + 0,5</span></strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="fn-worked-example">
+            <div class="fn-worked-example__head">
+              <h4 class="fn-worked-example__title">Ejemplo Resuelto 4.B · Despeje de f⁻¹(x) por propiedad uniforme y verificación en el espejo y = x</h4>
+              <span class="fn-worked-example__tag">Andamiaje paso a paso</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> Dada la función lineal biyectiva <span class="math">f: ℝ → ℝ</span> definida por
+              <span class="math">f(x) = 2x − 1</span>, hallá la fórmula explícita de su inversa <span class="math">f⁻¹(x)</span> y comprobá la simetría con el par
+              <span class="math">x = 3</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Plantear la ecuación de la tubería directa:</strong> escribimos <span class="math">y = 2x − 1</span>. Aquí la última operación que afecta
+                al término con <span class="math">x</span> es la resta <span class="math">− 1</span>.
+              </li>
+              <li>
+                <strong>Paso 1 de propiedad uniforme (deshacer la resta):</strong> sumamos <span class="math">1</span> a ambos miembros de la igualdad:
+                <span class="math">y + 1 = 2x − 1 + 1 ⟹ y + 1 = 2x</span>.
+              </li>
+              <li>
+                <strong>Paso 2 de propiedad uniforme (deshacer la multiplicación por <span class="math">2 ≠ 0</span>):</strong> dividimos ambos miembros completos
+                por <span class="math">2</span>:
+                <span class="math">(y + 1) / 2 = 2x / 2 ⟹ x = (y + 1) / 2</span>.
+              </li>
+              <li>
+                <strong>Renombrar la variable independiente como <span class="math">x</span>:</strong>
+                <code class="fn-eq-block">f⁻¹(x) = (x + 1) / 2 = 0,5x + 0,5</code>
+              </li>
+              <li>
+                <strong>Verificación numérica y geométrica:</strong> en la máquina directa, <span class="math">f(3) = 2·3 − 1 = 5</span>, por lo que el punto
+                <span class="math">P = (3; 5)</span> está sobre la recta <span class="math">f</span>. Al ingresar la salida <span class="math">5</span> en la máquina inversa,
+                obtenemos <span class="math">f⁻¹(5) = (5 + 1)/2 = 3</span>: el punto reflejado <span class="math">P' = (5; 3)</span> está sobre <span class="math">f⁻¹</span>
+                y el segmento <span class="math">PP'</span> es bisecado perpendicularmente por el espejo <span class="math">y = x</span> en su punto medio
+                <span class="math">M = (4; 4)</span>.
+              </li>
+            </ol>
+          </div>
+
+          <section class="lesson" id="estudio-composicion" aria-labelledby="estudio-composicion-titulo">
+            <h3 id="estudio-composicion-titulo">Composición, inversión y transformaciones</h3>
+            <p>Componer dos funciones significa usar la salida de una como entrada de la otra. Se escribe <span class="math">(g ∘ f)(x) =
+              g(f(x))</span>. Si leés de adentro hacia afuera, primero actúa <span class="math">f</span>. Cada paso exige que su entrada esté
+              definida.</p>
+            <ol class="lesson-steps">
+              <li>Componé <span class="math">f(x) = x − 2</span> y <span class="math">g(y) = √y</span>. Primero <span class="math">f</span>
+                admite cualquier real, luego <span class="math">g</span> exige <span class="math">f(x) ≥ 0</span>.</li>
+              <li>Resolvé <span class="math">x − 2 ≥ 0</span> sumando 2 a ambos miembros. El resultado es <span class="math">(g ∘ f)(x) = √(x
+                − 2)</span> para <span class="math">x ≥ 2</span>.</li>
+              <li>Invertí el orden. Ahora <span class="math">g</span> actúa primero y exige <span class="math">x ≥ 0</span>. Como
+                <span class="math">f</span> acepta cualquier <span class="math">√x</span>, queda <span class="math">(f ∘ g)(x) = √x − 2</span>
+                para <span class="math">x ≥ 0</span>.</li>
+              <li>Leé el cambio en el gráfico de <span class="math">g</span>. En <span class="math">g(x − 2)</span>, la salida original
+                <span class="math">g(y)</span> aparece en <span class="math">x = y + 2</span>: cada punto avanza dos unidades a la derecha.
+                En <span class="math">g(x) − 2</span>, cada salida baja dos.</li>
+            </ol>
+            <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para <span class="math">g ∘ f</span> necesitás
+              <span class="math">x ∈ Dom(f)</span> y <span class="math">f(x) ∈ Dom(g)</span>. La inversa revierte la correspondencia y
+              satisface <span class="math">f⁻¹(f(x)) = x</span> en el dominio y <span class="math">f(f⁻¹(y)) = y</span> en el codominio
+              cuando <span class="math">f</span> es biyectiva.</p>
+            <p class="lesson-contrast">Multiplicar la salida por <span class="math">2</span> lleva <span class="math">(x; y)</span> a
+              <span class="math">(x; 2y)</span> y cambiar su signo la refleja respecto al eje <span class="math">x</span>. En cambio,
+              <span class="math">g(2x)</span> coloca la salida que antes estaba en <span class="math">x = u</span> en <span class="math">x =
+              u/2</span>. <span class="math">g(−x)</span> refleja respecto al eje <span class="math">y</span>.</p>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Para <span class="math">h(x) = −2√(x + 1)</span>, empezá por cambiar la entrada. Determiná el dominio, trasladá el punto
+                <span class="math">(4; 2)</span> de la raíz original y completá la transformación de su salida.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>El dominio es <span class="math">[−1; +∞)</span>. Con <span class="math">x + 1 = 4</span> resulta <span class="math">x = 3</span>,
+                  y al multiplicar la salida por <span class="math">−2</span> obtenés <span class="math">(3; −4)</span>.</p>
+              </details>
+            </div>
+            <p>En <a href="valor-absoluto.html#sec-3">Valor absoluto</a> se reutiliza el mismo desplazamiento de la entrada para mover el
+              vértice. En <a href="logaritmicas.html">Logarítmicas</a>, invertir una exponencial intercambia el dominio con la imagen y
+              permite recuperar el exponente original.</p>
+          </section>
+
+          <h3>4.4. Síntesis integradora: traducción entre las 4 representaciones de la Unidad 02</h3>
+          <p>
+            Para resolver cualquier problema de parcial o integrador, acostumbrate a traducir cada concepto entre su lenguaje verbal, su condición simbólica,
+            su lectura en tabla de pares y su huella geométrica en el gráfico cartesiano:
+          </p>
+
+          <div class="fn-table-wrap">
+            <table class="fn-repr-table">
+              <thead>
+                <tr>
+                  <th scope="col">Concepto / Propiedad</th>
+                  <th scope="col">Definición Simbólica</th>
+                  <th scope="col">Lectura en Tabla / Pares (x; y)</th>
+                  <th scope="col">Huella Gráfica en el Plano</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Existencia y Unicidad</strong><br>(Ser función <span class="math">f: A → B</span>)</td>
+                  <td><span class="math">∀ x ∈ A, ∃! y ∈ B / y = f(x)</span></td>
+                  <td>Toda <span class="math">x ∈ A</span> figura en la tabla y ninguna <span class="math">x</span> aparece asociada a dos <span class="math">y</span> distintas.</td>
+                  <td>Toda recta vertical <span class="math">x = c</span> (<span class="math">c ∈ A</span>) corta a la gráfica en <strong>exactamente un punto</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dominio e Imagen</strong><br>(<span class="math">Dom(f)</span> e <span class="math">Im(f)</span>)</td>
+                  <td><span class="math">Dom(f) = A</span><br><span class="math">Im(f) = {f(x) / x ∈ A} ⊆ B</span></td>
+                  <td>Conjunto de todas las primeras coordenadas (<span class="math">x</span>) vs. conjunto de todas las segundas coordenadas (<span class="math">y</span>).</td>
+                  <td><strong>Sombra sobre el eje X</strong> (<span class="math">Dom</span>) y <strong>sombra sobre el eje Y</strong> (<span class="math">Im</span>), respetando puntos llenos <span class="math">[ ]</span> y huecos <span class="math">( )</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ceros y Signos</strong><br>(<span class="math">C₀, C⁺, C⁻</span>)</td>
+                  <td><span class="math">C₀: f(x) = 0</span><br><span class="math">C⁺: f(x) &gt; 0</span> · <span class="math">C⁻: f(x) &lt; 0</span></td>
+                  <td>Filas donde la salida <span class="math">y</span> vale <span class="math">0</span>, es positiva (<span class="math">+</span>) o es negativa (<span class="math">−</span>).</td>
+                  <td>Se leen en el <strong>eje X</strong>: cortes con el eje X (<span class="math">C₀</span> entre llaves), tramos sobre el eje X (<span class="math">C⁺</span>) y bajo el eje X (<span class="math">C⁻</span>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Monotonía y Extremos</strong><br>(<span class="math">I↑, I↓</span>, máx./mín.)</td>
+                  <td><span class="math">I↑: a &lt; b ⟹ f(a) &lt; f(b)</span><br><span class="math">I↓: a &lt; b ⟹ f(a) &gt; f(b)</span></td>
+                  <td>Al ordenar <span class="math">x</span> de menor a mayor, la columna <span class="math">y</span> aumenta (<span class="math">I↑</span>) o disminuye (<span class="math">I↓</span>).</td>
+                  <td>Intervalos abiertos del <strong>eje X</strong> donde la curva asciende o desciende de izquierda a derecha; cimas y valles locales.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tasa de Cambio Promedio</strong><br>(<span class="math">TCP</span> en <span class="math">[x₁; x₂]</span>)</td>
+                  <td><span class="math">TCP = (f(x₂) − f(x₁)) / (x₂ − x₁)</span><br>(<span class="math">x₁ ≠ x₂</span>)</td>
+                  <td>Cociente entre la diferencia de dos salidas <span class="math">Δy</span> y la diferencia de sus entradas <span class="math">Δx</span>.</td>
+                  <td><strong>Pendiente <span class="math">m<sub>sec</sub></span> de la recta secante</strong> que une <span class="math">P₁(x₁; f(x₁))</span> con <span class="math">P₂(x₂; f(x₂))</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Biyectividad e Inversa</strong><br>(<span class="math">f⁻¹: B → A</span>)</td>
+                  <td>Inyectiva (<span class="math">x₁ ≠ x₂ ⟹ f(x₁) ≠ f(x₂)</span>) y Suryectiva (<span class="math">Im(f) = B</span>).</td>
+                  <td>Ninguna salida <span class="math">y</span> se repite y se cubren todas las de <span class="math">B</span>; <span class="math">f⁻¹</span> permuta los pares <span class="math">(a; b) ↔ (b; a)</span>.</td>
+                  <td>Toda recta horizontal <span class="math">y = k</span> (<span class="math">k ∈ B</span>) corta una única vez; la gráfica de <span class="math">f⁻¹</span> es el <strong>reflejo en el espejo <span class="math">y = x</span></strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="fn-sim-bridge">
+            <strong>Puente al Simulador 4 (Pestaña «Máquina Inversa y Espejo»):</strong>
+            Ajustá la pendiente <span class="math">m</span>, la ordenada <span class="math">b</span> y la entrada <span class="math">x</span> en la Máquina Inversa.
+            Comprobá qué sucede en la tubería y en el espejo <span class="math">y = x</span> cuando ponés <span class="math">m = 0</span>, verificá la caja POE y
+            completá los <strong>Chequeos 9 y 10</strong> para cerrar las 5 competencias del módulo.
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="lesson" id="transferencia-funciones" aria-labelledby="transferencia-funciones-titulo">
+      <h2 id="transferencia-funciones-titulo">Calibración de un sensor</h2>
+      <div class="lesson-practice">
+        <h3>Resolvé sin el simulador y autocorregite</h3>
+        <p>Un sensor registra los pares (presión en kPa, señal) <span class="math">(0; 2), (10; 7), (20; 12)</span>. Solo se lo va a usar
+          entre <span class="math">0</span> y <span class="math">20 kPa</span>. El proveedor propone un modelo afín. Reconstruí el modelo,
+          determiná para qué señales puede recuperar una presión única y decidí qué informar si llega una señal de <span class="math">16</span>.
+          Explicá qué hipótesis aporta el proveedor.</p>
+        <details>
+          <summary>Comparar con mi respuesta</summary>
+          <p>Las tasas de los dos tramos registrados coinciden: <span class="math">(7 − 2)/(10 − 0) = (12 − 7)/(20 − 10) = 1/2</span> unidad
+            de señal por kPa. Con intercepto 2, el modelo afín es <span class="math">s(p) = p/2 + 2</span>, <span class="math">0 ≤ p ≤ 20</span>.
+            Por monotonía su imagen es <span class="math">[2; 12]</span> y su inversa es <span class="math">p = 2(s − 2)</span> para esas
+            señales. Una señal 16 queda fuera del alcance calibrado. Los tres datos son compatibles con el supuesto afín, que fija cómo
+            interpolar entre ellos.</p>
+        </details>
+      </div>
+    </section>
 
     <section id="fn-competency-panel" class="fn-dashboard-section learning-dashboard-host" aria-label="Mapa de competencias de la unidad"></section>
   </main>

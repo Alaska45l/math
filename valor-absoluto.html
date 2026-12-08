@@ -26,9 +26,10 @@
   <header data-site-nav="valor-absoluto"></header>
 
   <main class="page page--wide">
-    <header class="page-header">
+    <header id="estudio" class="page-header">
       <h1>Valor Absoluto y Funciones Definidas por Partes</h1>
       <p class="intro">De la distancia en la recta y el espejo cartesiano a las transformaciones f(x) = a|x − h| + k, fronteras <span class="va-dot va-dot--open" aria-label="abierto"></span> vs <span class="va-dot va-dot--closed" aria-label="cerrado"></span> y escalones.</p>
+      <p>Para recuperar la noción de distancia y cómo se escribe un intervalo, consultá <a href="desigualdades.html#teoria-intervalos">Orden e intervalos</a>. Si necesitás revisar operaciones equivalentes, abrí <a href="lenguaje-matematico.html">Lenguaje matemático</a>.</p>
     </header>
 
     <div class="seq-layout">
@@ -175,13 +176,15 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p>Con centro <span class="math">h = 2</span> y radio <span class="math">d = 3</span>, predecí las dos posiciones posibles de <span class="math">x</span>. Verificalas en el modo Ecuación simétrica. Después justificá esos dos valores con <span class="math">x − 2 = 3</span> o <span class="math">x − 2 = −3</span>.</p>
           <div data-widget="distancia-1d"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>No leas <code>|x + 4|</code> como «distancia al +4». La fórmula de distancia exige por definición una resta: <code>|A − B|</code>. Como por regla de signos <code>+4 = −(−4)</code>, la expresión <code>|x + 4|</code> es idéntica a <code>|x − (−4)|</code>: mide la distancia desde <code>x</code> hasta el <strong>ancla negativa h = −4</strong> (el valor que anula el interior: <code>x + 4 = 0 ⟹ x = −4</code>).</p>
-          <p>Al resolver una ecuación como <code>|x + 2| = 6</code>, la distancia <code>6</code> se reparte hacia ambos lados: <code>x + 2 = ±6</code>. Al despejar <code>x</code>, el <code>+2</code> pasa restando a ambos miembros: <code>x = −2 ± 6</code>, dando <code>x₁ = −2 − 6 = −8</code> y <code>x₂ = −2 + 6 = 4</code>. ¡La distancia <code>6</code> nunca cambia de signo al despejar, sino que se abre hacia la izquierda (−) y hacia la derecha (+)!</p>
+          <p>En una ecuación como <code>|x + 2| = 6</code>, buscá las dos entradas posibles alrededor del centro
+            <code>−2</code>. Sumá o restá el radio al centro y verificá cada candidata en la ecuación original.</p>
         </div>
 
         <div class="seq-doubt-wrap">
@@ -193,6 +196,33 @@
             </span>
           </button>
         </div>
+
+        <section class="lesson" id="estudio-distancias" aria-labelledby="estudio-distancias-titulo">
+          <h3 id="estudio-distancias-titulo">De la distancia a la definición por casos</h3>
+          <p>Si el desplazamiento <span class="math">u = x − h</span> es no negativo, ya tiene la longitud que buscamos y <span class="math">|u|
+            = u</span>. Si <span class="math">u &lt; 0</span>, su opuesto tiene la misma distancia al origen y es positivo:
+            <span class="math">|u| = −u</span>.</p>
+          <ol class="lesson-steps">
+            <li>Para <span class="math">|x + 3| = 5</span>, la condición equivale a <span class="math">x + 3 = 5</span> o
+              <span class="math">x + 3 = −5</span> porque la distancia positiva 5 se alcanza a ambos lados del centro.</li>
+            <li>Restá 3 en ambos miembros de cada ecuación. Así quedan <span class="math">x = 5 − 3 = 2</span> o
+              <span class="math">x = −5 − 3 = −8</span>.</li>
+            <li>Verificá en la ecuación original: <span class="math">|2 + 3| = 5</span> y <span class="math">|−8 + 3| = |−5| = 5</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para <span class="math">|u| = 0</span>, la única
+            posibilidad es <span class="math">u = 0</span>. Si la distancia pedida es negativa, la ecuación carece de soluciones reales.</p>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Empezá con <span class="math">|2x − 5| = 3</span>. Ya tenemos <span class="math">2x − 5 = 3</span> o <span class="math">2x − 5
+              = −3</span>. Aislá la incógnita en los dos casos y verificá ambos resultados.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>Al sumar 5 en cada ecuación queda <span class="math">2x = 8</span> o <span class="math">2x = 2</span>. Dividiendo por 2
+                obtenés <span class="math">x = 4</span> o <span class="math">x = 1</span>. Los interiores son 3 y −3 respectivamente.
+                Elevarlos al cuadrado produce 9 en ambos, de modo que <span class="math">√((2x − 5)²)</span> también devuelve la distancia 3.</p>
+            </details>
+          </div>
+        </section>
 
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
@@ -236,6 +266,28 @@
           <span class="seq-block__label">Cuidado con</span>
           <p>No confundas la «V» de <code>f(x) = |x|</code> con la «U» suave de una parábola <code>x²</code>. En el valor absoluto las dos ramas son <strong>semirrectas perfectamente rectas</strong> de pendiente constante (<code>−1</code> y <code>+1</code>) que chocan en ángulo vivo en el vértice <code>(0, 0)</code>.</p>
         </div>
+
+        <section class="lesson" id="estudio-espejos" aria-labelledby="estudio-espejos-titulo">
+          <h3 id="estudio-espejos-titulo">De una tabla a las dos ramas de la gráfica</h3>
+          <ol class="lesson-steps">
+            <li>En <span class="math">y = x</span>, las entradas −2, 0 y 2 dan respectivamente −2, 0 y 2.</li>
+            <li>Tomar <span class="math">|y|</span> refleja los puntos de altura negativa en el eje horizontal. El punto <span class="math">(−2;
+              −2)</span> se vuelve <span class="math">(−2; 2)</span>. Los puntos <span class="math">(0; 0)</span> y <span class="math">(2; 2)</span>
+              quedan en el mismo lugar.</li>
+            <li>Todos los puntos de la izquierda quedan en la semirrecta <span class="math">y = −x</span>, y los de la derecha, en
+              <span class="math">y = x</span>. Esto explica la simetría en torno al eje vertical: <span class="math">|−x| = |x|</span>.</li>
+          </ol>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>El punto de altura 5 a la derecha es <span class="math">(5; 5)</span>. Encontrá su simétrico en la V, y después el punto de
+              <span class="math">y = x</span> que se reflejó para producirlo.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>El simétrico sobre el eje vertical es <span class="math">(−5; 5)</span>. Antes de reflejarlo sobre el eje horizontal, era
+                <span class="math">(−5; −5)</span>.</p>
+            </details>
+          </div>
+        </section>
 
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
@@ -290,6 +342,26 @@
           <span class="seq-block__label">Cuidado con</span>
           <p>El error número uno en exámenes es ver <code>|x + 3| − 5</code> y decir que el vértice es <code>(3, −5)</code>. Preguntate siempre: <em>«¿Qué valor de x anula x + 3 = 0?»</em>. La respuesta es <code>h = −3</code>, por lo que el vértice real es <strong>(−3, −5)</strong>.</p>
         </div>
+
+        <section class="lesson" id="estudio-traslacion-vertices" aria-labelledby="estudio-traslacion-vertices-titulo">
+          <h3 id="estudio-traslacion-vertices-titulo">Mover la gráfica con sus puntos</h3>
+          <p>Si un punto de <span class="math">y = |x|</span> está en <span class="math">(u; |u|)</span>, en <span class="math">f(x) = |x −
+            h| + k</span> la misma entrada interior <span class="math">u</span> aparece para <span class="math">x = u + h</span>. El punto
+            nuevo es <span class="math">(u + h; |u| + k)</span>. En particular, <span class="math">(0; 0)</span> se vuelve
+            <span class="math">(h; k)</span>.</p>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Mové el vértice de <span class="math">y = |x|</span> a <span class="math">(−3; 2)</span>. Ya tenemos <span class="math">k = 2</span>.
+              Completá la fórmula y revisá adónde llega el punto original <span class="math">(1; 1)</span>.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>La fórmula es <span class="math">f(x) = |x + 3| + 2</span>. El punto <span class="math">(1; 1)</span> se transfiere a
+                <span class="math">(−2; 3)</span>; al comprobar, <span class="math">f(−2) = |−2 + 3| + 2 = 3</span>.</p>
+            </details>
+          </div>
+          <p>Volvé a <a href="funciones.html#estudio-composicion">Composición y transformaciones</a> para ver cómo este traslado se aplica a
+            otras gráficas.</p>
+        </section>
 
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
@@ -349,6 +421,30 @@
           <p>Al calcular la pendiente <code>a</code> desde dos puntos del gráfico, recordá que es <strong>variación vertical sobre variación horizontal</strong>: <code>a = </code><span class="fr"><span class="fr__top">Δy</span><span class="fr__bot">Δx</span></span> (medido sobre la rama derecha). No inviertas la fracción poniendo <span class="fr"><span class="fr__top">Δx</span><span class="fr__bot">Δy</span></span>.</p>
         </div>
 
+        <section class="lesson" id="estudio-pendientes-v" aria-labelledby="estudio-pendientes-v-titulo">
+          <h3 id="estudio-pendientes-v-titulo">Medir la pendiente a cada lado</h3>
+          <ol class="lesson-steps">
+            <li>Para <span class="math">f(x) = −3|x − 2| + 4</span>, el punto de encuentro de las ramas es <span class="math">V(2; 4)</span>
+              porque allí el interior vale cero.</li>
+            <li>Por la derecha, <span class="math">f(4) = −3 · 2 + 4 = −2</span>. La pendiente es <span class="math">(−2 − 4)/(4 − 2) = −3</span>.</li>
+            <li>Por la izquierda, <span class="math">f(0) = −2</span>. La pendiente al ir de <span class="math">(0; −2)</span> al vértice
+              es <span class="math">(4 − (−2))/(2 − 0) = 3</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si <span class="math">a = 0</span>, queda
+            <span class="math">f(x) = k</span>. Su gráfica es horizontal, con pendiente 0 en cualquier intervalo y sin un vértice
+            distinguido.</p>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Para <span class="math">f(x) = (1/2)|x|</span>, usá el punto <span class="math">(0; 0)</span> y completá las alturas para
+              <span class="math">x = −4</span> y <span class="math">x = 4</span>. Deducí ambas pendientes.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>La altura es 2 en ambas entradas. De izquierda a derecha, las pendientes son <span class="math">(0 − 2)/(0 − (−4)) = −1/2</span>
+                y <span class="math">(2 − 0)/(4 − 0) = 1/2</span>.</p>
+            </details>
+          </div>
+        </section>
+
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
           <div data-check="sec-4"></div>
@@ -374,7 +470,7 @@
 
         <div class="seq-block seq-block--phrase">
           <span class="seq-block__label">En una frase</span>
-          <p class="seq-phrase-text">Cualquier gráfica en forma de V queda determinada de manera única por su vértice <strong>V(h, k)</strong> y un segundo punto de paso <strong>P(x₁, y₁)</strong>, de donde se despeja <code>a = </code><span class="fr"><span class="fr__top">y₁ − k</span><span class="fr__bot">|x₁ − h|</span></span>.</p>
+          <p class="seq-phrase-text">Una gráfica del modelo <code>a|x − h| + k</code> queda determinada por su vértice <strong>V(h, k)</strong> y un segundo punto de paso <strong>P(x₁, y₁)</strong> con <code>x₁ ≠ h</code>, de donde se despeja <code>a = </code><span class="fr"><span class="fr__top">y₁ − k</span><span class="fr__bot">|x₁ − h|</span></span>.</p>
         </div>
 
         <div class="seq-block seq-block--visual">
@@ -396,6 +492,36 @@
           <span class="seq-block__label">Cuidado con</span>
           <p>Nunca confundas las coordenadas del vértice <code>(h, k)</code> entre sí: el primer número del par ordenado siempre va adentro de las barras con signo cambiado (<code>x − h</code>) y el segundo número siempre suma afuera (<code>+ k</code>).</p>
         </div>
+
+        <section class="lesson" id="estudio-reconstruir-v" aria-labelledby="estudio-reconstruir-v-titulo">
+          <h3 id="estudio-reconstruir-v-titulo">Reconstrucción y condiciones de los datos</h3>
+          <p>El punto y el vértice determinan <span class="math">a</span> en el modelo <span class="math">a|x − h| + k</span> porque
+            <span class="math">y₁ − k = a|x₁ − h|</span>. Si <span class="math">x₁ ≠ h</span>, el divisor <span class="math">|x₁ − h|</span>
+            es positivo.</p>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si <span class="math">x₁ = h</span> y <span class="math">y₁
+            = k</span>, el dato repite el vértice y admite cualquier <span class="math">a</span>. Si <span class="math">x₁ = h</span> y
+            <span class="math">y₁ ≠ k</span>, los datos son incompatibles. Si <span class="math">x₁ ≠ h</span> y <span class="math">y₁ = k</span>,
+            solo funciona <span class="math">a = 0</span>, que es una recta horizontal.</p>
+          <ol class="lesson-steps">
+            <li>Para convertir <span class="math">|−3x + 6| − 4</span>, sacá factor común: <span class="math">−3x + 6 = −3(x − 2)</span>.</li>
+            <li>Usá <span class="math">|uv| = |u|·|v|</span>: al tomar magnitudes, los signos del producto se traducen a un producto de
+              magnitudes. Queda <span class="math">3|x − 2| − 4</span>.</li>
+            <li>Leé el vértice <span class="math">(2; −4)</span>. Verificá con <span class="math">x = 2</span> en la forma original:
+              <span class="math">|−6 + 6| − 4 = −4</span>.</li>
+          </ol>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>De una gráfica del modelo obtenés el vértice <span class="math">(−1; 5)</span> y el punto <span class="math">(−4; −1)</span>.
+              Ya tenemos <span class="math">−1 = a|−4 + 1| + 5</span>. Hallá <span class="math">a</span> y la altura en el punto simétrico al
+              dato.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>Restando 5 y dividiendo por 3 obtenés <span class="math">a = −2</span>. La fórmula es <span class="math">−2|x + 1| + 5</span>.
+                La entrada simétrica es <span class="math">2</span>, a 3 unidades de <span class="math">−1</span>, y devuelve
+                <span class="math">−1</span>.</p>
+            </details>
+          </div>
+        </section>
 
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
@@ -422,7 +548,7 @@
 
         <div class="seq-block seq-block--phrase">
           <span class="seq-block__label">En una frase</span>
-          <p class="seq-phrase-text">Por definición algebraica, <strong>|u| = u si u ≥ 0</strong> y <strong>|u| = −u si u &lt; 0</strong>; aplicar esta regla en el punto de quiebre <code>u = 0</code> permite reescribir cualquier función con valor absoluto como dos rectas pegadas por partes.</p>
+          <p class="seq-phrase-text">Por definición algebraica, <strong>|u| = u si u ≥ 0</strong> y <strong>|u| = −u si u &lt; 0</strong>; aplicar esta regla en el punto de quiebre <code>u = 0</code> permite reescribir <code>a|x − h| + k</code> como una función afín por tramos.</p>
         </div>
 
         <div class="seq-block seq-block--visual">
@@ -441,6 +567,31 @@
           <span class="seq-block__label">Cuidado con</span>
           <p>En la rama donde el interior es negativo (<code>u &lt; 0</code>), el signo menos delante de <code>−(u)</code> afecta a <strong>todo el paréntesis interior</strong>: en <code>−(x − 3) + 2</code> debés distribuir ambos signos para obtener <code>−x + 3 + 2 = −x + 5</code> (no escribas <code>−x − 3 + 2</code>).</p>
         </div>
+
+        <section class="lesson" id="estudio-separar-tramos" aria-labelledby="estudio-separar-tramos-titulo">
+          <h3 id="estudio-separar-tramos-titulo">Del signo al tramo, incluyendo la frontera</h3>
+          <ol class="lesson-steps">
+            <li>Para abrir las barras de <span class="math">g(x) = −2|x + 1| + 3</span>, determiná por separado cuándo <span class="math">x +
+              1</span> es negativo o no negativo. El punto de separación es <span class="math">x = −1</span>.</li>
+            <li>Si <span class="math">x &lt; −1</span>, reemplazá <span class="math">|x + 1|</span> por <span class="math">−(x + 1)</span>.
+              Queda <span class="math">−2[−(x + 1)] + 3 = 2x + 5</span>.</li>
+            <li>Si <span class="math">x ≥ −1</span>, reemplazá por <span class="math">x + 1</span>. Queda <span class="math">−2(x + 1) + 3 =
+              −2x + 1</span>.</li>
+            <li>En <span class="math">x = −1</span>, las dos fórmulas dan 3. La condición <span class="math">≥</span> asigna ese valor al
+              segundo tramo.</li>
+          </ol>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>En <span class="math">p(x) = |2 − x|</span>, ya identificamos el punto crítico <span class="math">x = 2</span>. Decidí a qué
+              lado es positivo el interior, completá las dos fórmulas y asigná el valor de frontera.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>Para <span class="math">x ≤ 2</span>, <span class="math">2 − x ≥ 0</span> y la fórmula es <span class="math">2 − x</span>.
+                Para <span class="math">x &gt; 2</span>, el interior es negativo y la fórmula es <span class="math">−(2 − x) = x − 2</span>.
+                En la frontera <span class="math">p(2) = 0</span>.</p>
+            </details>
+          </div>
+        </section>
 
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
@@ -502,6 +653,43 @@
           <p>Trampa clásica de parcial universitario: poner <code>k</code> en el intervalo de crecimiento o poner <code>h</code> en la imagen. Repetí como mantra: <strong>«Imagen mira alturas Y (usa k); Crecimiento, C⁺ y C⁻ miran abscisas X (usan h y las raíces)»</strong>.</p>
         </div>
 
+        <section class="lesson" id="estudio-inecuaciones-modulo" aria-labelledby="estudio-inecuaciones-modulo-titulo">
+          <h3 id="estudio-inecuaciones-modulo-titulo">Desigualdades con una o varias distancias</h3>
+          <ol class="lesson-steps">
+            <li>Para <span class="math">|x − 3| ≤ 2</span>, los puntos están como máximo a 2 unidades de 3. Esto equivale a exigir
+              <span class="math">−2 ≤ x − 3 ≤ 2</span>.</li>
+            <li>Sumá 3 a los tres miembros: <span class="math">1 ≤ x ≤ 5</span>. Los extremos tienen distancia exactamente 2 y quedan incluidos.</li>
+            <li>Si el pedido es <span class="math">|x − 3| &gt; 2</span>, un punto puede quedar a la izquierda de 1 o a la derecha de 5. Usá
+              unión: <span class="math">(−∞; 1) ∪ (5; +∞)</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si <span class="math">d &lt; 0</span>,
+            <span class="math">|u| ≤ d</span> es imposible y <span class="math">|u| ≥ d</span> siempre se cumple donde <span class="math">u</span>
+            está definido. Con <span class="math">d = 0</span>, <span class="math">|u| ≤ 0</span> exige <span class="math">u = 0</span>.
+            <a href="desigualdades.html#teoria-compuestas">Conectivos e intervalos</a> explica por qué se intersectan o unen las condiciones.</p>
+          <p>La <strong>desigualdad triangular</strong> dice <span class="math">|u + v| ≤ |u| + |v|</span>: la distancia en línea recta no
+            supera la longitud de un recorrido con dos pasos. En símbolos, al sumar <span class="math">−|u| ≤ u ≤ |u|</span> y
+            <span class="math">−|v| ≤ v ≤ |v|</span> resulta <span class="math">−(|u| + |v|) ≤ u + v ≤ |u| + |v|</span>. Aplicá el criterio
+            de distancia interior al miembro central.</p>
+          <ol class="lesson-steps">
+            <li>Para resolver <span class="math">|x| + |x − 4| ≤ 6</span>, cortá la recta en 0 y 4 porque ahí cambian los signos interiores.</li>
+            <li>Si <span class="math">x &lt; 0</span>, la suma es <span class="math">−x + (4 − x) = 4 − 2x</span>. Exigir <span class="math">4
+              − 2x ≤ 6</span> da <span class="math">x ≥ −1</span> al dividir por un negativo. En ese tramo queda <span class="math">[−1; 0)</span>.</li>
+            <li>Para <span class="math">0 ≤ x ≤ 4</span>, la suma es <span class="math">x + (4 − x) = 4</span>, así que se incluye todo el tramo.</li>
+            <li>Para <span class="math">x &gt; 4</span>, la suma es <span class="math">x + (x − 4) = 2x − 4</span>. La cota 6 da
+              <span class="math">x ≤ 5</span>. La unión final es <span class="math">[−1; 5]</span>, con ambos extremos de suma 6.</li>
+          </ol>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Resolvés <span class="math">|x| + |x − 4| &lt; 4</span>. Ya sabés que en <span class="math">[0; 4]</span> la suma es 4. Usá
+              las ramas exteriores o la desigualdad triangular para concluir.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>La desigualdad triangular da <span class="math">4 = |x + (4 − x)| ≤ |x| + |x − 4|</span> para todo <span class="math">x</span>.
+                Por eso un valor estrictamente menor que 4 es imposible.</p>
+            </details>
+          </div>
+        </section>
+
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
           <div data-check="sec-7"></div>
@@ -555,6 +743,24 @@
           <p>Cuando te piden evaluar justo en un borde como <code>f(−1)</code> o <code>f(2)</code>, buscá con lupa cuál de las dos ramas vecinas tiene el signo <strong>«≤» o «≥»</strong> (en el gráfico, el <strong>punto relleno <span class="va-dot va-dot--closed" aria-label="cerrado"></span></strong>). La rama con <code>&lt;</code> o <code>&gt;</code> tiene un círculo abierto <span class="va-dot va-dot--open" aria-label="abierto"></span> y no es dueña del borde.</p>
         </div>
 
+        <section class="lesson" id="estudio-dominio-tramos" aria-labelledby="estudio-dominio-tramos-titulo">
+          <h3 id="estudio-dominio-tramos-titulo">Una regla por tramo puede tener restricciones propias</h3>
+          <p>Antes de aplicar una fórmula, intersectá sus condiciones con su dominio algebraico. Si una regla dice <span class="math">√(x +
+            1)</span> para <span class="math">x &lt; 2</span>, la raíz exige <span class="math">x ≥ −1</span>. Ese tramo solo aporta
+            <span class="math">[−1; 2)</span>. Si la segunda regla vale <span class="math">3</span> para <span class="math">x ≥ 2</span>, el
+            dominio unido es <span class="math">[−1; +∞)</span>.</p>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Para esa misma función, ya identificaste qué entradas admite cada regla. Determiná <span class="math">f(−1)</span> y
+              <span class="math">f(2)</span>. Después decidí si <span class="math">f(−2)</span> está definida.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p><span class="math">f(−1) = √0 = 0</span> y <span class="math">f(2) = 3</span>. Para <span class="math">−2</span> la primera
+                fórmula exigiría <span class="math">√(−1)</span> y la segunda regla tampoco lo admite.</p>
+            </details>
+          </div>
+        </section>
+
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
           <div data-check="sec-8"></div>
@@ -588,20 +794,45 @@
           <p>En una frontera <code>x = c</code> donde se encuentran dos tramos con distinta altura pueden ocurrir tres situaciones:</p>
           <ul>
             <li><strong>Un <span class="va-dot va-dot--closed" aria-label="cerrado"></span> y un <span class="va-dot va-dot--open" aria-label="abierto"></span> (Función válida con salto):</strong> Exactamente una rama incluye a <code>c</code>. Cumple unicidad y <code>c</code> pertenece al dominio.</li>
-            <li><strong>Dos <span class="va-dot va-dot--open" aria-label="abierto"></span> abiertos (Función con hueco en el dominio):</strong> Ninguna rama incluye a <code>c</code>. Sigue siendo función, pero <code>Dom(f) = ℝ − {c}</code>.</li>
+            <li><strong>Dos <span class="va-dot va-dot--open" aria-label="abierto"></span> abiertos (Función con hueco en el dominio):</strong> Ninguna rama incluye a <code>c</code>. Sigue siendo función en la unión de los tramos, que en este caso cubren <code>ℝ − {c}</code>.</li>
             <li><strong>Dos <span class="va-dot va-dot--closed" aria-label="cerrado"></span> cerrados a distinta altura (NO es función):</strong> La recta vertical <code>x = c</code> corta dos veces a la gráfica. Viola la definición de función.</li>
           </ul>
         </div>
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p>Antes de cerrar ambos extremos en <span class="math">x = 1</span>, calculá los valores que proponen las dos fórmulas de partida. Probá los cierres en el editor y explicá qué indica la vertical por 1. Buscá una elección de ordenada derecha que vuelva a dar una única salida.</p>
           <div data-widget="editor-tramos"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
-          <p>Si ambos tramos tienen punto lleno <span class="va-dot va-dot--closed" aria-label="cerrado"></span> en <code>x = c</code> pero justo <strong>empataron en la misma altura</strong> (por ejemplo ambos dan <code>y = 4</code>), los dos puntos se superponen en un único punto <code>(c, 4)</code>: en ese caso especial sí es función y además es continua en <code>x = c</code>.</p>
+          <p>Si ambos tramos tienen punto lleno <span class="va-dot va-dot--closed" aria-label="cerrado"></span> en <code>x = c</code> pero justo <strong>empataron en la misma altura</strong> (por ejemplo ambos dan <code>y = 4</code>), los dos puntos se superponen en un único punto <code>(c, 4)</code>: en ese caso especial sí es función. Si ambas fórmulas se acercan a esa altura al aproximarse a <code>c</code>, como sucede con las fórmulas afines del editor, también es continua allí.</p>
         </div>
+
+        <section class="lesson" id="estudio-fronteras" aria-labelledby="estudio-fronteras-titulo">
+          <h3 id="estudio-fronteras-titulo">Separar la pertenencia de la continuidad</h3>
+          <ol class="lesson-steps">
+            <li>Sea <span class="math">f(x) = x + 1</span> si <span class="math">x &lt; 2</span>, y <span class="math">f(x) = 5</span> si
+              <span class="math">x ≥ 2</span>. La condición de la segunda regla determina <span class="math">f(2) = 5</span>.</li>
+            <li>Al acercarte a 2 por la izquierda, <span class="math">x + 1</span> se acerca a 3. Por la derecha, los valores se mantienen en 5.</li>
+            <li>La función es válida y presenta un salto. Si la segunda regla usara <span class="math">x &gt; 2</span>, 2 quedaría fuera del
+              dominio y las dos tendencias seguirían siendo diferentes: agregar una sola altura no uniría ambos tramos.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> En una frontera interior, mirá las tendencias de ambos
+            lados además de contar puntos llenos. Si tienden a una misma altura finita, podés unir los tramos asignando esa altura en la
+            frontera. Si el valor ya existe y coincide, la función es continua allí.</p>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Cambiá la segunda regla por la constante 3 con condición <span class="math">x &gt; 2</span>. Determiná la pertenencia de 2 al
+              dominio y, si hay un hueco que se puede reparar, qué valor lo llena.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>El 2 queda fuera porque las dos condiciones son estrictas. Ambas tendencias dan 3, de modo que definir <span class="math">f(2)
+                = 3</span> completa el hueco con continuidad.</p>
+            </details>
+          </div>
+        </section>
 
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
@@ -646,6 +877,23 @@
           <p>¡Atención con los números negativos! <strong>⌊−1,3⌋ NO es −1</strong>. En la recta numérica, <code>−1,3</code> está entre <code>−2</code> (a su izquierda, menor) y <code>−1</code> (a su derecha, mayor). Como el piso busca el entero <em>menor o igual</em>, siempre apunta hacia la izquierda: <strong>⌊−1,3⌋ = −2</strong> (y su techo es <strong>⌈−1,3⌉ = −1</strong>).</p>
         </div>
 
+        <section class="lesson" id="estudio-escalones" aria-labelledby="estudio-escalones-titulo">
+          <h3 id="estudio-escalones-titulo">Encontrar un escalón a partir de su altura</h3>
+          <p>Si <span class="math">n</span> es entero, <span class="math">⌊x⌋ = n</span> significa <span class="math">n ≤ x &lt; n + 1</span>:
+            la frontera siguiente ya pertenece a otro escalón. Para <span class="math">⌈x⌉ = n</span>, pedimos <span class="math">n − 1 &lt;
+            x ≤ n</span>, pues ahora miramos el primer entero a la derecha o en el propio punto.</p>
+          <div class="lesson-practice">
+            <h4>Completá la resolución</h4>
+            <p>Querés dibujar todos los puntos a altura <span class="math">−2</span> en la gráfica de piso. Cerrá el extremo
+              <span class="math">x = −2</span> y completá el otro extremo. Compará con el mismo escalón en la gráfica de techo.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>En la gráfica de piso, <span class="math">x ∈ [−2; −1)</span>. En la de techo, <span class="math">x ∈ (−3; −2]</span>. Ambas
+                contienen <span class="math">x = −2</span>, en un extremo distinto.</p>
+            </details>
+          </div>
+        </section>
+
         <div class="seq-block seq-block--check">
           <span class="seq-block__label">Chequeo de comprensión</span>
           <div data-check="sec-10"></div>
@@ -661,6 +909,25 @@
           <h2 id="title-sec-retos" class="seq-section__title">Entrenador de Semillas, 5 Trampas y Modo Deflector V</h2>
         </header>
         <p>Practicá con ejercicios infinitos reproducibles por semilla, desactivá las 5 trampas clásicas de examen y superá las 3 rondas del <strong>Escudo Deflector V</strong> posicionando el espejo en el plano cartesiano.</p>
+        <section class="lesson" id="transferencia-valor-absoluto" aria-labelledby="transferencia-valor-absoluto-titulo">
+          <h3 id="transferencia-valor-absoluto-titulo">Punto de encuentro con dos distancias</h3>
+          <div class="lesson-practice">
+            <h4>Resolvé sin apoyarte en el tablero</h4>
+            <p>Dos equipos están ubicados en las posiciones 2 y 8 de una calle recta, medidas en cuadras en el mismo sentido desde un origen. Necesitan un punto de encuentro con
+              distancia total de caminata a lo sumo 8 cuadras. Además, el segundo equipo puede caminar como máximo 3 cuadras. Proponé todas
+              las ubicaciones posibles y justificá los extremos.</p>
+            <details>
+              <summary>Comparar con mi respuesta</summary>
+              <p>Si la posición es <span class="math">x</span>, el trayecto total mide <span class="math">|x − 2| + |x − 8|</span>. Entre 2 y
+                8 vale siempre 6. A la izquierda de 2, vale <span class="math">10 − 2x</span>, así que se exige <span class="math">x ≥ 1</span>.
+                A la derecha de 8, vale <span class="math">2x − 10</span>, así que se exige <span class="math">x ≤ 9</span>. El primer
+                presupuesto da <span class="math">[1; 9]</span>. El segundo exige <span class="math">|x − 8| ≤ 3</span>, es decir,
+                <span class="math">[5; 11]</span>. Las dos condiciones a la vez dan <span class="math">[5; 9]</span>, con ambos extremos
+                incluidos.</p>
+            </details>
+          </div>
+        </section>
+
         <div data-widget="retos-abs"></div>
       </section>
 

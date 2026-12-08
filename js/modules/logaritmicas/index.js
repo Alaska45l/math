@@ -6,7 +6,7 @@
  */
 
 import { h, qsa, chalkIcon } from '../../core/dom.js';
-import { renderNav } from '../../core/nav.js';
+import { renderNav, initBoardAnchors } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import {
   parseNumberOrFraction,
@@ -620,19 +620,19 @@ export const CHECKS_DATA = {
       transferDistance: 'far',
       diagnosticIds: ['linear_ratio_confusion_in_log_scale'],
       type: 'number',
-      prompt: 'En la escala de Richter `M = log(p)`, ¿cuántas veces más potente es un terremoto de `8,2` grados respecto de otro de `4,1` grados? (Redondeá al entero más cercano)',
+      prompt: 'En un modelo de magnitudes decimales `M = log(A/A₀)`, donde A es una amplitud ajustada, ¿cuál es el cociente A₂ / A₁ si M₂ = `8,2` y M₁ = `4,1`? (Redondeá al entero más cercano)',
       expected: 12589,
       placeholder: 'Ej: 10000',
       spec: { problemType: 'richter_ratio', linearTrapVal: 2, expected: 12589 },
       checkCorrect: (val) => checkNum(val, 12589.25, 10),
       hints: [
-        'No apliques proporción lineal (8,2 / 4,1 = 2 es falso porque M es un exponente base 10).',
-        'Restá las magnitudes: M₂ − M₁ = log(p₂) − log(p₁) = log(p₂ / p₁) = 4,1.',
-        'Convertí log₁₀(p₂ / p₁) = 4,1 a forma exponencial para calcular esa potencia de 10.',
+        'Aunque 8,2 / 4,1 = 2, el cociente entre magnitudes no es el cociente entre amplitudes.',
+        'Restá las magnitudes: M₂ − M₁ = log(A₂/A₀) − log(A₁/A₀) = log(A₂ / A₁) = 4,1.',
+        'Convertí log₁₀(A₂ / A₁) = 4,1 a forma exponencial para calcular esa potencia de 10.',
       ],
       solution: [
-        'Planteamos 8,2 − 4,1 = log(p₂) − log(p₁) = log(p₂ / p₁) = 4,1.',
-        'Por definición de logaritmo decimal: p₂ / p₁ = 10^(4,1) ≈ 12.589 veces más potente.',
+        'Planteamos 8,2 − 4,1 = log(A₂/A₀) − log(A₁/A₀) = log(A₂ / A₁) = 4,1.',
+        'Por definición de logaritmo decimal: A₂ / A₁ = 10^(4,1) ≈ 12.589.',
       ],
     },
     {
@@ -845,10 +845,11 @@ function initBlackboardController() {
       if (isNarrow() && !isCollapsed) setSidebar(true, false);
       else if (!isNarrow() && isCollapsed && !savedCollapsed) setSidebar(false, false);
     });
-    const initial = location.hash.slice(1);
     const validIds = [...LESSON_SECTIONS.map((s) => s.id), 'sec-retos', 'sec-repaso'];
-    activate(validIds.includes(initial) ? initial : LESSON_SECTIONS[0].id, false);
     content.classList.add('mode-blackboard');
+    if (!initBoardAnchors(validIds, (id) => activate(id, false))) {
+      activate(LESSON_SECTIONS[0].id, false);
+    }
   }
 }
 

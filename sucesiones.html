@@ -102,12 +102,34 @@
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
           <p>Elegí un patrón de avance y completá los postes que faltan escribiendo el número correspondiente:</p>
+          <p class="lesson-widget-prompt">Antes de mostrar la continuación, escribí una regla y una predicción. Decí qué dato te permitiría distinguirla de otra regla posible.</p>
+
           <div data-widget="patron"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>No confundas la <strong>posición</strong> de un término con el <strong>valor</strong> de ese término. En la sucesión <code>3, 5, 7…</code>, en la posición 1 está el valor 3, en la posición 2 está el valor 5. El número de término siempre es un conteo ordinal (1.º, 2.º, 3.º…).</p>
+        </div>
+
+        <div class="lesson" id="estudio">
+          <h3>Los datos permiten proponer una regla</h3>
+          <p>Esta unidad amplía el cuadernillo y conecta funciones con Análisis. Una sucesión asigna una salida a cada índice entero consecutivo. Una lista finita de observaciones admite muchas continuaciones, así que indicá de qué regla parte tu predicción.</p>
+          <ol class="lesson-steps">
+            <li>Para <span class="eq">1, 3, 5, 7</span>, las diferencias observadas valen 2. Si la regla es «sumar 2», la próxima salida vale 9.</li>
+            <li>La regla «sumar 2 mientras el valor sea menor que 7 y luego sumar 4» también genera los cuatro datos, pero predice 11. Para decidir entre ambas necesitás otro dato o conocer el proceso.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Una sucesión constante no nula satisface tanto la definición aritmética con <span class="eq">d = 0</span> como la geométrica con <span class="eq">r = 1</span>.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Si <span class="eq">4, 7, 10</span> continúa sumando 3, completá dos términos y anotá la regla.</p>
+            <details><summary>Revisar el paso</summary><p>Los dos siguientes son 13 y 16, porque cada salida se obtiene sumando 3 a la anterior.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Proponé dos reglas que produzcan <span class="eq">2, 4, 8</span> y den un cuarto término distinto.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>«Multiplicar por 2» da 16. «Multiplicar por 2 hasta llegar a 8 y luego sumar 2» da 10. Los tres datos observados no deciden entre ambas.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -145,12 +167,34 @@
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
           <p>Bajo la cinta de postes del Detective de Patrones, analizá en simultáneo la fila de diferencias y la fila de cocientes para ver cuál de las dos se vuelve constante:</p>
+          <p class="lesson-widget-prompt">Antes de marcar una categoría, anotá diferencias y cocientes. Explicá cuál permanece constante.</p>
+
           <div data-widget="detective"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>Cuando una sucesión aritmética decrece, la diferencia común <strong>es negativa</strong>. En <code>21, 16, 11, 6…</code> no digas «la diferencia es 5»: la diferencia es exactamente <code>d = −5</code>, porque <code>16 − 21 = −5</code>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Cambio aditivo frente a cambio multiplicativo</h3>
+          <p>La diferencia mide cuánto se suma, el cociente mide por cuánto se multiplica. Compará la misma clase de cambio en todos los saltos.</p>
+          <ol class="lesson-steps">
+            <li>En <span class="eq">12, 9, 6, 3</span> se obtiene <span class="eq">9 − 12 = 6 − 9 = 3 − 6 = −3</span>. Es compatible con una regla aritmética.</li>
+            <li>En <span class="eq">12, 6, 3, 1,5</span> los cocientes son <span class="eq">6/12 = 3/6 = 1,5/3 = 1/2</span>. Sus diferencias son distintas, así que responde a una regla multiplicativa.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si el término previo vale cero, no uses un cociente. Verificá directamente si <span class="eq">aₙ₊₁ = raₙ</span> con el mismo <span class="eq">r</span> en todos los pasos.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>En <span class="eq">−2, −5, −8</span>, calculá la diferencia de los dos saltos y proyectá el siguiente.</p>
+            <details><summary>Revisar el paso</summary><p>Ambas diferencias valen −3, que predice −11.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Clasificá <span class="eq">−4, 8, −16, 32</span> y justificá la elección con dos cálculos.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>Las diferencias empiezan 12 y −24. Los cocientes valen −2, de modo que es compatible con una geométrica de razón −2.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -175,12 +219,14 @@
         <div class="seq-block seq-block--look">
           <span class="seq-block__label">Cómo se ve</span>
           <p>En álgebra convencional escribimos <span class="eq">f(x)</span>. En sucesiones preferimos escribir <span class="eq">a(n)</span> (o la notación de subíndice <span class="eq">a<sub>n</sub></span>). Usamos <span class="eq">a(n)</span> porque resalta que la sucesión es una función: a cada número de término natural <span class="eq">n ∈ ℕ = {1, 2, 3…}</span> le corresponde una única salida <span class="eq">a(n)</span>.</p>
-          <p><strong>El dominio son exclusivamente los enteros positivos:</strong> no existe el término «menos cinco» ni el término «0,4» de una sucesión.</p>
+          <p>Acá usamos enteros positivos como dominio. También se puede numerar desde cero, según la convención del problema. Los índices fraccionarios quedan fuera en ambos casos.</p>
         </div>
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
           <p>Arrastrá el cursor sobre el gráfico. Observá qué ocurre en los valores enteros y qué aviso aparece cuando intentás evaluar en valores decimales:</p>
+          <p class="lesson-widget-prompt">Predecí qué pasa si mantenés la expresión y cambiás el índice de partida. Tras explorar, anotá dos pares (índice; valor) y recuperá de ellos el patrón.</p>
+
           <div data-widget="funcion"></div>
         </div>
 
@@ -191,6 +237,26 @@
             <li><span class="eq">a(n − 1)</span> es el <strong>término anterior</strong> (un escalón antes en la lista).</li>
             <li><span class="eq">a(n) − 1</span> es restarle 1 al valor numérico del término actual.</li>
           </ul>
+        </div>
+
+        <div class="lesson">
+          <h3>El primer índice cambia la fórmula</h3>
+          <p>Como en <a href="funciones.html#estudio">toda función</a>, el dominio indica qué entradas se pueden usar. Una sucesión puede indexarse desde 0 o desde 1. Los gráficos de esta unidad usan enteros positivos salvo cuando se indique otro origen.</p>
+          <ol class="lesson-steps">
+            <li>Con índice inicial 1, la lista <span class="eq">5, 8, 11, …</span> se escribe <span class="eq">aₙ = 5 + 3(n − 1)</span>. El punto inicial de su gráfica es <span class="eq">(1; 5)</span>.</li>
+            <li>Si el reloj de un experimento arranca en cero, la misma lista puede escribirse <span class="eq">bₖ = 5 + 3k</span>. El punto inicial es <span class="eq">(0; 5)</span> y <span class="eq">aₙ = bₙ₋₁</span> si <span class="eq">n ≥ 1</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Una expresión como <span class="eq">5 + 3k</span> puede extenderse a todos los reales, como en <a href="lineal.html#sec-pendiente-estudio">una función afín</a>. El gráfico de la sucesión conserva solo los puntos de índice entero de su dominio.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Para <span class="eq">bₖ = 6 − 2k</span> con <span class="eq">k ≥ 0</span>, escribí la fórmula equivalente con primer índice 1.</p>
+            <details><summary>Revisar el paso</summary><p><span class="eq">aₙ = bₙ₋₁ = 6 − 2(n − 1)</span> para <span class="eq">n ≥ 1</span>.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Una tabla registra 9, 7, 5 y empieza en <span class="eq">n = 0</span>. Da una fórmula afín para los términos y explicá si el índice 3/2 forma parte de la tabla.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">bₙ = 9 − 2n</span> con índices enteros no negativos. La ley afín se puede evaluar en 3/2 pero ese número queda fuera del dominio de la sucesión.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -223,12 +289,34 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Calculá por tu cuenta el segundo valor a partir del primero. Después modificá solo el ancla y explicá qué datos cambian y cuál es constante.</p>
+
           <div data-widget="escalera"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>Para llegar al término 100 subiendo por la escalera recursiva, ¡necesitás calcular previamente los 99 términos anteriores! Por eso las fórmulas recursivas son ideales para entender el paso a paso, pero lentas para llegar lejos.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>La regla de paso necesita un caso base</h3>
+          <p>La recursión indica cómo calcular cada término a partir de otros conocidos. Para una regla que usa solo el anterior, el primer valor pone en marcha la cuenta.</p>
+          <ol class="lesson-steps">
+            <li>Partí de <span class="eq">a₁ = −3</span> y <span class="eq">aₙ = aₙ₋₁ + 4</span> para <span class="eq">n ≥ 2</span>. Entonces <span class="eq">a₂ = −3 + 4 = 1</span>.</li>
+            <li>Volvé a usar la regla con la nueva salida. <span class="eq">a₃ = 1 + 4 = 5</span> y <span class="eq">a₄ = 5 + 4 = 9</span>. Cambiar el caso base por 0 deja el mismo paso y produce otra sucesión, <span class="eq">0, 4, 8,…</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> No se pide <span class="eq">a₀</span> para una sucesión dada desde 1. La regla recursiva de un paso comienza en el segundo índice.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Con <span class="eq">a₁ = 9</span> y <span class="eq">aₙ = aₙ₋₁ − 3</span>, ya obtuviste <span class="eq">a₂ = 6</span>. Calculá <span class="eq">a₃</span> y <span class="eq">a₄</span>.</p>
+            <details><summary>Revisar el paso</summary><p>Al restar 3 sucesivamente salen <span class="eq">a₃ = 3</span> y <span class="eq">a₄ = 0</span>.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Escribí una regla recursiva que produzca <span class="eq">−5, −3, −1, 1,…</span> y extendela tres términos.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>Tomá <span class="eq">a₁ = −5</span> y <span class="eq">aₙ = aₙ₋₁ + 2</span> para <span class="eq">n ≥ 2</span>. Siguen 3, 5 y 7.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -257,12 +345,35 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Antes de saltar al término pedido, anotá cuántos saltos lo separan del primero. Cambiá la diferencia común de signo y explicá cómo altera la fórmula.</p>
+
           <div data-widget="teletransportador"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>¿Por qué multiplicamos por <code>(n − 1)</code> y no por <code>n</code>? Porque en el 1.er término ya estás en la salida: <strong>diste 0 saltos</strong>. Si tenés <code>n</code> postes, la cantidad de espacios o saltos entre ellos siempre es <code>n − 1</code>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Sumar muchos términos con el primero y el último</h3>
+          <p>La fórmula explícita aritmética <span class="eq">aₙ = a₁ + (n − 1)d</span> cuenta los saltos desde <span class="eq">a₁</span>. Para sumar los primeros <span class="eq">n</span> términos podés emparejar los extremos.</p>
+          <ol class="lesson-steps">
+            <li>Para los primeros seis términos <span class="eq">3, 7, 11, 15, 19, 23</span>, cada pareja simétrica suma 26: <span class="eq">3 + 23 = 7 + 19 = 11 + 15</span>.</li>
+            <li>Si escribís la suma hacia adelante y hacia atrás y sumás posición a posición, cada columna vale <span class="eq">a₁ + aₙ</span>. Hay <span class="eq">n</span> columnas, así que <span class="eq">2Sₙ = n(a₁ + aₙ)</span>. Esto también cubre cantidades impares de términos.</li>
+            <li>En el ejemplo <span class="eq">S₆ = 6·26/2 = 78</span>. La suma total es distinta del término final <span class="eq">a₆ = 23</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La pareja extrema de dentro hacia fuera tiene suma constante solo si se conserva la diferencia común. Para contar de 1 a <span class="eq">n</span> hay <span class="eq">n</span> términos y <span class="eq">n − 1</span> saltos.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Para sumar <span class="eq">2, 5, 8, 11, 14</span>, ya sabés que el primero y el último suman 16. Terminá la cuenta.</p>
+            <details><summary>Revisar el paso</summary><p><span class="eq">S₅ = 5·16/2 = 40</span>.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Si <span class="eq">a₁ = 20</span> y <span class="eq">d = −2</span>, hallá el octavo término y la suma de los ocho primeros.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">a₈ = 20 + 7(−2) = 6</span>. La suma es <span class="eq">8(20 + 6)/2 = 104</span>.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -291,6 +402,8 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Proponé primero un valor que caiga entre dos términos. Luego resolvé la igualdad y explicá por qué ese índice no está permitido.</p>
+
           <div data-widget="al-reves"></div>
         </div>
 
@@ -298,6 +411,26 @@
           <span class="seq-block__label">Cuidado con</span>
           <p>Al calcular la diferencia común entre dos postes lejanos como <span class="eq">a(1) = 5</span> y <span class="eq">a(10) = 59</span>, dividí por la cantidad de <strong>saltos</strong> (<span class="eq">10 − 1 = 9</span>), no por 10:</p>
           <p class="eq">d = <span class="fr"><span class="top">a(10) − a(1)</span><span class="bar"></span><span class="bot">10 − 1</span></span> = <span class="fr"><span class="top">54</span><span class="bar"></span><span class="bot">9</span></span> = 6</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Un valor puede quedar entre dos términos</h3>
+          <p>Un número pertenece a una sucesión aritmética si al igualar la fórmula produce un índice admitido. Para <span class="eq">d ≠ 0</span>, hay un solo índice candidato.</p>
+          <ol class="lesson-steps">
+            <li>Para <span class="eq">aₙ = 2 + 5(n − 1)</span>, probar 20 como salida da <span class="eq">18 = 5(n − 1)</span>. Al dividir y sumar 1 resulta <span class="eq">n = 23/5</span>.</li>
+            <li>El 20 queda entre <span class="eq">a₄ = 17</span> y <span class="eq">a₅ = 22</span>. El índice hallado queda fuera del dominio, así que 20 no es un término.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si <span class="eq">d = 0</span>, todos los términos son <span class="eq">a₁</span>. En ese caso el valor buscado aparece en todas las posiciones o en ninguna.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>En <span class="eq">aₙ = 14 − 3(n − 1)</span>, igualar a 5 da <span class="eq">−3(n − 1) = −9</span>. Terminá y verificá.</p>
+            <details><summary>Revisar el paso</summary><p>Dividir por −3 da <span class="eq">n − 1 = 3</span>, luego <span class="eq">n = 4</span>. En la posición 4 vale 5.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Decidí si 1 y 0 son términos de <span class="eq">aₙ = 7 − 3(n − 1)</span>.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>Para 1, queda <span class="eq">n − 1 = 2</span>, luego <span class="eq">n = 3</span>, que verifica. Para 0, <span class="eq">n − 1 = 7/3</span>, que no da un índice entero.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -329,12 +462,34 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Predecí si dos expresiones son equivalentes. Verificá el caso base y la diferencia en el tablero y después justificá algebraicamente para todo índice.</p>
+
           <div data-widget="equivalentes"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con la trampa mortal</span>
           <p>Escribir <span class="eq">2 + 6n</span> <strong>NO</strong> da la sucesión <code>2, 8, 14…</code>: en <span class="eq">n = 1</span> da <span class="eq">2 + 6 = 8</span>, empezando un salto corrida. Si querés hallar el primer término en una fórmula que no sea estándar, estás obligado a evaluar en <span class="eq">n = 1</span>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Comparar fórmulas por su ley de cambio</h3>
+          <p>La expresión <span class="eq">a₁ + d(n − 1)</span> se desarrolla a <span class="eq">dn + (a₁ − d)</span>. En la forma desarrollada el coeficiente de <span class="eq">n</span> es la diferencia y el término independiente es la extensión al índice 0.</p>
+          <ol class="lesson-steps">
+            <li>Desarrollá <span class="eq">8 − 3(n − 1) = 8 − 3n + 3 = 11 − 3n</span>. El primer término de cualquiera de las dos expresiones es 8.</li>
+            <li>En <span class="eq">8 − 3n</span>, en cambio, el primer término sería 5. Sus salidas difieren en 3 para cualquier índice.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para comprobar equivalencia entre dos fórmulas aritméticas con igual dominio, alcanza con verificar el primer término y la diferencia. Coincidir en un punto no alcanza si las diferencias son distintas.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Desarrollá <span class="eq">7 + 4(n − 1)</span> y comprobá las salidas en 1 y 2.</p>
+            <details><summary>Revisar el paso</summary><p>Queda <span class="eq">3 + 4n</span>. Da 7 en el primer índice y 11 en el segundo.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>¿Generan la misma sucesión <span class="eq">−3 + 6n</span> y <span class="eq">3 + 6(n − 1)</span>? Justificá.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>Sí. La segunda se desarrolla a <span class="eq">3 + 6n − 6 = −3 + 6n</span>. Ambas valen 3 en 1 y suman 6 en cada salto.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -363,12 +518,34 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Convertí una fórmula sin ayuda y usá el tablero para comprobar el caso base. Cambiá luego solo la diferencia y predecí qué término de la fórmula cambia.</p>
+
           <div data-widget="rosetta"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
-          <p>En fórmulas simplificadas como <span class="eq">a(n) = 23 − 6n</span>, el número <code>23</code> <strong>no</strong> es el primer término: es el valor imaginario en <span class="eq">n = 0</span>. El primer término real es <span class="eq">a(1) = 23 − 6(1) = 17</span>.</p>
+          <p>En fórmulas simplificadas como <span class="eq">a(n) = 23 − 6n</span>, el número <code>23</code> <strong>no</strong> es el primer término: es el valor de la expresión extendida al índice <span class="eq">n = 0</span>. El primer término real es <span class="eq">a(1) = 23 − 6(1) = 17</span>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>De una representación a otra y de vuelta</h3>
+          <p>En una definición explícita evaluás cada índice de modo directo. La recursiva hace visible la dependencia de un término respecto del previo. Una sucesión aritmética usa la misma tasa por paso que una <a href="lineal.html#sec-pendiente-estudio">afín de cambio constante</a>.</p>
+          <ol class="lesson-steps">
+            <li>De <span class="eq">aₙ = −2n + 15</span>, obtené <span class="eq">a₁ = 13</span>. Calculá la diferencia <span class="eq">aₙ − aₙ₋₁ = (−2n + 15) − (−2(n − 1) + 15) = −2</span> para <span class="eq">n ≥ 2</span>.</li>
+            <li>La recursiva es <span class="eq">a₁ = 13</span>, <span class="eq">aₙ = aₙ₋₁ − 2</span>. Si la convertís de vuelta sale <span class="eq">13 − 2(n − 1) = 15 − 2n</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para una regla de paso variable, el método de multiplicar una diferencia fija por el número de saltos deja de servir. Antes de usarlo, verificá que los incrementos son todos iguales.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Para <span class="eq">aₙ = 4n − 9</span>, ya calculaste <span class="eq">a₁ = −5</span>. Completá la recursiva y evaluá el tercer término.</p>
+            <details><summary>Revisar el paso</summary><p><span class="eq">aₙ = aₙ₋₁ + 4</span> para <span class="eq">n ≥ 2</span>. Los primeros son −5, −1, 3.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Una sucesión parte de 7 y resta 5 en cada salto. Da la fórmula explícita y usala para encontrar el primer término negativo.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">aₙ = 7 − 5(n − 1)</span>. Las primeras salidas son 7, 2 y −3. El primer término negativo es <span class="eq">a₃ = −3</span>.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -400,7 +577,7 @@
           <div id="annotated-sec-8"></div>
 
           <h3 style="margin-top: 18px;">Puente 1: De «dividir entre b» a «multiplicar por la fracción 1/b»</h3>
-          <p>En el álgebra de sucesiones <strong>nunca usamos el signo de división directa</strong> en la razón. Dividir repetidamente entre un número equivale a multiplicar por su recíproco fraccionario:</p>
+          <p>Dividir repetidamente por un número no nulo equivale a multiplicar por su recíproco. Así se hace visible el factor constante:</p>
           <ul>
             <li>En <code>40, 20, 10, 5…</code> dividir entre 2 equivale a multiplicar por <span class="fr"><span class="top">1</span><span class="bar"></span><span class="bot">2</span></span>: <span class="eq">a(n) = 40 · (<span class="fr"><span class="top">1</span><span class="bar"></span><span class="bot">2</span></span>)<sup>n − 1</sup></span>.</li>
             <li>En <code>54, 18, 6, 2…</code> dividir entre 3 equivale a multiplicar por <span class="fr"><span class="top">1</span><span class="bar"></span><span class="bot">3</span></span>: <span class="eq">a(n) = 54 · (<span class="fr"><span class="top">1</span><span class="bar"></span><span class="bot">3</span></span>)<sup>n − 1</sup></span>.</li>
@@ -419,12 +596,35 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Predecí el exponente que corresponde al primer y al cuarto términos. Probá después una razón fraccionaria y evaluá a mano el término antes de mirar el tablero.</p>
+
           <div data-widget="geometrica-modo"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
-          <p>En las fórmulas geométricas <strong>nunca escribimos el signo de dividir</strong>: dividir por 3 en cada salto es exactamente igual a multiplicar por la fracción <span class="fr"><span class="top">1</span><span class="bar"></span><span class="bot">3</span></span>.</p>
+          <p>Cuando un enunciado indica dividir por 3 en cada salto, el factor constante es <span class="fr"><span class="top">1</span><span class="bar"></span><span class="bot">3</span></span>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Multiplicar cada paso y sumar todos los aportes</h3>
+          <p>Con razón <span class="eq">r</span>, avanzar de 1 a <span class="eq">n</span> multiplica <span class="eq">n − 1</span> veces por <span class="eq">r</span>. Para <span class="eq">r ≠ 0</span>, eso da <span class="eq">aₙ = a₁rⁿ⁻¹</span>. La suma finita se obtiene comparando el total con una copia corrida un término.</p>
+          <ol class="lesson-steps">
+            <li>Con <span class="eq">a₁ = 12</span>, <span class="eq">r = 1/2</span>, los primeros tres términos son 12, 6 y 3. Escribí <span class="eq">S₃ = 12 + 6 + 3</span> y <span class="eq">(1/2)S₃ = 6 + 3 + 1,5</span>.</li>
+            <li>Restá miembro a miembro. Se anulan los aportes interiores y queda <span class="eq">(1 − 1/2)S₃ = 12 − 1,5</span>, de modo que <span class="eq">S₃ = 21</span>.</li>
+            <li>En general <span class="eq">(1 − r)Sₙ = a₁ − a₁rⁿ</span> y <span class="eq">Sₙ = a₁(1 − rⁿ)/(1 − r)</span> para <span class="eq">r ≠ 1</span>. Esta es una suma de un número finito de términos.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si <span class="eq">r = 1</span>, todos los términos coinciden y <span class="eq">Sₙ = na₁</span>. Si <span class="eq">r = 0</span>, se fija <span class="eq">a₁</span> y desde el segundo término todos valen cero. En ese caso <span class="eq">Sₙ = a₁</span> para <span class="eq">n ≥ 1</span> y no hace falta evaluar <span class="eq">0⁰</span>.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Sumá <span class="eq">2 + 6 + 18 + 54</span> usando <span class="eq">S₄ − 3S₄ = 2 − 162</span>.</p>
+            <details><summary>Revisar el paso</summary><p><span class="eq">−2S₄ = −160</span>, así que <span class="eq">S₄ = 80</span>.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Con <span class="eq">a₁ = 5</span> y <span class="eq">r = 2</span>, encontrá el quinto término y la suma de los primeros cinco.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>El quinto término es <span class="eq">5·2⁴ = 80</span>. La suma es <span class="eq">5(1 − 2⁵)/(1 − 2) = 155</span>.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -443,12 +643,12 @@
 
         <div class="seq-block seq-block--phrase">
           <span class="seq-block__label">En una frase</span>
-          <p class="seq-phrase-text">Una razón negativa hace que los términos alternen de signo (+, −, +, −) y exige obligatoriamente paréntesis en la base para no violar la jerarquía de potencias.</p>
+          <p class="seq-phrase-text">Una razón negativa, con primer término distinto de cero, hace que los términos alternen de signo y exige obligatoriamente paréntesis en la base para no violar la jerarquía de potencias.</p>
         </div>
 
         <div class="seq-block seq-block--look">
           <span class="seq-block__label">Cómo se ve</span>
-          <p>El valor de la <strong>razón común (r)</strong> define cuatro comportamientos cualitativos totalmente diferentes:</p>
+          <p>Para un primer término positivo, estos valores de la <strong>razón común (r)</strong> ilustran comportamientos diferentes:</p>
           <ul>
             <li><strong>r &gt; 1</strong> (ej. r = 2): Crecimiento exponencial veloz hacia +∞.</li>
             <li><strong>0 &lt; r &lt; 1</strong> (ej. r = 1/4 = 0,25): Decaimiento hacia 0; los términos se achican sin cambiar de signo.</li>
@@ -473,20 +673,42 @@
           </div>
           <p class="small muted">Sin paréntesis, la potencia tiene mayor jerarquía que el signo menos: <span class="eq">−5ⁿ⁻¹</span> significa <span class="eq">−(5ⁿ⁻¹)</span>, dejando todos los términos negativos y arruinando la alternancia.</p>
 
-          <h3 style="margin-top: 18px;">Trampa Crítica 2: Por qué con r &lt; 0 no existe curva continua real</h3>
+          <h3 style="margin-top: 18px;">Por qué la ley de potencia con base negativa no se extiende a todo ℝ</h3>
           <p>Si intentás graficar una función exponencial continua <span class="eq">f(x) = 8 · (−5)<sup>x − 1</sup></span> y evaluar en un punto decimal intermedio como <span class="eq">x = 1,5</span>, tendrías:</p>
           <div class="eq" style="font-size: 1.25rem; margin: 10px 0;">(−5)<sup>1,5 − 1</sup> = (−5)<sup>0,5</sup> = (−5)<sup>1/2</sup> = √(−5) ∉ ℝ</div>
-          <p>¡La raíz cuadrada de un número negativo no existe en los números reales! Por eso, cuando <span class="eq">r &lt; 0</span>, la sucesión <strong>solo existe como puntos discretos aislados</strong>; no existe ninguna curva continua real que los conecte.</p>
+          <p>Los puntos de la sucesión pueden unirse, por ejemplo, con segmentos para construir otra función continua por tramos. La expresión exponencial con la misma base negativa queda indefinida en entradas como 1,5.</p>
         </div>
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Antes de cambiar la razón de −1/2 a −2, predecí qué propiedad se conserva y qué cambia. Contrastá el signo y la magnitud término a término.</p>
+
           <div data-widget="razon"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>Al escribir fórmulas en el teclado, nunca omitas los paréntesis: escribí siempre <code>8 * (-5)^(n - 1)</code>. Escribir <code>8 * -5^(n - 1)</code> será marcado inmediatamente como error de jerarquía por el evaluador.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Alternar signos y comparar tamaños son dos cosas distintas</h3>
+          <p>El signo de <span class="eq">r</span> indica si una multiplicación conserva o invierte el signo. Su valor absoluto indica si los términos ganan o pierden magnitud. Para <span class="eq">a₁ ≠ 0</span>, una razón negativa siempre alterna signos.</p>
+          <ol class="lesson-steps">
+            <li>Con <span class="eq">a₁ = 8</span> y <span class="eq">r = −1/2</span> salen <span class="eq">8, −4, 2, −1,…</span>. Las magnitudes se reducen a la mitad, aunque los valores aumentan y disminuyen alternativamente.</li>
+            <li>Con <span class="eq">r = −1</span> salen <span class="eq">8, −8, 8, −8,…</span>. La magnitud es constante. Con <span class="eq">r = −2</span>, las magnitudes se duplican.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> En estos ejercicios, la base puede ser negativa y el exponente es un entero no negativo: <span class="eq">(−2)² = 4</span> y <span class="eq">−2² = −4</span>. El exponente de la potencia se lee con los paréntesis de su base. Si <span class="eq">a₁ = 0</span>, todos los valores son cero y no hay alternancia.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Completá los dos términos siguientes de <span class="eq">5, −5, 5,…</span> y decidí si la sucesión es acotada.</p>
+            <details><summary>Revisar el paso</summary><p>Siguen −5 y 5. Todos sus valores están entre −5 y 5.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Encontrá <span class="eq">a₄</span> y <span class="eq">a₅</span> cuando <span class="eq">a₁ = −16</span> y <span class="eq">r = −1/2</span>. Explicá cómo cambian las magnitudes.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>Los términos son −16, 8, −4, 2, −1. Así <span class="eq">a₄ = 2</span> y <span class="eq">a₅ = −1</span>. La magnitud se divide por 2 en cada salto.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -515,12 +737,34 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Predecí qué plan produce diferencias consecutivas constantes. Observá dos intervalos en el tablero y comprobá también los cocientes, sin usar solo la forma de la gráfica.</p>
+
           <div data-widget="comparar"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>Multiplicar por <code>0,10</code> te da solo el <em>interés ganado</em>, ¡pero le destruye el 90% del dinero a Caden! Para modelar el saldo total, siempre multiplicás por <code>(1 + i) = 1,10</code>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Un aporte fijo y un interés fijo producen modelos distintos</h3>
+          <p>Si cada periodo se suma el mismo monto, la sucesión es aritmética. Un interés aplicado al saldo de cada periodo produce un factor común. Para tasas positivas, ese factor construye el puente a <a href="exponenciales.html#estudio">los modelos exponenciales</a> cuando definís una extensión al tiempo real.</p>
+          <ol class="lesson-steps">
+            <li>Con saldo inicial de $1000 al mes 0 y un aporte mensual de $100, el saldo es <span class="eq">Aₜ = 1000 + 100t</span>. Al mes 2 es $1200.</li>
+            <li>Con el mismo saldo inicial, interés mensual de 8 % y sin aportes, el factor es <span class="eq">1 + 0,08 = 1,08</span>. Al mes 1 hay $1080 y al mes 2 <span class="eq">1080·1,08 = $1166,40</span>. La fórmula es <span class="eq">Bₜ = 1000·1,08ᵗ</span>.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El factor corresponde a un periodo completo y el exponente cuenta periodos desde el saldo inicial. Si se combinan aporte fijo e interés, la regla es <span class="eq">Bₜ = rBₜ₋₁ + d</span> y en general ya no es aritmética ni geométrica.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Un saldo de $500 pierde 10 % cada mes. Ya encontraste el factor 0,9. Calculá el saldo que queda tras dos meses.</p>
+            <details><summary>Revisar el paso</summary><p><span class="eq">500·0,9² = $405</span>.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Dos cuentas comienzan con $400. Una suma $30 cada mes y la otra crece un 10 % mensual. ¿Cuál tiene más después de tres meses y por cuánto?</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>La primera tiene <span class="eq">400 + 3·30 = $490</span>. La segunda <span class="eq">400·1,1³ = $532,40</span>. La segunda tiene $42,40 más.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -549,12 +793,35 @@
 
         <div class="seq-block seq-block--try">
           <span class="seq-block__label">Probalo</span>
+          <p class="lesson-widget-prompt">Elegí una cota pequeña para la distancia al cero y anticipá desde qué posición se cumple. Repetí con una razón de módulo 1 y explicá la diferencia.</p>
+
           <div data-widget="limite"></div>
         </div>
 
         <div class="seq-block seq-block--caution">
           <span class="seq-block__label">Cuidado con</span>
           <p>No digas que el término en el infinito «es cero». Cada término individual para cualquier <code>n</code> finito es un número positivo estrictamente mayor a 0; el límite describe la tendencia matemática hacia donde apuntan.</p>
+        </div>
+
+        <div class="lesson">
+          <h3>Cómo distinguir convergencia, oscilación y crecimiento</h3>
+          <p>Converger a un número significa que los términos acaban quedando tan cerca de él como quieras. Estar acotada significa que todos los términos quedan entre dos cotas fijas. Son propiedades distintas.</p>
+          <ol class="lesson-steps">
+            <li>En la aritmética <span class="eq">aₙ = 4 + 2(n − 1)</span>, el crecimiento sigue sin cota superior porque podés elegir un número de saltos que supere cualquier altura. Con <span class="eq">d &lt; 0</span>, los términos bajan sin cota inferior. Con <span class="eq">d = 0</span>, el valor constante es su límite.</li>
+            <li>En <span class="eq">bₙ = 8(−1/2)ⁿ⁻¹</span>, los signos alternan y la magnitud se divide por 2 en cada salto. Para que el valor absoluto sea menor que 1/10, por ejemplo, alcanza desde <span class="eq">n = 8</span>: <span class="eq">8/2⁷ = 1/16 &lt; 1/10</span>. El mismo achicamiento permite aproximarse a cero tanto como se quiera.</li>
+            <li>En <span class="eq">cₙ = 8(−1)ⁿ⁻¹</span>, los términos alternan entre 8 y −8. Están acotados, pero no pueden quedar todos cerca de un único valor.</li>
+          </ol>
+          <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> En una geométrica con <span class="eq">a₁ ≠ 0</span>, si <span class="eq">|r| &lt; 1</span> tiende a cero. Si <span class="eq">r = 1</span> es constante. Si <span class="eq">r &gt; 1</span>, la magnitud crece sin cota y el signo de <span class="eq">a₁</span> indica hacia qué infinito va. Si <span class="eq">r &lt; −1</span>, alterna y su magnitud crece sin cota. Si <span class="eq">a₁ = 0</span>, queda constante en cero con cualquier razón.</p>
+          <div class="lesson-practice">
+            <h4>Completá el razonamiento</h4>
+            <p>Para <span class="eq">5(−1/3)ⁿ⁻¹</span>, ya sabés que la magnitud se reduce. Decidí si es monótona y si converge.</p>
+            <details><summary>Revisar el paso</summary><p>Alterna entre positivos y negativos, así que no es monótona. Converge a cero porque su magnitud se divide por 3 en cada salto.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Resolvé por tu cuenta</h4>
+            <p>Compará si son acotadas y si convergen <span class="eq">−3·2ⁿ⁻¹</span> y <span class="eq">−3·(−1)ⁿ⁻¹</span>.</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>La primera es decreciente sin cota inferior, y tiende a −∞. La segunda alterna entre −3 y 3, es acotada y no tiene límite.</p></details>
+          </div>
         </div>
 
         <div class="seq-block seq-block--check">
@@ -571,6 +838,21 @@
           <span class="seq-section__tag">Capítulo 4</span>
           <h2 id="title-sec-retos" class="seq-section__title">Entrenador y Trampas Clásicas de Examen</h2>
         </header>
+
+        <div class="lesson">
+          <h3>Problemas para resolver por tu cuenta</h3>
+          <p>Escribí el planteo y justificá tu elección antes de abrir la autocorrección.</p>
+          <div class="lesson-practice">
+            <h4>Páginas pendientes al comienzo de la semana</h4>
+            <p>Un equipo conserva 81 páginas pendientes al inicio. Cada día corrige un tercio de lo que quedaba al comenzar ese día. ¿Cuándo queda por primera vez menos de la mitad de las páginas iniciales? ¿Qué cambiaría si corrigiera 27 por día?</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>Tras un día quedan 54 y tras dos días quedan 36. Multiplicar por <span class="eq">2/3</span> modela el saldo, así que el primer momento con menos de 40,5 es después de dos días. Restar 27 por día daría 54 y luego 27. El umbral se cruza también a los dos días, aunque con distinto saldo.</p></details>
+          </div>
+          <div class="lesson-practice">
+            <h4>Dos maneras de apilar luminarias</h4>
+            <p>Una grilla de luces tiene 6 luces en la primera fila y 3 más por cada fila siguiente. Otra empieza con 2 luces y duplica el número de una fila a la siguiente. Si se instalan seis filas en cada una, ¿cuál usa más luces? ¿Es suficiente comparar solo la última fila?</p>
+            <details><summary>Ver resolución para autocorregirte</summary><p>En la primera, la sexta tiene <span class="eq">6 + 5·3 = 21</span> y el total es <span class="eq">6(6 + 21)/2 = 81</span>. En la segunda, la sexta tiene 64 y el total <span class="eq">2(2⁶ − 1) = 126</span>. La segunda usa 45 luces más. Comparar las últimas filas no alcanza como argumento porque los totales incluyen todas las filas.</p></details>
+          </div>
+        </div>
         <p>Practicá con ejercicios generados a partir de semillas deterministas y ponete a prueba con las 5 trampas conceptuales más comunes de los exámenes de Khan Academy.</p>
         <div data-widget="retos"></div>
       </section>

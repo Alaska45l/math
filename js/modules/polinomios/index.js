@@ -5,7 +5,7 @@
  */
 
 import { h, qsa, chalkIcon } from '../../core/dom.js';
-import { renderNav, initLessonDock } from '../../core/nav.js';
+import { renderNav, initLessonDock, initBoardAnchors } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import {
   annotatedPolyFormula,
@@ -101,7 +101,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       prompt: 'Dado el polinomio desordenado P(x) = 5 − 3x² + 2x⁴, ¿cuál es su coeficiente principal?',
       expected: 2,
-      placeholder: 'Ej: 2',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'leading_coeff', unorderedFirstCoeff: 5 },
       hints: [
         'No mires únicamente el primer número de la izquierda: en un polinomio desordenado, el término independiente 5 puede aparecer primero.',
@@ -158,7 +158,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       prompt: 'Determiná el valor real de b para que los polinomios 3x² − 2x + 2 y a(x² − x) + b(x − 1) + c(x² − 3x + 4) sean iguales:',
       expected: 4,
-      placeholder: 'Ej: 4',
+      placeholder: 'Ej: -7/2',
       diagContext: {},
       hints: [
         'Agrupá los términos semejantes del segundo polinomio: coeficiente de x² es (a + c), de x es (−a + b − 3c) y constante es (−b + 4c).',
@@ -182,7 +182,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['subtract_poly_sign_leak'],
       kind: 'expression',
       expected: 'x^3 - 3x^2 + 4x + 3',
-      placeholder: 'Ej: x^3 - 3x^2 + 4x + 3',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {
         target: 'subtract',
         P: polyFromDescending([2, 0, -1, 4]),
@@ -208,7 +208,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       prompt: 'Sean A(x) = 3x⁴ − 2x + 1 y B(x) = −3x⁴ + 5x² − 7. ¿Cuál es el grado exacto de A(x) + B(x)?',
       expected: 2,
-      placeholder: 'Ej: 2',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'sum_degree', degP: 4, degQ: 4, actualDeg: 2 },
       hints: [
         'Recordá la ley gr(A + B) <= máx(gr(A), gr(B)): nunca se suman los grados al sumar polinomios.',
@@ -229,7 +229,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['subtract_poly_sign_leak'],
       kind: 'expression',
       expected: '-3x^3 + 4x^2 - 6',
-      placeholder: 'Ej: -3x^3 + 4x^2 - 6',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {},
       hints: [
         'Tratamos a P(x) como incógnita: en 2x³ − P(x) + (x² − 5) = 5x³ − 3x² + 1, conviene pasar P(x) sumando al otro miembro.',
@@ -253,7 +253,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['subtract_poly_sign_leak'],
       kind: 'expression',
       expected: '-x^2 + 4x - 6',
-      placeholder: 'Ej: -x^2 + 4x - 6',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {},
       hints: [
         'Completá el dividendo P(x) = x⁴ − 3x³ + 0x² + 2x − 1 y ordená el divisor Q(x) = −x² − x + 2.',
@@ -274,7 +274,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['subtract_poly_sign_leak'],
       kind: 'expression',
       expected: '-12x + 11',
-      placeholder: 'Ej: -12x + 11',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {},
       hints: [
         'Usando la identidad P(x) = Q(x)·C(x) + R(x), el resto aparece al finalizar el tercer paso de la división.',
@@ -333,7 +333,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['ruffini_forgot_missing_zero_coeff', 'ruffini_sign_error'],
       kind: 'expression',
       expected: 'x^2 + 2x + 4',
-      placeholder: 'Ej: x^2 + 2x + 4',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {
         P: polyFromDescending([1, 0, 0, -8]),
         divisorA: 1,
@@ -358,7 +358,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['ruffini_unscaled_nonmonic_quotient', 'ruffini_sign_error'],
       kind: 'expression',
       expected: 'x^2 + 1/3 x + 8/9',
-      placeholder: 'Ej: x^2 + 1/3 x + 8/9',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {
         P: polyFromDescending([3, 2, 3, -2]),
         divisorA: 3,
@@ -384,7 +384,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       prompt: 'Hallá el valor real de k para que al dividir P(x) = −x⁴ + 2x³ + 4x² + kx + 6 por (x + 3) el resto sea −78:',
       expected: -5,
-      placeholder: 'Ej: -5',
+      placeholder: 'Ej: -7/2',
       diagContext: {},
       hints: [
         'Por el Teorema del Resto, dividir por (x + 3) = (x − (−3)) deja resto igual a P(−3).',
@@ -409,7 +409,7 @@ export const CHECKS_DATA = {
       kind: 'expression',
       requireForm: 'factored',
       expected: '2(x - 1)(x + 3)',
-      placeholder: 'Ej: 2(x - 1)(x + 3)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { expectedPoly: polyFromDescending([2, 4, -6]) },
       hints: [
         'El primer paso de los 6 métodos siempre es extraer el factor común numérico: los tres términos son divisibles por 2.',
@@ -431,7 +431,7 @@ export const CHECKS_DATA = {
       kind: 'expression',
       requireForm: 'factored',
       expected: '(x - 2)(x + 2)(x^2 + 4)',
-      placeholder: 'Ej: (x - 2)(x + 2)(x^2 + 4)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { expectedPoly: polyFromDescending([1, 0, 0, 0, -16]) },
       hints: [
         'Reconocé x⁴ − 16 como una diferencia de cuadrados (x²)² − 4² = (x² − 4)(x² + 4).',
@@ -490,7 +490,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['swapped_p_q_in_gauss'],
       kind: 'set',
       expected: '{-7; -7/2; -1; -1/2; 1/2; 1; 7/2; 7}',
-      placeholder: 'Ej: {-7; -7/2; -1; -1/2; 1/2; 1; 7/2; 7}',
+      placeholder: 'Ej: {-4; 7}',
       diagContext: {
         target: 'gauss_candidates',
         P: polyFromDescending([2, -1, -15, 7, 7]),
@@ -515,7 +515,7 @@ export const CHECKS_DATA = {
       kind: 'expression',
       requireForm: 'factored',
       expected: '2(x + 1/2)(x - 1)(x - sqrt(7))(x + sqrt(7))',
-      placeholder: 'Ej: 2(x + 1/2)(x - 1)(x - √7)(x + √7)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { expectedPoly: polyFromDescending([2, -1, -15, 7, 7]) },
       hints: [
         'Evaluá los candidatos de Gauss: P(−1/2) = 0 y P(1) = 0.',
@@ -537,7 +537,7 @@ export const CHECKS_DATA = {
       kind: 'expression',
       requireForm: 'factored',
       expected: '3x(x - 1/3)(x - sqrt(2))(x + sqrt(2))',
-      placeholder: 'Ej: 3x(x - 1/3)(x - √2)(x + √2)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { expectedPoly: polyFromDescending([3, -1, -6, 2, 0]) },
       hints: [
         'Como a₀ = 0 en 3x⁴ − x³ − 6x² + 2x, sacá x de factor común primero: x(3x³ − x² − 6x + 2).',
@@ -561,7 +561,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['forgot_leading_coeff_factoring'],
       kind: 'expression',
       expected: '1/2 (x - 2)(x + 1)(x - 4)',
-      placeholder: 'Ej: 1/2 (x - 2)(x + 1)(x - 4)',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {
         expectedPoly: polyFromDescending(['1/2', '-5/2', 1, 4]),
       },
@@ -585,7 +585,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       prompt: 'Sea P(x) = (2x² + 3x − 2)(x − k). Sabiendo que P(1) = 18, ¿cuál es el valor real de k?',
       expected: -5,
-      placeholder: 'Ej: -5',
+      placeholder: 'Ej: -7/2',
       diagContext: {},
       hints: [
         'Evaluá ambos factores en x = 1 sin necesidad de desarrollar todo el producto.',
@@ -607,7 +607,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       prompt: 'Un prisma rectangular tiene aristas x cm, (x − 2) cm y (x + 2) cm. Si su volumen es 15 cm³, ¿cuántos centímetros mide la arista x?',
       expected: 3,
-      placeholder: 'Ej: 3',
+      placeholder: 'Ej: -7/2',
       diagContext: {},
       hints: [
         'Igualá el volumen V(x) = x(x − 2)(x + 2) = x³ − 4x a 15, obteniendo la ecuación x³ − 4x − 15 = 0.',
@@ -761,10 +761,11 @@ export function initBlackboardController() {
   );
 
   if (typeof window !== 'undefined') {
-    const initial = location.hash.slice(1);
     const validIds = [...LESSON_SECTIONS.map((s) => s.id), 'sec-retos', 'sec-repaso'];
-    activate(validIds.includes(initial) ? initial : LESSON_SECTIONS[0].id, false);
     content.classList.add('mode-blackboard');
+    if (!initBoardAnchors(validIds, (id) => activate(id, false))) {
+      activate(LESSON_SECTIONS[0].id, false);
+    }
   }
 }
 

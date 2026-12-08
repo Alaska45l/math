@@ -255,11 +255,30 @@
               <div class="seq-block seq-block--caution exp-warning">
                 <span class="seq-block__label">Cuidado con</span>
                 <p>
-                  No te fíes nunca del primer par de puntos. Una recta y una curva exponencial pueden coincidir en dos puntos cualesquiera;
-                  sólo el tercer y cuarto punto verifican si la regla oculta es aditiva o multiplicativa.
+                  No te fíes nunca del primer par de puntos. Con dos puntos de entradas distintas y salidas del mismo signo, dos modelos pueden coincidir.
+                  Más mediciones permiten comparar los patrones; una tabla finita de datos no prueba cuál será la regla fuera de la muestra.
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-1">
+                <div class="lesson" id="estudio">
+                  <h3 id="verificar-patron-tabular">Decidir qué se conserva entre mediciones</h3>
+                  <p>En <a href="sucesiones.html#estudio">Sucesiones</a>, sumar siempre lo mismo produce una aritmética y multiplicar siempre por lo mismo produce una geométrica. Probemos qué regla encaja con mediciones a tiempos iguales.</p>
+                  <ol class="lesson-steps">
+                    <li>Una población registra 8, 12, 18 y 27 cada hora. Las diferencias son 4, 6 y 9; cambian, por lo que una recta no reproduce los cuatro datos.</li>
+                    <li>Los cocientes son 12/8 = 18/12 = 27/18 = 3/2. El patrón exponencial multiplica por 3/2 en cada hora y predice 27·(3/2) = 40,5 para la hora siguiente.</li>
+                    <li>La predicción del modelo puede ser real aunque la población observada sea entera. Para un conteo, interpretá 40,5 como una estimación y contrastala con una medición.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Compará cocientes o diferencias solo para saltos de entrada iguales. En k·a<sup>x</sup> con k ≠ 0, las salidas tienen el mismo signo y el cociente entre salidas separadas por h es a<sup>h</sup>.</p>
+                  <p class="lesson-contrast">En la tabla interactiva, predecí una cuarta salida a partir de tres valores. Contrastá una predicción aditiva con una multiplicativa y explicá qué medición separa los modelos.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Cambió el intervalo.</strong> Una población vale 10 en t = 0, 20 en t = 2 y 40 en t = 4. ¿Qué factor corresponde a una unidad de tiempo si el crecimiento es exponencial?</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>El factor 2 corresponde a dos unidades. La base por unidad es la positiva que cumple a² = 2: a = √2.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 1</span>
                 <div data-check="sec-1"></div>
               </div>
@@ -367,6 +386,25 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-2">
+                <div class="lesson">
+                  <h3 id="tiempo-inicial-y-coeficiente">Distinguir el nivel inicial y el factor por período</h3>
+                  <p>Para un nivel inicial de 5 unidades que se triplica en cada período, al avanzar n períodos multiplicás 5 por n factores iguales a 3. Esto da 5·3<sup>n</sup>, con n = 0 al comienzo.</p>
+                  <ol class="lesson-steps">
+                    <li>En el tiempo cero, 3⁰ = 1: el producto vacío representa cero multiplicaciones y el nivel sigue siendo 5.</li>
+                    <li>Al cabo de un período, 5·3¹ = 15. En dos períodos, 5·3² = 45.</li>
+                    <li>La expresión (5·3)² = 225 hace aparecer el factor inicial 5 dos veces. Compará las dos expresiones en t = 0: 5·3⁰ = 5, pero (5·3)⁰ = 1.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El coeficiente inicial es la salida en la entrada elegida como origen. Si numerás la primera observación con n = 1, el exponente n − 1 cuenta períodos transcurridos desde esa observación.</p>
+                  <p class="lesson-contrast">Un coeficiente se expresa en las unidades de la salida; el factor multiplicativo es una razón adimensional. La diferencia se conserva al cambiar las unidades de medición.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Completá el modelo.</strong> El primer registro, llamado n = 1, mide 80 g. Cada período queda la mitad. Escribí una fórmula y comprobá los registros 1 y 3.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>M(n) = 80·(1/2)<sup>n−1</sup> g; da 80 g cuando n = 1 y 20 g cuando n = 3.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 2</span>
                 <div data-check="sec-2"></div>
               </div>
@@ -426,7 +464,7 @@
                 </p>
                 <p>
                   ¿Y por qué excluimos <span class="eq">a = 1</span> y <span class="eq">a = 0</span>?
-                  Si <span class="eq">a = 1</span>, <span class="eq">1<sup>x</sup> = 1</span> genera una recta constante aburrida, sin crecimiento ni decaimiento.
+                  Si <span class="eq">a = 1</span>, <span class="eq">1<sup>x</sup> = 1</span> genera una función constante, sin crecimiento ni decaimiento.
                   Y si <span class="eq">a = 0</span>, para exponentes negativos como <span class="eq">x = &minus;1</span> tendríamos
                   <span class="eq">0<sup>&minus;1</sup> = 1/0</span>, una división por cero indefinida.
                 </p>
@@ -481,6 +519,25 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-3">
+                <div class="lesson">
+                  <h3 id="construccion-base-real">Pasar de pasos enteros al tiempo continuo</h3>
+                  <p>En <a href="potencias-raices.html#estudio">Potencias y raíces</a>, a<sup>1/2</sup> representa la raíz cuadrada principal para a &gt; 0. En un modelo que multiplica por 9 al cabo de una unidad, dos medios pasos iguales tienen que multiplicar por 9 juntos.</p>
+                  <ol class="lesson-steps">
+                    <li>Buscá el factor b por medio paso con b² = 9. Elegimos b = 3 porque los factores de escala son positivos.</li>
+                    <li>Tres medios pasos multiplican por 3³ = 27: 9<sup>3/2</sup> = 27. Medio paso hacia atrás multiplica por 1/3: 9<sup>−1/2</sup> = 1/3.</li>
+                    <li>Para una fracción p/q con q positivo, a<sup>p/q</sup> es la potencia p de la raíz de índice q de a, tomando la raíz positiva. La función real usa la extensión continua de esos valores racionales; esa continuidad fija el valor al aproximar un exponente irracional por racionales.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Una base negativa puede tener potencias reales para algunos exponentes, como (−2)³, pero falla para 1/2. La base 0 falla para exponentes negativos. La base 1 da una constante, que se excluye de la familia no constante por definición.</p>
+                  <p class="lesson-contrast">En el puente al continuo, predecí dónde cae el valor con exponente 1/2 entre los valores de 0 y 1. Contrastá el caso de base 9 con el de base −9 y justificá desde el significado de la raíz.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Completá el paso.</strong> Para 16<sup>−3/4</sup> ya escribiste 1/(⁴√16)³. Terminá el cálculo.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>⁴√16 = 2, así que el resultado es 1/8.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 3</span>
                 <div data-check="sec-3"></div>
               </div>
@@ -586,6 +643,25 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-4">
+                <div class="lesson">
+                  <h3 id="reflexion-y-distancia">Comprender el acercamiento sin alcanzar cero</h3>
+                  <p>Cambiar x por −x refleja respecto del eje vertical: el punto (u; a<sup>u</sup>) pasa a (−u; a<sup>u</sup>). Cambiar la base por 1/a tiene el mismo efecto, ya que (1/a)<sup>x</sup> = a<sup>−x</sup>.</p>
+                  <ol class="lesson-steps">
+                    <li>Para a = 2, (1/2)<sup>x</sup> da 1, 1/2, 1/4 y 1/8 en x = 0, 1, 2 y 3, respectivamente.</li>
+                    <li>Al avanzar pasos enteros, cada salida vuelve a partirse en dos. Para cualquier tolerancia positiva, suficientemente muchas mitades hacen que la salida sea menor que esa tolerancia.</li>
+                    <li>Entre ambos pasos enteros, la función decrece y queda entre las dos salidas ya calculadas. Así se acerca a y = 0 también para entradas reales que crecen.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para x finito, a<sup>x</sup> es positivo si a &gt; 0. En la asíntota y = 0, la distancia puede acercarse a cero sin hacerse cero.</p>
+                  <p class="lesson-contrast">En el espejo del pizarrón, buscá los puntos correspondientes a x = 2 y x = −2 en las dos curvas. Explicá la reflexión leyendo sus pares ordenados.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Sin el gráfico.</strong> ¿En qué dirección se acerca a cero la gráfica de (1/3)<sup>−x</sup>? Verificá tu decisión con dos entradas.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>Como (1/3)<sup>−x</sup> = 3<sup>x</sup>, se acerca a cero hacia x negativo. En x = −1 da 1/3 y en x = −2 da 1/9.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 4</span>
                 <div data-check="sec-4"></div>
               </div>
@@ -688,6 +764,25 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-5">
+                <div class="lesson">
+                  <h3 id="signo-y-orden">Justificar la monotonía desde un paso positivo</h3>
+                  <p>Para v &gt; u, escribí v = u + h con h &gt; 0. Entonces a<sup>v</sup> = a<sup>u</sup>·a<sup>h</sup>. Comparar a<sup>h</sup> con 1 decide el cambio antes de multiplicar por k.</p>
+                  <ol class="lesson-steps">
+                    <li>En f(x) = −4·(1/2)<sup>x</sup>, el factor de un paso h &gt; 0 es (1/2)<sup>h</sup> &lt; 1.</li>
+                    <li>Así (1/2)<sup>v</sup> &lt; (1/2)<sup>u</sup>. Multiplicar por −4 invierte la desigualdad, por lo que f(v) &gt; f(u).</li>
+                    <li>La función crece y es siempre negativa. Comprobalo con f(0) = −4 y f(1) = −2. Al crecer x, f(x) sube hacia 0 desde abajo.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La positividad de la potencia fija el signo de k·a<sup>x</sup>. La monotonía depende tanto de la base como del signo de k. Si k = 0 o a = 1, la salida es constante.</p>
+                  <p class="lesson-contrast">Para una concentración positiva que disminuye, k &gt; 0 y 0 &lt; a &lt; 1. Para un saldo negativo que se acerca a cero, el mismo factor de decaimiento produce una función creciente.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Completá el contraste.</strong> En g(x) = −3·4<sup>x</sup>, ya sabés que 4<sup>x</sup> crece. Decidí el signo, la monotonía y hacia qué extremo g se acerca a cero.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>g es negativa y decreciente. Se acerca a cero por debajo cuando x tiende hacia −∞.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 5</span>
                 <div data-check="sec-5"></div>
               </div>
@@ -811,6 +906,26 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-6">
+                <div class="lesson">
+                  <h3 id="reconstruccion-y-existencia">Reconstruir desde dos puntos y comprobar que el modelo existe</h3>
+                  <p>Un modelo f(x) = k·a<sup>x</sup> con a &gt; 0, a ≠ 1 y k ≠ 0 se distingue de uno trasladado. Como a<sup>x</sup> siempre es positivo, dos salidas de signo opuesto excluyen esta familia.</p>
+                  <p>Reconstruyamos f a partir de (1; −8) y (3; −128).</p>
+                  <ol class="lesson-steps">
+                    <li>Escribí −8 = ka y −128 = ka³. Dividí la segunda igualdad miembro a miembro por la primera, que tiene ambos miembros no nulos.</li>
+                    <li>Queda 16 = a². La base es positiva, así que a = 4. Sustituí en −8 = 4k y obtené k = −2.</li>
+                    <li>f(x) = −2·4<sup>x</sup>. Comprobá ambas salidas: −2·4 = −8 y −2·64 = −128.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para entradas distintas, las dos salidas deben ser no nulas, del mismo signo y diferentes. Si coinciden, la división da a = 1 y solo hay un modelo constante si se amplía la familia.</p>
+                  <p class="lesson-contrast">En el constructor, probá dos puntos con ordenadas opuestas. Antes de manipularlos, anticipá qué requisito impide reconstruir una exponencial sin traslación.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Resolvé sin el esquema.</strong> Una señal que conserva el signo vale 12 en t = −1 y 27 en t = 1. Hallá el modelo de la familia k·a<sup>t</sup> y predecí t = 0.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>El cociente 27/12 = 9/4 es el factor de dos unidades, así que a = 3/2. Como 27 = k·(3/2), k = 18. En el origen predice 18.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 6</span>
                 <div data-check="sec-6"></div>
               </div>
@@ -918,6 +1033,25 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-7">
+                <div class="lesson">
+                  <h3 id="tasas-periodos-y-capitalizacion">Elegir entre tasa por período y tasa continua</h3>
+                  <p>Si el capital crece 12% cada 3 meses, se multiplica por 1,12 por cada intervalo de 3 meses. En t meses hay t/3 intervalos. Si el problema dice «tasa continua r», el modelo usa e<sup>rt</sup> con r expresada por unidad de tiempo.</p>
+                  <ol class="lesson-steps">
+                    <li>Invirtiendo 500 pesos, con 12% por trimestre, después de 6 meses hay dos intervalos. El modelo da 500·(1,12)<sup>6/3</sup> = 627,20 pesos.</li>
+                    <li>Una tasa mensual efectiva equivalente cumple (1 + r)<sup>3</sup> = 1,12, así que r = ∛1,12 − 1. Si se usara 12% cada mes, después de tres meses el capital habría aumentado en 1,12³ − 1, no en 12%.</li>
+                    <li>Si una tasa nominal anual r se reparte en n capitalizaciones iguales, el factor anual es (1 + r/n)<sup>n</sup>. En el modelo ideal donde n crece sin límite, ese factor tiende a e<sup>r</sup>. Con r = 1 aparece e como el límite de (1 + 1/n)<sup>n</sup>.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La tasa efectiva de un período y la tasa nominal repartida entre subperíodos son datos distintos. Si el modelo admite únicamente cierres trimestrales, su dominio de adjudicación usa tiempos múltiplos de 3 meses; un tiempo fraccionario requiere una interpolación acordada.</p>
+                  <p class="lesson-contrast">En <a href="unidades.html#estudio">Unidades</a>, cantidades en una misma unidad se simplifican en un cociente. Acá t/T cuenta períodos y debe carecer de unidades. En una vida media T, el factor por período es 1/2, sin importar si T se mide en días u horas.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Elegí el modelo.</strong> Un lote pierde la cuarta parte cada dos días. Otro pierde 2 g cada dos días. Ambos parten de 64 g. ¿Qué modelos describen estos datos y qué queda a seis días?</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>En el primero se repite un factor 3/4: 64(3/4)³ = 27 g. En el segundo se resta una cantidad fija: 64 − 3·2 = 58 g.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 7</span>
                 <div data-check="sec-7"></div>
               </div>
@@ -1039,6 +1173,25 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-8">
+                <div class="lesson">
+                  <h3 id="ancla-y-nivel-limite">Leer una traslación desde su nivel límite</h3>
+                  <p>En f(x) = k·a<sup>x−h</sup> + c, el valor x = h hace que el exponente sea cero. En ese punto, la salida está a una diferencia k respecto de la horizontal y = c.</p>
+                  <ol class="lesson-steps">
+                    <li>Para f(x) = 2 + 5·(1/2)<sup>x−3</sup>, el ancla está en f(3) = 7. A mitad de distancia vertical de la asíntota se obtiene f(4) = 2 + 5/2 = 4,5.</li>
+                    <li>Para k positivo, f − c es positiva. Como (1/2)<sup>u</sup> recorre todos los positivos, la imagen de f es (2; +∞).</li>
+                    <li>El ancla y el intervalo imagen explican cómo trazar un boceto: pasá por (3; 7), decrecé y acercate a la recta y = 2 por arriba hacia la derecha.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La traslación horizontal modifica la entrada para el exponente cero; la vertical modifica la recta límite. Si k = 0 o a = 1, revisá el caso constante antes de aplicar la regla del intervalo abierto.</p>
+                  <p class="lesson-contrast">Cambiá solo h en el explorador y predecí qué se mueve y qué se conserva. Después confirmá con f(h) = k + c y el signo de f(x) − c.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Del dato a la fórmula.</strong> Una curva decreciente tiene asíntota y = 1, pasa por (2; 5) y cada unidad reduce a la mitad su distancia a la asíntota. Reconstruí una fórmula.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>f(x) = 1 + 4·(1/2)<sup>x−2</sup>. En x = 2 da 5 y la distancia a la recta y = 1 se reduce a la mitad con cada unidad.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 8</span>
                 <div data-check="sec-8"></div>
               </div>
@@ -1145,6 +1298,26 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-9">
+                <div class="lesson">
+                  <h3 id="estudio-signo-y-umbral">Deducir ceros y signos desde el modelo</h3>
+                  <p>Estudiemos f(x) = 4 − 2<sup>−x</sup>. Primero separá la potencia de la traslación; así podés justificar qué valores puede tomar la función antes de buscar un cero.</p>
+                  <ol class="lesson-steps">
+                    <li>El dominio es ℝ. 2<sup>−x</sup> recorre (0; +∞) y es decreciente. Entonces f es creciente y su imagen es (−∞; 4).</li>
+                    <li>Para hallar un cero, igualá 2<sup>−x</sup> = 4 = 2². La inyectividad de la potencia da −x = 2, de modo que x = −2.</li>
+                    <li>Por crecimiento, f &lt; 0 en (−∞; −2) y f &gt; 0 en (−2; +∞). El corte vertical es (0; 3), coherente con que 0 &gt; −2.</li>
+                    <li>Cuando x aumenta sin límite, 2<sup>−x</sup> se acerca a cero. Así y = 4 es una asíntota horizontal por la derecha y el extremo 4 queda fuera de la imagen.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Solo se puede despejar una potencia real igualándola a un valor positivo. Si el valor aislado es cero o negativo, descartá la ecuación antes de tomar logaritmos o igualar bases.</p>
+                  <p class="lesson-contrast">En un problema físico, intersectá dominio, ceros y signos con el intervalo admisible. Para un tiempo t ≥ 0, se elimina el cero x = −2 del ejemplo.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Aplicá al control de un sensor.</strong> El error firmado de un sensor es E(t) = 1 − 4·(1/2)<sup>t</sup> para t ≥ 0. ¿Cuándo cambia de signo y qué valor no llega a alcanzar?</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>El cero exige (1/2)<sup>t</sup> = 1/4, así que t = 2. Es negativo antes de 2 y positivo después; E se acerca a 1 desde abajo.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 9</span>
                 <div data-check="sec-9"></div>
               </div>
@@ -1256,6 +1429,26 @@
                 </p>
               </div>
               <div class="seq-block seq-block--check exp-check" data-check-id="sec-10">
+                <div class="lesson">
+                  <h3 id="seleccionar-metodo-exponencial">Elegir un método antes de operar</h3>
+                  <p>Si ambos miembros se pueden escribir como potencias de la misma base, compará exponentes. Si hay sumas de potencias con un factor común, extraelo primero. Si aparecen a<sup>2x</sup> y a<sup>x</sup>, probá u = a<sup>x</sup>.</p>
+                  <p>Ejemplo de factor común: 3<sup>x+1</sup> − 3<sup>x</sup> = 18.</p>
+                  <ol class="lesson-steps">
+                    <li>Reescribí 3<sup>x+1</sup> = 3·3<sup>x</sup>. La diferencia es (3 − 1)·3<sup>x</sup> = 2·3<sup>x</sup>.</li>
+                    <li>Dividí ambos miembros por 2: 3<sup>x</sup> = 9 = 3². Por inyectividad, x = 2.</li>
+                    <li>Verificá en la original: 3³ − 3² = 27 − 9 = 18.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Con u = a<sup>x</sup>, descartá cualquier candidata u ≤ 0 antes de recuperar los valores de x. Si a<sup>x</sup> = b &gt; 0 y no encontrás base común, <a href="logaritmicas.html#estudio">Logarítmicas</a> enseña a recuperar ese exponente.</p>
+                  <p class="lesson-contrast">Resolver 3<sup>x+1</sup>/3<sup>x</sup> = 3 es distinto: al restar los exponentes obtenés 3¹ = 3 para todo x real. Si el lado derecho fuera 9, no habría solución.</p>
+                  <div class="lesson-practice">
+                    <p><strong>Resolvé sin el ejemplo a la vista.</strong> Resolvé 4<sup>x</sup> − 5·2<sup>x</sup> + 4 = 0. Justificá por qué hay más de una solución posible.</p>
+                    <details>
+                      <summary>Compará después de resolver</summary>
+                      <p>Con u = 2<sup>x</sup>, queda (u − 1)(u − 4) = 0. Ambas raíces son positivas y corresponden a x = 0 y x = 2. Verifican 1 − 5 + 4 = 0 y 16 − 20 + 4 = 0.</p>
+                    </details>
+                  </div>
+                </div>
+
                 <span class="seq-block__label">Chequeo 10</span>
                 <div data-check="sec-10"></div>
               </div>

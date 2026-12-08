@@ -4,7 +4,7 @@
  */
 
 import { h, qsa, chalkIcon } from '../../core/dom.js';
-import { renderNav, initLessonDock } from '../../core/nav.js';
+import { renderNav, initLessonDock, initBoardAnchors } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import {
   annotatedSystemFormula,
@@ -90,7 +90,7 @@ export const CHECKS_DATA = {
       prompt:
         'Resolvé el sistema { (6x − 3)/3 + 3y = 14 ; x − 3(2y − 1) = 3y } y escribí la solución como par ordenado (x₀; y₀):',
       expected: '(6; 1)',
-      placeholder: 'Ej: (6; 1)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { solution: { x: 6, y: 1 }, target: 'solve_sign' },
       hints: [
         'Primero simplificá cada ecuación: (6x − 3)/3 = 2x − 1, y en la segunda distribuí −3(2y − 1) = −6y + 3.',
@@ -114,7 +114,7 @@ export const CHECKS_DATA = {
       prompt:
         'Resolvé el sistema con denominadores { (3x + 9)/6 − 2y = 9/2 ; (4x − 2)/3 + y = 1 } e indicá el par solución (x₀; y₀):',
       expected: '(2; -1)',
-      placeholder: 'Ej: (2; -1)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { solution: { x: 2, y: -1 }, target: 'solve_sign' },
       hints: [
         'Multiplicá la primera ecuación por 6 para eliminar denominadores, y la segunda ecuación por 3.',
@@ -138,7 +138,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dado el sistema { 3x + 2y = 12 ; x − 2y = 4 }, aplicá reducción por suma y resta y determiná el valor numérico de y₀:',
       expected: 0,
-      placeholder: 'Ej: 0',
+      placeholder: 'Ej: -7/2',
       diagContext: { solution: { x: 4, y: 0 } },
       hints: [
         'Como los coeficientes de y son opuestos (+2y y −2y), sumá las dos ecuaciones miembro a miembro.',
@@ -276,7 +276,7 @@ export const CHECKS_DATA = {
       prompt:
         'Escribí el conjunto solución S del sistema { 2x − y = 1 ; −4x + 2y = 5 } (usá "vacio" o "∅" si no tiene solución, o "SCI" si tiene infinitas):',
       expected: 'vacio',
-      placeholder: 'Ej: vacio o ∅',
+      placeholder: 'Conjunto solución en la notación indicada',
       diagContext: { target: 'solution_set', expectedStatus: 'SI' },
       hints: [
         'Multiplicá la primera ecuación por −2 para comparar los coeficientes de x e y.',
@@ -298,10 +298,10 @@ export const CHECKS_DATA = {
       diagnosticIds: ['confused_sci_with_si'],
       kind: 'choice',
       prompt:
-        '¿Por qué obtener 0·x = 0 al resolver un sistema indica Compatible Indeterminado (SCI) y NO la solución única x = 0?',
+        'Al reducir un sistema, la primera fila conserva una ecuación de recta y en la segunda queda 0·x = 0. ¿Por qué hay infinitas soluciones?',
       options: [
         {
-          label: 'Porque cualquier número real x multiplicado por 0 da 0: no restringe x a 0, sino que deja libres todos los puntos de la recta.',
+          label: 'Porque la identidad se cumple en todos los puntos de la recta que define la primera ecuación.',
           correct: true,
         },
         {
@@ -321,7 +321,7 @@ export const CHECKS_DATA = {
         'Elegí la explicación que distingue identidad válida para todo real frente a ecuación con solución única.',
       ],
       solution:
-        '0·x = 0 es una identidad válida para cualquier x ∈ ℝ (infinitas soluciones sobre la recta común).',
+        'La identidad 0·x = 0 no impone una restricción adicional. La primera ecuación sigue vigente y todos sus puntos son soluciones.',
     },
   ],
 
@@ -340,7 +340,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dado el sistema con k ∈ ℝ − {0}: { kx + y = 2 ; x + y = 1 }, determiná el valor de k para que el sistema sea Incompatible (SI):',
       expected: 1,
-      placeholder: 'Ej: 1',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'parametric_k', excludedVal: 0 },
       hints: [
         'Igualá las pendientes de ambas rectas: m₁ = −k y m₂ = −1 (o restá ambas ecuaciones).',
@@ -364,7 +364,7 @@ export const CHECKS_DATA = {
       prompt:
         'En el sistema con k ∈ ℝ − {0}: { kx + y = 7 ; (k + 2)x + ky = 14 }, hallá el único valor de k para que resulte Compatible Indeterminado (SCI):',
       expected: 2,
-      placeholder: 'Ej: 2',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'parametric_k', excludedVal: 0, oppositeCritVal: -1 },
       hints: [
         'Igualando pendientes (k/1 = (k + 2)/k) obtenés k² − k − 2 = 0, cuyas raíces críticas son k = 2 y k = −1.',
@@ -388,7 +388,7 @@ export const CHECKS_DATA = {
       prompt:
         'En el sistema con a ∈ ℝ − {1}: { (a − 1)y − 4x = 1 ; (a − 1)x − y = 1/2 }, hallá el valor de a para que resulte Compatible Indeterminado (SCI):',
       expected: -1,
-      placeholder: 'Ej: -1',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'parametric_k', excludedVal: 1, oppositeCritVal: 3 },
       hints: [
         'Ordená ambos sistemas con x e y alineados: 4x − (a − 1)y = −1 y (a − 1)x − y = 1/2.',
@@ -412,7 +412,7 @@ export const CHECKS_DATA = {
       prompt:
         'Para el sistema de Ej. 12b ({ kx + y = 7 ; (k + 2)x + ky = 14 } con k ∈ ℝ − {0}), escribí el conjunto completo de valores de k para los cuales es SCD (notación R - {a; b; c}):',
       expected: 'R - {-1; 0; 2}',
-      placeholder: 'Ej: R - {-1; 0; 2}',
+      placeholder: 'Ej: R - {-4; 7}',
       diagContext: { target: 'parametric_set', excludedVal: 0 },
       hints: [
         'El sistema es SCD siempre que las rectas no sean paralelas (k ≠ 2 y k ≠ −1) Y el parámetro esté permitido en el dominio.',
@@ -439,7 +439,7 @@ export const CHECKS_DATA = {
       prompt:
         'En un gráfico se observan r₁ (pasa por (0; 4) y (2; 0)) y r₂ (pasa por (0; −3) y (6; 0)). Reconstruí el sistema y hallá la intersección (x₀; y₀):',
       expected: '(14/5; -8/5)',
-      placeholder: 'Ej: (14/5; -8/5)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { solution: { x: 14 / 5, y: -8 / 5 } },
       hints: [
         'Armá la fórmula explícita de cada recta usando sus dos puntos de paso: r₁ tiene m₁ = −2 y b₁ = 4.',
@@ -463,7 +463,7 @@ export const CHECKS_DATA = {
       prompt:
         'La recta r₁ pasa por (0; −2) y (4; 0); la recta r₂ es perpendicular a r₁ y corta al eje Y en (0; 10). Hallá el punto de intersección (x₀; y₀):',
       expected: '(24/5; 2/5)',
-      placeholder: 'Ej: (24/5; 2/5)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { target: 'perp_graph', solution: { x: 24 / 5, y: 2 / 5 }, wrongPerpPoint: { x: 12 / 5, y: -4 / 5 } },
       hints: [
         'r₁ tiene pendiente m₁ = (0 − (−2))/(4 − 0) = 1/2 y ordenada −2, es decir y = (1/2)x − 2.',
@@ -524,7 +524,7 @@ export const CHECKS_DATA = {
       prompt:
         'En un laboratorio se arman dos lotes con reactivos A y B: el lote 1 usa 2 envases de A y 4 de B sumando 120 g (2A + 4B = 120), y el lote 2 usa 5 de A y 3 de B sumando 195 g (5A + 3B = 195). Indicá el peso unitario (A; B):',
       expected: '(30; 15)',
-      placeholder: 'Ej: (30; 15)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { solution: { x: 30, y: 15 }, target: 'context_feasibility' },
       hints: [
         'Dividí la primera ecuación por 2 para simplificar: A + 2B = 60 ⇒ A = 60 − 2B.',
@@ -701,10 +701,11 @@ export function initBlackboardController() {
       if (window.innerWidth < 1280 && !isCollapsed) setSidebar(true, false);
       else if (window.innerWidth >= 1280 && isCollapsed && !savedSidebar) setSidebar(false, false);
     });
-    const initial = location.hash.slice(1);
     const validIds = [...LESSON_SECTIONS.map((s) => s.id), 'sec-retos', 'sec-repaso'];
-    activate(validIds.includes(initial) ? initial : LESSON_SECTIONS[0].id, false);
     content.classList.add('mode-blackboard');
+    if (!initBoardAnchors(validIds, (id) => activate(id, false))) {
+      activate(LESSON_SECTIONS[0].id, false);
+    }
   }
 }
 

@@ -8,6 +8,7 @@
 import { renderNav, initLessonDock } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import { mountBossArena } from '../../core/learning/boss-engine.js';
+import { initCurriculumRegistry } from '../../core/learning/curriculum-registry.js';
 import {
   parsePolynomialExpr,
   polyEqual,
@@ -100,7 +101,7 @@ export const INTEGRADOR_1_CONFIG = {
           representation: 'symbolic',
           stage: 'transfer',
           transferDistance: 'far',
-          prompt: 'Identificá cuál de estas afirmaciones sobre potencias y radicales es VERDADERA:',
+          prompt: '¿Cuál de estas igualdades es válida para todos los valores reales admisibles?',
           options: [
             { label: '∛54 + ∛16 = 5 · ∛2', value: 'A', correct: true },
             { label: '(2 − 3x)² = 4 − 9x²', value: 'B', correct: false },
@@ -108,7 +109,7 @@ export const INTEGRADOR_1_CONFIG = {
           ],
           hints: [
             'Descomponé los radicandos cúbicos en factores primos: 54 = 27 · 2 y 16 = 8 · 2.',
-            'Recordá que (2 − 3x)² tiene doble producto −12x y que 4 · 2ⁿ = 2² · 2ⁿ = 2ⁿ⁺², nunca 8ⁿ.',
+            'Recordá que (2 − 3x)² tiene doble producto −12x. Para 4 · 2ⁿ, sumá exponentes de la misma base y probá el caso n = 0.',
           ],
           solution: '∛54 + ∛16 = 3∛2 + 2∛2 = 5∛2 es verdadera.',
           validator: (v) =>
@@ -120,7 +121,7 @@ export const INTEGRADOR_1_CONFIG = {
                     v === 'C' || String(v).includes('8ⁿ')
                       ? 'multiplied_bases_in_same_base_prod'
                       : 'distributed_power_over_sum',
-                  feedback: 'Cuidado: ni (a − b)² es a² − b², ni 4 · 2ⁿ es 8ⁿ.',
+                  feedback: 'El cuadrado del binomio requiere el doble producto. La igualdad 4 · 2ⁿ = 8ⁿ falla, por ejemplo, cuando n = 0.',
                 },
         },
         {
@@ -156,7 +157,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Expresá como intervalo real el conjunto A = { x ∈ ℝ : 1 − x/2 > 3/4 }:',
-          placeholder: 'Ej: (-inf; 1/2)',
+          placeholder: 'Ej. de formato: (−inf; 7/3)',
           hints: [
             'Despejá x/2: 1 − 3/4 > x/2 => 1/4 > x/2.',
             'Multiplicá ambos miembros por 2 (positivo, no cambia el sentido) para hallar la cota superior abierta de x.',
@@ -182,7 +183,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Con A = (−∞; 1/2) y B = (−4; 8), calculá el intervalo intersección A ∩ B:',
-          placeholder: 'Ej: (-4; 1/2)',
+          placeholder: 'Ej. de formato: (−9; 3/5)',
           hints: [
             'La intersección A ∩ B reúne los x que cumplen simultáneamente x > −4, x < 8 y x < 1/2.',
             'Como 1/2 < 8, el techo más exigente es 1/2 abierto y el piso es −4 abierto.',
@@ -208,7 +209,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Nueva variante: hallá el conjunto solución de { x ∈ ℝ : |x + 3| <= 5  y  2x − 1 > −3 }:',
-          placeholder: 'Ej: (-1; 2]',
+          placeholder: 'Ej. de formato: (−3; 4]',
           hints: [
             'De |x + 3| <= 5 resulta −5 <= x + 3 <= 5, es decir [−8; 2].',
             'De 2x − 1 > −3 resulta x > −1, es decir (−1; +∞). Intersecá ambos intervalos prestando atención a los corchetes.',
@@ -287,7 +288,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Hallá el valor real de k para que 2y + kx − 3 = 0 sea perpendicular a 3x − 4y + 1 = 0:',
-          placeholder: 'Ej: 8/3',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'Despejá y en ambas rectas: m₁ = −k/2 y m₂ = 3/4.',
             'Imponé (−k/2) · (3/4) = −1 y despejá k.',
@@ -311,7 +312,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Sabiendo que el precio de lista del libro supera en $28.000 al del cuaderno (L − C = 28000) y que 3,4C + 2,25L = 137580, escribí el par (C; L) con los precios sin descuento:',
-          placeholder: 'Ej: (13200; 41200)',
+          placeholder: 'Ej. de formato: (2000; 3000)',
           hints: [
             'Sustituí L = C + 28000 en la segunda ecuación: 3,4C + 2,25(C + 28000) = 137580.',
             'Sumá 5,65C + 63000 = 137580 => 5,65C = 74580 => despejá C y luego L = C + 28000.',
@@ -335,7 +336,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: '¿Para qué valor de k el sistema { 2x + y = 3 ; −4x + ky = −6 } resulta Compatible Indeterminado (SCI)?',
-          placeholder: 'Ej: -2',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'Un sistema 2×2 es SCI cuando las dos ecuaciones representan la misma recta (coeficientes proporcionales en x, y y término independiente).',
             'Observá que −4 / 2 = −2 y −6 / 3 = −2. ¿Qué valor debe tomar k/1?',
@@ -397,7 +398,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Dada la función por tramos f(x) = x² (si x <= 2) y −x + 6 (si x > 2), determiná su conjunto de ceros C₀:',
-          placeholder: 'Ej: {0; 6}',
+          placeholder: 'Ej. de formato: {−3; 2}',
           hints: [
             'Buscá ceros en cada rama verificando que pertenezcan a su subdominio: en x <= 2 resolvé x² = 0; en x > 2 resolvé −x + 6 = 0.',
             'Cuidado: x = −6 NO anula f porque −6 <= 2 usa la rama x² ((-6)² = 36 ≠ 0).',
@@ -421,7 +422,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Una parábola f(x) = ax² + bx + c tiene eje de simetría en el eje Y (x_v = 0) y pasa por (0; 2) y (1; 3). Escribí su fórmula:',
-          placeholder: 'Ej: x^2 + 2',
+          placeholder: 'Ej. de formato: 3x^2 − 4',
           hints: [
             'Que el eje de simetría sea el eje Y implica x_v = −b/(2a) = 0, por lo tanto b = 0.',
             'El punto (0; 2) fija c = 2, y el punto (1; 3) da a(1)² + 2 = 3.',
@@ -446,7 +447,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Expresá como intervalo todos los valores de k ∈ ℝ para los que f(x) = 2x² − 3x + k tiene dos raíces reales distintas:',
-          placeholder: 'Ej: (-inf; 9/8)',
+          placeholder: 'Ej. de formato: (−inf; 3/7)',
           hints: [
             'Planteá Δ = (−3)² − 4 · 2 · k > 0 => 9 − 8k > 0.',
             'Despejá k manteniendo abierto el extremo porque la desigualdad es estricta.',
@@ -472,7 +473,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Hallá el valor de d ∈ ℝ para que la recta y = 2x + d sea TANGENTE a la parábola y = x² + 2:',
-          placeholder: 'Ej: 1',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'Igualá x² + 2 = 2x + d => x² − 2x + (2 − d) = 0.',
             'La condición de tangencia exige un único punto de corte: Δ_int = (−2)² − 4·1·(2 − d) = 0.',
@@ -531,7 +532,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Dado P(x) = kx⁴ − (5/3)x³ + kx − 5/3, predecí cuánto vale P(−1) para CUALQUIER valor real de k:',
-          placeholder: 'Ej: 0',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'Sustituí x = −1 respetando potencias pares e impares: (−1)⁴ = +1 y (−1)³ = −1.',
             'Sumá k(1) − (5/3)(−1) + k(−1) − 5/3 y mirá cómo se cancelan tanto las k como los 5/3.',
@@ -555,7 +556,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'En el mismo polinomio P(x) = kx⁴ − (5/3)x³ + kx − 5/3, ¿cuánto debe valer k para que P(x) sea divisible por (x − 1)?',
-          placeholder: 'Ej: 5/3',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'Por el Teorema del Resto, P(x) es divisible por (x − 1) si y solo si P(1) = 0.',
             'Evaluá P(1) = k − 5/3 + k − 5/3 = 2k − 10/3 = 0.',
@@ -579,7 +580,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Sea P(x) = (2x² + 3x − 2)(x − k). Sabiendo que P(1) = 18, determiná el valor real de k:',
-          placeholder: 'Ej: -5',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'Evaluá en x = 1: (2·1² + 3·1 − 2)(1 − k) = 3(1 − k) = 18.',
             'Despejá k: 1 − k = 6.',
@@ -603,7 +604,7 @@ export const INTEGRADOR_1_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Factorizá completamente sobre ℝ el polinomio P(x) = 3x⁴ − x³ − 6x² + 2x:',
-          placeholder: 'Ej: 3x(x - 1/3)(x - √2)(x + √2)',
+          placeholder: 'Ej. de formato: 2x(x − 4)(x + 3)',
           hints: [
             'Extraé x de factor común primero, luego agrupá (3x³ − x²) − (6x − 2) = (3x − 1)(x² − 2).',
             'No olvides el coeficiente principal 3 adelante ni partir (x² − 2) en (x − √2)(x + √2).',
@@ -631,6 +632,7 @@ if (typeof document !== 'undefined') {
 
   const host = document.getElementById('boss-integrador-1-arena');
   if (host) {
+    initCurriculumRegistry();
     mountBossArena(host, INTEGRADOR_1_CONFIG);
   }
 }

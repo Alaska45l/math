@@ -152,12 +152,12 @@ export const VN_SCRIPTS = {
     {
       pose: 'base',
       tag: 'El primer puente',
-      html: 'Pasamos al territorio de las multiplicaciones. Primer puente sagrado: en matemática formal jamás escribimos «÷ 3». Dividir por 3 es multiplicar por el inverso fraccionario <span class="eq">· 1/3</span>. Acostumbrá el ojo a las fracciones.',
+      html: 'Si el enunciado dice «dividí por 3», escribí <span class="eq">· 1/3</span> para que se vea el factor que repetís en cada salto. Las dos cuentas dan lo mismo.',
     },
     {
       pose: 'orgullosa',
       tag: 'Neutro aditivo vs multiplicativo',
-      html: 'Acá está la belleza simétrica: en aritmética, en <span class="eq">n = 1</span> teníamos 0 saltos aditivos (<span class="eq">0 · d = 0</span>). En geométrica, en <span class="eq">n = 1</span> tenemos 0 factores multiplicativos: <span class="eq">r⁰ = 1</span> (el neutro de la multiplicación). Acumular <span class="eq">(n − 1)</span> multiplicaciones es la potencia <span class="eq">rⁿ⁻¹</span>.',
+      html: 'En <span class="eq">n = 1</span> todavía no diste ningún salto. En la aritmética eso suma 0. En la geométrica, para <span class="eq">r ≠ 0</span>, eso multiplica por <span class="eq">r⁰ = 1</span>. Con <span class="eq">r = 0</span>, tomá el primer valor como está y multiplicá por 0 a partir del primer salto.',
     },
   ],
 
@@ -171,7 +171,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'colapso',
       tag: 'Explosión en los Reales',
-      html: 'Probá tocar el botón de «Curva continua en ℝ» con <span class="eq">r < 0</span> en el Radar de abajo: en <span class="eq">n = 1,5</span> el sistema colapsa porque aparece <span class="eq">(−5)¹/² = √−5 ∉ ℝ</span>. ¡Por eso las geométricas alternantes son estrictamente discretas!',
+      html: 'Probá extender la ley de potencias en el radar con <span class="eq">r &lt; 0</span>. En <span class="eq">n = 1,5</span> aparece <span class="eq">(−5)¹/² = √(−5) ∉ ℝ</span>. Podés dibujar un camino entre los puntos, pero va a seguir otra regla.',
     },
   ],
 

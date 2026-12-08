@@ -26,6 +26,519 @@
     <p class="intro">Las conversiones no borran letras: multiplican por fracciones que valen <strong>1</strong>.
       Encajá el pin de una unidad con el hueco de la misma unidad y observá qué permanece.</p>
 
+    <nav id="estudio" class="dim-theory-nav" aria-label="Índice de bloques teóricos de Análisis Dimensional">
+      <span class="dim-theory-nav__label">Guía teórica de estudio:</span>
+      <a class="dim-theory-nav__link" href="#teoria-neutro">
+        <span class="dim-theory-nav__num">1</span>Factor Unitario (= 1), Cancelación y Prefijos Métricos
+      </a>
+      <a class="dim-theory-nav__link" href="#teoria-compuestas">
+        <span class="dim-theory-nav__num">2</span>Tasas Compuestas, Áreas, Volúmenes y Homogeneidad
+      </a>
+      <a class="dim-theory-nav__link" href="#dim-checks">
+        <span class="dim-theory-nav__num">3</span>Chequeos Graduales
+      </a>
+    </nav>
+
+    <!-- ======================================================================
+         LECCIÓN TEÓRICA COMPLETA — UNIDAD 01 · ANÁLISIS DIMENSIONAL Y UNIDADES
+         Ubicada antes de los hosts interactivos (#problem, #expr, #tools,
+         #dim-checks-*) para preservar intacto el contrato de montaje mount().
+         ====================================================================== -->
+    <div class="dim-theory-guide" aria-label="Lección teórica completa de Conversión de Unidades y Análisis Dimensional">
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 1 · VINCULADO A #sec-neutro
+           Competencia 9: units.unitary_factor_neutral_one
+           ==================================================================== -->
+      <article id="teoria-neutro" class="dim-theory-block" aria-labelledby="teoria-neutro-title">
+        <header class="dim-theory-block__header">
+          <div>
+            <p class="dim-theory-block__kicker">Bloque Teórico 1 · Vinculado a Sección 1 (#sec-neutro)</p>
+            <h2 id="teoria-neutro-title" class="dim-theory-block__title">
+              1. El Factor de Conversión como Neutro Multiplicativo (1), Cancelación y Prefijos
+            </h2>
+          </div>
+          <div class="dim-theory-badges">
+            <span class="dim-curriculum-badge dim-curriculum-badge--core">CONTENIDO TRANSVERSAL UNMDP · Cap. 1 Ej. 13a, Cap. 7–10 y Exámenes</span>
+            <span class="dim-curriculum-badge dim-curriculum-badge--ext">AMPLIACIÓN DIDÁCTICA · Modelo de Pines y Huecos (· 1)</span>
+          </div>
+        </header>
+
+        <div class="dim-theory-prose">
+          <section class="lesson" id="estudio-magnitudes" aria-labelledby="estudio-magnitudes-titulo">
+            <h3 id="estudio-magnitudes-titulo">Qué se mide y en qué unidad</h3>
+            <p>La longitud de una mesa es una <strong>magnitud</strong> que podemos medir. Si mide <span class="math">2 m</span>, el
+              <span class="math">2</span> es el valor numérico y <span class="math">m</span> es la unidad. Su <strong>dimensión</strong> es
+              longitud, que abreviamos <span class="math">L</span>. Escribir <span class="math">200 cm</span> cambia el número y la unidad, y
+              conserva la longitud y su dimensión.</p>
+            <p>Las siete unidades base del SI son metro (m), kilogramo (kg), segundo (s), amperio (A), kelvin (K), mol (mol) y candela (cd).
+              A partir de ellas se expresan unidades derivadas como <span class="math">m²</span> o <span class="math">m/s²</span>. Los
+              prefijos cambian la escala por potencias de diez: <span class="math">1 km = 10³ m</span> y <span class="math">1 mm = 10⁻³ m</span>.
+              Para recuperar exponentes negativos, consultá <a href="potencias-raices.html#sec-2">Potencias y raíces</a>.</p>
+            <p><a href="https://www.bipm.org/en/measurement-units/si-base-units">Unidades base del SI, BIPM</a></p>
+          </section>
+
+          <h3>1.1. ¿Por qué convertir una unidad no altera la cantidad física medida?</h3>
+          <p>
+            Cuando en un problema del cuadernillo oficial la velocidad de la luz viene expresada en kilómetros por segundo
+            (<span class="math">300.000 km/s</span>) y se pide la distancia recorrida en <strong>un día</strong> (UNMDP Cap. 1 Ej. 13a p. 8),
+            o cuando la semivida de una sustancia está en minutos y el tiempo transcurrido en horas (Global 2025 Ej. 6a p. 155),
+            no podemos operar los números si las unidades no coinciden. Pero cambiar de unidad de medida no puede modificar la magnitud física real:
+            una varilla de <span class="math">1</span> metro tiene exactamente la misma longitud física que una de <span class="math">100</span> centímetros.
+          </p>
+          <p>
+            En el <span class="gloss-term" data-gloss="campo_multiplicativo">campo multiplicativo</span>, la única operación que deja intacta cualquier
+            cantidad <span class="math">M</span> es multiplicarla por el <strong><span class="gloss-term" data-gloss="neutro_multiplicativo">neutro multiplicativo</span> <span class="math">1</span></strong>
+            (<span class="math">M · 1 = M</span>). Si partimos de una igualdad verdadera entre dos expresiones de la misma magnitud no nula, como
+            <strong><span class="math">1 km = 1.000 m</span></strong>, y dividimos ambos miembros por cualquiera de los dos lados, obtenemos dos fracciones
+            cuyo numerador y denominador representan exactamente la misma cantidad física, y que por lo tanto <strong>valen 1</strong>:
+          </p>
+
+          <code class="dim-eq-block">
+            1 km = 1.000 m   ⟹   (1.000 m) / (1 km) = 1     ∧     (1 km) / (1.000 m) = 1
+          </code>
+
+          <p>
+            Llamamos <strong>factor de conversión (o factor unitario)</strong> a todo cociente entre dos cantidades físicamente equivalentes expresadas en
+            distintas unidades. Multiplicar una medida por un factor unitario es multiplicar por <span class="math">1</span>: cambia el número y la etiqueta
+            de unidad, pero conserva invariante la magnitud física.
+          </p>
+
+          <h3>1.2. Álgebra de unidades: justificación de la cancelación y orientación del factor</h3>
+          <p>
+            Las unidades de medida se comportan algebraicamente como factores literales que multiplican o dividen al valor numérico: escribir
+            <span class="math">90 km/h</span> (o <span class="math">90 km · h⁻¹</span>) significa <span class="math">90 · (1 km) / (1 h)</span>.
+            Por las leyes asociativa y conmutativa de la multiplicación de fracciones, toda unidad <span class="math">u</span> presente en el numerador
+            agrupada con la misma unidad <span class="math">u</span> en el denominador forma el cociente <span class="math">u / u = 1</span>
+            (su <span class="gloss-term" data-gloss="inverso_multiplicativo">inverso multiplicativo</span> simbólico) y se simplifica:
+          </p>
+
+          <div class="dim-theory-grid-2">
+            <div class="dim-step-box">
+              <h4>Caso A: Unidad de partida en el numerador («pin» arriba)</h4>
+              <p>
+                Si la unidad que deseás eliminar está en el <strong>numerador</strong> (por ejemplo, <span class="math">km</span> en <span class="math">90 km/h</span>),
+                debés elegir la orientación del factor unitario que coloque esa unidad en el <strong>denominador</strong> («hueco» abajo) y la unidad de destino
+                en el numerador:
+                <span class="math">(1.000 m) / (1 km)</span>. Así, <span class="math">km / km = 1</span>.
+              </p>
+            </div>
+            <div class="dim-step-box">
+              <h4>Caso B: Unidad de partida en el denominador («hueco» abajo)</h4>
+              <p>
+                Si la unidad que deseás eliminar está en el <strong>denominador</strong> (por ejemplo, <span class="math">min</span> en <span class="math">18 L/min</span>),
+                debés elegir la orientación que coloque esa unidad en el <strong>numerador</strong> («pin» arriba) y la unidad de destino en el denominador:
+                <span class="math">(1 min) / (60 s)</span>. Así, <span class="math">min / min = 1</span>.
+              </p>
+            </div>
+          </div>
+
+          <h3>1.3. Tabla de prefijos métricos y equivalencias del programa</h3>
+          <p>
+            Para construir un factor unitario verdadero es indispensable que el numerador y el denominador sean equivalentes. La siguiente tabla resume los
+            prefijos del Sistema Internacional (SI) y las unidades de tiempo y capacidad utilizadas en los problemas del cuadernillo y del laboratorio:
+          </p>
+
+          <div class="dim-table-wrap">
+            <table class="dim-repr-table">
+              <thead>
+                <tr>
+                  <th scope="col">Magnitud</th>
+                  <th scope="col">Prefijo / Unidad</th>
+                  <th scope="col">Equivalencia exacta</th>
+                  <th scope="col">Los dos factores unitarios (= 1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Longitud</strong></td>
+                  <td><strong>kilo-</strong> (<span class="math">10³</span>) · kilómetro (<span class="math">km</span>)</td>
+                  <td><span class="math">1 km = 1.000 m = 10³ m</span></td>
+                  <td><span class="math">(1.000 m / 1 km) = 1</span> · <span class="math">(1 km / 1.000 m) = 1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Longitud</strong></td>
+                  <td><strong>centi-</strong> (<span class="math">10⁻²</span>) · centímetro (<span class="math">cm</span>)</td>
+                  <td><span class="math">1 m = 100 cm = 10² cm</span></td>
+                  <td><span class="math">(100 cm / 1 m) = 1</span> · <span class="math">(1 m / 100 cm) = 1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Longitud</strong></td>
+                  <td><strong>mili-</strong> (<span class="math">10⁻³</span>) · milímetro (<span class="math">mm</span>)</td>
+                  <td><span class="math">1 m = 1.000 mm</span> (<span class="math">1 cm = 10 mm</span>)</td>
+                  <td><span class="math">(1.000 mm / 1 m) = 1</span> · <span class="math">(10 mm / 1 cm) = 1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Masa</strong></td>
+                  <td><strong>kilo-</strong> (<span class="math">10³</span>) · kilogramo (<span class="math">kg</span>)</td>
+                  <td><span class="math">1 kg = 1.000 g = 10³ g</span></td>
+                  <td><span class="math">(1.000 g / 1 kg) = 1</span> · <span class="math">(1 kg / 1.000 g) = 1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Capacidad / Volumen</strong></td>
+                  <td><strong>mili-</strong> (<span class="math">10⁻³</span>) · mililitro (<span class="math">mL</span>)</td>
+                  <td><span class="math">1 L = 1.000 mL</span> (<span class="math">1 mL = 1 cm³</span>)</td>
+                  <td><span class="math">(1.000 mL / 1 L) = 1</span> · <span class="math">(1 L / 1.000 mL) = 1</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Tiempo</strong></td>
+                  <td>Día (<span class="math">d</span>), hora (<span class="math">h</span>), minuto (<span class="math">min</span>), segundo (<span class="math">s</span>)</td>
+                  <td><span class="math">1 d = 24 h</span> · <span class="math">1 h = 60 min</span> · <span class="math">1 min = 60 s</span><br>(<span class="math">1 h = 3.600 s</span>)</td>
+                  <td><span class="math">(60 min / 1 h) = 1</span> · <span class="math">(60 s / 1 min) = 1</span> · <span class="math">(24 h / 1 d) = 1</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dim-worked-example">
+            <div class="dim-worked-example__head">
+              <h4 class="dim-worked-example__title">Ejemplo Resuelto 1.A · Conversión lineal y encadenada con cancelación explícita (Ejercicio 13a UNMDP p. 8)</h4>
+              <span class="dim-worked-example__tag">Ejemplo obligatorio 1 · Cancelación paso a paso</span>
+            </div>
+            <p>
+              <strong>Problema:</strong>
+              <strong>(1)</strong> Convertí la longitud lineal <span class="math">4,5 km</span> a metros (<span class="math">m</span>) y a centímetros (<span class="math">cm</span>)
+              mediante factores unitarios.
+              <strong>(2)</strong> La luz recorre aproximadamente <span class="math">300.000 km/s</span> (Ejercicio 13a UNMDP p. 8). Calculá mediante una cadena de
+              factores unitarios la rapidez en <span class="math">km/día</span>. Luego usala para expresar la distancia recorrida en un día, en notación científica.
+            </p>
+            <ol>
+              <li>
+                <strong>Inciso (1) — Conversión lineal <span class="math">4,5 km → m → cm</span>:</strong>
+                la unidad de partida <span class="math">km</span> está en el numerador (pin). Para cancelarla colocamos <span class="math">1 km</span> en el denominador
+                (hueco) y <span class="math">1.000 m</span> en el numerador:
+                <code class="dim-eq-block">
+                  4,5 km · (1.000 m / 1 km) = 4,5 · 1.000 · (km / km) · m = 4.500 · 1 · m = 4.500 m
+                </code>
+                Si continuamos hacia centímetros multiplicando por el segundo neutro <span class="math">(100 cm / 1 m) = 1</span>:
+                <code class="dim-eq-block">
+                  4.500 m · (100 cm / 1 m) = 4.500 · 100 · (m / m) · cm = 450.000 cm = 4,5 · 10⁵ cm
+                </code>
+              </li>
+              <li>
+                <strong>Inciso (2) — Distancia de la luz en un día (Ejercicio 13a UNMDP):</strong>
+                en <span class="math">300.000 km/s</span>, la unidad <span class="math">km</span> ya es la unidad de longitud pedida, pero en el denominador tenemos
+                segundos (<span class="math">s</span>) y queremos llegar a días (<span class="math">día</span>) en el denominador. Encadenamos tres factores unitarios
+                de tiempo poniendo cada unidad a cancelar en el numerador:
+                <code class="dim-eq-block">
+                  v = (300.000 km / 1 s) · (60 s / 1 min) · (60 min / 1 h) · (24 h / 1 día)
+                </code>
+              </li>
+              <li>
+                <strong>Cancelación dimensional explícita y cálculo en notación científica:</strong>
+                agrupamos los pares neutros <span class="math">(s / s) = 1</span>, <span class="math">(min / min) = 1</span> y <span class="math">(h / h) = 1</span>.
+                Sobrevive únicamente <span class="math">km / día</span>:
+                <code class="dim-eq-block">
+                  v = 300.000 · 60 · 60 · 24 · (s / s) · (min / min) · (h / h) · (km / día) = 25.920.000.000 km/día = 2,592 · 10¹⁰ km/día
+                </code>
+                Para obtener la distancia, multiplicá esa rapidez por <span class="math">1 día</span>.
+                El resultado es <span class="math">2,592 · 10¹⁰ km</span>.
+                Por lo tanto, en <span class="math">1</span> día recorre exactamente <strong><span class="math">2,592 · 10¹⁰ km</span></strong>
+                (respuesta oficial UNMDP p. 18 Ej. 13a).
+              </li>
+            </ol>
+          </div>
+
+          <div class="dim-contrast-grid" aria-label="Ejemplo contrastivo obligatorio con factor de conversión invertido">
+            <div class="dim-contrast-col dim-contrast-col--wrong">
+              <p class="dim-contrast-col__title">Ejemplo Contrastivo Obligatorio · Factor invertido (Diagnóstico: inverted_conversion_factor)</p>
+              <p>
+                <strong>Procedimiento incorrecto al convertir <span class="math">108 km/h</span> a <span class="math">m/s</span>:</strong>
+                Multiplicar <span class="math">108 km/h</span> por la fracción mal orientada <span class="math">(1 km / 1.000 m)</span> pensando «divido por <span class="math">1.000</span>»:
+              </p>
+              <code class="dim-eq-block">
+                (108 km / 1 h) · (1 km / 1.000 m) = 0,108 km² / (h · m)   [¡INCORRECTO!]
+              </code>
+              <p>
+                <strong>¿Por qué es matemáticamente falso?</strong>
+                Aunque el factor <span class="math">(1 km / 1.000 m)</span> vale <span class="math">1</span>, al tener <span class="math">km</span> en el numerador
+                tanto en el dato como en el factor, <strong>las unidades no se cancelan: se multiplican entre sí formando <span class="math">km · km = km²</span></strong>
+                (dos «pines» apilados arriba) y aparece <span class="math">m</span> dividiendo en el denominador. La expresión resultante tiene unidades híbridas
+                <span class="math">km² / (h · m)</span> sin sentido físico para una velocidad.
+              </p>
+            </div>
+            <div class="dim-contrast-col dim-contrast-col--right">
+              <p class="dim-contrast-col__title">Procedimiento correcto con control dimensional</p>
+              <p>
+                <strong>Enfrentar numerador con denominador para que el exponente de la unidad vieja sume cero (<span class="math">km¹ · km⁻¹ = km⁰ = 1</span>):</strong>
+              </p>
+              <code class="dim-eq-block">
+                (108 km / 1 h) · (1.000 m / 1 km) · (1 h / 60 min) · (1 min / 60 s) = 30 m/s
+              </code>
+              <p>
+                Aquí <span class="math">km</span> arriba se cancela con <span class="math">km</span> abajo, <span class="math">h</span> abajo con <span class="math">h</span> arriba,
+                y <span class="math">min</span> abajo con <span class="math">min</span> arriba. El resultado numérico es
+                <span class="math">108 · 1.000 / 3.600 = 30</span> y la única unidad sobreviviente es <strong><span class="math">m/s</span></strong>.
+              </p>
+            </div>
+          </div>
+
+          <section class="lesson" id="estudio-factores" aria-labelledby="estudio-factores-titulo">
+            <h3 id="estudio-factores-titulo">Elegir el sentido del factor</h3>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Querés expresar <span class="math">3 m/min</span> en <span class="math">cm/s</span>. El factor para la longitud es
+                <span class="math">100 cm / 1 m</span>. Escribí el factor de tiempo con los minutos arriba o abajo según haga falta y
+                completá la cuenta.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p><span class="math">3 m/min · (100 cm / 1 m) · (1 min / 60 s) = 5 cm/s</span>. En la razón inicial el minuto está en el
+                  denominador, por lo que el factor de tiempo lo lleva arriba.</p>
+              </details>
+            </div>
+          </section>
+
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           BLOQUE TEÓRICO 2 · VINCULADO A #sec-compuestas
+           Competencia 10: units.compound_rates_and_powers
+           ==================================================================== -->
+      <article id="teoria-compuestas" class="dim-theory-block" aria-labelledby="teoria-compuestas-title">
+        <header class="dim-theory-block__header">
+          <div>
+            <p class="dim-theory-block__kicker">Bloque Teórico 2 · Vinculado a Sección 2 (#sec-compuestas)</p>
+            <h2 id="teoria-compuestas-title" class="dim-theory-block__title">
+              2. Conversiones Lineales, de Superficie y de Volumen, Tasas Compuestas y Homogeneidad
+            </h2>
+          </div>
+          <div class="dim-theory-badges">
+            <span class="dim-curriculum-badge dim-curriculum-badge--core">VINCULADO A GEOMETRÍA UNMDP · Cap. 1 Ej. 15, Cap. 5 Ej. 22–23, Cap. 9</span>
+            <span class="dim-curriculum-badge dim-curriculum-badge--ext">AMPLIACIÓN DIDÁCTICA · Tasas Compuestas y Densidad</span>
+          </div>
+        </header>
+
+        <div class="dim-theory-prose">
+          <h3>2.1. Deducción desde las unidades lineales: ¿por qué el área eleva el factor al cuadrado y el volumen al cubo?</h3>
+          <p>
+            Un error muy habitual en geometría y física consiste en tratar una unidad de superficie (<span class="math">m²</span> o <span class="math">cm²</span>)
+            o una unidad de volumen (<span class="math">m³</span> o <span class="math">cm³</span>) como si fuera una unidad simple y aplicarle el factor lineal
+            <span class="math">100</span> una sola vez. Para no depender jamás de una regla memorizada, deduzcámoslo directamente desde la definición algebraica y
+            geométrica de área y volumen:
+          </p>
+          <ul>
+            <li>
+              <strong>1. Dimensión lineal (<span class="math">L¹</span>):</strong> un segmento de <span class="math">1 m</span> contiene <span class="math">100 cm</span>
+              a lo largo de una única dirección. El factor unitario lineal es <span class="math">(100 cm / 1 m) = 1</span>.
+            </li>
+            <li>
+              <strong>2. Dimensión de superficie (<span class="math">L²</span>):</strong> un cuadrado de <span class="math">1 m²</span> de área tiene
+              <span class="math">1 m</span> de base por <span class="math">1 m</span> de altura: <strong><span class="math">1 m² = (1 m) · (1 m)</span></strong>.
+              Como la unidad <span class="math">m</span> aparece multiplicada <strong>dos veces</strong> (<span class="math">m · m</span>), para cancelar ambos
+              factores <span class="math">m</span> necesitamos multiplicar por el neutro lineal <strong>dos veces</strong> (uno para la base y otro para la altura),
+              lo que por propiedad distributiva de la potencia respecto del cociente equivale a elevar todo el factor unitario al cuadrado:
+              <code class="dim-eq-block">
+                1 m² = 1 m · m · (100 cm / 1 m) · (100 cm / 1 m) = 1 m² · (100 cm / 1 m)² = 100² cm² = 10.000 cm² = 10⁴ cm²
+              </code>
+              Geométricamente, una cuadrícula de <span class="math">100</span> filas de <span class="math">1 cm</span> por <span class="math">100</span> columnas de
+              <span class="math">1 cm</span> encierra <span class="math">100 · 100 = 10.000</span> cuadraditos de <span class="math">1 cm²</span>.
+            </li>
+            <li>
+              <strong>3. Dimensión de volumen (<span class="math">L³</span>):</strong> un cubo de <span class="math">1 m³</span> de volumen tiene
+              <span class="math">1 m</span> de largo por <span class="math">1 m</span> de ancho por <span class="math">1 m</span> de alto:
+              <strong><span class="math">1 m³ = (1 m) · (1 m) · (1 m)</span></strong>. Para cancelar las <strong>tres</strong> dimensiones lineales
+              <span class="math">m · m · m</span> (o <span class="math">cm · cm · cm</span> en un denominador), debemos aplicar el neutro lineal
+              <strong>tres veces</strong>, es decir, elevar el factor unitario al cubo:
+              <code class="dim-eq-block">
+                1 m³ = 1 m · m · m · (100 cm / 1 m)³ = 100³ cm³ = 1.000.000 cm³ = 10⁶ cm³
+              </code>
+            </li>
+          </ul>
+
+          <div class="dim-contrast-grid" aria-label="Contraste sobre potencias dimensionales en áreas y volúmenes">
+            <div class="dim-contrast-col dim-contrast-col--wrong">
+              <p class="dim-contrast-col__title">Error frecuente (Diagnóstico: forgot_power_exponent_on_unit)</p>
+              <p>
+                <strong>Aplicar el factor lineal una sola vez o elevar sólo la letra sin elevar el número:</strong>
+                Escribir <span class="math">1 m² = 100 cm²</span> o <span class="math">1 m³ = 100 cm³</span> (o creer que <span class="math">(100 cm)³ = 300 cm³</span>).
+                Si multiplicás <span class="math">1 m³</span> una sola vez por <span class="math">(100 cm / 1 m)</span>, sólo se cancela uno de los tres metros y queda
+                la unidad mixta sin terminar <span class="math">100 m² · cm</span>.
+              </p>
+            </div>
+            <div class="dim-contrast-col dim-contrast-col--right">
+              <p class="dim-contrast-col__title">El exponente afecta tanto al número como a la unidad</p>
+              <p>
+                <strong>Por propiedad distributiva de la potenciación respecto del producto y del cociente (UNMDP Cap. 1 p. 3):</strong>
+                <span class="math">(k · u_destino / 1 · u_origen)ⁿ = (kⁿ · u_destinoⁿ) / (1ⁿ · u_origenⁿ)</span>.
+                En superficie (<span class="math">n = 2</span>) el factor numérico se eleva al cuadrado (<span class="math">100² = 10⁴</span>);
+                en volumen (<span class="math">n = 3</span>) el factor numérico se eleva al cubo (<span class="math">100³ = 10⁶</span>).
+              </p>
+            </div>
+          </div>
+
+          <div class="dim-worked-example">
+            <div class="dim-worked-example__head">
+              <h4 class="dim-worked-example__title">Ejemplo Resuelto 2.A · Conversión de superficie justificando el factor cuadrático (vinculado a Ejercicio 15 UNMDP p. 9)</h4>
+              <span class="dim-worked-example__tag">Ejemplo obligatorio 2 · Superficie (L²)</span>
+            </div>
+            <p>
+              <strong>Problema:</strong> En el Ejercicio 15 del cuadernillo (Cap. 1 p. 9), las caras de un prisma rectangular tienen áreas de
+              <span class="math">9 m²</span> y <span class="math">6 m²</span>. Expresá el área de la cara de <strong><span class="math">6 m²</span></strong> en
+              centímetros cuadrados (<span class="math">cm²</span>) y, recíprocamente, convertí una superficie de <strong><span class="math">4.500 cm²</span></strong>
+              a metros cuadrados (<span class="math">m²</span>), justificando por qué interviene el factor cuadrático <span class="math">100²</span>.
+            </p>
+            <ol>
+              <li>
+                <strong>Descomponer la unidad cuadrada como producto de dos longitudes:</strong>
+                escribimos <span class="math">6 m² = 6 · m · m</span>. Tenemos dos factores <span class="math">m</span> en el numerador (dos pines).
+              </li>
+              <li>
+                <strong>Aplicar dos factores unitarios lineales <span class="math">(100 cm / 1 m) = 1</span>:</strong>
+                cada factor unitario cancela uno de los dos metros del numerador y aporta un factor <span class="math">100 cm</span>:
+                <code class="dim-eq-block">
+                  6 m² = 6 · m · m · (100 cm / 1 m) · (100 cm / 1 m) = 6 · 100² · (m / m) · (m / m) · (cm · cm) = 6 · 10.000 cm² = 60.000 cm²
+                </code>
+              </li>
+              <li>
+                <strong>Conversión inversa de <span class="math">4.500 cm²</span> a <span class="math">m²</span> (con retirada gradual de ayuda):</strong>
+                ahora <span class="math">cm² = cm · cm</span> está en el numerador, por lo que debemos orientar el neutro con <span class="math">100 cm</span>
+                en el denominador y elevarlo al cuadrado:
+                <code class="dim-eq-block">
+                  4.500 cm² · (1 m / 100 cm)² = 4.500 cm² · (1 m² / 10.000 cm²) = (4.500 / 10.000) · (cm² / cm²) · m² = 0,45 m²
+                </code>
+              </li>
+            </ol>
+          </div>
+
+          <div class="dim-worked-example">
+            <div class="dim-worked-example__head">
+              <h4 class="dim-worked-example__title">Ejemplo Resuelto 2.B · Conversión de volumen y densidad compuesta justificando el factor cúbico</h4>
+              <span class="dim-worked-example__tag">Ejemplo obligatorio 3 · Volumen (L³) y Tasa Compuesta</span>
+            </div>
+            <p>
+              <strong>Problema:</strong>
+              <strong>(a)</strong> Convertí un volumen de <span class="math">35.000 cm³</span> a metros cúbicos (<span class="math">m³</span>) y a litros (<span class="math">L</span>).
+              <strong>(b)</strong> Convertí la densidad de una muestra <span class="math">2,7 g/cm³</span> a kilogramos por metro cúbico
+              (<span class="math">kg/m³</span>), mostrando la cancelación de las tres dimensiones del volumen.
+            </p>
+            <ol>
+              <li>
+                <strong>Inciso (a) — Volumen directo <span class="math">35.000 cm³ → m³</span> y <span class="math">L</span>:</strong>
+                como <span class="math">cm³ = cm · cm · cm</span> está en el numerador, aplicamos tres veces el factor <span class="math">(1 m / 100 cm) = 1</span>:
+                <code class="dim-eq-block">
+                  35.000 cm³ · (1 m / 100 cm)³ = 35.000 cm³ · (1 m³ / 1.000.000 cm³) = 0,035 m³
+                </code>
+                Y como <span class="math">1 cm³ = 1 mL</span> y <span class="math">1.000 mL = 1 L</span> (de modo que <span class="math">1 L = 1.000 cm³</span>):
+                <span class="math">35.000 cm³ · (1 L / 1.000 cm³) = 35 L</span>.
+              </li>
+              <li>
+                <strong>Inciso (b) — Tasa compuesta <span class="math">2,7 g/cm³ → kg/m³</span>:</strong>
+                en <span class="math">2,7 g / cm³</span> tenemos gramos (<span class="math">g</span>) en el numerador (1 pin) y tres centímetros
+                (<span class="math">cm · cm · cm</span>) en el denominador (3 huecos).
+                <ul>
+                  <li>
+                    Para pasar <span class="math">g → kg</span> en el numerador, multiplicamos por <strong><span class="math">(1 kg / 1.000 g) = 1</span></strong>.
+                  </li>
+                  <li>
+                    Para cancelar los <strong>tres huecos <span class="math">cm</span> del denominador</strong>, necesitamos <strong>tres pines <span class="math">cm</span> en el numerador</strong>,
+                    multiplicando tres veces por <strong><span class="math">(100 cm / 1 m) = 1</span></strong>:
+                  </li>
+                </ul>
+                <code class="dim-eq-block">
+                  2,7 (g / (cm · cm · cm)) · (1 kg / 1.000 g) · (100 cm / 1 m) · (100 cm / 1 m) · (100 cm / 1 m)
+                </code>
+                <code class="dim-eq-block">
+                  = 2,7 · (100³ / 1.000) · (g / g) · (cm³ / cm³) · (kg / m³) = 2,7 · (1.000.000 / 1.000) kg/m³ = 2.700 kg/m³
+                </code>
+                Observá por qué el número <strong>crece</strong> de <span class="math">2,7</span> a <span class="math">2.700</span>: aunque un kilogramo es mil veces
+                más pesado que un gramo (divide por <span class="math">10³</span>), dentro de un metro cúbico entran <strong>un millón</strong> de centímetros cúbicos
+                (multiplica por <span class="math">10⁶</span>), ganando el factor neto <span class="math">10⁶ / 10³ = 10³ = 1.000</span>.
+              </li>
+            </ol>
+          </div>
+
+          <h3>2.2. Interpretación dimensional de expresiones y detección de unidades incompatibles (Homogeneidad)</h3>
+          <p>
+            El análisis dimensional no sirve únicamente para convertir unidades al final de un ejercicio: es el detector de errores más potente que tenés en un
+            parcial para verificar si una fórmula o un despeje algebraico tiene sentido físico antes de entregar. Aplicá siempre las <strong>tres leyes de
+            homogeneidad dimensional</strong>:
+          </p>
+          <ol>
+            <li>
+              <strong>Ley de la suma y la resta (sólo se suman o restan magnitudes de idéntica dimensión y unidad):</strong>
+              una suma o resta <span class="math">A ± B</span> sólo está definida si <span class="math">[A] = [B]</span>.
+              No podés sumar una longitud con un área (<span class="math">5 m + 3 m²</span> es dimensionalmente incompatible), ni tampoco sumar directamente
+              <span class="math">2 m + 50 cm</span> sin antes convertir ambos sumandos a la misma unidad (<span class="math">2 m + 0,5 m = 2,5 m</span>).
+            </li>
+            <li>
+              <strong>Ley de la igualdad y de las fórmulas geométricas:</strong>
+              en toda ecuación física o geométrica <span class="math">Izquierda = Derecha</span>, ambos miembros deben tener exactamente la misma dimensión:
+              <ul>
+                <li>
+                  Un <strong>perímetro</strong> o longitud de aristas es una suma de longitudes (<span class="math">L + L + ...</span>), por lo que su resultado
+                  debe tener dimensión <strong><span class="math">L¹</span></strong> (por ejemplo, <span class="math">cm</span> o <span class="math">m</span>, como en los
+                  Ejercicios 8, 14, 15 y 19 de UNMDP Cap. 1).
+                </li>
+                <li>
+                  Un <strong>área</strong> es un producto de dos longitudes (<span class="math">L · L</span>), por lo que debe tener dimensión
+                  <strong><span class="math">L²</span></strong> (<span class="math">cm²</span> o <span class="math">m²</span>).
+                </li>
+                <li>
+                  Un <strong>volumen</strong> es un producto de tres longitudes (<span class="math">L · L · L</span>, o área de la base <span class="math">L²</span> por
+                  altura <span class="math">L</span>), por lo que debe tener dimensión <strong><span class="math">L³</span></strong> (<span class="math">cm³</span> o
+                  <span class="math">m³</span>, como en los polinomios de volumen de UNMDP Cap. 5 Ej. 22–23 p. 70).
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Detección inmediata de resultados con unidades incompatibles:</strong>
+              si te piden calcular un tiempo <span class="math">t</span> a partir de una distancia <span class="math">d</span> (en <span class="math">km</span>) y una
+              velocidad <span class="math">v</span> (en <span class="math">km/h</span>) y por error multiplicás <span class="math">d · v</span> en vez de dividir
+              <span class="math">d / v</span>, el análisis de unidades denuncia el error al instante:
+              <span class="math">[d · v] = km · (km / h) = km² / h</span> (incompatible con un tiempo en horas), mientras que
+              <strong><span class="math">[d / v] = km / (km / h) = km · (h / km) = h</span></strong> confirma que el cociente es el despeje correcto.
+            </li>
+          </ol>
+
+          <section class="lesson" id="estudio-homogeneidad" aria-labelledby="estudio-homogeneidad-titulo">
+            <h3 id="estudio-homogeneidad-titulo">Dimensiones desconocidas y conversiones con origen distinto</h3>
+            <p>Escribimos <span class="math">[v] = LT⁻¹</span> para decir que la dimensión de la velocidad es longitud dividida por tiempo.
+              Como la aceleración es cambio de velocidad por tiempo, <span class="math">[a] = (LT⁻¹)/T = LT⁻²</span>. Esa división en el
+              nivel de las dimensiones conserva la estructura de las unidades, como <span class="math">m/s²</span>.</p>
+            <ol class="lesson-steps">
+              <li>En un modelo <span class="math">d = kt²</span>, <span class="math">d</span> mide una distancia y <span class="math">t</span>
+                mide tiempo. Igualá dimensiones de ambos miembros: <span class="math">L = [k]T²</span>.</li>
+              <li>Dividí por <span class="math">T²</span> en el álgebra de dimensiones: <span class="math">[k] = LT⁻²</span>. Si el tiempo
+                está en segundos y la distancia en metros, la unidad de <span class="math">k</span> es <span class="math">m/s²</span>.</li>
+              <li>Las expresiones <span class="math">kt²</span> y <span class="math">2kt²</span> son homogéneas con una distancia. La
+                dimensión de 2 es uno, de modo que ambas pasan la comprobación dimensional aunque predicen valores diferentes.</li>
+            </ol>
+            <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Podés sumar magnitudes compatibles después de
+              expresarlas en una unidad común. La homogeneidad es necesaria para un modelo de magnitudes, pero verificarla deja por
+              determinar los coeficientes numéricos y la validez del modelo.</p>
+            <p class="lesson-contrast">Para lecturas de temperatura, pasar de Celsius a Kelvin exige un desplazamiento del cero. Si
+              <span class="math">c</span> es la lectura en °C, la lectura en K es <span class="math">c + 273,15</span>. Así,
+              <span class="math">20 °C</span> corresponde a <span class="math">293,15 K</span>. Para una diferencia, <span class="math">(c₂ +
+              273,15) − (c₁ + 273,15) = c₂ − c₁</span>. Un aumento de <span class="math">5 °C</span> es un aumento de <span class="math">5 K</span>.</p>
+            <div class="lesson-practice">
+              <h4>Completá la resolución</h4>
+              <p>Un modelo de velocidad usa <span class="math">v = v₀ + bt²</span>. Ya sabemos que ambos sumandos deben tener dimensión
+                <span class="math">LT⁻¹</span>. Determiná la dimensión y una unidad posible de <span class="math">b</span>.</p>
+              <details>
+                <summary>Comparar con mi respuesta</summary>
+                <p>De <span class="math">[b]T² = LT⁻¹</span> obtenés <span class="math">[b] = LT⁻³</span>. Una unidad posible es
+                  <span class="math">m/s³</span>.</p>
+              </details>
+            </div>
+            <p>En <a href="funciones.html#teoria-secante">Tasa de cambio</a> se sigue el mismo principio: dividir el cambio de la salida por
+              el de la entrada determina las unidades del cociente. <a href="https://www.bipm.org/en/si-base-units/kelvin">Kelvin y grados
+              Celsius, BIPM</a></p>
+          </section>
+
+          <div class="dim-sim-bridge">
+            <strong>Puente al Pizarrón Manipulativo y a los Chequeos Graduales:</strong>
+            Seleccioná abajo cada uno de los <strong>5 problemas del selector</strong>, registrá primero tu predicción POE («Creo que crece» o «Creo que se achica»),
+            encastrá los factores unitarios igual a <span class="math">1</span> hasta que todas las fichas queden verdes o azules, activá «Mostrar paso intermedio:
+            agrupar factores» y luego resolvé de forma independiente los <strong>6 Chequeos graduales</strong> en las secciones 1 y 2.
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p>Elegí <span class="math">90 km/h → m/s</span>. Anticipá si el número va a bajar o subir y probalo con factores unitarios. Anotá la cadena que deja solo <span class="math">m/s</span> y reconstruí el valor sin mirar el registro de pasos.</p>
+
     <div class="panel row">
       <label for="problem">Problema</label>
       <select id="problem"></select>
@@ -86,6 +599,23 @@
       <div id="sec-compuestas" class="dim-check-group">
         <h3>2. Tasas compuestas y potencias dimensionales</h3>
         <div id="dim-checks-compuestas"></div>
+      </div>
+    </section>
+
+    <section class="lesson" id="transferencia-unidades" aria-labelledby="transferencia-unidades-titulo">
+      <h2 id="transferencia-unidades-titulo">Caudal y temperatura en una misma ficha</h2>
+      <div class="lesson-practice">
+        <h3>Resolvé sin el tablero y autocorregite</h3>
+        <p>Una ficha exige llenar <span class="math">3 m³</span> en como máximo dos horas. La bomba declara un caudal constante de
+          <span class="math">25 L/min</span>. El sensor también informa que la temperatura subió de <span class="math">18 °C</span> a
+          <span class="math">23 °C</span>. Determiná si el caudal cumple y qué número debe figurar en el campo «aumento en K». Justificá qué
+          conversión aplicaste a cada dato.</p>
+        <details>
+          <summary>Comparar con mi respuesta</summary>
+          <p>Dos horas son <span class="math">120 min</span>, así que la bomba entrega <span class="math">25 L/min · 120 min = 3000 L = 3 m³</span>,
+            justo el volumen exigido. El aumento de temperatura es <span class="math">23 − 18 = 5</span>; la diferencia es
+            <span class="math">5 K</span> porque el desplazamiento de la escala se cancela al restar las lecturas.</p>
+        </details>
       </div>
     </section>
 

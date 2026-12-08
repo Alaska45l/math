@@ -140,13 +140,14 @@
           </ul>
         </aside>
         <div class="seq-content">
-          <header class="pr-hero">
+          <header id="estudio" class="pr-hero">
             <p class="pr-kicker">ALASKA MATH LAB · UNIDAD 01</p>
             <h2>De repetir factores a entender restricciones</h2>
             <p>
               Leé la teoría junto al laboratorio: los controles permanecen a
               mano mientras resolvés cada chequeo.
             </p>
+            <p>Si necesitás repasar operaciones con signos o cadenas de igualdades, consultá <a href="lenguaje-matematico.html">Lenguaje matemático</a>.</p>
             <p class="pr-progress" data-progress>Chequeos resueltos: 0/30</p>
           </header>
 
@@ -212,7 +213,7 @@
                     exponente cuenta factores.
                   </p>
                   <p>
-                    Por eso <span class="eq">a⁰ = 1</span> no es un decreto:
+                    Para <span class="eq">a ≠ 0</span>, <span class="eq">a⁰ = 1</span> no es un decreto:
                     cero pasos multiplicativos te dejan en el origen 1. En
                     cambio, cero saltos aditivos desde 0 terminan en 0. Dos
                     mundos, dos neutros; las recetas que los mezclan fallan.
@@ -229,6 +230,31 @@
                     escribe 2ⁿ⁺²; no se multiplican las bases para fabricar 8ⁿ.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-conjuntos-reales" aria-labelledby="estudio-conjuntos-reales-titulo">
+                  <h3 id="estudio-conjuntos-reales-titulo">Conjuntos numéricos y propiedades que vas a reutilizar</h3>
+                  <p>Usamos <span class="math">ℕ</span> para <span class="math">1, 2, 3, …</span>, como en el cuadernillo de ingreso,
+                    <span class="math">ℤ</span> para los enteros y <span class="math">ℚ</span> para los cocientes de enteros
+                    <span class="math">p/q</span> con <span class="math">q ≠ 0</span>. Los reales <span class="math">ℝ</span> incluyen los
+                    racionales y los irracionales, como <span class="math">√2</span>. Así, <span class="math">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</span>. Por
+                    ejemplo, <span class="math">−3 ∈ ℚ</span> porque <span class="math">−3 = (−3)/1</span>. El decimal finito
+                    <span class="math">0,75 = 75/100 = 3/4</span> también es racional.</p>
+                  <p>En <span class="math">ℝ</span>, conmutar suma o producto permite cambiar el orden, y asociar permite reagrupar.
+                    Distribuir convierte <span class="math">a(b + c)</span> en <span class="math">ab + ac</span>. El opuesto de
+                    <span class="math">a</span> cancela por suma (<span class="math">a + (−a) = 0</span>) y el recíproco cancela por producto
+                    (<span class="math">a · 1/a = 1</span>, con <span class="math">a ≠ 0</span>). Los dos neutros y sus inversos cumplen
+                    papeles diferentes.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>Partí de <span class="math">7 · (4 + (−4))</span>. Distribuí el 7, usá el inverso aditivo para terminar y contrastá
+                      con <span class="math">7⁴</span>: ¿qué se repite en cada caso?</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p>Por distribución <span class="math">7 · 4 + 7 · (−4) = 28 + (−28) = 0</span>. En <span class="math">7⁴</span>, el 4
+                        cuenta cuatro factores 7. En el producto <span class="math">7 · 4</span> podés leer cuatro sumandos 7.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 1</span>
                   <div data-check="sec-1"></div>
@@ -463,6 +489,30 @@
                     signo.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-inversos" aria-labelledby="estudio-inversos-titulo">
+                  <h3 id="estudio-inversos-titulo">Extender la regla de cocientes</h3>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="math">a ≠ 0</span>, <span class="math">a³/a³ = 1</span> por la propiedad del recíproco. Restar
+                      exponentes da <span class="math">a³⁻³ = a⁰</span>. Para conservar la regla, fijamos <span class="math">a⁰ = 1</span>.</li>
+                    <li>Si el denominador tiene dos factores <span class="math">a</span> de más, <span class="math">a³/a⁵ = 1/a²</span>, por
+                      cancelar tres factores comunes no nulos. La extensión de la regla pide <span class="math">a⁻² = 1/a²</span>.</li>
+                    <li>Con base <span class="math">−2</span>, <span class="math">(−2)⁻³ = 1/(−2)³ = −1/8</span>. Comprobá que el producto
+                      por <span class="math">(−2)³ = −8</span> da 1.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La deducción usa división, así que excluye la
+                    base cero. <span class="math">0⁻²</span> exigiría <span class="math">1/0</span>. En este curso dejamos
+                    <span class="math">0⁰</span> sin definir.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>Escribí <span class="math">(−3)⁻²</span> como recíproco de una potencia y terminá el cálculo. ¿Qué ocurre en
+                      <span class="math">−3⁻²</span> si el signo queda afuera?</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">(−3)⁻² = 1/(−3)² = 1/9</span>. En cambio, <span class="math">−3⁻² = −(3⁻²) = −1/9</span>.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 2</span>
                   <div data-check="sec-2"></div>
@@ -592,6 +642,26 @@
                     = 1. La diferencia entre cero y uno decide el resultado.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-leyes-potencias" aria-labelledby="estudio-leyes-potencias-titulo">
+                  <h3 id="estudio-leyes-potencias-titulo">Factores que se juntan y que se simplifican</h3>
+                  <ol class="lesson-steps">
+                    <li>Simplificá <span class="math">(x² · x⁵)/x³</span>. Antes de operar registrá <span class="math">x ≠ 0</span> por el
+                      denominador.</li>
+                    <li>En el numerador hay 2 + 5 factores <span class="math">x</span>, de modo que es <span class="math">x⁷</span>.</li>
+                    <li>Cada uno de los tres factores del denominador se empareja con uno del numerador. Como <span class="math">x/x = 1</span>,
+                      queda <span class="math">x⁴</span> con la restricción original <span class="math">x ≠ 0</span>.</li>
+                  </ol>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>En <span class="math">(y² · y³)/y⁷</span>, el numerador aporta cinco factores. Determiná cuántos factores quedan y
+                      dónde. Escribí la potencia equivalente con exponente negativo y conservá el dominio.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p>Quedan dos en el denominador: <span class="math">1/y² = y⁻²</span> para <span class="math">y ≠ 0</span>.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 3</span>
                   <div data-check="sec-3"></div>
@@ -817,6 +887,33 @@
                     que al cuadrado reconstruye 100 y da 10.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-potencia-racional" aria-labelledby="estudio-potencia-racional-titulo">
+                  <h3 id="estudio-potencia-racional-titulo">Reconstruir el exponente racional</h3>
+                  <p>Si <span class="math">a &gt; 0</span>, la regla de potencia de una potencia sugiere que elevar <span class="math">a¹⁄ⁿ</span>
+                    a <span class="math">n</span> debe devolver <span class="math">a</span>. Definimos esa potencia como la raíz positiva de
+                    índice <span class="math">n</span>. Para <span class="math">aᵐ⁄ⁿ</span> elevá la raíz al entero <span class="math">m</span>.</p>
+                  <ol class="lesson-steps">
+                    <li>Calculá <span class="math">27⁻²⁄³</span>. Elegí raíz cúbica primero: <span class="math">∛27 = 3</span> porque
+                      <span class="math">3³ = 27</span>.</li>
+                    <li>Elevá al exponente entero <span class="math">−2</span>: <span class="math">3⁻² = 1/3² = 1/9</span>.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Expresá primero el exponente como fracción
+                    irreducible <span class="math">m/n</span> con <span class="math">n &gt; 0</span>. Para una base negativa, usamos la raíz
+                    real cuando ese <span class="math">n</span> es impar. Para base 0 admitimos exponentes racionales positivos. Las leyes
+                    con raíces pares requieren comprobar el dominio y el signo de la raíz principal.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>Reducí <span class="math">4/6</span> y calculá <span class="math">(−8)⁴⁄⁶</span> en ℝ según la convención de la
+                      fracción irreducible. ¿Qué pasa con <span class="math">(−8)¹⁄²</span>?</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">4/6 = 2/3</span>. La raíz cúbica de <span class="math">−8</span> es <span class="math">−2</span>,
+                        así que el resultado es <span class="math">(−2)² = 4</span>. La raíz cuadrada de <span class="math">−8</span> no
+                        existe en ℝ.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 4</span>
                   <div data-check="sec-4"></div>
@@ -898,6 +995,28 @@
                     unidad es una pista sobre qué operación modelaste.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-medidas-exactas" aria-labelledby="estudio-medidas-exactas-titulo">
+                  <h3 id="estudio-medidas-exactas-titulo">Recuperar una longitud a partir de una medida</h3>
+                  <ol class="lesson-steps">
+                    <li>Un cubo tiene volumen <span class="math">216 cm³</span>. Si su arista mide <span class="math">s</span> centímetros,
+                      el volumen numérico es <span class="math">s³</span> y <span class="math">s ≥ 0</span>.</li>
+                    <li>De <span class="math">s³ = 216</span> resulta <span class="math">s = ∛216 = 6</span> porque <span class="math">6³ =
+                      216</span>.</li>
+                    <li>Cada cara es un cuadrado de área <span class="math">6² cm² = 36 cm²</span>. Anotá qué mide cada cantidad y controlá
+                      las unidades.</li>
+                  </ol>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>Para un cuadrado de <span class="math">18 cm²</span>, ya tenemos <span class="math">s² = 18</span> con
+                      <span class="math">s ≥ 0</span>. Recuperá la longitud exacta del lado y usala para hallar el perímetro.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">s = √18 cm = 3√2 cm</span> y el perímetro es <span class="math">4 · 3√2 cm = 12√2 cm</span>. Si
+                        todavía no simplificaste el radical, <span class="math">4√18 cm</span> representa el mismo valor.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 5</span>
                   <div data-check="sec-5"></div>
@@ -981,6 +1100,25 @@
                     pareja y permanecerá dentro del radical al simplificar.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-factores-primos" aria-labelledby="estudio-factores-primos-titulo">
+                  <h3 id="estudio-factores-primos-titulo">Reagrupar factores para extraer potencias perfectas</h3>
+                  <ol class="lesson-steps">
+                    <li>Para simplificar <span class="math">∛432</span>, descomponé <span class="math">432 = 16 · 27 = 2⁴ · 3³</span>.</li>
+                    <li>Separá <span class="math">2⁴ = 2³ · 2</span>. El radicando es <span class="math">2³ · 3³ · 2 = 6³ · 2</span>.</li>
+                    <li>El candidato <span class="math">6∛2</span> tiene cubo <span class="math">6³ · 2 = 432</span>. La raíz cúbica es
+                      única, así que ese es el valor exacto.</li>
+                  </ol>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>En <span class="math">∛250</span>, ya tenés <span class="math">250 = 2 · 5³</span>. Extraé una terna y comprobá
+                      elevando al cubo.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">∛250 = 5∛2</span>, pues <span class="math">(5∛2)³ = 125 · 2 = 250</span>.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 6</span>
                   <div data-check="sec-6"></div>
@@ -988,6 +1126,7 @@
               </div>
               <aside class="pr-probe seq-block seq-block--try">
                 <span class="seq-block__label">Probalo</span>
+                <p>Antes de tocar el árbol, predecí cuántos grupos de tres factores salen de <span class="math">432 = 2⁴ · 3³</span>. Elegí radicando 432 e índice 3 para comprobarlo. Después reconstruí <span class="math">6∛2</span> elevándolo al cubo sin mirar el árbol.</p>
                 <div data-widget="arbol-factores"></div>
               </aside>
             </div>
@@ -1072,6 +1211,35 @@
                     una condición como x ≥ 0, √(x²) se simplifica a |x|, no a x.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-racionalizar-conjugado" aria-labelledby="estudio-racionalizar-conjugado-titulo">
+                  <h3 id="estudio-racionalizar-conjugado-titulo">Racionalización con el conjugado</h3>
+                  <p>Para un denominador que suma o resta dos términos con radical, buscá el conjugado: el mismo par de términos con el otro
+                    signo. El producto <span class="math">(u + v)(u − v) = u² − v²</span> se obtiene al distribuir: los términos cruzados
+                    <span class="math">−uv</span> y <span class="math">vu</span> suman cero.</p>
+                  <ol class="lesson-steps">
+                    <li>En <span class="math">1/(√5 − 2)</span>, ambos factores <span class="math">√5 − 2</span> y <span class="math">√5 + 2</span>
+                      son distintos de cero. El primero es positivo porque <span class="math">5 &gt; 2²</span>.</li>
+                    <li>Multiplicá por el cociente unitario <span class="math">(√5 + 2)/(√5 + 2)</span>. El numerador queda
+                      <span class="math">√5 + 2</span>.</li>
+                    <li>Calculá el denominador como diferencia de cuadrados: <span class="math">(√5)² − 2² = 5 − 4 = 1</span>. El resultado
+                      es <span class="math">√5 + 2</span>.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El cociente por el que multiplicás debe existir y
+                    valer 1. Verificá que el conjugado sea distinto de cero. Un radical único como <span class="math">√3</span> se trata con
+                    el factor <span class="math">√3</span>, que completa el cuadrado.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>Simplificá <span class="math">√12 + √27</span>. Ya tenemos <span class="math">√12 = 2√3</span>. Reconstruí el otro
+                      término y combiná los coeficientes usando la distributiva al revés.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">√27 = 3√3</span>. Entonces <span class="math">2√3 + 3√3 = (2 + 3)√3 = 5√3</span>.</p>
+                    </details>
+                  </div>
+                  <p>En <a href="unidades.html#teoria-neutro">Unidades</a>, el mismo recurso de multiplicar por 1 permite cambiar la unidad y
+                    conservar la magnitud.</p>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 7</span>
                   <div data-check="sec-7"></div>
@@ -1158,6 +1326,29 @@
                     recuperan los dos términos cruzados.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-binomio-algebra" aria-labelledby="estudio-binomio-algebra-titulo">
+                  <h3 id="estudio-binomio-algebra-titulo">El término cruzado aparece al distribuir</h3>
+                  <ol class="lesson-steps">
+                    <li>Escribí <span class="math">(a + b)² = (a + b)(a + b)</span> porque el exponente cuenta dos factores iguales.</li>
+                    <li>Distribuí los factores: <span class="math">a(a + b) + b(a + b) = a² + ab + ba + b²</span>.</li>
+                    <li>Conmutá <span class="math">ba = ab</span> y sumá los términos iguales: <span class="math">(a + b)² = a² + 2ab + b²</span>.
+                      La igualdad vale para todos los reales, aun cuando el dibujo de áreas deje de tener sentido para longitudes negativas.</li>
+                  </ol>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>En <span class="math">(x − 4)²</span>, reemplazá <span class="math">b</span> por <span class="math">−4</span> y
+                      completá el término cruzado. Verificá con <span class="math">x = 4</span>.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">(x − 4)² = x² − 8x + 16</span>. En <span class="math">x = 4</span>, ambos lados valen 0. Para
+                        refutar la regla propuesta <span class="math">(x − 4)² = x² − 16</span>, probá con <span class="math">x = 0</span>:
+                        el primer lado vale 16 y el segundo vale −16.</p>
+                    </details>
+                  </div>
+                  <p>En <a href="cuadraticas.html">Cuadráticas</a>, reconocer el término cruzado te permite construir un cuadrado perfecto al
+                    resolver ecuaciones.</p>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 8</span>
                   <div data-check="sec-8"></div>
@@ -1236,6 +1427,28 @@
                     en el primer paso.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-raiz-principal" aria-labelledby="estudio-raiz-principal-titulo">
+                  <h3 id="estudio-raiz-principal-titulo">La raíz principal recupera una distancia</h3>
+                  <p>Para <span class="math">r ≥ 0</span>, <span class="math">√r</span> es el único real no negativo cuyo cuadrado es
+                    <span class="math">r</span>. Como tanto <span class="math">x</span> como <span class="math">−x</span> tienen cuadrado
+                    <span class="math">x²</span>, elegimos el que es no negativo: <span class="math">√(x²) = |x|</span>. En
+                    <a href="valor-absoluto.html#sec-1">Valor absoluto</a>, ese mismo número mide la distancia de <span class="math">x</span>
+                    al origen.</p>
+                  <p class="lesson-contrast">La expresión <span class="math">√9</span> devuelve <span class="math">3</span>. La ecuación
+                    <span class="math">y² = 9</span> busca todos los valores con cuadrado 9 y tiene dos soluciones, <span class="math">y = 3</span>
+                    y <span class="math">y = −3</span>.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>Simplificá <span class="math">√((x − 4)²)</span> para <span class="math">x &lt; 4</span>. Ya sabés que el interior
+                      <span class="math">x − 4</span> es negativo. Elegí la expresión no negativa y probala en <span class="math">x = 1</span>.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p>Para <span class="math">x &lt; 4</span>, <span class="math">|x − 4| = −(x − 4) = 4 − x</span>. Para
+                        <span class="math">x = 1</span> da 3 y la raíz también es <span class="math">√9 = 3</span>.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 9</span>
                   <div data-check="sec-9"></div>
@@ -1243,6 +1456,7 @@
               </div>
               <aside class="pr-probe seq-block seq-block--try">
                 <span class="seq-block__label">Probalo</span>
+                <p>Anticipá qué fila admite <span class="math">x = −4</span>. Verificalo con el control y explicá cuál necesita calcular primero una raíz de un negativo. Después escribí los dominios de las dos operaciones sin mirar la gráfica.</p>
                 <div data-widget="espejo-dominio-real"></div>
               </aside>
             </div>
@@ -1318,6 +1532,27 @@
                     par.
                   </p>
                 </div>
+                <section class="lesson" id="estudio-jerarquia" aria-labelledby="estudio-jerarquia-titulo">
+                  <h3 id="estudio-jerarquia-titulo">Auditar una cuenta de adentro hacia afuera</h3>
+                  <ol class="lesson-steps">
+                    <li>En <span class="math">5 − 2 · (−3² + 4)</span>, empezá por el grupo entre paréntesis. En <span class="math">−3²</span>
+                      la base es <span class="math">3</span>, de modo que <span class="math">−3² = −9</span>.</li>
+                    <li>Sumá en el grupo: <span class="math">−9 + 4 = −5</span>. Multiplicá ese resultado por 2: <span class="math">2 · (−5)
+                      = −10</span>.</li>
+                    <li>Por último, <span class="math">5 − (−10) = 5 + 10 = 15</span>. Multiplicaciones y divisiones al mismo nivel se
+                      resuelven de izquierda a derecha, tal como sumas y restas al mismo nivel.</li>
+                  </ol>
+                  <div class="lesson-practice">
+                    <h4>Completá la resolución</h4>
+                    <p>En <span class="math">18 ÷ 3 · 2 − (−2)²</span>, la primera división da 6. Completá los productos y potencias del
+                      nivel correspondiente y restá al final.</p>
+                    <details>
+                      <summary>Comparar con mi respuesta</summary>
+                      <p><span class="math">18 ÷ 3 · 2 − (−2)² = 6 · 2 − 4 = 12 − 4 = 8</span>.</p>
+                    </details>
+                  </div>
+                </section>
+
                 <div class="seq-block seq-block--check">
                   <span class="seq-block__label">Chequeo 10</span>
                   <div data-check="sec-10"></div>
@@ -1344,6 +1579,24 @@
               <span class="seq-section__tag">CAPÍTULO 4 · ENTRENAMIENTO</span>
               <h2>Entrenador y 5 Trampas de Examen</h2>
             </header>
+            <section class="lesson" id="transferencia-potencias" aria-labelledby="transferencia-potencias-titulo">
+              <h3 id="transferencia-potencias-titulo">Material para el marco de un mosaico</h3>
+              <div class="lesson-practice">
+                <h4>Resolvé sin apoyarte en el tablero</h4>
+                <p>Un mosaico cuadrado tiene área <span class="math">18 cm²</span>. Tenés una cinta de <span class="math">16 cm</span> para
+                  rodearlo. Sin usar aproximaciones decimales, decidí si alcanza. Una segunda maqueta tiene lados <span class="math">2 cm</span>
+                  más largos. Un compañero estima que su área es <span class="math">18 + 2² cm²</span>. Calculá el área exacta y diagnosticá
+                  su cálculo.</p>
+                <details>
+                  <summary>Comparar con mi respuesta</summary>
+                  <p>El lado mide <span class="math">√18 cm = 3√2 cm</span> y el perímetro es <span class="math">12√2 cm</span>. Como
+                    <span class="math">(12√2)² = 288 &gt; 256 = 16²</span> y ambas longitudes son positivas, la cinta queda corta. La nueva
+                    área es <span class="math">(3√2 + 2)² cm² = (18 + 12√2 + 4) cm²</span>. Faltaban las dos franjas rectangulares de área
+                    <span class="math">2 · 3√2 cm²</span> cada una, que algebraicamente forman el término cruzado.</p>
+                </details>
+              </div>
+            </section>
+
             <div id="pr-challenges"></div>
           </section>
           <section id="sec-repaso" class="seq-section pr-review">

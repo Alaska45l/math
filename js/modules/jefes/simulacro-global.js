@@ -9,6 +9,7 @@
 import { renderNav, initLessonDock } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import { mountBossArena } from '../../core/learning/boss-engine.js';
+import { initCurriculumRegistry } from '../../core/learning/curriculum-registry.js';
 import {
   areCongruent,
   exactTrigFromGiven,
@@ -467,7 +468,7 @@ function validatePoleFilteredTrigEq(raw) {
 
   const eq = equivalentCongruenceUnion(s, 'C_{pi/3} U C_{4pi/3}', { requirePrincipal: true });
   if (eq.parseError) {
-    return { syntaxError: 'Usá notación de clases de congruencia en [0; 2π), por ejemplo C_{π/3} ∪ C_{4π/3}.' };
+    return { syntaxError: 'Usá notación de clases de congruencia con representantes en [0; 2π), por ejemplo C_{π/6} ∪ C_{7π/6}.' };
   }
 
   if (eq.equivalent) {
@@ -702,7 +703,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Escribí en forma factorizada el polinomio P(x) de grado 4 sabiendo que es divisible por (x + 3), P(0) = 0, 2 es raíz doble y P(−1) = 6:',
-          placeholder: 'Ej: 2x(x + 1)(x − 3)²',
+          placeholder: 'Ej. de formato: 3x(x − 2)(x + 4)^2',
           hints: [
             'Las cuatro raíces reales contadas con multiplicidad son −3, 0 y 2 (doble): planteá P(x) = a·x·(x + 3)·(x − 2)².',
             'Sustituí x = −1 en la plantilla paramétrica para despejar el coeficiente principal a a partir de P(−1) = 6.',
@@ -725,7 +726,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Calculá en forma exacta y en su mínima expresión: 4·∛81 − ⁶√9 + (1/2)·∛24 (podés escribir ∛ como root(3, ...) o ^(1/3)):',
-          placeholder: 'Ej: 5∛2 o 5*root(3, 2)',
+          placeholder: 'Ej. de formato: 2*root(3, 5)',
           hints: [
             'Factorizá cada radicando en potencias de 3 y 2: 81 = 3⁴, 9 = 3² y 24 = 2³·3.',
             'Recordá simplificar el índice de ⁶√(3²) = 3^(2/6) = ∛3 antes de sumar radicales semejantes.',
@@ -742,7 +743,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Para f(x) = (2x + 1)/(3 − x), determiná su raíz x₀ (tal que C₀ = {x₀}) y la ordenada y_AH de su asíntota horizontal y = y_AH. Ingresá el par (x₀; y_AH):',
-          placeholder: 'Ej: (3; 1)',
+          placeholder: 'Ej. de formato: (−3; 7)',
           hints: [
             'La raíz x₀ anula el numerador 2x + 1 = 0 dentro del dominio ℝ − {3}.',
             'Para la asíntota horizontal, ordená numerador y denominador según la potencia de x: (2x + 1)/(−x + 3).',
@@ -836,7 +837,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'En un laboratorio, 1 L de solución A requiere 2 g de ácido acético y 5 g de NaOH; 1 L de solución B requiere 4 g de ácido acético y 3 g de NaOH. Se dispone exactamente de 120 g de ácido acético y 195 g de NaOH. Escribí el sistema 2×2 (usá x, y o a, b separando las dos ecuaciones con ;):',
-          placeholder: 'Ej: 3x + y = 10 ; x − 2y = 4',
+          placeholder: 'Ej. de formato: 3x + y = 10 ; x − 2y = 4',
           hints: [
             'Definí x = litros de solución A e y = litros de solución B.',
             'Armá una ecuación para los gramos totales de ácido acético (120 g) y otra para los gramos totales de NaOH (195 g).',
@@ -853,7 +854,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Resolvé el sistema { 2A + 4B = 120 ; 5A + 3B = 195 } e ingresá el par ordenado (A; B) con los litros de cada solución:',
-          placeholder: 'Ej: (12; 8)',
+          placeholder: 'Ej. de formato: (3; 5)',
           hints: [
             'Simplificá la primera ecuación dividiendo por 2: A + 2B = 60 ⇒ A = 60 − 2B.',
             'Sustituí en 5(60 − 2B) + 3B = 195 para despejar B y luego calculá A.',
@@ -870,7 +871,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'La concentración de una enzima sigue C(t) = −2t² + 12t + 7 (t >= 0 en minutos). Determiná el instante t_máx de concentración máxima y el valor máximo C_máx, e ingresá el par (t_máx; C_máx):',
-          placeholder: 'Ej: (2; 14)',
+          placeholder: 'Ej. de formato: (3; 8)',
           hints: [
             'Como a = −2 < 0, el máximo se alcanza en el vértice t_v = −b/(2a).',
             'Evaluá C(t_v) para obtener el valor máximo de concentración.',
@@ -977,7 +978,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Una población de bacterias crece un 3,5% cada 10 horas. Al cabo de 5 días había 200 g. Escribí la fórmula M(t) de la masa en gramos en función del tiempo t en horas:',
-          placeholder: 'Ej: 80 * 1,05^(t/6)',
+          placeholder: 'Ej. de formato: 50 * 1,06^(t/4)',
           hints: [
             'Convertí 5 días a horas (5 · 24 = 120 h) y expresá el factor multiplicativo de +3,5% cada 10 h como 1,035^(t/10).',
             'Imponé M(120) = M₀ · 1,035^(120/10) = 200 para despejar M₀.',
@@ -994,7 +995,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Resolvé en ℝ la ecuación (log₃(x − 1))² + log₃(x − 1) = 6 e ingresá su conjunto solución entre llaves:',
-          placeholder: 'Ej: {4/9; 5}',
+          placeholder: 'Ej. de formato: {2/5; 8}',
           hints: [
             'Usá la sustitución u = log₃(x − 1): resolvé u² + u − 6 = 0 y recordá que un logaritmo puede tomar valores negativos en ℝ.',
             'Deshacelo con x − 1 = 3^u para cada raíz u y verificá la condición de existencia x − 1 > 0.',
@@ -1043,7 +1044,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'La tasa de desintegración de un isótopo sigue A(t) = 120 · e^(−0,05t) (t en horas). Calculá cuántas horas deben transcurrir para que la tasa sea de 40 unidades (exacto con ln o aproximado):',
-          placeholder: 'Ej: 10*ln(2) o 6,93',
+          placeholder: 'Ej. de formato: 3*ln(2) o 2,08',
           hints: [
             'Igualá 120·e^(−0,05t) = 40 y dividí ambos miembros por 120 antes de aplicar logaritmo natural.',
             'Aplicá ln en ambos miembros: −0,05t = ln(1/3) = −ln(3).',
@@ -1137,7 +1138,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'En un triángulo rectángulo, la altura trazada sobre la hipotenusa mide 1,9 cm y el cateto menor mide 2 cm. Calculá la longitud de la hipotenusa (en cm, con al menos 2 decimales):',
-          placeholder: 'Ej: 5,25',
+          placeholder: 'Ingresá un número o fracción',
           hints: [
             'La altura forma con el cateto menor un triángulo rectángulo donde 2 cm es la hipotenusa auxiliar y 1,9 cm es el cateto opuesto al otro ángulo agudo B: sen(B) = 1,9 / 2.',
             'En el triángulo original, ese cateto de 2 cm es adyacente al ángulo B, así que hipotenusa = 2 / cos(B).',
@@ -1154,7 +1155,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Con los mismos datos sen(α) = −3/4 y tg(α) > 0, calculá el valor EXACTO y RACIONALIZADO de sec(α):',
-          placeholder: 'Ej: −2√5/5 o −2*sqrt(5)/5',
+          placeholder: 'Ej. de formato: 3*sqrt(7)/7',
           hints: [
             'Usá sen²(α) + cos²(α) = 1 con signo negativo en el III cuadrante para hallar cos(α) = −√(1 − 9/16) = −√7/4.',
             'Invertí para obtener sec(α) = 1/cos(α) y racionalizá multiplicando numerador y denominador por √7.',
@@ -1171,7 +1172,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Resolvé en ℝ la ecuación ((1 − sen x)(√3 − tg x)) / cos x = 0 y expresá el conjunto solución como unión de clases C_α con representante principal en [0; 2π):',
-          placeholder: 'Ej: C_{π/6} ∪ C_{7π/6}',
+          placeholder: 'Ej. de formato: C_{π/6} ∪ C_{7π/6}',
           hints: [
             'Exigí las condiciones de dominio antes de anular el numerador: cos(x) ≠ 0 excluye C_{π/2} ∪ C_{3π/2}.',
             'Verificá si la raíz de 1 − sen(x) = 0 sobrevive a la condición cos(x) ≠ 0 y resolvé tg(x) = √3 en [0; 2π).',
@@ -1311,7 +1312,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Resolvé 4·cos²(x) − 1 = 0 en el intervalo [0; 2π) e ingresá el conjunto solución entre llaves (en radianes):',
-          placeholder: 'Ej: {π/6; 5π/6; 7π/6; 11π/6}',
+          placeholder: 'Ej. de formato: {0; π/2}',
           hints: [
             'Despejá cos²(x) = 1/4 y no olvides las dos ramas de la raíz cuadrada: cos(x) = +1/2 y cos(x) = −1/2.',
             'Cada rama aporta dos ángulos en [0; 2π), uno en el semiplano superior y otro simétrico en el inferior.',
@@ -1328,7 +1329,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           stage: 'transfer',
           transferDistance: 'far',
           prompt: 'Reconstruí la fórmula de la función racional homográfica f(x) sabiendo que tiene asíntota vertical x = −2, asíntota horizontal y = −1 y corta al eje X en x = −1 (con f(0) = −1/2):',
-          placeholder: 'Ej: (2x − 1)/(x + 3)',
+          placeholder: 'Ej. de formato: (3x − 2)/(x + 4)',
           hints: [
             'La asíntota vertical x = −2 fija el denominador (x + 2) y el cero x = −1 fija el factor (x + 1) en el numerador.',
             'La asíntota horizontal y = −1 determina la razón entre los coeficientes principales k/1 = −1.',
@@ -1348,6 +1349,7 @@ if (typeof document !== 'undefined') {
 
   const host = document.getElementById('boss-simulacro-global-arena');
   if (host) {
+    initCurriculumRegistry();
     mountBossArena(host, SIMULACRO_GLOBAL_CONFIG);
   }
 }
