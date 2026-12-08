@@ -5,7 +5,7 @@
  */
 
 import { byId, qsa, h, mount, chalkIcon } from '../../core/dom.js';
-import { renderNav, initLessonDock } from '../../core/nav.js';
+import { renderNav, initLessonDock, initBoardAnchors } from '../../core/nav.js';
 import {
   REPRESENTATION_TYPES,
   LEARNING_STAGES,
@@ -600,7 +600,7 @@ export const CHECKS_DATA = {
       expectedEvidence: 'negativity_set_from_abs_inequality',
       diagnosticIds: ['confused_x_and_y_in_intervals'],
       type: 'choice',
-      prompt: '¿Para qué valores de x se cumple la inecuación de positividad <strong>|x − 1| − 4 &lt; 0</strong> (Conjunto de Negatividad C⁻ de f(x) = |x − 1| − 4)?',
+      prompt: '¿Para qué valores de x se cumple <strong>|x − 1| − 4 &lt; 0</strong> (conjunto de negatividad C⁻ de f(x) = |x − 1| − 4)?',
       options: [
         'La unión (−∞, −3) ∪ (5, +∞).',
         'Únicamente los puntos x = −3 y x = 5.',
@@ -981,13 +981,6 @@ export function initBlackboardController() {
     });
   });
 
-  window.addEventListener('hashchange', () => {
-    const hashId = window.location.hash.slice(1);
-    if (hashId && LESSON_SECTIONS.some((s) => s.id === hashId)) {
-      setActiveBoard(hashId, { scroll: true, updateHash: false });
-    }
-  });
-
   window.addEventListener('keydown', (e) => {
     if (!isBlackboardMode) return;
     const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
@@ -1009,9 +1002,9 @@ export function initBlackboardController() {
     }
   });
 
-  const initialHash = window.location.hash.slice(1);
-  const startSec = LESSON_SECTIONS.some((s) => s.id === initialHash) ? initialHash : 'sec-1';
-  setActiveBoard(startSec, { scroll: false, updateHash: false });
+  const boardIds = LESSON_SECTIONS.map(({ id }) => id);
+  const selectBoard = (id) => setActiveBoard(id, { scroll: false, updateHash: false });
+  if (!initBoardAnchors(boardIds, selectBoard)) selectBoard('sec-1');
 }
 
 // Inicializar disparadores de Visual Novel

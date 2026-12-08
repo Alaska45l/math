@@ -867,7 +867,7 @@ export function solveRealWorldLogModel(spec = {}) {
     }
     case 'richter_magnitude': {
       const { power = 9000 } = spec;
-      if (power <= 0) throw rangeErrorWithCode('La potencia sísmica debe ser positiva.', 'non_positive_argument');
+      if (power <= 0) throw rangeErrorWithCode('La amplitud de referencia normalizada debe ser positiva.', 'non_positive_argument');
       const magnitude = cleanNumber(Math.log10(power), 2);
       return { magnitude, exact: `log(${power})` };
     }
@@ -1017,7 +1017,7 @@ export const LOG_DIAGNOSTICS = Object.freeze({
     pose: 'unamused',
     tag: 'Escala No Lineal',
     message:
-      '¡No apliques regla de tres lineal sobre una escala logarítmica! En Richter o decibeles, duplicar el grado M de 4,1 a 8,2 no duplica la potencia sísmica: aumenta la potencia por un factor multiplicativo de 10^(8,2 − 4,1) = 10^(4,1) ≈ 12.589 veces.',
+      'En el modelo M = log₁₀(A/A₀), restá las magnitudes. Si pasan de 4,1 a 8,2, la amplitud ajustada aumenta por un factor 10^(8,2 − 4,1) = 10^(4,1) ≈ 12.589.',
   },
 });
 

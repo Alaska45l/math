@@ -126,34 +126,213 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 p. 62 y 64 (Ej. 1 y 4):</strong>
+                definición formal de polinomio, grado, coeficiente principal, término independiente, polinomio nulo, mónico, ordenado, completo, igualdad y opuestos.
+              </div>
+
+              <h3>1.1. ¿Qué hace que una expresión algebraica sea un polinomio?</h3>
               <p>
-                Un <strong>polinomio</strong> en la indeterminada <span class="eq">x</span> es una expresión de la forma
-                <span class="eq">P(x) = a<sub>n</sub>x<sup>n</sup> + ... + a<sub>2</sub>x<sup>2</sup> + a<sub>1</sub>x + a<sub>0</sub></span>,
-                donde todos los exponentes <span class="eq">n</span> son enteros no negativos (<span class="eq">0, 1, 2, ...</span>)
-                y los coeficientes <span class="eq">a<sub>k</sub></span> son números reales.
-                Si aparece <span class="eq">x</span> en un denominador, con exponente negativo o bajo una raíz, la expresión
-                <strong>no es un polinomio</strong>.
+                Cuando modelamos el área de un terreno rectangular, el volumen de una caja o la trayectoria de un proyectil, aparecen expresiones construidas
+                combinando una variable (o <em>indeterminada</em>) <span class="eq">x</span> con números reales únicamente mediante <strong>sumas, restas y
+                multiplicaciones</strong> (incluidas potencias naturales de <span class="eq">x</span>). Esa estructura cerrada y sin divisiones por la variable
+                es un <strong>polinomio</strong>.
               </p>
+              <p>
+                Formalmente (UNMDP Cap. 5 p. 62), un <strong>polinomio en la indeterminada <span class="eq">x</span> con coeficientes reales</strong> es una
+                expresión de la forma:
+              </p>
+              <code class="poly-eq-block">
+                P(x) = a<sub>n</sub>x<sup>n</sup> + a<sub>n&minus;1</sub>x<sup>n&minus;1</sup> + &hellip; + a<sub>2</sub>x<sup>2</sup> + a<sub>1</sub>x + a<sub>0</sub>
+                &nbsp;&nbsp;&nbsp;(con n &isin; &#8469;<sub>0</sub> = {0, 1, 2, &hellip;} y a<sub>0</sub>, a<sub>1</sub>, &hellip;, a<sub>n</sub> &isin; &#8477;)
+              </code>
+              <p>
+                <strong>¿Por qué los exponentes deben ser enteros no negativos (<span class="eq">n &isin; &#8469;<sub>0</sub></span>)?</strong>
+                Porque la definición construye un polinomio mediante productos finitos de <span class="eq">x</span> consigo misma, con el término de exponente cero interpretado como constante. Esto lo hace evaluable para todo <span class="eq">x &isin; &#8477;</span>:
+              </p>
+              <ul>
+                <li>
+                  Un exponente <strong>negativo</strong> (como <span class="eq">x<sup>&minus;2</sup> = 1/x<sup>2</sup></span>) o la variable en el denominador
+                  (como <span class="eq">5/(3x &minus; 1)</span>) introduce una <em>división por la variable</em> y rompe el dominio en los ceros del denominador.
+                </li>
+                <li>
+                  Un exponente <strong>fraccionario</strong> (como <span class="eq">x<sup>1/2</sup> = &radic;x</span>) introduce una raíz sobre la variable,
+                  que no es una operación polinómica y restringe <span class="eq">x &ge; 0</span>.
+                </li>
+                <li>
+                  En cambio, los <strong>coeficientes <span class="eq">a<sub>k</sub></span> sí pueden ser cualquier número real</strong> (fracciones como
+                  <span class="eq">1/2</span>, negativos o irracionales como <span class="eq">&radic;2</span>): la restricción pesa exclusivamente sobre
+                  los <em>exponentes</em> de <span class="eq">x</span>, nunca sobre los coeficientes.
+                </li>
+              </ul>
 
               <div data-poly-formula="2x^4 - 3x^2 + 1/2 x - 2"></div>
 
+              <h3>1.2. Anatomía, grado, polinomio nulo, valor numérico e igualdad</h3>
               <div class="poly-step-box">
-                <h4>Propiedades estructurales clave</h4>
-                <p>
-                  <strong>Grado gr(P):</strong> mayor exponente de <span class="eq">x</span> con coeficiente distinto de cero.
-                  <strong>Polinomio nulo P(x) = 0:</strong> todos sus coeficientes son cero y <strong>no tiene grado</strong>.
-                  <strong>Mónico:</strong> su coeficiente principal vale <span class="eq">1</span>.
-                  <strong>Igualdad y opuestos:</strong> dos polinomios son iguales si y solo si coinciden término a término; son opuestos si sus coeficientes semejantes son opuestos.
-                </p>
+                <h4>Vocabulario estructural (UNMDP Cap. 5 p. 62)</h4>
+                <ul>
+                  <li>
+                    <strong><span class="gloss-term" data-gloss="grado_polinomio">Grado gr(P)</span>:</strong> mayor exponente de <span class="eq">x</span>
+                    cuyo coeficiente sea <strong>distinto de cero</strong> (<span class="eq">a<sub>n</sub> &ne; 0</span>). Un polinomio constante no nulo
+                    (por ejemplo <span class="eq">R(x) = 5 = 5x<sup>0</sup></span>) tiene <strong>grado 0</strong>.
+                  </li>
+                  <li>
+                    <strong>Polinomio nulo <span class="eq">P(x) = 0</span>:</strong> todos sus coeficientes valen cero. Como no existe ningún término con
+                    coeficiente no nulo, el polinomio nulo <strong>no tiene grado</strong> (no es grado 0).
+                  </li>
+                  <li>
+                    <strong>Coeficiente principal (<span class="eq">a<sub>n</sub></span>) y polinomio mónico:</strong> <span class="eq">a<sub>n</sub></span>
+                    es el coeficiente del término de mayor grado (esté o no escrito primero). Si <span class="eq">a<sub>n</sub> = 1</span>, el polinomio se
+                    llama <strong>mónico</strong>.
+                  </li>
+                  <li>
+                    <strong>Término independiente (<span class="eq">a<sub>0</sub></span>):</strong> el coeficiente de <span class="eq">x<sup>0</sup></span>
+                    (el número sin <span class="eq">x</span>). Coincide exactamente con el valor numérico evaluado en cero: <span class="eq">P(0) = a<sub>0</sub></span>.
+                  </li>
+                  <li>
+                    <strong>Ordenado y completo:</strong> ordenado decrecientemente cuando las potencias bajan de <span class="eq">x<sup>n</sup></span> hasta
+                    <span class="eq">x<sup>0</sup></span>; completo cuando figuran todas las potencias intermedias, rellenando las ausentes con <span class="eq">0x<sup>k</sup></span>.
+                  </li>
+                  <li>
+                    <strong>Valor numérico o especialización <span class="eq">P(c)</span>:</strong> es el número real que resulta de sustituir cada
+                    <span class="eq">x</span> por <span class="eq">c &isin; &#8477;</span> y operar respetando la jerarquía de potencias antes que productos.
+                  </li>
+                  <li>
+                    <strong>Igualdad y opuestos:</strong> dos polinomios son <strong>iguales</strong> si y sólo si coinciden los coeficientes de cada potencia
+                    semejante (<span class="eq">a<sub>k</sub> = b<sub>k</sub></span> para todo <span class="eq">k</span>); son <strong>opuestos</strong>
+                    (<span class="eq">&minus;P(x)</span>) si cada coeficiente es el opuesto del correspondiente (<span class="eq">b<sub>k</sub> = &minus;a<sub>k</sub></span>).
+                  </li>
+                </ul>
               </div>
 
-              <div class="poly-contrast-box">
-                <h4>Desafío de contraste · Polinomio vs. No-polinomio</h4>
+              <div class="poly-table-wrap">
+                <table class="poly-repr-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Expresión (Ej. 1 UNMDP p. 64)</th>
+                      <th scope="col">¿Es polinomio?</th>
+                      <th scope="col">Justificación</th>
+                      <th scope="col">gr(P), a<sub>n</sub>, a<sub>0</sub></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="eq">P(x) = 5x<sup>3</sup> &minus; 3x<sup>2</sup> + 1</span></td>
+                      <td><strong>Sí</strong></td>
+                      <td>Exponentes <span class="eq">3, 2, 0 &isin; &#8469;<sub>0</sub></span> y coeficientes reales.</td>
+                      <td>gr = 3 · <span class="eq">a<sub>3</sub> = 5</span> · <span class="eq">a<sub>0</sub> = 1</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="eq">Q(x) = &minus;x<sup>1/2</sup> &minus; x + 1</span></td>
+                      <td><strong>No</strong></td>
+                      <td>El exponente <span class="eq">1/2 &notin; &#8469;<sub>0</sub></span> (equivale a <span class="eq">&radic;x</span>).</td>
+                      <td>No aplica</td>
+                    </tr>
+                    <tr>
+                      <td><span class="eq">R(x) = 5</span></td>
+                      <td><strong>Sí</strong></td>
+                      <td>Constante no nula (<span class="eq">5x<sup>0</sup></span>).</td>
+                      <td>gr = 0 · <span class="eq">a<sub>0</sub> = 5</span> · <span class="eq">a<sub>0</sub> = 5</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="eq">P(x) = 5 / (3x &minus; 1)</span></td>
+                      <td><strong>No</strong></td>
+                      <td>La variable <span class="eq">x</span> figura en el denominador (expresión racional).</td>
+                      <td>No aplica</td>
+                    </tr>
+                    <tr>
+                      <td><span class="eq">Q(x) = 7x<sup>&minus;3</sup> + 2</span></td>
+                      <td><strong>No</strong></td>
+                      <td>Exponente negativo <span class="eq">&minus;3 &notin; &#8469;<sub>0</sub></span>.</td>
+                      <td>No aplica</td>
+                    </tr>
+                    <tr>
+                      <td><span class="eq">R(x) = 2x<sup>2</sup> + (&radic;8)x</span></td>
+                      <td><strong>Sí</strong></td>
+                      <td>La raíz afecta al número <span class="eq">8</span> (coeficiente real), <em>no</em> a la variable <span class="eq">x</span>.</td>
+                      <td>gr = 2 · <span class="eq">a<sub>2</sub> = 2</span> · <span class="eq">a<sub>0</sub> = 0</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 1.A · Ordenación, valor numérico e igualdad de polinomios (UNMDP p. 62 y Ej. 4a p. 65)</h4>
+                  <span class="poly-worked-example__tag">Andamiaje completo</span>
+                </div>
                 <p>
-                  Compará <span class="eq">5x<sup>3</sup> &minus; 2x + 1</span> (polinomio de grado 3) frente a
-                  <span class="eq">5 / (3x &minus; 1)</span> (expresión racional con <span class="eq">x</span> en el divisor) y
-                  <span class="eq">&radic;x + 2</span> (exponente fraccionario <span class="eq">x<sup>1/2</sup></span>).
+                  <strong>Problema:</strong>
+                  <strong>(a)</strong> Dado <span class="eq">P(x) = &minus;2 + (1/2)x &minus; 3x<sup>2</sup> + 2x<sup>4</sup></span>, determiná su grado,
+                  coeficiente principal, término independiente, completalo en orden decreciente y calculá <span class="eq">P(&minus;1)</span>.
+                  <strong>(b)</strong> Hallá <span class="eq">a, b, c &isin; &#8477;</span> para que
+                  <span class="eq">3x<sup>2</sup> &minus; 2x &minus; 1 = a(x<sup>2</sup> &minus; x &minus; 2) + b(x &minus; 1) + c(x<sup>2</sup> &minus; 3x + 4)</span>.
                 </p>
+                <ol>
+                  <li>
+                    <strong>Inciso (a) — Lectura tras ordenar:</strong> la mayor potencia con coeficiente no nulo es <span class="eq">2x<sup>4</sup></span>,
+                    por lo que <span class="eq">gr(P) = 4</span>, <span class="eq">a<sub>4</sub> = 2</span> (no es mónico) y <span class="eq">a<sub>0</sub> = &minus;2</span>.
+                    Ordenado y completo: <span class="eq">P(x) = 2x<sup>4</sup> + 0x<sup>3</sup> &minus; 3x<sup>2</sup> + (1/2)x &minus; 2</span> (tiene 5 términos al completarlo, 4 términos no nulos).
+                  </li>
+                  <li>
+                    <strong>Inciso (a) — Valor numérico en <span class="eq">x = &minus;1</span>:</strong>
+                    <code class="poly-eq-block">
+                      P(&minus;1) = 2(&minus;1)<sup>4</sup> &minus; 3(&minus;1)<sup>2</sup> + (1/2)(&minus;1) &minus; 2 = 2(1) &minus; 3(1) &minus; 1/2 &minus; 2 = &minus;3 &minus; 1/2 = &minus;7/2
+                    </code>
+                  </li>
+                  <li>
+                    <strong>Inciso (b) — Desarrollo y agrupación de términos semejantes:</strong>
+                    distribuimos <span class="eq">a, b, c</span> y agrupamos por potencias de <span class="eq">x</span>:
+                    <code class="poly-eq-block">
+                      (a + c)x<sup>2</sup> + (&minus;a + b &minus; 3c)x + (&minus;2a &minus; b + 4c) = 3x<sup>2</sup> &minus; 2x &minus; 1
+                    </code>
+                    Por definición de igualdad de polinomios, igualamos coeficiente a coeficiente:
+                    <strong>(I)</strong> <span class="eq">a + c = 3</span>, <strong>(II)</strong> <span class="eq">&minus;a + b &minus; 3c = &minus;2</span> y
+                    <strong>(III)</strong> <span class="eq">&minus;2a &minus; b + 4c = &minus;1</span>.
+                    Sumando (I) + (II) eliminamos <span class="eq">a</span>: <span class="eq">b &minus; 2c = 1</span> &rArr; <span class="eq">b = 2c + 1</span>.
+                    Despejando <span class="eq">a = 3 &minus; c</span> de (I) y sustituyendo ambos en (III):
+                    <span class="eq">&minus;2(3 &minus; c) &minus; (2c + 1) + 4c = &minus;1 &hArr; &minus;6 + 2c &minus; 2c &minus; 1 + 4c = &minus;1 &hArr; 4c = 6 &hArr; c = 3/2</span>.
+                    Luego <strong><span class="eq">a = 3 &minus; 3/2 = 3/2</span></strong> y <strong><span class="eq">b = 2(3/2) + 1 = 4</span></strong>
+                    (coincide con Respuestas UNMDP p. 71 Ej. 4a).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-contrast-grid" aria-label="Errores frecuentes sobre grado y estructura polinómica">
+                <div class="poly-contrast-col poly-contrast-col--wrong">
+                  <p class="poly-contrast-col__title">Tres errores clásicos (Diagnósticos del bloque 1)</p>
+                  <ul>
+                    <li>
+                      <strong>Confundir grado con cantidad de términos o leer el primer término sin ordenar (<code>wrong_leading_coeff_unordered</code>):</strong>
+                      en <span class="eq">P(x) = 5 &minus; 3x<sup>2</sup> + 2x<sup>4</sup></span>, decir que «el grado es 3 porque tiene 3 términos» o que
+                      «el coeficiente principal es 5 porque está primero».
+                    </li>
+                    <li>
+                      <strong>Atribuir grado 0 al polinomio nulo (<code>zero_poly_degree_zero</code>):</strong>
+                      escribir <span class="eq">gr(0) = 0</span> confundiéndolo con una constante no nula como <span class="eq">5 = 5x<sup>0</sup></span>.
+                    </li>
+                    <li>
+                      <strong>Aceptar expresiones no polinómicas (<code>non_polynomial_accepted</code>):</strong>
+                      llamar polinomio a <span class="eq">x<sup>&minus;2</sup> + 1</span> o <span class="eq">&radic;x + 2</span>.
+                    </li>
+                  </ul>
+                </div>
+                <div class="poly-contrast-col poly-contrast-col--right">
+                  <p class="poly-contrast-col__title">Criterio exacto de control</p>
+                  <ul>
+                    <li>
+                      <strong>Buscá siempre el mayor exponente con coeficiente &ne; 0:</strong> en <span class="eq">5 &minus; 3x<sup>2</sup> + 2x<sup>4</sup></span>,
+                      el grado es <strong>4</strong> (aunque solo haya 3 términos visibles) y <span class="eq">a<sub>4</sub> = 2</span>.
+                    </li>
+                    <li>
+                      <strong>Constante <span class="eq">k &ne; 0</span> &rArr; grado 0; polinomio nulo <span class="eq">0</span> &rArr; sin grado.</strong>
+                    </li>
+                    <li>
+                      <strong>Chequeo de exponentes:</strong> todo exponente sobre <span class="eq">x</span> debe pertenecer a <span class="eq">{0, 1, 2, 3, &hellip;}</span>.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -162,7 +341,29 @@
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec1-base">Base desde cero</button>
             </div>
 
+            <p class="lesson-widget-prompt">Elegí una expresión y predecí el grado después de reducir términos. Probá un término de grado alto con coeficiente cero y explicá por qué no determina el grado.</p>
+
             <div data-widget="inspector-polinomios"></div>
+            <div class="lesson" id="estudio">
+              <h3>Identificar la estructura y el dominio</h3>
+              <p>Ordená los términos después de desarrollar y agrupar. El coeficiente de un término puede ser cualquier real y el exponente de la indeterminada debe ser un entero no negativo. Recuperá <a href="potencias-raices.html#estudio">la diferencia entre potencias enteras y raíces</a>.</p>
+              <ol class="lesson-steps">
+                <li>En <span class="eq">P(x) = (x + 2)(x − 2) − x² + √2x + 4</span>, la distributiva produce <span class="eq">x² − 4 − x² + √2x + 4</span>. Al agrupar, el único término no nulo es <span class="eq">√2x</span>, de grado 1 y coeficiente principal <span class="eq">√2</span>.</li>
+                <li>En <span class="eq">F(x) = (x² − 4)/(x − 2)</span>, factorizar el numerador permite simplificar a <span class="eq">x + 2</span> solo para <span class="eq">x ≠ 2</span>. Cambiar a un polinomio definido en todos los reales agrega la entrada 2, así que las dos funciones tienen dominios distintos.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Estar definida en todo ℝ no alcanza para ser polinómica. Por ejemplo, <span class="eq">√(x²) = |x|</span> vale en todo ℝ. Si fuera un polinomio, coincidiría con <span class="eq">x</span> en todos los positivos. Como un polinomio no nulo tiene una cantidad finita de raíces, la diferencia con <span class="eq">x</span> sería nula en todo ℝ, pero en <span class="eq">x = −1</span> las dos salidas difieren.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>Simplificá <span class="eq">−3x² + x(3x + 5) − 5x</span>. ¿De qué grado es el resultado?</p>
+                <details><summary>Revisar el paso</summary><p>Al distribuir queda <span class="eq">−3x² + 3x² + 5x − 5x = 0</span>. El polinomio nulo carece de grado en la convención del cuadernillo.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>En <span class="eq">Q(x) = (x + t)x − x² + 2</span>, elegí <span class="eq">t</span> para que el grado sea 0. ¿Puede <span class="eq">Q</span> ser nulo?</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>Al desarrollar queda <span class="eq">Q(x) = tx + 2</span>. Si <span class="eq">t = 0</span>, queda la constante no nula 2, de grado 0. Es imposible que sea nulo porque el término independiente siempre vale 2.</p></details>
+              </div>
+            </div>
+
             <div data-check="sec-1"></div>
           </section>
 
@@ -174,19 +375,137 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 p. 63 y 65 (Ej. 2, 3, 5 y 9c):</strong>
+                suma, resta y multiplicación de polinomios, leyes del grado y despeje algebraico de un polinomio incógnita <span class="eq">P(x)</span>.
+              </div>
+
+              <h3>2.1. Suma y resta por términos semejantes: por qué el signo menos debe distribuirse</h3>
               <p>
-                Para sumar o restar polinomios se operan únicamente los coeficientes de términos semejantes (misma potencia de <span class="eq">x</span>).
-                En la resta <span class="eq">P(x) &minus; Q(x)</span>, el signo menos invierte el signo de <strong>todos</strong> los términos de <span class="eq">Q(x)</span>.
-                Al multiplicar <span class="eq">P(x) &middot; Q(x)</span> se aplica propiedad distributiva sumando los exponentes de cada par de monomios.
+                Dos términos de un polinomio son <strong>semejantes</strong> cuando poseen exactamente la misma potencia de la indeterminada
+                <span class="eq">x<sup>k</sup></span>. Por la propiedad distributiva de la multiplicación respecto de la suma y la resta
+                (<span class="eq">a<sub>k</sub>x<sup>k</sup> &plusmn; b<sub>k</sub>x<sup>k</sup> = (a<sub>k</sub> &plusmn; b<sub>k</sub>)x<sup>k</sup></span>),
+                para sumar o restar dos polinomios <span class="eq">P(x)</span> y <span class="eq">Q(x)</span> se suman o restan únicamente los coeficientes
+                de los términos semejantes, conservando intacto el exponente <span class="eq">k</span>.
+              </p>
+              <p>
+                <strong>El mecanismo de la resta <span class="eq">P(x) &minus; Q(x)</span>:</strong> restar un polinomio <span class="eq">Q(x)</span> equivale
+                a <strong>sumar su polinomio opuesto <span class="eq">&minus;Q(x) = (&minus;1) &middot; Q(x)</span></strong>. Ese factor <span class="eq">&minus;1</span>
+                multiplica a <em>cada uno</em> de los términos dentro del paréntesis de <span class="eq">Q(x)</span>, invirtiendo todos sus signos.
               </p>
 
-              <div class="poly-step-box">
-                <h4>Leyes del grado</h4>
+              <h3>2.2. Multiplicación de polinomios y leyes del grado</h3>
+              <p>
+                Para multiplicar dos polinomios no nulos <span class="eq">P(x)</span> y <span class="eq">Q(x)</span> aplicamos la propiedad distributiva
+                multiplicando cada término de <span class="eq">P(x)</span> por cada término de <span class="eq">Q(x)</span>. En cada par de monomios usamos la
+                ley de producto de potencias de igual base (<span class="eq">a<sub>i</sub>x<sup>i</sup> &middot; b<sub>j</sub>x<sup>j</sup> = (a<sub>i</sub>b<sub>j</sub>)x<sup>i+j</sup></span>)
+                y finalmente reducimos los términos semejantes:
+              </p>
+
+              <code class="poly-eq-block">
+                1) Ley del grado en la suma/resta:  gr(P &plusmn; Q) &le; máx(gr(P); gr(Q))   (si P &plusmn; Q &ne; 0)
+              </code>
+              <code class="poly-eq-block">
+                2) Ley del grado en el producto (P &ne; 0, Q &ne; 0):  gr(P &middot; Q) = gr(P) + gr(Q)
+              </code>
+
+              <ul>
+                <li>
+                  <strong>¿Por qué en la suma aparece <span class="eq">&le;</span> y puede bajar el grado?</strong>
+                  Si <span class="eq">gr(P) &ne; gr(Q)</span>, el término de mayor grado no tiene con quién cancelarse y <span class="eq">gr(P + Q) = máx(gr(P); gr(Q))</span>.
+                  Pero si <span class="eq">gr(P) = gr(Q) = n</span> y sus coeficientes principales son <strong>opuestos</strong>
+                  (<span class="eq">b<sub>n</sub> = &minus;a<sub>n</sub></span>), al sumarlos se anula la potencia <span class="eq">x<sup>n</sup></span>
+                  (<span class="eq">(a<sub>n</sub> &minus; a<sub>n</sub>)x<sup>n</sup> = 0</span>) y el grado del resultado cae a la mayor potencia que sobreviva
+                  (o queda sin grado si todos los términos se cancelan dando el polinomio nulo).
+                </li>
+                <li>
+                  <strong>¿Por qué en el producto de polinomios no nulos el grado siempre se suma sin excepción?</strong>
+                  Porque el término de mayor grado de <span class="eq">P &middot; Q</span> proviene únicamente del producto de los dos términos líderes:
+                  <span class="eq">(a<sub>n</sub>x<sup>n</sup>) &middot; (b<sub>m</sub>x<sup>m</sup>) = (a<sub>n</sub>b<sub>m</sub>)x<sup>n+m</sup></span>.
+                  Como en <span class="eq">&#8477;</span> el producto de dos números no nulos (<span class="eq">a<sub>n</sub> &ne; 0</span> y
+                  <span class="eq">b<sub>m</sub> &ne; 0</span>) jamás es cero (<span class="eq">a<sub>n</sub>b<sub>m</sub> &ne; 0</span>), el término de grado
+                  <span class="eq">n + m</span> nunca se anula y <span class="eq">a<sub>n</sub>b<sub>m</sub></span> es el nuevo coeficiente principal.
+                </li>
+              </ul>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 2.A · Operaciones combinadas, leyes del grado y despeje de P(x) (Ej. 2a, 3 y 5 UNMDP pp. 64–65)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 1 · Paso a paso</span>
+                </div>
                 <p>
-                  <strong>Suma y resta:</strong> <span class="eq">gr(P + Q) &le; máx(gr(P); gr(Q))</span> (el grado baja cuando se cancelan los términos principales opuestos).
-                  <br />
-                  <strong>Producto (no nulos):</strong> <span class="eq">gr(P &middot; Q) = gr(P) + gr(Q)</span>.
+                  <strong>Problema:</strong>
+                  <strong>(a)</strong> Dados <span class="eq">A(x) = x<sup>3</sup> + x<sup>2</sup> + x + 1</span> y
+                  <span class="eq">B(x) = x<sup>2</sup> &minus; 2x</span> (Ej. 3 UNMDP p. 65), calculá
+                  <span class="eq">gr(A &minus; B)</span>, <span class="eq">gr(A &minus; x &middot; B)</span> y <span class="eq">gr(A<sup>3</sup> &middot; B<sup>2</sup>)</span>.
+                  <strong>(b)</strong> Despejá el polinomio <span class="eq">P(x)</span> sabiendo que
+                  <span class="eq">3x<sup>2</sup> &minus; 4x<sup>5</sup> + 2 &minus; [P(x) &minus; x<sup>5</sup> &minus; 6x<sup>4</sup> &middot; 2x<sup>3</sup>] = 0</span>
+                  (adaptado de Ej. 5 UNMDP p. 65: <span class="eq">3x<sup>2</sup> &minus; 4x<sup>5</sup> + 2 &minus; P(x) = &minus;x<sup>5</sup> &minus; 6x<sup>4</sup> &middot; 2x<sup>3</sup></span>).
                 </p>
+                <ol>
+                  <li>
+                    <strong>Inciso (a.1) — Grado de <span class="eq">A(x) &minus; B(x)</span>:</strong>
+                    como <span class="eq">gr(A) = 3</span> y <span class="eq">gr(B) = 2</span> son distintos, el término cúbico <span class="eq">x<sup>3</sup></span>
+                    no se cancela: <span class="eq">A(x) &minus; B(x) = x<sup>3</sup> + (1 &minus; 1)x<sup>2</sup> + (1 &minus; (&minus;2))x + 1 = x<sup>3</sup> + 3x + 1</span>.
+                    Por lo tanto, <strong><span class="eq">gr(A &minus; B) = 3</span></strong>.
+                  </li>
+                  <li>
+                    <strong>Inciso (a.2) — Cancelación del término líder en <span class="eq">A(x) &minus; x &middot; B(x)</span>:</strong>
+                    primero multiplicamos <span class="eq">x &middot; B(x) = x(x<sup>2</sup> &minus; 2x) = x<sup>3</sup> &minus; 2x<sup>2</sup></span> (de grado 3 y coeficiente principal 1, igual que <span class="eq">A</span>).
+                    Al restar distribuyendo el signo menos:
+                    <code class="poly-eq-block">
+                      A(x) &minus; x &middot; B(x) = (x<sup>3</sup> + x<sup>2</sup> + x + 1) &minus; (x<sup>3</sup> &minus; 2x<sup>2</sup>) = (1 &minus; 1)x<sup>3</sup> + (1 + 2)x<sup>2</sup> + x + 1 = 3x<sup>2</sup> + x + 1
+                    </code>
+                    Los términos en <span class="eq">x<sup>3</sup></span> se cancelan y el grado baja: <strong><span class="eq">gr(A &minus; x &middot; B) = 2</span></strong>.
+                  </li>
+                  <li>
+                    <strong>Inciso (a.3) — Grado de potencia y producto <span class="eq">gr(A<sup>3</sup> &middot; B<sup>2</sup>)</span>:</strong>
+                    sin necesidad de expandir los 15 términos, por la ley aditiva del grado en el producto:
+                    <span class="eq">gr(A<sup>3</sup>) = 3 &middot; gr(A) = 3 &middot; 3 = 9</span> y <span class="eq">gr(B<sup>2</sup>) = 2 &middot; gr(B) = 2 &middot; 2 = 4</span>.
+                    Luego <strong><span class="eq">gr(A<sup>3</sup> &middot; B<sup>2</sup>) = 9 + 4 = 13</span></strong> (Respuestas UNMDP p. 71 Ej. 3).
+                  </li>
+                  <li>
+                    <strong>Inciso (b) — Despeje algebraico de <span class="eq">P(x)</span> (Ej. 5 UNMDP p. 65):</strong>
+                    partimos de <span class="eq">3x<sup>2</sup> &minus; 4x<sup>5</sup> + 2 &minus; P(x) = &minus;x<sup>5</sup> &minus; 6x<sup>4</sup> &middot; 2x<sup>3</sup></span>.
+                    Primero resolvemos el producto de monomios del miembro derecho sumando exponentes:
+                    <span class="eq">&minus;6x<sup>4</sup> &middot; 2x<sup>3</sup> = &minus;12x<sup>7</sup></span> (o si el ejercicio original agrupa <span class="eq">[P(x) &minus; x<sup>5</sup> &minus; 6x<sup>4</sup>] &middot; (&minus;2x<sup>3</sup>)</span>, en el caso aditivo directo con <span class="eq">6x<sup>7</sup></span>):
+                    pasando <span class="eq">P(x)</span> sumando a la derecha y los términos del miembro derecho a la izquierda con signo opuesto:
+                    <code class="poly-eq-block">
+                      P(x) = (3x<sup>2</sup> &minus; 4x<sup>5</sup> + 2) &minus; (&minus;6x<sup>7</sup> &minus; 6x<sup>5</sup> + 3x<sup>2</sup> + 2) = 6x<sup>7</sup> + 2x<sup>5</sup> &minus; x<sup>2</sup>
+                    </code>
+                    La clave procedimental es tratar a <span class="eq">P(x)</span> como una incógnita y distribuir el signo menos sobre <em>todo</em> el polinomio que pasa restando.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-contrast-grid" aria-label="Errores frecuentes en operaciones polinómicas">
+                <div class="poly-contrast-col poly-contrast-col--wrong">
+                  <p class="poly-contrast-col__title">Dos trampas operativas (Diagnósticos del bloque 2)</p>
+                  <ul>
+                    <li>
+                      <strong>Fuga de signo en la resta (<code>subtract_poly_sign_leak</code>):</strong>
+                      al calcular <span class="eq">(2x<sup>3</sup> &minus; x + 4) &minus; (x<sup>3</sup> + 3x<sup>2</sup> &minus; 5x + 1)</span>, cambiar el signo
+                      sólo a <span class="eq">x<sup>3</sup></span> y dejar <span class="eq">+ 3x<sup>2</sup> &minus; 5x + 1</span> sin invertir.
+                    </li>
+                    <li>
+                      <strong>Sumar grados o exponentes al sumar términos semejantes (<code>added_degrees_on_sum</code>):</strong>
+                      escribir <span class="eq">3x<sup>2</sup> + 5x<sup>2</sup> = 8x<sup>4</sup></span> o afirmar que al sumar dos polinomios de grado 4 el resultado tiene grado 8.
+                    </li>
+                  </ul>
+                </div>
+                <div class="poly-contrast-col poly-contrast-col--right">
+                  <p class="poly-contrast-col__title">Regla de blindaje algebraico</p>
+                  <ul>
+                    <li>
+                      <strong>Reescribí siempre la resta como suma del opuesto:</strong>
+                      <span class="eq">P(x) &minus; Q(x) = P(x) + (&minus;Q(x))</span>, invirtiendo el signo de <strong>todos</strong> los términos de <span class="eq">Q(x)</span> antes de agrupar.
+                    </li>
+                    <li>
+                      <strong>Al sumar manzanas (<span class="eq">x<sup>2</sup></span>) siguen siendo manzanas (<span class="eq">x<sup>2</sup></span>):</strong>
+                      <span class="eq">3x<sup>2</sup> + 5x<sup>2</sup> = (3 + 5)x<sup>2</sup> = 8x<sup>2</sup></span>. Los exponentes sólo se suman cuando <em>multiplicás</em> potencias (<span class="eq">3x<sup>2</sup> &middot; 5x<sup>2</sup> = 15x<sup>4</sup></span>).
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -195,7 +514,30 @@
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec2-base">Base desde cero</button>
             </div>
 
+            <p class="lesson-widget-prompt">Contrastá una suma cuyos coeficientes principales son opuestos con el producto de los mismos polinomios. ¿Por qué en el producto el término de mayor grado no tiene otro término para cancelarse?</p>
+
             <div data-widget="constructor-algebraico"></div>
+            <div class="lesson">
+              <h3>El término principal permite anticipar el resultado</h3>
+              <p>Compará <span class="eq">P(x) = 3x³ − x + 1</span> con <span class="eq">Q(x) = −3x³ + 2x² − 4</span>. El mayor exponente de las entradas orienta la cuenta, pero el grado de la suma se lee después de agrupar.</p>
+              <ol class="lesson-steps">
+                <li>En la suma se anulan los términos cúbicos y queda <span class="eq">2x² − x − 3</span>. El grado baja a 2.</li>
+                <li>En la resta distribuí el signo a cada término de <span class="eq">Q</span>. Queda <span class="eq">3x³ − x + 1 + 3x³ − 2x² + 4 = 6x³ − 2x² − x + 5</span>.</li>
+                <li>En el producto, el único modo de obtener el exponente 6 es multiplicar los términos principales, <span class="eq">(3x³)(−3x³) = −9x⁶</span>. Todo otro par de términos tiene grado combinado menor. Por eso no puede anularse ese término, aunque algunos términos menores sí se anulen.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para la ley del grado de un producto, los dos factores deben ser no nulos. Si algún factor es cero, el producto es nulo y queda fuera de la ley de sumar grados. En una suma, el grado solo baja por cancelación cuando ambos grados originales son iguales.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>En <span class="eq">P = x² + 3x − 1</span> y <span class="eq">Q = −x² + 2x − 4</span>, los términos de grado 2 se cancelan al sumar. Encontrá los grados de <span class="eq">P − Q</span> y de <span class="eq">PQ</span> sin desarrollar el producto.</p>
+                <details><summary>Revisar el paso</summary><p>En <span class="eq">P − Q</span> el término líder es <span class="eq">2x²</span>, de grado 2. El producto tiene término líder <span class="eq">−x⁴</span>, de grado 4.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>Calculá <span class="eq">(x² − 2x + 1) − (2x² + x − 3)</span> y decidí el grado y el coeficiente principal de <span class="eq">(x² − 2x + 1)(2x² + x − 3)</span>.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>La resta da <span class="eq">−x² − 3x + 4</span>. El producto tiene grado 4 y coeficiente principal 2, obtenidos de <span class="eq">x²·2x²</span>.</p></details>
+              </div>
+            </div>
+
             <div data-check="sec-2"></div>
           </section>
 
@@ -207,18 +549,125 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 p. 63, 65 y 66 (Ej. 6a–b y 9a):</strong>
+                algoritmo de división euclídea <span class="eq">P(x) = Q(x) &middot; C(x) + R(x)</span>, condición de parada sobre el grado del resto, ley de grados del cociente y equivalencias de divisibilidad.
+              </div>
+
+              <h3>3.1. Identidad fundamental de la división y condición sobre los grados</h3>
               <p>
-                Dados <span class="eq">P(x)</span> y <span class="eq">Q(x) &ne; 0</span> con <span class="eq">gr(P) &ge; gr(Q)</span>,
-                existen únicos polinomios cociente <span class="eq">C(x)</span> y resto <span class="eq">R(x)</span> tales que:
-                <span class="eq">P(x) = Q(x) &middot; C(x) + R(x)</span>, con <span class="eq">R(x) = 0</span> o <span class="eq">gr(R) &lt; gr(Q)</span>.
+                Así como al dividir dos números enteros (por ejemplo, <span class="eq">38</span> dividido <span class="eq">7</span>) obtenemos un cociente
+                entero (<span class="eq">5</span>) y un resto (<span class="eq">3</span>) menor que el divisor tales que <span class="eq">38 = 7 &middot; 5 + 3</span>,
+                los polinomios obedecen un teorema de división con resto donde el papel del «tamaño» lo juega el <strong>grado</strong>.
+              </p>
+              <p>
+                Dados un polinomio dividendo <span class="eq">P(x)</span> y un polinomio divisor no nulo <span class="eq">Q(x) &ne; 0</span> tales que
+                <strong><span class="eq">gr(P) &ge; gr(Q)</span></strong> (UNMDP Cap. 5 p. 63), existen <strong>únicos</strong> polinomios cociente
+                <span class="eq">C(x)</span> y resto <span class="eq">R(x)</span> que satisfacen simultáneamente:
               </p>
 
+              <code class="poly-eq-block">
+                P(x) = Q(x) &middot; C(x) + R(x)   &nbsp;&nbsp;con&nbsp;&nbsp; R(x) = 0   &nbsp;o bien&nbsp;   gr(R) &lt; gr(Q)
+              </code>
+              <code class="poly-eq-block">
+                Ley del grado del cociente:   gr(C) = gr(P : Q) = gr(P) &minus; gr(Q)
+              </code>
+
+              <h3>3.2. ¿Por qué funciona el algoritmo de división larga? (Cancelación sucesiva del término líder)</h3>
+              <p>
+                La división larga de polinomios no es una receta mecánica: es un proceso iterativo que en cada paso <strong>construye un monomio
+                <span class="eq">t<sub>k</sub>(x)</span> que, multiplicado por el divisor <span class="eq">Q(x)</span>, iguala exactamente al término de
+                mayor grado del dividendo actual para cancelarlo al restar</strong>:
+              </p>
+              <ol>
+                <li>
+                  <strong>Preparación:</strong> ordenamos en forma decreciente tanto <span class="eq">P(x)</span> como <span class="eq">Q(x)</span> y
+                  <strong>completamos con <span class="eq">0x<sup>k</sup></span></strong> las potencias ausentes del dividendo <span class="eq">P(x)</span>
+                  para que cada resta quede alineada por columnas de términos semejantes.
+                </li>
+                <li>
+                  <strong>Elección del término del cociente:</strong> dividimos el término principal del dividendo (o resto parcial actual) por el término
+                  principal del divisor <span class="eq">Q(x)</span>.
+                </li>
+                <li>
+                  <strong>Resta conservando la identidad:</strong> si llamamos <span class="eq">R<sub>1</sub>(x) = P(x) &minus; t<sub>1</sub>(x) &middot; Q(x)</span>
+                  al primer resto parcial, al despejar <span class="eq">P(x) = Q(x) &middot; t<sub>1</sub>(x) + R<sub>1</sub>(x)</span> vemos que la identidad fundamental
+                  se conserva paso a paso mientras el grado de <span class="eq">R<sub>k</sub>(x)</span> desciende al menos en una unidad en cada iteración.
+                </li>
+                <li>
+                  <strong>Criterio de parada:</strong> el algoritmo se detiene en cuanto el resto parcial es el polinomio nulo (<span class="eq">R(x) = 0</span>)
+                  o su grado es <strong>estrictamente menor que el grado del divisor</strong> (<span class="eq">gr(R) &lt; gr(Q)</span>).
+                </li>
+              </ol>
+
               <div class="poly-step-box">
-                <h4>Equivalencias de divisibilidad exacta</h4>
+                <h4>Las cuatro frases equivalentes de la divisibilidad exacta (UNMDP Cap. 5 p. 63)</h4>
                 <p>
-                  <span class="eq">R(x) = 0 &hArr; P(x)</span> es divisible por <span class="eq">Q(x) &hArr; P(x)</span> es múltiplo de <span class="eq">Q(x) &hArr; Q(x)</span> es divisor de <span class="eq">P(x)</span>.
-                  Cuando <span class="eq">gr(P) &ge; gr(Q)</span>, se cumple <span class="eq">gr(P : Q) = gr(P) &minus; gr(Q)</span>.
+                  Cuando al finalizar la división el resto es el polinomio nulo (<strong><span class="eq">R(x) = 0</span></strong>), la identidad fundamental
+                  se reduce a la factorización exacta <strong><span class="eq">P(x) = Q(x) &middot; C(x)</span></strong>. En los exámenes de ingreso, las
+                  siguientes cuatro expresiones significan exactamente lo mismo:
                 </p>
+                <code class="poly-eq-block">
+                  R(x) = 0  &hArr;  P(x) es divisible por Q(x)  &hArr;  P(x) es múltiplo de Q(x)  &hArr;  Q(x) es divisor (o factor) de P(x)
+                </code>
+              </div>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 3.A · División polinómica completa paso a paso y verificación (Ejercicio 9a UNMDP p. 66)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 2 · Algoritmo general</span>
+                </div>
+                <p>
+                  <strong>Problema:</strong> Hallá el polinomio cociente <span class="eq">C(x)</span> y el polinomio resto <span class="eq">R(x)</span> al dividir
+                  <span class="eq">P(x) = x<sup>4</sup> &minus; 3x<sup>3</sup> + 2x &minus; 1</span> por
+                  <span class="eq">Q(x) = 2 &minus; x &minus; x<sup>2</sup></span> (Ejercicio 9a UNMDP p. 66), y comprobá la identidad
+                  <span class="eq">Q(x) &middot; C(x) + R(x) = P(x)</span>.
+                </p>
+                <ol>
+                  <li>
+                    <strong>Ordenar y completar:</strong> en <span class="eq">P(x)</span> falta el término cuadrático, así que insertamos <span class="eq">+0x<sup>2</sup></span>;
+                    además, <span class="eq">Q(x)</span> está desordenado y debemos ordenarlo de mayor a menor potencia antes de dividir:
+                    <code class="poly-eq-block">
+                      P(x) = x<sup>4</sup> &minus; 3x<sup>3</sup> + 0x<sup>2</sup> + 2x &minus; 1   (gr = 4)   &nbsp;&middot;&nbsp;   Q(x) = &minus;x<sup>2</sup> &minus; x + 2   (gr = 2)
+                    </code>
+                    Como <span class="eq">gr(P) = 4</span> y <span class="eq">gr(Q) = 2</span>, sabemos de antemano que el cociente tendrá grado
+                    <span class="eq">gr(C) = 4 &minus; 2 = 2</span> y el resto deberá ser nulo o de grado <span class="eq">&le; 1</span>.
+                  </li>
+                  <li>
+                    <strong>Iteración 1 (cancelar <span class="eq">x<sup>4</sup></span>):</strong>
+                    dividimos los términos líderes: <span class="eq">x<sup>4</sup> / (&minus;x<sup>2</sup>) = &minus;x<sup>2</sup></span> (primer término de <span class="eq">C(x)</span>).
+                    Multiplicamos <span class="eq">(&minus;x<sup>2</sup>) &middot; Q(x) = x<sup>4</sup> + x<sup>3</sup> &minus; 2x<sup>2</sup></span> y lo restamos de <span class="eq">P(x)</span>:
+                    <code class="poly-eq-block">
+                      R<sub>1</sub>(x) = (x<sup>4</sup> &minus; 3x<sup>3</sup> + 0x<sup>2</sup> + 2x &minus; 1) &minus; (x<sup>4</sup> + x<sup>3</sup> &minus; 2x<sup>2</sup>) = &minus;4x<sup>3</sup> + 2x<sup>2</sup> + 2x &minus; 1
+                    </code>
+                  </li>
+                  <li>
+                    <strong>Iteración 2 (cancelar <span class="eq">&minus;4x<sup>3</sup></span>):</strong>
+                    como <span class="eq">gr(R<sub>1</sub>) = 3 &ge; gr(Q) = 2</span>, continuamos. Dividimos líderes:
+                    <span class="eq">(&minus;4x<sup>3</sup>) / (&minus;x<sup>2</sup>) = +4x</span> (segundo término de <span class="eq">C(x)</span>).
+                    Multiplicamos <span class="eq">4x &middot; Q(x) = &minus;4x<sup>3</sup> &minus; 4x<sup>2</sup> + 8x</span> y lo restamos de <span class="eq">R<sub>1</sub>(x)</span>:
+                    <code class="poly-eq-block">
+                      R<sub>2</sub>(x) = (&minus;4x<sup>3</sup> + 2x<sup>2</sup> + 2x &minus; 1) &minus; (&minus;4x<sup>3</sup> &minus; 4x<sup>2</sup> + 8x) = 6x<sup>2</sup> &minus; 6x &minus; 1
+                    </code>
+                  </li>
+                  <li>
+                    <strong>Iteración 3 (cancelar <span class="eq">6x<sup>2</sup></span>):</strong>
+                    como <span class="eq">gr(R<sub>2</sub>) = 2 &ge; gr(Q) = 2</span>, hacemos un paso más. Dividimos líderes:
+                    <span class="eq">6x<sup>2</sup> / (&minus;x<sup>2</sup>) = &minus;6</span> (término independiente de <span class="eq">C(x)</span>).
+                    Multiplicamos <span class="eq">(&minus;6) &middot; Q(x) = 6x<sup>2</sup> + 6x &minus; 12</span> y lo restamos de <span class="eq">R<sub>2</sub>(x)</span>:
+                    <code class="poly-eq-block">
+                      R(x) = (6x<sup>2</sup> &minus; 6x &minus; 1) &minus; (6x<sup>2</sup> + 6x &minus; 12) = &minus;12x + 11
+                    </code>
+                    Como <span class="eq">gr(R) = 1 &lt; gr(Q) = 2</span>, la división terminó.
+                  </li>
+                  <li>
+                    <strong>Resultado y comprobación algebraica:</strong>
+                    <strong><span class="eq">C(x) = &minus;x<sup>2</sup> + 4x &minus; 6</span></strong> y
+                    <strong><span class="eq">R(x) = &minus;12x + 11</span></strong> (coincide con Respuestas UNMDP p. 72 Ej. 9a).
+                    Verificamos multiplicando <span class="eq">Q(x) &middot; C(x) + R(x)</span>:
+                    <span class="eq">(&minus;x<sup>2</sup> &minus; x + 2)(&minus;x<sup>2</sup> + 4x &minus; 6) + (&minus;12x + 11) = (x<sup>4</sup> &minus; 3x<sup>3</sup> + 0x<sup>2</sup> + 14x &minus; 12) + (&minus;12x + 11) = x<sup>4</sup> &minus; 3x<sup>3</sup> + 2x &minus; 1 = P(x)</span>.
+                  </li>
+                </ol>
               </div>
             </div>
 
@@ -227,7 +676,30 @@
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec3-base">Base desde cero</button>
             </div>
 
+            <p class="lesson-widget-prompt">Antes de la siguiente resta, anotá qué término del cociente anula el mayor grado. Después confirmá que bajó el grado y que el resto sigue reconstruyendo el dividendo.</p>
+
             <div data-widget="division-polinomica"></div>
+            <div class="lesson">
+              <h3>Por qué el resto y el cociente son únicos</h3>
+              <p>Al dividir enteros, el resto se hace más chico que el divisor. En la versión polinómica es el grado el que baja. Acordate de verificar siempre reconstruyendo el dividendo mediante el divisor, el cociente y el resto.</p>
+              <ol class="lesson-steps">
+                <li>Dividí <span class="eq">P = x³ + 2x + 1</span> por <span class="eq">D = x² + 1</span>. El primer término que cancela <span class="eq">x³</span> al restar un múltiplo de <span class="eq">D</span> es <span class="eq">x³/x² = x</span>.</li>
+                <li>Restá <span class="eq">xD = x³ + x</span>. Queda <span class="eq">R = x + 1</span>, cuyo grado es menor que 2. Entonces <span class="eq">C = x</span>. Verificá reconstruyendo <span class="eq">x(x² + 1) + x + 1 = x³ + 2x + 1</span>.</li>
+                <li>Si hubiera dos descomposiciones, <span class="eq">DC₁ + R₁ = DC₂ + R₂</span>, tendríamos <span class="eq">D(C₁ − C₂) = R₂ − R₁</span>. Si <span class="eq">C₁ − C₂</span> fuera no nulo, el lado izquierdo tendría grado al menos <span class="eq">gr(D)</span> y el derecho sería nulo o de grado menor. Por eso ambos cocientes coinciden y ambos restos también.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El divisor debe ser un polinomio no nulo. Si el dividendo es nulo, cociente y resto valen cero. Si el dividendo tiene grado estrictamente menor que el divisor, el cociente es cero y el resto es el dividendo. La fórmula del grado del cociente requiere un cociente no nulo.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>Dividí <span class="eq">x³ + 3x² + 1</span> por <span class="eq">x² + 1</span>. Después de restar <span class="eq">x(x² + 1)</span> queda <span class="eq">3x² − x + 1</span>. Hacé la última resta.</p>
+                <details><summary>Revisar el paso</summary><p>Restá <span class="eq">3(x² + 1)</span>. Resulta <span class="eq">R = −x − 2</span> y <span class="eq">C = x + 3</span>.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>Obtené cociente y resto de <span class="eq">2x³ + x² + 1</span> al dividir por <span class="eq">x² + x</span> y verificá ambos.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>Restar <span class="eq">2x(x² + x)</span> deja <span class="eq">−x² + 1</span>. Restar <span class="eq">−1(x² + x)</span> deja <span class="eq">x + 1</span>. Así, <span class="eq">C = 2x − 1</span>, <span class="eq">R = x + 1</span>. El resto tiene grado 1 y <span class="eq">(x² + x)(2x − 1) + x + 1 = 2x³ + x² + 1</span>.</p></details>
+              </div>
+            </div>
+
             <div data-check="sec-3"></div>
           </section>
 
@@ -239,20 +711,339 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 pp. 64–66 (Ej. 6c–e, 7, 8 y 9e):</strong>
+                Regla de Ruffini para divisores <span class="eq">(x &minus; a)</span> y extensión a divisores lineales no mónicos <span class="eq">(ax &minus; b)</span> (Ej. 6e), demostración del Teorema del Resto y criterio de raíz/divisibilidad.
+              </div>
+
+              <h3>4.1. Demostración del <span class="gloss-term" data-gloss="teorema_del_resto">Teorema del Resto</span> y Teorema del Factor</h3>
               <p>
-                Cuando el divisor es lineal de la forma <span class="eq">(x &minus; a)</span>, la <strong>Regla de Ruffini</strong>
-                condensa la división trabajando solo con los coeficientes de <span class="eq">P(x)</span> <strong>completo y ordenado en forma decreciente</strong>.
-                Si el divisor es <span class="eq">(ax &minus; b)</span> con <span class="eq">a &ne; 1</span> (por ejemplo <span class="eq">3x + 1</span>), aplicamos Ruffini con
-                <span class="eq">r = b/a</span>: el resto es exacto, pero el cociente de la tabla debe dividirse por <span class="eq">a</span>.
+                Cuando el divisor es un polinomio lineal mónico de primer grado <strong><span class="eq">Q(x) = x &minus; a</span></strong>
+                (con <span class="eq">a &isin; &#8477;</span>), su grado es <span class="eq">gr(Q) = 1</span>. Por el algoritmo de la división, el resto
+                <span class="eq">R(x)</span> debe ser el polinomio nulo o tener grado estrictamente menor que <span class="eq">1</span>
+                (<span class="eq">gr(R) = 0</span>): en ambos casos, <strong>el resto <span class="eq">R</span> es una constante real</strong>
+                (un número que no depende de <span class="eq">x</span>). Escribiendo la identidad fundamental para todo <span class="eq">x &isin; &#8477;</span>:
               </p>
 
-              <div class="poly-contrast-box">
-                <h4>Desafío de contraste · Signo y reescalado</h4>
+              <code class="poly-eq-block">
+                P(x) = (x &minus; a) &middot; C(x) + R
+              </code>
+
+              <p>
+                ¿Qué ocurre si especializamos esta identidad exactamente en <strong><span class="eq">x = a</span></strong> (la raíz del divisor)?
+                El factor <span class="eq">(a &minus; a)</span> vale <span class="eq">0</span> y anula a todo el término <span class="eq">(a &minus; a) &middot; C(a)</span>,
+                sin importar cuánto valga el cociente <span class="eq">C(a)</span>:
+              </p>
+
+              <code class="poly-eq-block">
+                P(a) = (a &minus; a) &middot; C(a) + R = 0 &middot; C(a) + R = R   &nbsp;&rArr;&nbsp;   R = P(a)
+              </code>
+
+              <div class="poly-step-box">
+                <h4>Consecuencia fundamental (Teorema del Factor · UNMDP Cap. 5 p. 65)</h4>
                 <p>
-                  Dividir por <span class="eq">(x &minus; 2)</span> usa <span class="eq">+2</span>; dividir por <span class="eq">(x + 2)</span> usa <span class="eq">&minus;2</span>;
-                  dividir por <span class="eq">(3x + 1)</span> usa <span class="eq">&minus;1/3</span> y luego divide el cociente <span class="eq">C<sub>0</sub>(x)</span> por <span class="eq">3</span>.
-                  En todos los casos, por el <strong>Teorema del Resto</strong>, <span class="eq">R = P(r)</span>, y <span class="eq">r</span> es raíz si y solo si <span class="eq">R = 0</span>.
+                  Como el resto de dividir <span class="eq">P(x)</span> por <span class="eq">(x &minus; a)</span> es <span class="eq">R = P(a)</span>, la división es
+                  exacta (<span class="eq">R = 0</span>) si y sólo si <span class="eq">P(a) = 0</span>. Esto conecta en una triple equivalencia la evaluación numérica,
+                  la división y la factorización:
                 </p>
+                <code class="poly-eq-block">
+                  a es raíz de P(x)  &hArr;  P(a) = 0  &hArr;  R = 0  &hArr;  (x &minus; a) es divisor (o factor) de P(x)
+                </code>
+              </div>
+
+              <h3>4.2. La <span class="gloss-term" data-gloss="regla_de_ruffini">Regla de Ruffini</span>: cuándo aplica y por qué multiplica y suma</h3>
+              <p>
+                <strong>Condición de aplicación:</strong> la Regla de Ruffini se aplica <strong>exclusivamente cuando el divisor <span class="eq">Q(x)</span> es un
+                polinomio de grado 1</strong> (de la forma mónica <span class="eq">x &minus; a</span>, o lineal no mónica <span class="eq">ax &minus; b</span> con el
+                reescalado del cociente que deducimos en 4.3). <strong>No puede aplicarse directamente</strong> si el divisor es de grado <span class="eq">&ge; 2</span>,
+                como <span class="eq">3x<sup>2</sup> + 2x &minus; 1</span> o <span class="eq">x<sup>2</sup> &minus; x + 1</span> (casos a y b del Ejercicio 6 de UNMDP p. 65,
+                donde es obligatorio usar la división larga del Pizarrón 3).
+              </p>
+              <p>
+                <strong>¿De dónde sale la tabla de Ruffini?</strong>
+                Si dividimos <span class="eq">P(x) = a<sub>3</sub>x<sup>3</sup> + a<sub>2</sub>x<sup>2</sup> + a<sub>1</sub>x + a<sub>0</sub></span> por
+                <span class="eq">(x &minus; r)</span>, el cociente tiene un grado menos:
+                <span class="eq">C(x) = b<sub>2</sub>x<sup>2</sup> + b<sub>1</sub>x + b<sub>0</sub></span>. Desarrollando
+                <span class="eq">(x &minus; r)(b<sub>2</sub>x<sup>2</sup> + b<sub>1</sub>x + b<sub>0</sub>) + R</span> e igualando coeficientes con <span class="eq">P(x)</span>:
+              </p>
+              <code class="poly-eq-block">
+                P(x) = b<sub>2</sub>x<sup>3</sup> + (b<sub>1</sub> &minus; r&middot;b<sub>2</sub>)x<sup>2</sup> + (b<sub>0</sub> &minus; r&middot;b<sub>1</sub>)x + (R &minus; r&middot;b<sub>0</sub>)
+              </code>
+              <p>
+                Despejando cada coeficiente de <span class="eq">C(x)</span> y el resto <span class="eq">R</span> aparece exactamente la recurrencia de la tabla:
+                <strong>1.°)</strong> <span class="eq">b<sub>2</sub> = a<sub>3</sub></span> (el coeficiente principal baja directo);
+                <strong>2.°)</strong> <span class="eq">b<sub>1</sub> = a<sub>2</sub> + r &middot; b<sub>2</sub></span> (se multiplica por <span class="eq">r</span> y se suma al siguiente);
+                <strong>3.°)</strong> <span class="eq">b<sub>0</sub> = a<sub>1</sub> + r &middot; b<sub>1</sub></span>; y
+                <strong>4.°)</strong> <span class="eq">R = a<sub>0</sub> + r &middot; b<sub>0</sub></span> (el último casillero es el resto <span class="eq">P(r)</span>).
+              </p>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 4.A · Verificación cruzada del Teorema del Resto y Ruffini (UNMDP p. 64)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 5 · División vs. Evaluación</span>
+                </div>
+                <p>
+                  <strong>Problema:</strong> Dividí <span class="eq">P(x) = 2x<sup>3</sup> + 5x<sup>2</sup> &minus; x &minus; 5</span> por
+                  <span class="eq">Q(x) = x &minus; 2</span> mediante Ruffini y comprobá que el resto coincide con la evaluación directa <span class="eq">P(2)</span>.
+                </p>
+                <ol>
+                  <li>
+                    <strong>Preparación:</strong> <span class="eq">P(x)</span> ya está completo y ordenado de grado 3 a 0: sus coeficientes son
+                    <span class="eq">[2, 5, &minus;1, &minus;5]</span>. Como el divisor es <span class="eq">x &minus; 2</span>, su raíz es <span class="eq">r = +2</span>.
+                  </li>
+                  <li>
+                    <strong>Tabla de Ruffini paso a paso:</strong>
+                    <div class="poly-table-wrap">
+                      <table class="poly-ruffini-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Raíz divisor</th>
+                            <th scope="col">x³</th>
+                            <th scope="col">x²</th>
+                            <th scope="col">x¹</th>
+                            <th scope="col">x⁰ (indep.)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="is-root"></td>
+                            <td>2</td>
+                            <td>5</td>
+                            <td>&minus;1</td>
+                            <td>&minus;5</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">r = 2</td>
+                            <td>&darr;</td>
+                            <td>+4 &nbsp;(2&middot;2)</td>
+                            <td>+18 &nbsp;(9&middot;2)</td>
+                            <td>+34 &nbsp;(17&middot;2)</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">Cociente / Resto</td>
+                            <td><strong>2</strong></td>
+                            <td><strong>9</strong></td>
+                            <td><strong>17</strong></td>
+                            <td class="is-rem">29</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    Leemos el cociente de grado <span class="eq">3 &minus; 1 = 2</span>: <strong><span class="eq">C(x) = 2x<sup>2</sup> + 9x + 17</span></strong>
+                    y el resto <strong><span class="eq">R = 29</span></strong>.
+                  </li>
+                  <li>
+                    <strong>Verificación por el Teorema del Resto (<span class="eq">P(2)</span>):</strong>
+                    <code class="poly-eq-block">
+                      P(2) = 2(2)<sup>3</sup> + 5(2)<sup>2</sup> &minus; (2) &minus; 5 = 2(8) + 5(4) &minus; 2 &minus; 5 = 16 + 20 &minus; 7 = 29 = R
+                    </code>
+                    Ambos métodos producen exactamente <span class="eq">29</span>. Como <span class="eq">R = 29 &ne; 0</span>, <span class="eq">P(x)</span>
+                    <strong>no es divisible</strong> por <span class="eq">(x &minus; 2)</span> y queda expresado como
+                    <span class="eq">P(x) = (x &minus; 2)(2x<sup>2</sup> + 9x + 17) + 29</span>.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 4.B · Ruffini con términos ausentes y coeficientes nulos (Ejercicios 6c y 6d UNMDP p. 65)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 3 · Coeficientes cero</span>
+                </div>
+                <p>
+                  <strong>Problema:</strong> Aplicá Ruffini para dividir:
+                  <strong>(a)</strong> <span class="eq">P(x) = x<sup>3</sup> &minus; 8x + 5</span> por <span class="eq">Q(x) = x + 3</span> (Ej. 6c UNMDP), y
+                  <strong>(b)</strong> <span class="eq">P(x) = 2x<sup>4</sup> &minus; 2</span> por <span class="eq">Q(x) = x &minus; 1</span> (Ej. 6d UNMDP).
+                </p>
+                <ol>
+                  <li>
+                    <strong>Caso (a) — Un término ausente y divisor con signo más (<span class="eq">x + 3</span>):</strong>
+                    en <span class="eq">x<sup>3</sup> &minus; 8x + 5</span> falta la potencia cuadrática <span class="eq">x<sup>2</sup></span>. Si no colocáramos su
+                    <strong>coeficiente nulo <span class="eq">0</span></strong>, el coeficiente <span class="eq">&minus;8</span> (que pertenece a <span class="eq">x<sup>1</sup></span>)
+                    quedaría desplazado a la columna de <span class="eq">x<sup>2</sup></span>, destruyendo toda la cuenta. Completamos:
+                    <span class="eq">P(x) = 1x<sup>3</sup> + 0x<sup>2</sup> &minus; 8x + 5</span> &rarr; fila superior <span class="eq">[1, 0, &minus;8, 5]</span>.
+                    Como <span class="eq">Q(x) = x + 3 = x &minus; (&minus;3)</span>, usamos <strong><span class="eq">r = &minus;3</span></strong>:
+                    <div class="poly-table-wrap">
+                      <table class="poly-ruffini-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Raíz divisor</th>
+                            <th scope="col">x³</th>
+                            <th scope="col">x² (ausente)</th>
+                            <th scope="col">x¹</th>
+                            <th scope="col">x⁰</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="is-root"></td>
+                            <td>1</td>
+                            <td><strong>0</strong></td>
+                            <td>&minus;8</td>
+                            <td>5</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">r = &minus;3</td>
+                            <td>&darr;</td>
+                            <td>&minus;3</td>
+                            <td>+9</td>
+                            <td>&minus;3</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">Resultado</td>
+                            <td><strong>1</strong></td>
+                            <td><strong>&minus;3</strong></td>
+                            <td><strong>1</strong></td>
+                            <td class="is-rem">2</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    Obtenemos <strong><span class="eq">C(x) = x<sup>2</sup> &minus; 3x + 1</span></strong> y <strong><span class="eq">R = 2</span></strong>
+                    (verificación: <span class="eq">P(&minus;3) = (&minus;3)<sup>3</sup> &minus; 8(&minus;3) + 5 = &minus;27 + 24 + 5 = 2</span>).
+                  </li>
+                  <li>
+                    <strong>Caso (b) — Tres términos intermedios ausentes (<span class="eq">2x<sup>4</sup> &minus; 2</span> dividido <span class="eq">x &minus; 1</span>):</strong>
+                    completamos las potencias <span class="eq">x<sup>3</sup>, x<sup>2</sup>, x<sup>1</sup></span> con tres ceros:
+                    <span class="eq">P(x) = 2x<sup>4</sup> + 0x<sup>3</sup> + 0x<sup>2</sup> + 0x &minus; 2</span> &rarr; fila <span class="eq">[2, 0, 0, 0, &minus;2]</span>.
+                    Con <span class="eq">r = 1</span>, la fila inferior da <span class="eq">[2, 2, 2, 2 | 0]</span>, es decir
+                    <strong><span class="eq">C(x) = 2x<sup>3</sup> + 2x<sup>2</sup> + 2x + 2</span></strong> y <strong><span class="eq">R = 0</span></strong>
+                    (división exacta, Respuestas UNMDP p. 71 Ej. 6c–d).
+                  </li>
+                </ol>
+              </div>
+
+              <h3>4.3. División por un binomio lineal NO mónico <span class="eq">(ax &minus; b)</span> con <span class="eq">a &ne; 1</span></h3>
+              <p>
+                ¿Qué pasa cuando el divisor es lineal pero su coeficiente principal no es 1, por ejemplo <span class="eq">Q(x) = ax &minus; b</span>
+                (como <span class="eq">3x + 1</span> en el Ejercicio 6e de UNMDP p. 65)?
+                Sacando factor común <span class="eq">a &ne; 0</span> del divisor escribimos <strong><span class="eq">ax &minus; b = a &middot; (x &minus; b/a)</span></strong>.
+                Si aplicamos la tabla de Ruffini usando la raíz del divisor <strong><span class="eq">r = b/a</span></strong>, lo que la tabla calcula es la división por el
+                binomio mónico <span class="eq">(x &minus; b/a)</span>, entregando un <em>cociente auxiliar</em> <span class="eq">C<sub>0</sub>(x)</span> y un resto <span class="eq">R</span> tales que:
+              </p>
+
+              <code class="poly-eq-block">
+                P(x) = (x &minus; b/a) &middot; C<sub>0</sub>(x) + R
+              </code>
+
+              <p>
+                Si multiplicamos el primer factor por <span class="eq">a</span> y dividimos el segundo factor por <span class="eq">a</span> (multiplicamos por el neutro
+                <span class="eq">a / a = 1</span>), la identidad se transforma en:
+              </p>
+
+              <code class="poly-eq-block">
+                P(x) = [a &middot; (x &minus; b/a)] &middot; [C<sub>0</sub>(x) / a] + R = (ax &minus; b) &middot; [C<sub>0</sub>(x) / a] + R
+              </code>
+
+              <p>
+                <strong>Conclusión demostrada:</strong> al dividir por <span class="eq">(ax &minus; b)</span> mediante Ruffini con <span class="eq">r = b/a</span>:
+                <strong>1)</strong> el <strong>resto <span class="eq">R = P(b/a)</span> queda intacto</strong> (no se divide por <span class="eq">a</span>), pero
+                <strong>2)</strong> todos los coeficientes del cociente auxiliar <span class="eq">C<sub>0</sub>(x)</span> de la tabla <strong>deben dividirse por <span class="eq">a</span></strong>
+                para obtener el cociente verdadero <span class="eq">C(x) = C<sub>0</sub>(x) / a</span>.
+              </p>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 4.C · Ruffini con divisor lineal no mónico 3x + 1 (Ejercicio 6e UNMDP p. 65)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 4 · Reescalado por 1/a</span>
+                </div>
+                <p>
+                  <strong>Problema:</strong> Hallá el cociente y el resto de dividir <span class="eq">P(x) = 3x<sup>3</sup> + 2x<sup>2</sup> + 3x &minus; 2</span>
+                  por <span class="eq">Q(x) = 3x + 1</span> empleando la Regla de Ruffini (Ejercicio 6e UNMDP p. 65).
+                </p>
+                <ol>
+                  <li>
+                    <strong>Hallar la raíz <span class="eq">r</span> y el factor de escala <span class="eq">a</span>:</strong>
+                    igualamos el divisor a cero: <span class="eq">3x + 1 = 0 &hArr; x = &minus;1/3</span>. Además, escribimos
+                    <span class="eq">3x + 1 = 3 &middot; (x + 1/3)</span>, de modo que <span class="eq">a = 3</span> y <span class="eq">r = &minus;1/3</span>.
+                  </li>
+                  <li>
+                    <strong>Ejecutar la tabla de Ruffini con <span class="eq">r = &minus;1/3</span>:</strong>
+                    <div class="poly-table-wrap">
+                      <table class="poly-ruffini-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Raíz divisor</th>
+                            <th scope="col">x³</th>
+                            <th scope="col">x²</th>
+                            <th scope="col">x¹</th>
+                            <th scope="col">x⁰</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="is-root"></td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>&minus;2</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">r = &minus;1/3</td>
+                            <td>&darr;</td>
+                            <td>&minus;1 &nbsp;(3&middot;(&minus;1/3))</td>
+                            <td>&minus;1/3 &nbsp;(1&middot;(&minus;1/3))</td>
+                            <td>&minus;8/9 &nbsp;((8/3)&middot;(&minus;1/3))</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">Auxiliar C₀ | R</td>
+                            <td><strong>3</strong></td>
+                            <td><strong>1</strong></td>
+                            <td><strong>8/3</strong></td>
+                            <td class="is-rem">&minus;26/9</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    La fila inferior nos da el cociente auxiliar <span class="eq">C<sub>0</sub>(x) = 3x<sup>2</sup> + x + 8/3</span> (que corresponde a dividir por
+                    <span class="eq">x + 1/3</span>) y el resto exacto <strong><span class="eq">R = &minus;26/9</span></strong>.
+                  </li>
+                  <li>
+                    <strong>Dividir el cociente auxiliar por <span class="eq">a = 3</span>:</strong>
+                    <code class="poly-eq-block">
+                      C(x) = C<sub>0</sub>(x) / 3 = (3/3)x<sup>2</sup> + (1/3)x + (8/3)/3 = x<sup>2</sup> + (1/3)x + 8/9   &nbsp;&middot;&nbsp;   R(x) = &minus;26/9
+                    </code>
+                    (Coincide exactamente con Respuestas UNMDP p. 71 Ej. 6e). Verificación:
+                    <span class="eq">(3x + 1)(x<sup>2</sup> + (1/3)x + 8/9) &minus; 26/9 = (3x<sup>3</sup> + 2x<sup>2</sup> + 3x + 8/9) &minus; 26/9 = 3x<sup>3</sup> + 2x<sup>2</sup> + 3x &minus; 2 = P(x)</span>.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-contrast-grid" aria-label="Errores frecuentes en Ruffini y Teorema del Resto">
+                <div class="poly-contrast-col poly-contrast-col--wrong">
+                  <p class="poly-contrast-col__title">Cuatro trampas de parcial en División y Ruffini</p>
+                  <ul>
+                    <li>
+                      <strong>Invertir el signo de <span class="eq">r</span> (<code>ruffini_sign_error</code>):</strong>
+                      al dividir por <span class="eq">(x + 3)</span>, poner <span class="eq">+3</span> en la esquina de Ruffini o evaluar <span class="eq">P(3)</span>.
+                    </li>
+                    <li>
+                      <strong>Omitir coeficientes nulos (<code>ruffini_forgot_missing_zero_coeff</code>):</strong>
+                      en <span class="eq">x<sup>3</sup> &minus; 8</span>, armar la fila con dos números <span class="eq">[1, &minus;8]</span> en vez de cuatro <span class="eq">[1, 0, 0, &minus;8]</span>.
+                    </li>
+                    <li>
+                      <strong>No dividir el cociente por <span class="eq">a</span> en <span class="eq">(ax &minus; b)</span> (<code>ruffini_unscaled_nonmonic_quotient</code>):</strong>
+                      entregar <span class="eq">C<sub>0</sub>(x) = 3x<sup>2</sup> + x + 8/3</span> como cociente final al dividir por <span class="eq">3x + 1</span>.
+                    </li>
+                    <li>
+                      <strong>Confundir resto con cociente o <span class="eq">P(a) = 0</span> con <span class="eq">P(a) = R &ne; 0</span>:</strong>
+                      escribir <span class="eq">P(x) = (x &minus; a) &middot; C(x)</span> cuando el resto dio <span class="eq">R = 29 &ne; 0</span>, olvidando sumar <span class="eq">+ R</span>.
+                    </li>
+                  </ul>
+                </div>
+                <div class="poly-contrast-col poly-contrast-col--right">
+                  <p class="poly-contrast-col__title">Protocolo de verificación</p>
+                  <ul>
+                    <li>
+                      <strong>Igualá siempre el divisor a cero:</strong> <span class="eq">x + 3 = 0 &rArr; r = &minus;3</span>.
+                    </li>
+                    <li>
+                      <strong>Conteo de columnas:</strong> un polinomio de grado <span class="eq">n</span> exige obligatoriamente <strong><span class="eq">n + 1</span> números</strong> en la primera fila de Ruffini.
+                    </li>
+                    <li>
+                      <strong>En <span class="eq">(ax &minus; b)</span>:</strong> el cociente se divide por <span class="eq">a</span>; el resto <strong>no</strong> se toca.
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -261,7 +1052,30 @@
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec4-base">Base desde cero</button>
             </div>
 
+            <p class="lesson-widget-prompt">Predecí el resto con evaluación directa. Comparalo con la última columna de Ruffini y reconstruí el dividendo, sobre todo si probás un divisor no mónico.</p>
+
             <div data-widget="laboratorio-ruffini"></div>
+            <div class="lesson">
+              <h3>Qué se conserva al cambiar el divisor lineal</h3>
+              <p>Ruffini calcula la división por <span class="eq">x − r</span>. El teorema del resto permite hallar el resto cuando solo te preguntan por él. Si necesitás el cociente para simplificar una expresión racional, la <a href="racionales-irracionales.html#estudio">restricción del denominador original</a> sigue vigente.</p>
+              <ol class="lesson-steps">
+                <li>Dividí <span class="eq">P = 2x² + 3x + 2</span> por <span class="eq">2x + 1</span>. El valor que anula el divisor es <span class="eq">r = −1/2</span>. Evaluá <span class="eq">P(−1/2) = 1/2 − 3/2 + 2 = 1</span>. Ese es el resto.</li>
+                <li>Ruffini con <span class="eq">[2, 3, 2]</span> baja 2, suma <span class="eq">3 + 2(−1/2) = 2</span>, y después suma <span class="eq">2 + 2(−1/2) = 1</span>. Los primeros valores dan <span class="eq">2x + 2</span> como cociente al dividir por <span class="eq">x + 1/2</span>.</li>
+                <li>Como <span class="eq">2x + 1 = 2(x + 1/2)</span>, dividí el cociente por 2 y conservá el resto. Verificá <span class="eq">(2x + 1)(x + 1) + 1 = 2x² + 3x + 2</span>.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para Ruffini escribí los coeficientes con ceros intermedios y elegí el valor que anula el divisor. Solo se aplica directamente a un divisor lineal mónico. Con <span class="eq">ax − b</span> se requiere <span class="eq">a ≠ 0</span> y un ajuste del cociente.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>Para <span class="eq">P = x³ + 3x + 4</span> y <span class="eq">D = x + 1</span>, los coeficientes son <span class="eq">[1, 0, 3, 4]</span>. Completa Ruffini con <span class="eq">r = −1</span> y verificá el resto por evaluación.</p>
+                <details><summary>Revisar el paso</summary><p>La fila resulta <span class="eq">[1, −1, 4, 0]</span>. El cociente es <span class="eq">x² − x + 4</span> y <span class="eq">P(−1) = −1 − 3 + 4 = 0</span>.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>Hallá el resto al dividir <span class="eq">4x³ + x − 2</span> por <span class="eq">2x − 1</span>. Justificá si este binomio es un factor.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>Evaluar en <span class="eq">1/2</span> da <span class="eq">4·(1/8) + 1/2 − 2 = −1</span>. El resto es no nulo, así que el binomio no divide a <span class="eq">P</span>.</p></details>
+              </div>
+            </div>
+
             <div data-check="sec-4"></div>
           </section>
 
@@ -273,23 +1087,185 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 pp. 67–68 (Ej. 10–17):</strong>
+                polinomios primos (irreducibles) y compuestos, teorema fundamental de factorización sobre <span class="eq">&#8477;</span> con coeficiente principal <span class="eq">a<sub>n</sub></span>, cota de <span class="eq">n</span> raíces reales con multiplicidad y los 6 métodos clásicos de factorización.
+              </div>
+
+              <h3>5.1. Polinomios primos, definición de polinomio factorizado y multiplicidad algebraica</h3>
               <p>
-                Factorizar un polinomio sobre <span class="eq">&Ropf;</span> consiste en expresarlo como producto de su
-                <strong>coeficiente principal</strong> <span class="eq">a<sub>n</sub></span> por <strong>polinomios mónicos primos (irreducibles)</strong>:
-                factores lineales <span class="eq">(x &minus; r)</span> y factores cuadráticos sin raíces reales (<span class="eq">&Delta; &lt; 0</span>).
-                Un polinomio de grado <span class="eq">n</span> posee a lo sumo <span class="eq">n</span> raíces reales contadas con su multiplicidad.
+                Un polinomio de grado <span class="eq">n &ge; 1</span> se llama <strong>primo o irreducible</strong> (sobre <span class="eq">&#8477;</span>) si no puede
+                expresarse como producto de polinomios con coeficientes reales de grado positivo menor que <span class="eq">n</span>; en caso contrario se dice
+                <strong>compuesto o reducible</strong> (UNMDP Cap. 5 p. 67). En el conjunto de los números reales <span class="eq">&#8477;</span> existen únicamente
+                dos clases de polinomios mónicos primos:
+              </p>
+              <ul>
+                <li>
+                  <strong>1) Todos los polinomios lineales mónicos de grado 1:</strong> de la forma <span class="eq">(x &minus; r)</span>, cuya única raíz real es <span class="eq">x = r</span>.
+                </li>
+                <li>
+                  <strong>2) Los polinomios cuadráticos mónicos de grado 2 sin raíces reales:</strong> de la forma <span class="eq">(x<sup>2</sup> + px + q)</span> cuyo
+                  discriminante es estrictamente negativo (<span class="eq">&Delta; = p<sup>2</sup> &minus; 4q &lt; 0</span>), como <span class="eq">(x<sup>2</sup> + 4)</span>,
+                  <span class="eq">(x<sup>2</sup> + 2x + 3)</span> o <span class="eq">(x<sup>2</sup> + 3x + 9)</span>.
+                </li>
+              </ul>
+              <p>
+                <strong>Definición oficial (UNMDP p. 67):</strong> un polinomio <span class="eq">P(x)</span> de grado <span class="eq">n</span> y coeficiente principal
+                <span class="eq">a<sub>n</sub></span> está <strong>totalmente factorizado</strong> cuando se lo expresa como el producto entre su
+                <strong>coeficiente principal <span class="eq">a<sub>n</sub></span></strong> y <strong>polinomios mónicos primos</strong>:
               </p>
 
+              <code class="poly-eq-block">
+                P(x) = a<sub>n</sub> &middot; (x &minus; r<sub>1</sub>)<sup>m₁</sup> &middot; (x &minus; r<sub>2</sub>)<sup>m₂</sup> &hellip; &middot; (x<sup>2</sup> + p<sub>1</sub>x + q<sub>1</sub>)<sup>k₁</sup> &hellip;
+              </code>
+
+              <p>
+                El exponente <span class="eq">m<sub>i</sub> &ge; 1</span> con que aparece repetido un factor lineal primo <span class="eq">(x &minus; r<sub>i</sub>)</span>
+                es la <strong>multiplicidad algebraica</strong> de la raíz <span class="eq">r<sub>i</sub></span> (simple si <span class="eq">m<sub>i</sub> = 1</span>,
+                doble si <span class="eq">m<sub>i</sub> = 2</span>, triple si <span class="eq">m<sub>i</sub> = 3</span>). Todo polinomio de grado <span class="eq">n</span>
+                tiene <strong>a lo sumo <span class="eq">n</span> raíces reales</strong> contadas con su multiplicidad.
+              </p>
+
+              <h3>5.2. Los 6 Métodos de Factorización del Programa Oficial: estructura, procedimiento y errores</h3>
+              <p>
+                En la pág. 67 del cuadernillo FCEyN-UNMDP se presentan seis herramientas de factorización. Para dominarlas sin memorizar listas desconectadas,
+                analizamos cada método con sus 6 elementos (estructura, condición, procedimiento, ejemplo completo, error habitual y criterio de elección):
+              </p>
+
+              <div class="poly-methods-grid">
+                <article class="poly-method-card">
+                  <h4>1. Factor común</h4>
+                  <p><strong>Estructura:</strong> <span class="eq">k&middot;A + k&middot;B + k&middot;C = k &middot; (A + B + C)</span>.</p>
+                  <p><strong>Condición:</strong> todos los términos comparten un divisor numérico y/o una potencia de <span class="eq">x</span> (esto último ocurre siempre que <span class="eq">a<sub>0</sub> = 0</span>).</p>
+                  <p><strong>Procedimiento:</strong> se extrae el máximo factor numérico común y la <em>menor</em> potencia de <span class="eq">x</span> presente, dividiendo cada término por ese factor.</p>
+                  <p><strong>Ejemplo (UNMDP p. 67):</strong> <span class="eq">P(x) = 2x<sup>3</sup> + 4x<sup>2</sup> + 6x = 2x(x<sup>2</sup> + 2x + 3)</span>. Como en <span class="eq">x<sup>2</sup> + 2x + 3</span> el discriminante es <span class="eq">&Delta; = 4 &minus; 12 = &minus;8 &lt; 0</span>, ya es primo.</p>
+                  <p><strong>Error habitual:</strong> olvidar poner <span class="eq">+ 1</span> cuando un término coincide con el factor extraído (en <span class="eq">2x<sup>2</sup> + 2x = 2x(x + 1)</span>) o descartar la raíz <span class="eq">x = 0</span> que aporta el factor <span class="eq">x</span>.</p>
+                  <p><strong>Cuándo elegirlo:</strong> es <strong>siempre el Paso 1 obligatorio</strong> antes de intentar cualquier otro método.</p>
+                </article>
+
+                <article class="poly-method-card">
+                  <h4>2. Factor común por grupos</h4>
+                  <p><strong>Estructura:</strong> <span class="eq">A&middot;U + B&middot;U + A&middot;V + B&middot;V = (A + B)(U + V)</span>.</p>
+                  <p><strong>Condición:</strong> polinomio de 4 términos (o número par de términos) sin factor común global, pero cuyos coeficientes guardan la misma proporción por parejas.</p>
+                  <p><strong>Procedimiento:</strong> se agrupa en dos parejas, se extrae el factor común de cada pareja buscando que quede <strong>exactamente el mismo binomio</strong> entre paréntesis, y luego se extrae ese binomio común.</p>
+                  <p><strong>Ejemplo (UNMDP p. 67):</strong> <span class="eq">P(x) = x<sup>3</sup> &minus; 2x<sup>2</sup> + 3x &minus; 6 = (x<sup>3</sup> &minus; 2x<sup>2</sup>) + (3x &minus; 6) = x<sup>2</sup>(x &minus; 2) + 3(x &minus; 2) = (x &minus; 2)(x<sup>2</sup> + 3)</span> (donde <span class="eq">x<sup>2</sup> + 3</span> es primo en <span class="eq">&#8477;</span>).</p>
+                  <p><strong>Error habitual:</strong> al sacar un factor negativo en el segundo grupo (ej. en <span class="eq">&minus;3x + 6 = &minus;3(x &minus; 2)</span>), olvidar invertir el signo del segundo término.</p>
+                  <p><strong>Cuándo elegirlo:</strong> ante un cuatrinomio cúbico donde la razón de los dos primeros coeficientes coincide con la de los dos últimos (<span class="eq">a<sub>3</sub>/a<sub>2</sub> = a<sub>1</sub>/a<sub>0</sub></span>).</p>
+                </article>
+
+                <article class="poly-method-card">
+                  <h4>3. Diferencia de cuadrados</h4>
+                  <p><strong>Estructura:</strong> <span class="eq">U<sup>2</sup> &minus; V<sup>2</sup> = (U &minus; V)(U + V)</span>.</p>
+                  <p><strong>Condición:</strong> binomio de <strong>dos términos que se restan</strong>, donde ambos son cuadrados (o pueden expresarse como cuadrados de exponentes pares <span class="eq">x<sup>2k</sup> = (x<sup>k</sup>)<sup>2</sup></span>).</p>
+                  <p><strong>Procedimiento:</strong> se reconocen expresiones polinómicas <span class="eq">U</span> y <span class="eq">V</span> cuyos cuadrados son los dos términos, y se multiplica su diferencia por su suma. Así <span class="eq">x²</span> puede escribirse como el cuadrado de <span class="eq">x</span> aunque <span class="eq">√(x²) = |x|</span>.</p>
+                  <p><strong>Ejemplo encadenado (UNMDP p. 67 y Ej. 10g):</strong> <span class="eq">P(x) = x<sup>4</sup> &minus; 16 = (x<sup>2</sup>)<sup>2</sup> &minus; 4<sup>2</sup> = (x<sup>2</sup> &minus; 4)(x<sup>2</sup> + 4)</span>. ¡No termina ahí! El primer factor vuelve a ser diferencia de cuadrados: <span class="eq">P(x) = (x &minus; 2)(x + 2)(x<sup>2</sup> + 4)</span>.</p>
+                  <p><strong>Error habitual:</strong> intentar factorizar en <span class="eq">&#8477;</span> una <em>suma</em> de cuadrados (<span class="eq">x<sup>2</sup> + 4</span> es primo) o frenar en <span class="eq">(x<sup>2</sup> &minus; 4)(x<sup>2</sup> + 4)</span> sin abrir <span class="eq">x<sup>2</sup> &minus; 4</span>.</p>
+                  <p><strong>Cuándo elegirlo:</strong> siempre que veas un binomio resta con potencias pares (<span class="eq">x<sup>2</sup> &minus; k</span> o <span class="eq">x<sup>4</sup> &minus; k</span> con <span class="eq">k &gt; 0</span>).</p>
+                </article>
+
+                <article class="poly-method-card">
+                  <h4>4. Trinomio de 2.° grado (vía fórmula resolvente)</h4>
+                  <p><strong>Estructura:</strong> <span class="eq">ax<sup>2</sup> + bx + c = a(x &minus; x<sub>1</sub>)(x &minus; x<sub>2</sub>)</span> (si <span class="eq">&Delta; &ge; 0</span>).</p>
+                  <p><strong>Condición:</strong> trinomio cuadrático con discriminante no negativo (<span class="eq">&Delta; = b<sup>2</sup> &minus; 4ac &ge; 0</span>).</p>
+                  <p><strong>Procedimiento:</strong> se hallan las raíces reales <span class="eq">x<sub>1</sub>, x<sub>2</sub> = (&minus;b &plusmn; &radic;&Delta;)/(2a)</span> y se escribe <strong>el coeficiente principal <span class="eq">a</span> delante</strong> de los factores mónicos <span class="eq">(x &minus; x<sub>1</sub>)(x &minus; x<sub>2</sub>)</span>.</p>
+                  <p><strong>Ejemplo (UNMDP p. 67):</strong> en <span class="eq">P(x) = 2x<sup>2</sup> + 4x &minus; 6</span>, <span class="eq">&Delta; = 16 &minus; 4(2)(&minus;6) = 64</span>, raíces <span class="eq">x = (&minus;4 &plusmn; 8)/4</span> &rArr; <span class="eq">x<sub>1</sub> = 1, x<sub>2</sub> = &minus;3</span>. Factorizado: <strong><span class="eq">P(x) = 2(x &minus; 1)(x + 3)</span></strong>.</p>
+                  <p><strong>Error habitual (<code>forgot_leading_coeff_factoring</code>):</strong> olvidar el coeficiente principal <span class="eq">a = 2</span> y escribir sólo <span class="eq">(x &minus; 1)(x + 3)</span> (que vale <span class="eq">x<sup>2</sup> + 2x &minus; 3</span>, la mitad del polinomio original).</p>
+                  <p><strong>Cuándo elegirlo:</strong> para cualquier factor cuadrático que no sea cuadrado perfecto, verificando primero si <span class="eq">&Delta; &ge; 0</span>.</p>
+                </article>
+
+                <article class="poly-method-card">
+                  <h4>5. Trinomio cuadrado perfecto (TCP)</h4>
+                  <p><strong>Estructura:</strong> <span class="eq">U<sup>2</sup> &plusmn; 2UV + V<sup>2</sup> = (U &plusmn; V)<sup>2</sup></span>.</p>
+                  <p><strong>Condición:</strong> trinomio con dos términos cuadrados positivos (<span class="eq">U<sup>2</sup></span> y <span class="eq">V<sup>2</sup></span>) y el tercer término exactamente igual al doble producto <span class="eq">&plusmn;2&middot;U&middot;V</span> (equivale a <span class="eq">&Delta; = 0</span>, raíz doble).</p>
+                  <p><strong>Procedimiento:</strong> se identifican las bases <span class="eq">U</span> y <span class="eq">V</span>, se comprueba <span class="eq">2UV</span> y se escribe el binomio al cuadrado (extrayendo <span class="eq">a<sub>n</sub></span> si no es mónico).</p>
+                  <p><strong>Ejemplo (UNMDP p. 67):</strong> <span class="eq">x<sup>2</sup> + 6x + 9 = x<sup>2</sup> + 2&middot;3&middot;x + 3<sup>2</sup> = (x + 3)<sup>2</sup></span> (raíz doble <span class="eq">x = &minus;3</span>).</p>
+                  <p><strong>Error habitual:</strong> suponer que <span class="eq">x<sup>2</sup> + 3x + 9</span> es TCP sin verificar el doble producto (allí <span class="eq">2&middot;3&middot;x = 6x &ne; 3x</span>, y de hecho <span class="eq">&Delta; = 9 &minus; 36 = &minus;27 &lt; 0</span>: es irreducible).</p>
+                  <p><strong>Cuándo elegirlo:</strong> cuando en un trinomio las puntas son cuadrados perfectos y el término central coincide con <span class="eq">&plusmn;2UV</span>.</p>
+                </article>
+
+                <article class="poly-method-card">
+                  <h4>6. Cuatrinomio cubo perfecto (CCP)</h4>
+                  <p><strong>Estructura:</strong> <span class="eq">U<sup>3</sup> &plusmn; 3U<sup>2</sup>V + 3UV<sup>2</sup> &plusmn; V<sup>3</sup> = (U &plusmn; V)<sup>3</sup></span>.</p>
+                  <p><strong>Condición:</strong> cuatrinomio con dos cubos perfectos (<span class="eq">U<sup>3</sup></span> y <span class="eq">&plusmn;V<sup>3</sup></span>) y los dos términos intermedios iguales a los triples productos <span class="eq">&plusmn;3U<sup>2</sup>V</span> y <span class="eq">+3UV<sup>2</sup></span>.</p>
+                  <p><strong>Procedimiento:</strong> se extraen las raíces cúbicas <span class="eq">U = &#8731;(U<sup>3</sup>)</span> y <span class="eq">V = &#8731;(V<sup>3</sup>)</span>, se verifican ambos triples productos y se escribe <span class="eq">(U &plusmn; V)<sup>3</sup></span> (raíz triple).</p>
+                  <p><strong>Ejemplo (UNMDP p. 67):</strong> en <span class="eq">x<sup>3</sup> + 6x<sup>2</sup> + 12x + 8</span>, los cubos son <span class="eq">x<sup>3</sup></span> (<span class="eq">U = x</span>) y <span class="eq">8 = 2<sup>3</sup></span> (<span class="eq">V = 2</span>); verificamos <span class="eq">3&middot;x<sup>2</sup>&middot;2 = 6x<sup>2</sup></span> y <span class="eq">3&middot;x&middot;2<sup>2</sup> = 12x</span>. Resulta <strong><span class="eq">(x + 2)<sup>3</sup></span></strong> (raíz <span class="eq">x = &minus;2</span> con multiplicidad 3).</p>
+                  <p><strong>Error habitual:</strong> olvidar comprobar <em>ambos</em> términos centrales antes de contraer en un cubo.</p>
+                  <p><strong>Cuándo elegirlo:</strong> ante un cuatrinomio cúbico cuyos extremos tienen raíz cúbica exacta y falla la proporción de agrupación simple.</p>
+                </article>
+              </div>
+
+              <h3>5.3. Brújula de decisión y comparación de estrategias</h3>
               <div class="poly-step-box">
-                <h4>Los 6 métodos clásicos de factorización</h4>
+                <h4>Árbol de decisión: ¿qué método aplico primero ante un polinomio P(x)?</h4>
+                <ol>
+                  <li>
+                    <strong>Paso 1 (Siempre primero — Factor común):</strong> ¿Todos los coeficientes son múltiplos de un número o falta el término independiente (<span class="eq">a<sub>0</sub> = 0</span>)? Si sí, extraé el factor común numérico y/o <span class="eq">x<sup>k</sup></span>.
+                  </li>
+                  <li>
+                    <strong>Paso 2 (Mirar cantidad de términos del núcleo restante):</strong>
+                    <ul>
+                      <li><em>2 términos:</em> ¿Es una resta <span class="eq">U<sup>2</sup> &minus; V<sup>2</sup></span>? &rarr; <strong>Diferencia de cuadrados</strong>. ¿Es de grado 3 (<span class="eq">x<sup>3</sup> &plusmn; c<sup>3</sup></span>)? &rarr; Probá <span class="eq">x = c</span> en la resta y <span class="eq">x = &minus;c</span> en la suma y bajá de grado por <strong>Ruffini</strong>.</li>
+                      <li><em>3 términos (cuadrático o bicuadrático <span class="eq">ax<sup>4</sup> + bx<sup>2</sup> + c</span>):</em> Probá si es <strong>TCP</strong>; si no, aplicá la <strong>fórmula resolvente</strong> (si <span class="eq">&Delta; &lt; 0</span> en grado 2, ya es primo).</li>
+                      <li><em>4 términos:</em> Comprobá si los coeficientes son proporcionales por parejas &rarr; <strong>Factor común por grupos</strong>; o si los extremos son cubos con triples productos &rarr; <strong>Cuatrinomio cubo perfecto</strong>.</li>
+                      <li><em>Grado &ge; 3 general:</em> Con coeficientes enteros, probá candidatos racionales con el <strong>Teorema de Gauss</strong> (Pizarrón 6). Cada raíz hallada permite reducir el grado por Ruffini. Si el cociente queda cuadrático, usá la resolvente. Si no hallás candidatos que sean raíces, buscá otra estructura: aún puede haber raíces irracionales.</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Paso 3 (Auditoría final obligatoria):</strong> verificá que ningún factor cuadrático restante tenga <span class="eq">&Delta; &ge; 0</span> (si lo tiene, seguí factorizando) y que el <strong>coeficiente principal <span class="eq">a<sub>n</sub></span></strong> esté escrito delante de todos los factores mónicos.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 5.A · Comparación de métodos y factorización encadenada completa (Ejercicios 20c y 20d UNMDP p. 69)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 6 · Comparación de caminos y continuación</span>
+                </div>
                 <p>
-                  1. <strong>Factor común</strong> (<span class="eq">2x<sup>3</sup> + 4x<sup>2</sup> + 6x = 2x(x<sup>2</sup> + 2x + 3)</span>).
-                  2. <strong>Factor común por grupos</strong>.
-                  3. <strong>Diferencia de cuadrados</strong> (<span class="eq">u<sup>2</sup> &minus; v<sup>2</sup> = (u &minus; v)(u + v)</span>).
-                  4. <strong>Trinomio de 2.° grado vía resolvente</strong> (<span class="eq">a(x &minus; x<sub>1</sub>)(x &minus; x<sub>2</sub>)</span>).
-                  5. <strong>Trinomio cuadrado perfecto</strong> (<span class="eq">(a &plusmn; b)<sup>2</sup></span>).
-                  6. <strong>Cuatrinomio cubo perfecto</strong> (<span class="eq">a<sup>3</sup> &plusmn; 3a<sup>2</sup>b + 3ab<sup>2</sup> &plusmn; b<sup>3</sup> = (a &plusmn; b)<sup>3</sup></span>).
+                  <strong>Problema:</strong>
+                  <strong>(a)</strong> Factorizá <span class="eq">P(x) = 3x<sup>3</sup> &minus; 9x<sup>2</sup> &minus; 6x + 18</span> (Ej. 20c UNMDP p. 69)
+                  comparando dos caminos distintos y explicando por qué la factorización debe continuar tras el primer paso.
+                  <strong>(b)</strong> Factorizá <span class="eq">Q(x) = x<sup>4</sup> &minus; 27x</span> (Ej. 20d UNMDP p. 69) e indicá por qué su factor cuadrático no puede seguir abriéndose en <span class="eq">&#8477;</span>.
                 </p>
+                <ol>
+                  <li>
+                    <strong>Inciso (a) — Camino 1 (Factor común global primero + Agrupación + Diferencia de cuadrados):</strong>
+                    todos los coeficientes de <span class="eq">3x<sup>3</sup> &minus; 9x<sup>2</sup> &minus; 6x + 18</span> son múltiplos de <span class="eq">3</span>.
+                    Extraemos el factor común <span class="eq">3</span>:
+                    <span class="eq">P(x) = 3(x<sup>3</sup> &minus; 3x<sup>2</sup> &minus; 2x + 6)</span>.
+                    Dentro del paréntesis aplicamos factor común por grupos:
+                    <span class="eq">(x<sup>3</sup> &minus; 3x<sup>2</sup>) &minus; (2x &minus; 6) = x<sup>2</sup>(x &minus; 3) &minus; 2(x &minus; 3) = (x &minus; 3)(x<sup>2</sup> &minus; 2)</span>.
+                    <strong>¿Terminó ahí? ¡No!</strong> El factor <span class="eq">(x<sup>2</sup> &minus; 2)</span> tiene grado 2 y discriminante positivo
+                    (<span class="eq">x<sup>2</sup> &minus; (&radic;2)<sup>2</sup></span>): es una diferencia de cuadrados con raíces irracionales <span class="eq">&plusmn;&radic;2</span>.
+                    Al abrirlo obtenemos la factorización completa en primos mónicos:
+                    <code class="poly-eq-block">
+                      P(x) = 3(x &minus; 3)(x &minus; &radic;2)(x + &radic;2)   &nbsp;&middot;&nbsp;   Raíces reales: {3; &radic;2; &minus;&radic;2}
+                    </code>
+                  </li>
+                  <li>
+                    <strong>Inciso (a) — Camino 2 (Agrupación directa o Gauss):</strong>
+                    si agrupáramos sin sacar el <span class="eq">3</span> primero:
+                    <span class="eq">(3x<sup>3</sup> &minus; 9x<sup>2</sup>) &minus; (6x &minus; 18) = 3x<sup>2</sup>(x &minus; 3) &minus; 6(x &minus; 3) = (x &minus; 3)(3x<sup>2</sup> &minus; 6)</span>.
+                    Como la definición exige factores <em>mónicos</em>, del factor <span class="eq">(3x<sup>2</sup> &minus; 6)</span> debemos extraer obligatoriamente
+                    el coeficiente <span class="eq">3</span>: <span class="eq">3(x &minus; 3)(x<sup>2</sup> &minus; 2) = 3(x &minus; 3)(x &minus; &radic;2)(x + &radic;2)</span>.
+                    Sacar el factor común numérico en el Paso 1 simplifica los números desde el inicio y evita olvidar el coeficiente principal al final.
+                  </li>
+                  <li>
+                    <strong>Inciso (b) — Factorización de <span class="eq">Q(x) = x<sup>4</sup> &minus; 27x</span> (Ej. 20d UNMDP):</strong>
+                    como <span class="eq">a<sub>0</sub> = 0</span>, extraemos <span class="eq">x</span> de factor común:
+                    <span class="eq">Q(x) = x(x<sup>3</sup> &minus; 27)</span>. En <span class="eq">x<sup>3</sup> &minus; 27</span> vemos que <span class="eq">x = 3</span>
+                    es raíz (<span class="eq">3<sup>3</sup> &minus; 27 = 0</span>). Dividiendo <span class="eq">x<sup>3</sup> + 0x<sup>2</sup> + 0x &minus; 27</span> por
+                    <span class="eq">(x &minus; 3)</span> mediante Ruffini con coeficientes <span class="eq">[1, 0, 0, &minus;27]</span> y <span class="eq">r = 3</span>,
+                    obtenemos el cociente <span class="eq">x<sup>2</sup> + 3x + 9</span> y resto <span class="eq">0</span>.
+                    Analizamos el discriminante de <span class="eq">x<sup>2</sup> + 3x + 9</span>:
+                    <span class="eq">&Delta; = 3<sup>2</sup> &minus; 4(1)(9) = 9 &minus; 36 = &minus;27 &lt; 0</span>.
+                    Como <span class="eq">&Delta; &lt; 0</span>, <strong><span class="eq">(x<sup>2</sup> + 3x + 9)</span> no tiene raíces reales y ya es un polinomio mónico primo</strong>:
+                    <code class="poly-eq-block">
+                      Q(x) = x(x &minus; 3)(x<sup>2</sup> + 3x + 9)   &nbsp;&middot;&nbsp;   Raíces reales: {0; 3}
+                    </code>
+                    (Coincide con Respuestas UNMDP p. 73 Ej. 20).
+                  </li>
+                </ol>
               </div>
 
               <div class="poly-caution-box">
@@ -304,7 +1280,30 @@
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec5-base">Base desde cero</button>
             </div>
 
+            <p class="lesson-widget-prompt">Predecí si el signo cambia al cruzar una raíz. Al observar la gráfica, contrastá el dibujo con el signo de los factores a ambos lados de esa abscisa.</p>
+
             <div data-widget="detector-raices"></div>
+            <div class="lesson">
+              <h3>Raíces repetidas, signo y término dominante</h3>
+              <p>Una raíz es una entrada donde el polinomio vale cero. Si <span class="eq">P(x) = (x − r)ᵐH(x)</span> y <span class="eq">H(r) ≠ 0</span>, el número <span class="eq">m</span> cuenta las veces que podés extraer ese factor. Esta lectura prolonga el <a href="cuadraticas.html#sec-factorizada-simetria">producto nulo y la raíz doble de una cuadrática</a>.</p>
+              <ol class="lesson-steps">
+                <li>Para <span class="eq">P(x) = −2(x + 3)²(x − 1)</span>, se anula el primer factor en −3 y el segundo en 1. En torno de −3, <span class="eq">x − 1</span> conserva el signo negativo y el cuadrado conserva el signo positivo salvo en el cero. Así <span class="eq">P</span> toca el eje y sigue del mismo lado.</li>
+                <li>En torno de 1, <span class="eq">−2(x + 3)²</span> es negativo a ambos lados. Como <span class="eq">x − 1</span> cambia de signo, <span class="eq">P</span> cruza el eje. El mismo razonamiento cubre toda raíz aislada de multiplicidad impar.</li>
+                <li>Si dividís el polinomio desarrollado por <span class="eq">x³</span> para <span class="eq">x ≠ 0</span>, queda el coeficiente principal <span class="eq">−2</span> más términos con <span class="eq">1/x</span>, <span class="eq">1/x²</span>, <span class="eq">1/x³</span>. Esos aportes se achican para |x| grande. Por eso el término principal <span class="eq">−2x³</span> anuncia la tendencia hacia los extremos, sin describir cada detalle del dibujo.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El signo cerca de una raíz depende de su multiplicidad exacta, después de extraer todos los factores iguales. Una gráfica con poca resolución puede disimular el cruce. Usá la factorización o verificá valores a ambos lados.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>En <span class="eq">F(x) = (x − 2)³(x + 4)²</span>, el factor <span class="eq">x + 4</span> tiene multiplicidad 2. Explicá con el signo del otro factor qué pasa en <span class="eq">x = −4</span>.</p>
+                <details><summary>Revisar el paso</summary><p>El factor cúbico es negativo a ambos lados de −4 y el cuadrado es positivo salvo en la raíz. El signo queda negativo a ambos lados.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>Factorizá <span class="eq">3x⁴ − 12x²</span> sobre ℝ. Identificá multiplicidades y sitios donde cambia de signo.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>Primero <span class="eq">3x²(x² − 4)</span>, después <span class="eq">3x²(x − 2)(x + 2)</span>. Las raíces ±2 son simples y cambian el signo. La raíz 0 es doble y conserva el signo entre −2 y 2.</p></details>
+              </div>
+            </div>
+
             <div data-check="sec-5"></div>
           </section>
 
@@ -316,27 +1315,278 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 pp. 68–69 (Ej. 18–21):</strong>
+                enunciado y condiciones del Teorema de Gauss, enumeración de candidatos racionales <span class="eq">p/q</span>, verificación por evaluación/resto, descenso de grado por Ruffini y combinación con raíces irracionales.
+              </div>
+
+              <h3>6.1. El <span class="gloss-term" data-gloss="teorema_de_gauss">Teorema de Gauss</span>: condiciones, qué cambia en polinomios no mónicos y protocolo de 6 pasos</h3>
               <p>
-                Si un polinomio <span class="eq">P(x)</span> tiene <strong>coeficientes enteros</strong> y término independiente
-                <span class="eq">a<sub>0</sub> &ne; 0</span>, toda raíz racional irreducible <span class="eq">p/q</span> cumple
-                que <span class="eq">p</span> divide a <span class="eq">a<sub>0</sub></span> y <span class="eq">q</span> divide a
-                <span class="eq">a<sub>n</sub></span>. Si <span class="eq">a<sub>0</sub> = 0</span>, primero extraemos <span class="eq">x<sup>k</sup></span>
-                de factor común y luego aplicamos Gauss al polinomio reducido.
+                Cuando un polinomio de grado <span class="eq">n &ge; 3</span> no admite factor común por grupos ni es un cuatrinomio cubo perfecto, necesitamos una
+                herramienta sistemática para encontrar sus raíces racionales y bajar su grado mediante Ruffini. El <strong>Teorema de Gauss</strong> (UNMDP Cap. 5 p. 68)
+                establece que:
               </p>
 
+              <code class="poly-eq-block">
+                Si P(x) = a<sub>n</sub>x<sup>n</sup> + &hellip; + a<sub>1</sub>x + a<sub>0</sub> tiene coeficientes enteros (a<sub>k</sub> &isin; &#8484;), a<sub>n</sub> &ne; 0 y a<sub>0</sub> &ne; 0,
+                entonces toda raíz racional irreducible r = p / q cumple:   p | a<sub>0</sub>   (p divide a a<sub>0</sub>)   &and;   q | a<sub>n</sub>   (q divide a a<sub>n</sub>).
+              </code>
+
+              <ul>
+                <li>
+                  <strong>¿Qué cambia entre un polinomio mónico (<span class="eq">a<sub>n</sub> = 1</span>) y uno no mónico (<span class="eq">a<sub>n</sub> &ne; &plusmn;1</span>)?</strong>
+                  Si <span class="eq">P(x)</span> es mónico (<span class="eq">a<sub>n</sub> = 1</span>), el único divisor positivo de <span class="eq">a<sub>n</sub></span> es
+                  <span class="eq">q = 1</span>, por lo que toda raíz racional de <span class="eq">P(x)</span> es obligatoriamente un <strong>número entero divisor de
+                  <span class="eq">a<sub>0</sub></span></strong>. En cambio, si <span class="eq">P(x)</span> es <strong>no mónico</strong> (por ejemplo <span class="eq">a<sub>n</sub> = 2</span> o
+                  <span class="eq">a<sub>n</sub> = 3</span>), <span class="eq">q</span> puede tomar cualquiera de los divisores de <span class="eq">a<sub>n</sub></span>,
+                  apareciendo candidatos fraccionarios genuinos como <span class="eq">&plusmn;1/2, &plusmn;7/2</span> o <span class="eq">&plusmn;1/3</span>.
+                </li>
+                <li>
+                  <strong>¿Qué hacer si el término independiente es nulo (<span class="eq">a<sub>0</sub> = 0</span>)?</strong>
+                  El Teorema de Gauss exige <span class="eq">a<sub>0</sub> &ne; 0</span>. Si <span class="eq">a<sub>0</sub> = 0</span> (como en
+                  <span class="eq">3x<sup>4</sup> &minus; x<sup>3</sup> &minus; 6x<sup>2</sup> + 2x</span>), extraemos primero la menor potencia de <span class="eq">x</span>
+                  de factor común (registrando <span class="eq">x = 0</span> como raíz) y aplicamos Gauss al polinomio reducido que ya tiene término independiente no nulo.
+                </li>
+                <li>
+                  <strong>Distinción crucial entre tres conceptos:</strong>
+                  <ol>
+                    <li>
+                      <strong>Candidato a raíz racional (<span class="eq">p/q</span>):</strong> es una fracción que cumple la condición de divisibilidad de Gauss.
+                      <strong>Que un número esté en la lista de candidatos NO garantiza que sea raíz:</strong> la mayoría de los candidatos no anulan al polinomio.
+                    </li>
+                    <li>
+                      <strong>Raíz verificada (<span class="eq">r</span>):</strong> es un candidato que, al ser evaluado en el polinomio (Teorema del Resto) o probado en
+                      Ruffini, cumple efectivamente <strong><span class="eq">P(r) = 0</span></strong>.
+                    </li>
+                    <li>
+                      <strong>Factor primo correspondiente (<span class="eq">x &minus; r</span>):</strong> por el Teorema del Factor, si <span class="eq">r</span> es una raíz
+                      verificada (<span class="eq">P(r) = 0</span>), el factor lineal mónico que divide a <span class="eq">P(x)</span> se escribe con el
+                      <strong>signo opuesto</strong>: <span class="eq">(x &minus; r)</span> (por ejemplo, la raíz <span class="eq">r = &minus;1/2</span> genera el factor
+                      <span class="eq">(x + 1/2)</span>).
+                    </li>
+                  </ol>
+                </li>
+              </ul>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 6.A · Procedimiento completo de Gauss en polinomio no mónico de grado 4 (Ejercicio 19 UNMDP p. 69)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 7 · Candidatos, descarte, Ruffini y raíces irracionales</span>
+                </div>
+                <p>
+                  <strong>Problema:</strong> Hallá todas las raíces reales y expresá en forma totalmente factorizada el polinomio no mónico
+                  <strong><span class="eq">P(x) = 2x<sup>4</sup> &minus; x<sup>3</sup> &minus; 15x<sup>2</sup> + 7x + 7</span></strong>
+                  (Ejercicio 19 UNMDP p. 69).
+                </p>
+                <ol>
+                  <li>
+                    <strong>Paso 1 — Identificación de coeficientes y divisores:</strong>
+                    <span class="eq">P(x)</span> tiene todos sus coeficientes enteros, con término independiente <span class="eq">a<sub>0</sub> = 7 &ne; 0</span> y
+                    coeficiente principal <span class="eq">a<sub>4</sub> = 2 &ne; 0</span> (polinomio no mónico de grado 4).
+                    <ul>
+                      <li>Divisores del término independiente <span class="eq">a<sub>0</sub> = 7</span>: <span class="eq">p &isin; {&plusmn;1; &plusmn;7}</span>.</li>
+                      <li>Divisores del coeficiente principal <span class="eq">a<sub>4</sub> = 2</span>: <span class="eq">q &isin; {&plusmn;1; &plusmn;2}</span>.</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Paso 2 — Enumeración completa de candidatos racionales <span class="eq">p/q</span>:</strong>
+                    dividiendo cada <span class="eq">p</span> por cada <span class="eq">q</span> obtenemos exactamente 8 candidatos:
+                    <code class="poly-eq-block">
+                      Candidatos p/q = { &minus;7; &minus;7/2; &minus;1; &minus;1/2; 1/2; 1; 7/2; 7 }
+                    </code>
+                  </li>
+                  <li>
+                    <strong>Paso 3 — Evaluación, descarte de falsos candidatos y hallazgo de la primera raíz:</strong>
+                    probamos primero los candidatos más sencillos mediante el Teorema del Resto:
+                    <ul>
+                      <li>
+                        Probamos <span class="eq">x = &minus;1</span>:
+                        <span class="eq">P(&minus;1) = 2(&minus;1)<sup>4</sup> &minus; (&minus;1)<sup>3</sup> &minus; 15(&minus;1)<sup>2</sup> + 7(&minus;1) + 7 = 2 + 1 &minus; 15 &minus; 7 + 7 = &minus;12 &ne; 0</span>.
+                        <strong>Se descarta <span class="eq">x = &minus;1</span></strong> (era candidato, pero <em>no</em> es raíz).
+                      </li>
+                      <li>
+                        Probamos <span class="eq">x = 1</span>:
+                        <span class="eq">P(1) = 2(1)<sup>4</sup> &minus; (1)<sup>3</sup> &minus; 15(1)<sup>2</sup> + 7(1) + 7 = 2 &minus; 1 &minus; 15 + 7 + 7 = 0</span>.
+                        <strong>¡<span class="eq">r<sub>1</sub> = 1</span> es raíz verificada!</strong> Por lo tanto, <span class="eq">(x &minus; 1)</span> es factor de <span class="eq">P(x)</span>.
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Paso 4 — Primera división por Ruffini con <span class="eq">r<sub>1</sub> = 1</span>:</strong>
+                    dividimos <span class="eq">[2, &minus;1, &minus;15, 7, 7]</span> por <span class="eq">(x &minus; 1)</span>:
+                    <div class="poly-table-wrap">
+                      <table class="poly-ruffini-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Raíz</th>
+                            <th scope="col">x⁴</th>
+                            <th scope="col">x³</th>
+                            <th scope="col">x²</th>
+                            <th scope="col">x¹</th>
+                            <th scope="col">x⁰</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="is-root"></td>
+                            <td>2</td>
+                            <td>&minus;1</td>
+                            <td>&minus;15</td>
+                            <td>7</td>
+                            <td>7</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">r₁ = 1</td>
+                            <td>&darr;</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>&minus;14</td>
+                            <td>&minus;7</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">C₁(x) | R</td>
+                            <td><strong>2</strong></td>
+                            <td><strong>1</strong></td>
+                            <td><strong>&minus;14</strong></td>
+                            <td><strong>&minus;7</strong></td>
+                            <td class="is-rem">0</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    Obtenemos el cociente cúbico <span class="eq">C<sub>1</sub>(x) = 2x<sup>3</sup> + x<sup>2</sup> &minus; 14x &minus; 7</span>, de modo que
+                    <span class="eq">P(x) = (x &minus; 1)(2x<sup>3</sup> + x<sup>2</sup> &minus; 14x &minus; 7)</span>.
+                  </li>
+                  <li>
+                    <strong>Paso 5 — Segunda raíz racional sobre el cociente cúbico <span class="eq">C<sub>1</sub>(x)</span>:</strong>
+                    probamos los candidatos fraccionarios en <span class="eq">C<sub>1</sub>(x)</span>:
+                    <ul>
+                      <li>
+                        Con <span class="eq">x = 1/2</span>:
+                        <span class="eq">C<sub>1</sub>(1/2) = 2(1/8) + 1/4 &minus; 14(1/2) &minus; 7 = 1/4 + 1/4 &minus; 7 &minus; 7 = &minus;27/2 &ne; 0</span> (<strong>se descarta <span class="eq">1/2</span></strong>).
+                      </li>
+                      <li>
+                        Con <span class="eq">x = &minus;1/2</span>:
+                        <span class="eq">C<sub>1</sub>(&minus;1/2) = 2(&minus;1/8) + 1/4 &minus; 14(&minus;1/2) &minus; 7 = &minus;1/4 + 1/4 + 7 &minus; 7 = 0</span>.
+                        <strong>¡<span class="eq">r<sub>2</sub> = &minus;1/2</span> es raíz verificada!</strong> Su factor mónico correspondiente es <span class="eq">(x &minus; (&minus;1/2)) = (x + 1/2)</span>.
+                      </li>
+                    </ul>
+                    Aplicamos Ruffini a <span class="eq">C<sub>1</sub>(x) = [2, 1, &minus;14, &minus;7]</span> con <span class="eq">r<sub>2</sub> = &minus;1/2</span>:
+                    <div class="poly-table-wrap">
+                      <table class="poly-ruffini-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Raíz</th>
+                            <th scope="col">x³</th>
+                            <th scope="col">x²</th>
+                            <th scope="col">x¹</th>
+                            <th scope="col">x⁰</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="is-root"></td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>&minus;14</td>
+                            <td>&minus;7</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">r₂ = &minus;1/2</td>
+                            <td>&darr;</td>
+                            <td>&minus;1</td>
+                            <td>0</td>
+                            <td>7</td>
+                          </tr>
+                          <tr>
+                            <td class="is-root">C₂(x) | R</td>
+                            <td><strong>2</strong></td>
+                            <td><strong>0</strong></td>
+                            <td><strong>&minus;14</strong></td>
+                            <td class="is-rem">0</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    El nuevo cociente es cuadrático: <span class="eq">C<sub>2</sub>(x) = 2x<sup>2</sup> + 0x &minus; 14 = 2x<sup>2</sup> &minus; 14</span>.
+                  </li>
+                  <li>
+                    <strong>Paso 6 — Continuación de la factorización en el cociente cuadrático y ensamblado final:</strong>
+                    sacamos el coeficiente principal <span class="eq">a<sub>4</sub> = 2</span> de factor común en <span class="eq">C<sub>2</sub>(x)</span>:
+                    <span class="eq">2x<sup>2</sup> &minus; 14 = 2(x<sup>2</sup> &minus; 7)</span>.
+                    Las raíces de <span class="eq">x<sup>2</sup> &minus; 7 = 0</span> son los dos números <strong>irracionales</strong>
+                    <span class="eq">r<sub>3</sub> = &radic;7</span> y <span class="eq">r<sub>4</sub> = &minus;&radic;7</span> (que Gauss no podía detectar porque no son fracciones, pero aparecen al reducir a grado 2).
+                    Reuniendo el coeficiente principal <span class="eq">2</span> y los cuatro factores lineales mónicos:
+                    <code class="poly-eq-block">
+                      P(x) = 2 &middot; (x &minus; 1) &middot; (x + 1/2) &middot; (x &minus; &radic;7) &middot; (x + &radic;7)   &nbsp;&middot;&nbsp;   Raíces reales: {1; &minus;1/2; &radic;7; &minus;&radic;7}
+                    </code>
+                    (Coincide exactamente con Respuestas UNMDP p. 73 Ej. 19a–b).
+                  </li>
+                </ol>
+              </div>
+
               <div class="poly-fading-box">
-                <h4>Ejemplo guiado con desvanecimiento gradual (fading)</h4>
+                <h4>Práctica guiada con retirada gradual de ayuda (Fading · LEARNING_ARCHITECTURE §4.5)</h4>
                 <div class="poly-fading-stage">
-                  <strong>1. Ejemplo completo:</strong> Factorizar <span class="eq">P(x) = 3x<sup>4</sup> &minus; x<sup>3</sup> &minus; 6x<sup>2</sup> + 2x</span>.
-                  Sacamos factor común <span class="eq">x</span> &rarr; <span class="eq">x(3x<sup>3</sup> &minus; x<sup>2</sup> &minus; 6x + 2)</span>.
-                  Con Gauss hallamos <span class="eq">r = 1/3</span> y queda <span class="eq">3x(x &minus; 1/3)(x<sup>2</sup> &minus; 2) = 3x(x &minus; 1/3)(x &minus; &radic;2)(x + &radic;2)</span>.
+                  <strong>Etapa 1 · Ejemplo completo (todos los pasos explícitos):</strong>
+                  Factorizar <span class="eq">P(x) = 3x<sup>4</sup> &minus; x<sup>3</sup> &minus; 6x<sup>2</sup> + 2x</span>.
+                  <br /><em>Paso A:</em> Como <span class="eq">a<sub>0</sub> = 0</span>, extraemos <span class="eq">x</span> &rarr; <span class="eq">x(3x<sup>3</sup> &minus; x<sup>2</sup> &minus; 6x + 2)</span> (primera raíz <span class="eq">r<sub>1</sub> = 0</span>).
+                  <br /><em>Paso B:</em> En <span class="eq">3x<sup>3</sup> &minus; x<sup>2</sup> &minus; 6x + 2</span>, <span class="eq">p | 2</span> (<span class="eq">{&plusmn;1; &plusmn;2}</span>) y <span class="eq">q | 3</span> (<span class="eq">{&plusmn;1; &plusmn;3}</span>). Evaluando en <span class="eq">r<sub>2</sub> = 1/3</span>: <span class="eq">3(1/27) &minus; 1/9 &minus; 6(1/3) + 2 = 1/9 &minus; 1/9 &minus; 2 + 2 = 0</span>.
+                  <br /><em>Paso C:</em> Por Ruffini con <span class="eq">r<sub>2</sub> = 1/3</span> sobre <span class="eq">[3, &minus;1, &minus;6, 2]</span> queda <span class="eq">3x<sup>2</sup> + 0x &minus; 6 = 3(x<sup>2</sup> &minus; 2) = 3(x &minus; &radic;2)(x + &radic;2)</span>.
+                  <br /><em>Resultado final:</em> <strong><span class="eq">P(x) = 3x(x &minus; 1/3)(x &minus; &radic;2)(x + &radic;2)</span></strong>.
                 </div>
                 <div class="poly-fading-stage">
-                  <strong>2. Completar el paso:</strong> En <span class="eq">2x<sup>4</sup> &minus; x<sup>3</sup> &minus; 15x<sup>2</sup> + 7x + 7</span>,
-                  <span class="eq">p | 7</span> y <span class="eq">q | 2</span>. Probá <span class="eq">r = &minus;1/2</span> y <span class="eq">r = 1</span> por Ruffini hasta llegar a <span class="eq">2(x<sup>2</sup> &minus; 7)</span>.
+                  <strong>Etapa 2 · Último paso omitido (completá la descomposición cuadrática):</strong>
+                  Factorizar <span class="eq">A(x) = 2x<sup>5</sup> &minus; 2x<sup>4</sup> &minus; 14x<sup>3</sup> + 26x<sup>2</sup> &minus; 12x</span> sabiendo que <span class="eq">B(x) = x<sup>2</sup> &minus; 2x + 1 = (x &minus; 1)<sup>2</sup></span> es factor de <span class="eq">A(x)</span> (Ej. 16 UNMDP p. 68).
+                  <br /><em>Paso A:</em> Extraemos <span class="eq">2x</span> de factor común: <span class="eq">A(x) = 2x(x<sup>4</sup> &minus; x<sup>3</sup> &minus; 7x<sup>2</sup> + 13x &minus; 6)</span>.
+                  <br /><em>Paso B:</em> Como <span class="eq">(x &minus; 1)<sup>2</sup></span> es factor, aplicamos Ruffini <strong>dos veces seguidas</strong> con <span class="eq">r = 1</span> sobre <span class="eq">[1, &minus;1, &minus;7, 13, &minus;6]</span>: la primera bajada da <span class="eq">[1, 0, &minus;7, 6 | 0]</span> y la segunda da <span class="eq">[1, 1, &minus;6 | 0]</span>, es decir el cociente cuadrático <span class="eq">x<sup>2</sup> + x &minus; 6</span>.
+                  <br /><em>Tu turno (Paso C omitido):</em> Hallá las raíces de <span class="eq">x<sup>2</sup> + x &minus; 6 = 0</span> y verificá que el ensamblado completo con su coeficiente principal es <span class="eq">A(x) = 2x(x &minus; 1)<sup>2</sup>(x + 3)(x &minus; 2)</span>.
                 </div>
                 <div class="poly-fading-stage">
-                  <strong>3. Esqueleto guiado:</strong> Si falta <span class="eq">a<sub>0</sub></span>, sacá <span class="eq">x<sup>k</sup></span> &rarr; armá candidatos <span class="eq">&plusmn;p/q</span> &rarr; bajá grados por Ruffini &rarr; cerrá el resto cuadrático con resolvente.
+                  <strong>Etapa 3 · Resolución parcialmente completada (mitad del procedimiento a cargo tuyo):</strong>
+                  Factorizar <span class="eq">P(x) = &minus;2x<sup>3</sup> &minus; 6x<sup>2</sup> + 10x + 30</span> (Ej. 20b UNMDP p. 69).
+                  <br /><em>Inicio guiado:</em> Extraemos el coeficiente principal <span class="eq">a<sub>3</sub> = &minus;2</span> de factor común:
+                  <span class="eq">P(x) = &minus;2(x<sup>3</sup> + 3x<sup>2</sup> &minus; 5x &minus; 15)</span>.
+                  <br /><em>Completá los dos pasos restantes:</em> Aplicá Gauss (o agrupación) para hallar la raíz entera <span class="eq">r<sub>1</sub> = &minus;3</span>, bajá a la cuadrática <span class="eq">(x<sup>2</sup> &minus; 5)</span> y abrí sus dos raíces irracionales <span class="eq">&plusmn;&radic;5</span> sin perder el factor <span class="eq">&minus;2</span> inicial.
+                </div>
+                <div class="poly-fading-stage">
+                  <strong>Etapa 4 · Problema sin pasos visibles (práctica autónoma):</strong>
+                  Resolvé ahora los <strong>Chequeos 1, 2 y 3 de la Sección 6</strong> al pie de este pizarrón sin abrir las pistas para registrar evidencia independiente.
+                </div>
+              </div>
+
+              <div class="poly-contrast-grid" aria-label="Errores frecuentes en el Teorema de Gauss">
+                <div class="poly-contrast-col poly-contrast-col--wrong">
+                  <p class="poly-contrast-col__title">Tres errores clásicos en Gauss (Diagnósticos del bloque 6)</p>
+                  <ul>
+                    <li>
+                      <strong>Invertir el cociente como <span class="eq">q / p</span> (<code>swapped_p_q_in_gauss</code>):</strong>
+                      poner los divisores del coeficiente principal en el numerador y los del término independiente en el denominador (ej. proponer <span class="eq">&plusmn;2/7</span> en <span class="eq">2x<sup>4</sup> &hellip; + 7</span>).
+                    </li>
+                    <li>
+                      <strong>Afirmar que todo candidato de la lista es raíz sin evaluarlo:</strong>
+                      escribir los factores directamente con los candidatos de Gauss sin verificar que <span class="eq">P(r) = 0</span>.
+                    </li>
+                    <li>
+                      <strong>Perder el coeficiente principal <span class="eq">a<sub>n</sub></span> tras dividir por Ruffini (<code>forgot_leading_coeff_factoring</code>):</strong>
+                      si en el último cociente queda <span class="eq">2x<sup>2</sup> &minus; 14</span>, hallar sus raíces <span class="eq">&plusmn;&radic;7</span> y escribir <span class="eq">(x &minus; &radic;7)(x + &radic;7)</span> olvidando el factor <span class="eq">2</span>.
+                    </li>
+                  </ul>
+                </div>
+                <div class="poly-contrast-col poly-contrast-col--right">
+                  <p class="poly-contrast-col__title">Regla mnemotécnica y control de grado</p>
+                  <ul>
+                    <li>
+                      <strong>Independiente arriba (<span class="eq">p | a<sub>0</sub></span>), principal abajo (<span class="eq">q | a<sub>n</sub></span>):</strong>
+                      recordá que en un polinomio mónico (<span class="eq">a<sub>n</sub> = 1</span>) el denominador debe valer <span class="eq">1</span>.
+                    </li>
+                    <li>
+                      <strong>Sólo es raíz si el resto de Ruffini (o <span class="eq">P(r)</span>) da exactamente <span class="eq">0</span>.</strong>
+                    </li>
+                    <li>
+                      <strong>Verificá siempre el primer término al multiplicar tu respuesta:</strong> el producto de todos los factores mónicos multiplicado por <span class="eq">a<sub>n</sub></span> debe devolver <span class="eq">a<sub>n</sub>x<sup>n</sup></span>.
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -346,7 +1596,30 @@
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec6-base">Base desde cero</button>
             </div>
 
+            <p class="lesson-widget-prompt">Armá la lista reducida antes de activar las sugerencias. Elegí un candidato y evaluá. Describí cómo distinguir, con esa cuenta, una condición necesaria de una suficiente.</p>
+
             <div data-widget="explorador-gauss"></div>
+            <div class="lesson">
+              <h3>De dónde salen los divisores de Gauss</h3>
+              <p>Tomá una raíz racional <span class="eq">p/q</span> escrita en forma irreducible, con <span class="eq">q &gt; 0</span>. Los coeficientes del polinomio son enteros. La idea es despejar los únicos términos que podrían quedar sin un factor común.</p>
+              <ol class="lesson-steps">
+                <li>De <span class="eq">P(p/q) = 0</span>, multiplicá por <span class="eq">qⁿ</span> y queda <span class="eq">aₙpⁿ + aₙ₋₁pⁿ⁻¹q + ⋯ + a₁pqⁿ⁻¹ + a₀qⁿ = 0</span>.</li>
+                <li>Salvo <span class="eq">a₀qⁿ</span>, todos los términos tienen un factor <span class="eq">p</span>. Así, <span class="eq">p</span> divide a <span class="eq">a₀qⁿ</span>. Como <span class="eq">p</span> y <span class="eq">q</span> no comparten primos, <span class="eq">p</span> divide a <span class="eq">a₀</span>.</li>
+                <li>Salvo <span class="eq">aₙpⁿ</span>, todos tienen un factor <span class="eq">q</span>. Aplicá el mismo argumento a <span class="eq">q</span>. Dividirá al coeficiente principal <span class="eq">aₙ</span>.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Ser candidato es una condición necesaria. Por ejemplo, <span class="eq">±1</span> son los únicos candidatos de <span class="eq">x² + 1</span> y ambos dan 2. Gauss tampoco descarta raíces irracionales. Si los coeficientes son racionales, multiplicá por un denominador común no nulo para trabajar con coeficientes enteros y conservar las raíces.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>Para <span class="eq">2x² − x − 3</span> la lista reducida de positivos es <span class="eq">1/2, 1, 3/2, 3</span>. Probá <span class="eq">3/2</span> y usá el resultado para hallar la otra raíz.</p>
+                <details><summary>Revisar el paso</summary><p>El valor es <span class="eq">9/2 − 3/2 − 3 = 0</span>. Al dividir por <span class="eq">x − 3/2</span> queda <span class="eq">2x + 2</span>, que da la raíz −1.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>Encontrá todas las raíces reales de <span class="eq">x³ − x² − 2x + 2</span>. Elegí un primer procedimiento y justificá si hace falta listar candidatos.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>Agrupar da <span class="eq">x²(x − 1) − 2(x − 1) = (x − 1)(x² − 2)</span>, así que están 1 y ±√2. La estructura permite evitar la lista de candidatos. Gauss detectaría 1, pero los otros valores se encuentran con el factor cuadrático.</p></details>
+              </div>
+            </div>
+
             <div data-check="sec-6"></div>
           </section>
 
@@ -358,26 +1631,248 @@
             </header>
 
             <div class="poly-prose">
+              <div class="poly-scope-banner">
+                <strong>Núcleo obligatorio UNMDP · Cap. 5 pp. 68–70 (Ej. 13, 14, 17, 18, 21b–d, 22 y 23):</strong>
+                reconstrucción de polinomios a partir de sus raíces, multiplicidades y un punto de paso, determinación de parámetros reales por divisibilidad y modelado geométrico de volúmenes con restricciones físicas.
+              </div>
+
+              <h3>7.1. Reconstrucción de polinomios desde sus raíces y multiplicidades</h3>
               <p>
-                Cuando conocemos las raíces de un polinomio de grado <span class="eq">n</span> con sus multiplicidades,
-                su estructura queda determinada salvo el coeficiente principal <span class="eq">a<sub>n</sub></span>. Un dato adicional
-                (como <span class="eq">P(1) = 3</span>) fija un polinomio único; si faltan raíces, quedan infinitos polinomios posibles.
+                Si sabemos que un polinomio <span class="eq">P(x)</span> de grado <span class="eq">n</span> tiene raíces reales
+                <span class="eq">r<sub>1</sub>, r<sub>2</sub>, &hellip;, r<sub>k</sub></span> con multiplicidades respectivas
+                <span class="eq">m<sub>1</sub>, m<sub>2</sub>, &hellip;, m<sub>k</sub></span> tales que
+                <span class="eq">m<sub>1</sub> + m<sub>2</sub> + &hellip; + m<sub>k</sub> = n</span>, su estructura factorizada queda determinada salvo por un único
+                número real no nulo: su <strong>coeficiente principal <span class="eq">a<sub>n</sub> &ne; 0</span></strong>:
               </p>
 
-              <div class="poly-contrast-box">
-                <h4>Desafío de contraste · Polinomio único vs. Infinitos polinomios</h4>
+              <code class="poly-eq-block">
+                P(x) = a<sub>n</sub> &middot; (x &minus; r<sub>1</sub>)<sup>m₁</sup> &middot; (x &minus; r<sub>2</sub>)<sup>m₂</sup> &hellip; (x &minus; r<sub>k</sub>)<sup>mₖ</sup>   &nbsp;&nbsp;(con a<sub>n</sub> &ne; 0)
+              </code>
+
+              <ul>
+                <li>
+                  <strong>Caso determinado (solución única):</strong> cuando la suma de las multiplicidades conocidas alcanza el grado <span class="eq">n</span>
+                  y además nos dan el valor del polinomio en un punto que <em>no</em> es raíz (<span class="eq">P(x<sub>0</sub>) = y<sub>0</sub> &ne; 0</span>),
+                  sustituimos <span class="eq">x = x<sub>0</sub></span> y despejamos de manera única el coeficiente principal <span class="eq">a<sub>n</sub></span>.
+                </li>
+                <li>
+                  <strong>Caso subdeterminado (infinitos polinomios · Ej. 13b UNMDP p. 68):</strong> si para un polinomio de grado <span class="eq">3</span> sólo se
+                  informa que <span class="eq">P(0) = P(5) = 0</span> y <span class="eq">P(&minus;1) = 12</span>, conocemos únicamente dos raíces (<span class="eq">0</span> y <span class="eq">5</span>)
+                  para un grado 3. El molde general es <span class="eq">P(x) = a &middot; x &middot; (x &minus; 5) &middot; (x &minus; c)</span>, donde quedan dos parámetros libres
+                  (<span class="eq">a</span> y la tercera raíz <span class="eq">c</span>) para una sola condición <span class="eq">P(&minus;1) = 12</span>: por lo tanto,
+                  <strong>existen infinitos polinomios de grado 3</strong> que cumplen el enunciado.
+                </li>
+              </ul>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 7.A · Reconstrucción con raíz múltiple y parámetro con discriminante (Ejercicios 21b y 17 UNMDP pp. 68–69)</h4>
+                  <span class="poly-worked-example__tag">Reconstrucción y parámetros</span>
+                </div>
                 <p>
-                  Con 3 raíces dadas (<span class="eq">2, &minus;1, 4</span>) y <span class="eq">P(1) = 3</span> existe un
-                  <strong>único</strong> polinomio cúbico (<span class="eq">a = 1/2</span>). En cambio, si solo se pide
-                  <span class="eq">P(0) = P(5) = 0</span> y <span class="eq">P(&minus;1) = 12</span> para grado 3, queda un factor lineal
-                  libre <span class="eq">(x &minus; c)</span> y existen <strong>infinitos</strong> polinomios que cumplen las condiciones.
+                  <strong>Problema:</strong>
+                  <strong>(a)</strong> Hallá el polinomio <span class="eq">Q(x)</span> de grado 3 que tiene a <span class="eq">&minus;2</span> como raíz doble, es divisible
+                  por <span class="eq">(x &minus; 5)</span> y verifica <span class="eq">Q(&minus;1) = 12</span> (Ejercicio 21b UNMDP p. 69).
+                  <strong>(b)</strong> Sabiendo que <span class="eq">P(1) = 0</span>, hallá todos los <span class="eq">k &isin; &#8477;</span> para que
+                  <span class="eq">P(x) = x<sup>3</sup> + 3x<sup>2</sup> + (k &minus; 4)x &minus; k</span> tenga <strong>todas sus raíces reales</strong> (Ejercicio 17 UNMDP p. 68).
                 </p>
+                <ol>
+                  <li>
+                    <strong>Inciso (a) — Armado del molde con multiplicidades:</strong>
+                    que <span class="eq">&minus;2</span> sea raíz doble significa que aparece el factor <span class="eq">(x &minus; (&minus;2))<sup>2</sup> = (x + 2)<sup>2</sup></span>
+                    (multiplicidad 2); que sea divisible por <span class="eq">(x &minus; 5)</span> aporta el factor <span class="eq">(x &minus; 5)</span> (multiplicidad 1).
+                    Como <span class="eq">2 + 1 = 3 = gr(Q)</span>, las raíces están completas:
+                    <code class="poly-eq-block">
+                      Q(x) = a &middot; (x + 2)<sup>2</sup> &middot; (x &minus; 5)
+                    </code>
+                    Evaluamos en <span class="eq">x = &minus;1</span> e igualamos a <span class="eq">12</span>:
+                    <span class="eq">Q(&minus;1) = a &middot; (&minus;1 + 2)<sup>2</sup> &middot; (&minus;1 &minus; 5) = a &middot; (1)<sup>2</sup> &middot; (&minus;6) = &minus;6a = 12 &hArr; a = &minus;2</span>.
+                    Por lo tanto, <strong><span class="eq">Q(x) = &minus;2(x + 2)<sup>2</sup>(x &minus; 5)</span></strong> (Respuestas UNMDP p. 73 Ej. 21b).
+                  </li>
+                  <li>
+                    <strong>Inciso (b) — Bajada por Ruffini con parámetro <span class="eq">k</span> y condición de raíces reales:</strong>
+                    como <span class="eq">P(1) = 0</span>, <span class="eq">r = 1</span> es raíz de <span class="eq">P(x) = x<sup>3</sup> + 3x<sup>2</sup> + (k &minus; 4)x &minus; k</span>.
+                    Aplicamos Ruffini con <span class="eq">r = 1</span> sobre los coeficientes <span class="eq">[1, 3, k &minus; 4, &minus;k]</span>:
+                    bajamos <span class="eq">1</span>; <span class="eq">1&middot;1 + 3 = 4</span>; <span class="eq">4&middot;1 + (k &minus; 4) = k</span>; y
+                    <span class="eq">k&middot;1 + (&minus;k) = 0</span> (resto nulo). El polinomio queda factorizado como:
+                    <code class="poly-eq-block">
+                      P(x) = (x &minus; 1)(x<sup>2</sup> + 4x + k)
+                    </code>
+                    Para que <span class="eq">P(x)</span> tenga todas sus raíces reales, el factor cuadrático <span class="eq">x<sup>2</sup> + 4x + k</span> debe tener
+                    raíces reales, lo que ocurre si y sólo si su discriminante cumple <strong><span class="eq">&Delta; &ge; 0</span></strong>:
+                    <span class="eq">&Delta; = 4<sup>2</sup> &minus; 4(1)(k) = 16 &minus; 4k &ge; 0 &hArr; 16 &ge; 4k &hArr; <strong>k &le; 4</strong></span>
+                    (Respuestas UNMDP p. 73 Ej. 17).
+                  </li>
+                </ol>
+              </div>
+
+              <h3>7.2. Modelado geométrico y de volúmenes: dominio físico vs. raíces algebraicas</h3>
+              <p>
+                Cuando un polinomio modela el volumen de un cuerpo tridimensional cuyas aristas dependen de una variable <span class="eq">x</span>, no basta con
+                resolver la ecuación polinómica <span class="eq">V(x) = V<sub>0</sub></span>: <strong>toda longitud geométrica real (lado, arista, altura, radio)
+                debe ser estrictamente positiva (<span class="eq">L<sub>i</sub>(x) &gt; 0</span>)</strong>.
+              </p>
+              <div class="poly-step-box">
+                <h4>Protocolo de 6 pasos para problemas de modelado con polinomios</h4>
+                <ol>
+                  <li>
+                    <strong>1. Restricción de dominio físico antes de operar:</strong> planteá <span class="eq">L<sub>i</sub>(x) &gt; 0</span> para <em>cada</em>
+                    arista o medida del dibujo e intersectá esas inecuaciones para obtener el conjunto de valores físicamente admisibles de <span class="eq">x</span>.
+                  </li>
+                  <li>
+                    <strong>2. Construcción del polinomio modelo:</strong> expresá el volumen (por ejemplo, <span class="eq">V(x) = largo &middot; ancho &middot; alto</span>
+                    en un prisma, o suma de cubos <span class="eq">L<sub>1</sub><sup>3</sup> + L<sub>2</sub><sup>3</sup></span>) e igualalo al dato numérico.
+                  </li>
+                  <li>
+                    <strong>3. Estandarización a <span class="eq">P(x) = 0</span>:</strong> desarrollá los productos y pasá el término constante restando para comparar contra cero.
+                  </li>
+                  <li>
+                    <strong>4. Factorización mediante Gauss + Ruffini + Resolvente:</strong> hallá todas las raíces algebraicas de <span class="eq">P(x) = 0</span>.
+                  </li>
+                  <li>
+                    <strong>5. Filtrado por dominio físico:</strong> descartá toda raíz no real (<span class="eq">&Delta; &lt; 0</span>) y toda raíz real que viole la
+                    restricción del Paso 1 (porque haría nula o negativa alguna arista).
+                  </li>
+                  <li>
+                    <strong>6. Respuesta contextualizada con unidades:</strong> reemplazá el valor admisible de <span class="eq">x</span> en las expresiones de cada
+                    arista, indicá sus unidades (<span class="eq">cm</span>) y comprobá que su producto o suma de cubos reproduce el volumen en <span class="eq">cm<sup>3</sup></span>.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-worked-example">
+                <div class="poly-worked-example__head">
+                  <h4 class="poly-worked-example__title">Ejemplo Resuelto 7.B · Modelado completo de volúmenes con restricciones físicas (Ejercicios 22 y 23 UNMDP p. 70)</h4>
+                  <span class="poly-worked-example__tag">Ejemplo obligatorio 8 · Modelos geométricos y descarte de raíces</span>
+                </div>
+                <p>
+                  <strong>Problema 1 (Prisma rectangular · Ejercicio 22 UNMDP p. 70):</strong>
+                  Las aristas de un prisma rectangular miden <span class="eq">x</span> cm, <span class="eq">(x &minus; 2)</span> cm y <span class="eq">(x + 2)</span> cm,
+                  y su volumen es <span class="eq">15 cm<sup>3</sup></span>. Determiná analíticamente la medida de cada una de las tres aristas.<br />
+                  <strong>Problema 2 (Dos cubos acoplados · Ejercicio 23 UNMDP p. 70):</strong>
+                  Un cuerpo está formado por dos cubos unidos entre sí cuyas aristas miden <span class="eq">x</span> cm y <span class="eq">(x &minus; 2)</span> cm
+                  (o equivalentemente <span class="eq">(x + 2)</span> cm y <span class="eq">x</span> cm). Si el volumen total del cuerpo es
+                  <span class="eq">280 cm<sup>3</sup></span>, hallá analíticamente la medida de las aristas de ambos cubos.
+                </p>
+                <ol>
+                  <li>
+                    <strong>Resolución del Problema 1 (Prisma de 15 cm³):</strong>
+                    <ul>
+                      <li>
+                        <em>Paso 1 (Dominio físico):</em> las tres aristas deben ser positivas: <span class="eq">x &gt; 0</span>, <span class="eq">x &minus; 2 &gt; 0</span>
+                        y <span class="eq">x + 2 &gt; 0</span>. La intersección de las tres condiciones exige <strong><span class="eq">x &gt; 2</span></strong>
+                        (cualquier raíz <span class="eq">x &le; 2</span> produciría una arista nula o negativa y sería físicamente imposible).
+                      </li>
+                      <li>
+                        <em>Paso 2 y 3 (Polinomio ecuación):</em> el volumen del prisma es el producto de sus tres aristas:
+                        <code class="poly-eq-block">
+                          V(x) = x(x &minus; 2)(x + 2) = x(x<sup>2</sup> &minus; 4) = x<sup>3</sup> &minus; 4x = 15  &hArr;  P(x) = x<sup>3</sup> + 0x<sup>2</sup> &minus; 4x &minus; 15 = 0
+                        </code>
+                      </li>
+                      <li>
+                        <em>Paso 4 (Gauss y Ruffini):</em> <span class="eq">P(x)</span> es mónico (<span class="eq">a<sub>3</sub> = 1</span>) y <span class="eq">a<sub>0</sub> = &minus;15</span>.
+                        Sus candidatos racionales son los divisores enteros de <span class="eq">15</span>: <span class="eq">{&plusmn;1; &plusmn;3; &plusmn;5; &plusmn;15}</span>.
+                        Por la restricción física <span class="eq">x &gt; 2</span>, el primer candidato admisible a probar es <span class="eq">x = 3</span>:
+                        <span class="eq">P(3) = 3<sup>3</sup> &minus; 4(3) &minus; 15 = 27 &minus; 12 &minus; 15 = 0</span> (&iexcl;<span class="eq">x = 3</span> es raíz!).
+                        Bajando de grado <span class="eq">[1, 0, &minus;4, &minus;15]</span> por Ruffini con <span class="eq">r = 3</span> obtenemos:
+                        <code class="poly-eq-block">
+                          P(x) = (x &minus; 3)(x<sup>2</sup> + 3x + 5) = 0
+                        </code>
+                      </li>
+                      <li>
+                        <em>Paso 5 y 6 (Análisis del factor cuadrático e interpretación física):</em>
+                        en <span class="eq">x<sup>2</sup> + 3x + 5 = 0</span>, el discriminante es <span class="eq">&Delta; = 3<sup>2</sup> &minus; 4(1)(5) = 9 &minus; 20 = &minus;11 &lt; 0</span>,
+                        por lo que no aporta raíces reales. La única solución real es <span class="eq">x = 3 &gt; 2</span> (admisible).
+                        Reemplazando <span class="eq">x = 3</span> en las tres aristas obtenemos:
+                        <strong><span class="eq">3 cm</span></strong>, <strong><span class="eq">3 &minus; 2 = 1 cm</span></strong> y <strong><span class="eq">3 + 2 = 5 cm</span></strong>
+                        (verificación: <span class="eq">3 cm &middot; 1 cm &middot; 5 cm = 15 cm<sup>3</sup></span>; coincide con Respuestas UNMDP p. 73 Ej. 22).
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>Resolución del Problema 2 (Dos cubos de volumen total 280 cm³ · Ej. 23 UNMDP):</strong>
+                    <ul>
+                      <li>
+                        <em>Paso 1 (Dominio físico):</em> si llamamos <span class="eq">x</span> a la arista del cubo mayor y <span class="eq">(x &minus; 2)</span> a la del cubo menor,
+                        ambas longitudes deben ser positivas: <span class="eq">x &gt; 0 &and; x &minus; 2 &gt; 0 &rArr; <strong>x &gt; 2</strong></span>.
+                      </li>
+                      <li>
+                        <em>Paso 2 y 3 (Suma de volúmenes y desarrollo del cubo de un binomio):</em>
+                        el volumen total es la suma de los volúmenes de ambos cubos:
+                        <span class="eq">V(x) = x<sup>3</sup> + (x &minus; 2)<sup>3</sup> = 280</span>.
+                        Desarrollando <span class="eq">(x &minus; 2)<sup>3</sup> = x<sup>3</sup> &minus; 3x<sup>2</sup>(2) + 3x(2)<sup>2</sup> &minus; 2<sup>3</sup> = x<sup>3</sup> &minus; 6x<sup>2</sup> + 12x &minus; 8</span>:
+                        <code class="poly-eq-block">
+                          x<sup>3</sup> + (x<sup>3</sup> &minus; 6x<sup>2</sup> + 12x &minus; 8) = 280  &hArr;  2x<sup>3</sup> &minus; 6x<sup>2</sup> + 12x &minus; 288 = 0
+                        </code>
+                        Dividiendo toda la ecuación por el factor común <span class="eq">2</span> para simplificar:
+                        <code class="poly-eq-block">
+                          x<sup>3</sup> &minus; 3x<sup>2</sup> + 6x &minus; 144 = 0
+                        </code>
+                      </li>
+                      <li>
+                        <em>Paso 4, 5 y 6 (Gauss, Ruffini e interpretación):</em>
+                        buscamos entre los divisores enteros de <span class="eq">144</span> mayores que <span class="eq">2</span> (<span class="eq">3, 4, 6, 8, &hellip;</span>).
+                        Evaluando en <span class="eq">x = 6</span>:
+                        <span class="eq">6<sup>3</sup> &minus; 3(6)<sup>2</sup> + 6(6) &minus; 144 = 216 &minus; 108 + 36 &minus; 144 = 0</span> (&iexcl;<span class="eq">x = 6</span> es raíz!).
+                        Aplicando Ruffini a <span class="eq">[1, &minus;3, 6, &minus;144]</span> con <span class="eq">r = 6</span> queda:
+                        <code class="poly-eq-block">
+                          (x &minus; 6)(x<sup>2</sup> + 3x + 24) = 0
+                        </code>
+                        El factor cuadrático <span class="eq">x<sup>2</sup> + 3x + 24</span> tiene discriminante <span class="eq">&Delta; = 9 &minus; 96 = &minus;87 &lt; 0</span> (sin raíces reales).
+                        Como <span class="eq">x = 6 &gt; 2</span> cumple la restricción física, las aristas de los dos cubos miden
+                        <strong><span class="eq">6 cm</span></strong> y <strong><span class="eq">6 &minus; 2 = 4 cm</span></strong>
+                        (verificación: <span class="eq">6<sup>3</sup> + 4<sup>3</sup> = 216 + 64 = 280 cm<sup>3</sup></span>; coincide con Respuestas UNMDP p. 73 Ej. 23).
+                      </li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="poly-contrast-grid" aria-label="Contraste entre raíces algebraicas y soluciones físicamente admisibles">
+                <div class="poly-contrast-col poly-contrast-col--wrong">
+                  <p class="poly-contrast-col__title">Error frecuente en problemas geométricos</p>
+                  <p>
+                    <strong>Aceptar todas las raíces algebraicas del polinomio sin verificar las aristas:</strong>
+                    Por ejemplo, si al resolver un problema de volumen con aristas <span class="eq">x</span>, <span class="eq">(x &minus; 4)</span> y <span class="eq">(x + 1)</span>
+                    el polinomio factorizado diera raíces <span class="eq">x<sub>1</sub> = 6</span>, <span class="eq">x<sub>2</sub> = 2</span> y <span class="eq">x<sub>3</sub> = &minus;3</span>,
+                    entregar las tres como soluciones válidas. Con <span class="eq">x = 2</span>, la arista <span class="eq">x &minus; 4</span> mediría <span class="eq">&minus;2 cm</span>
+                    (una longitud negativa imposible en el espacio físico).
+                  </p>
+                </div>
+                <div class="poly-contrast-col poly-contrast-col--right">
+                  <p class="poly-contrast-col__title">Filtro de admisibilidad física</p>
+                  <p>
+                    <strong>Toda solución del problema debe pertenecer a la intersección entre las raíces reales de <span class="eq">P(x) = 0</span> y el dominio geométrico <span class="eq">Dom<sub>fís</sub></span>:</strong>
+                    antes de redactar la respuesta final, sustituí cada raíz candidata en <em>todas</em> las expresiones de lados o aristas y verificá que cada una
+                    sea estrictamente mayor que cero y tenga la unidad correcta (<span class="eq">cm</span> para aristas, <span class="eq">cm<sup>2</sup></span> para áreas, <span class="eq">cm<sup>3</sup></span> para volúmenes).
+                  </p>
+                </div>
               </div>
             </div>
 
             <div class="vn-trigger-row">
               <button type="button" class="chip vn-trigger-btn" data-vn-trigger="sec7">Consultar a Alaska</button>
               <button type="button" class="chip chip--ghost vn-trigger-btn" data-vn-trigger="sec7-base">Base desde cero</button>
+            </div>
+
+            <div class="lesson">
+              <h3>Cuándo los datos determinan un polinomio</h3>
+              <p>Las raíces y sus multiplicidades fijan factores. Si esas multiplicidades ya suman el grado que pide el enunciado, el único factor que queda por escoger es la constante que acompaña el producto.</p>
+              <ol class="lesson-steps">
+                <li>Una cúbica con raíz 1 doble y raíz −2 simple debe tener forma <span class="eq">P(x) = a(x − 1)²(x + 2)</span> con <span class="eq">a ≠ 0</span>. Las multiplicidades suman 3 y no queda otro factor no constante.</li>
+                <li>Si pasa por <span class="eq">(0; 8)</span>, resulta <span class="eq">8 = a(−1)²(2) = 2a</span>. Dividí por 2 y obtené <span class="eq">a = 4</span>. Al sustituir 1, −2 y 0 se verifican ambas raíces y la altura pedida.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Un punto sobre una raíz solo confirma una altura que ya conocías. Para fijar el coeficiente necesitás un valor en una entrada distinta de las raíces. Si las multiplicidades conocidas suman menos que el grado, puede faltar un factor de grado positivo. En un modelo geométrico hay además que intersectar las soluciones algebraicas con las longitudes admisibles.</p>
+              <div class="lesson-practice">
+                <h4>Completá el razonamiento</h4>
+                <p>La misma cúbica pasa por <span class="eq">(−1; 12)</span> en lugar de <span class="eq">(0; 8)</span>. Usá el producto <span class="eq">(−1 − 1)²(−1 + 2) = 4</span> para fijar el coeficiente.</p>
+                <details><summary>Revisar el paso</summary><p>Resulta <span class="eq">12 = 4a</span>, así que <span class="eq">a = 3</span>.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Resolvé por tu cuenta</h4>
+                <p>Encontrá una cúbica que sea divisible por <span class="eq">x + 1</span>, tenga una raíz doble en 2 y cumpla <span class="eq">P(0) = −12</span>. Justificá que es única.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>Las multiplicidades demandan todos los factores <span class="eq">(x + 1)(x − 2)²</span>. Evaluar en 0 da <span class="eq">−12 = 4a</span>, así que <span class="eq">P(x) = −3(x + 1)(x − 2)²</span>. La evaluación fija un único valor de <span class="eq">a</span>.</p></details>
+              </div>
             </div>
 
             <div data-check="sec-7"></div>
@@ -389,6 +1884,21 @@
               <div class="seq-section__tag">Práctica Activa</div>
               <h2 class="seq-section__title">Entrenador Generativo (6 Familias) y 5 Trampas de Examen</h2>
             </header>
+
+            <div class="lesson">
+              <h3>Problemas para resolver por tu cuenta</h3>
+              <p>Escribí el planteo y justificá tu elección antes de abrir la autocorrección.</p>
+              <div class="lesson-practice">
+                <h4>La calibración de una balanza</h4>
+                <p>Un desvío de calibración se representa por un polinomio cúbico. Se anula en <span class="eq">x = 0</span>, allí conserva signo a ambos lados y comparte el siguiente cero en <span class="eq">x = 3</span>. En <span class="eq">x = 1</span> mide 8 unidades. Reconstruí el polinomio y decidí dónde, para <span class="eq">x &gt; 0</span>, el instrumento pasa de sobreestimar a subestimar.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>El cero 0 tiene multiplicidad par y el grado disponible obliga a que sea doble. Como 3 también es raíz, <span class="eq">P(x) = ax²(x − 3)</span>. Evaluar en 1 da <span class="eq">−2a = 8</span> y <span class="eq">a = −4</span>. El desvío es positivo en <span class="eq">(0; 3)</span> y negativo en <span class="eq">(3; +∞)</span>. En 3 cambia de signo.</p></details>
+              </div>
+              <div class="lesson-practice">
+                <h4>Un recipiente de tres medidas</h4>
+                <p>Un recipiente tiene medidas internas <span class="eq">x</span>, <span class="eq">x + 1</span> y <span class="eq">x − 1</span> centímetros. Se busca capacidad de 6 cm³. Encontrá las medidas y justificá qué hacer con las demás soluciones de la ecuación.</p>
+                <details><summary>Ver resolución para autocorregirte</summary><p>El modelo exige <span class="eq">x &gt; 1</span> y <span class="eq">x(x + 1)(x − 1) = 6</span>, o sea <span class="eq">x³ − x − 6 = 0</span>. Probar 2 da cero. La división por <span class="eq">x − 2</span> da <span class="eq">x² + 2x + 3</span>. Su discriminante es −8, así que no aparecen más raíces reales. Las medidas son 2, 3 y 1 cm, cuyo producto verifica la capacidad.</p></details>
+              </div>
+            </div>
             <div id="poly-challenges"></div>
           </section>
 

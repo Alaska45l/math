@@ -4,7 +4,7 @@
  */
 
 import { h, clear, qsa, chalkIcon } from '../../core/dom.js';
-import { renderNav, initLessonDock } from '../../core/nav.js';
+import { renderNav, initLessonDock, initBoardAnchors } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import { isMigrationNeeded, migrateLegacyProgress } from '../../core/learning/migrations.js';
 import {
@@ -128,7 +128,7 @@ export const CHECKS_DATA = {
       prompt:
         'Desarrollá por completo el producto de binomios (x − 4)·(x + 7) sumando las cuatro regiones del modelo de área y escribilo en forma polinómica:',
       expected: 'x^2 + 3x - 28',
-      placeholder: 'Ej: x^2 + 3x - 28',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: { a: 1, b: 3, c: -28 },
       hints: [
         'Partí el rectángulo de lados (x − 4) y (x + 7) en sus cuatro parcelas: arriba a la izquierda tenés x·x = x² y abajo a la derecha el cruce numérico (−4)·(+7).',
@@ -153,7 +153,7 @@ export const CHECKS_DATA = {
       prompt:
         'Desarrollá el cuadrado del binomio (2 − 3x)² en forma polinómica sin olvidar los dos rectángulos cruzados del doble producto:',
       expected: '9x^2 - 12x + 4',
-      placeholder: 'Ej: 9x^2 - 12x + 4',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: {
         target: 'expand_binomial_square',
         a: 9,
@@ -223,7 +223,7 @@ export const CHECKS_DATA = {
       prompt:
         'Usando la balanza suma-producto, factorizá el trinomio mónico x² − 5x + 6 como producto de dos binomios:',
       expected: '(x - 2)(x - 3)',
-      placeholder: 'Ej: (x - 2)(x - 3)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { target: 'factor', a: 1, b: -5, c: 6 },
       hints: [
         'Buscamos dos números enteros m y n que multiplicados den el término independiente c = +6 y sumados den el coeficiente lineal b = −5.',
@@ -248,7 +248,7 @@ export const CHECKS_DATA = {
       prompt:
         'Factorizá el trinomio x² − x − 42 encontrando los dos números que cierran el producto −42 y la suma −1:',
       expected: '(x - 7)(x + 6)',
-      placeholder: 'Ej: (x - 7)(x + 6)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { target: 'factor', a: 1, b: -1, c: -42 },
       hints: [
         'Acá el producto c = −42 es negativo, lo que garantiza que uno de los números es positivo y el otro es negativo.',
@@ -273,7 +273,7 @@ export const CHECKS_DATA = {
       prompt:
         'Extraé primero el factor común numérico y luego factorizá por completo 3x² + 15x + 18:',
       expected: '3(x + 2)(x + 3)',
-      placeholder: 'Ej: 3(x + 2)(x + 3)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { target: 'factor', a: 3, b: 15, c: 18 },
       hints: [
         'Antes de buscar raíces, fijate que 3, 15 y 18 son todos múltiplos de 3: sacá el 3 adelante como factor común para aliviar los números.',
@@ -301,7 +301,7 @@ export const CHECKS_DATA = {
       prompt:
         'Aplicando la brújula de factorización (primero factor común y luego diferencia de cuadrados), factorizá por completo 5x² − 80:',
       expected: '5(x - 4)(x + 4)',
-      placeholder: 'Ej: 5(x - 4)(x + 4)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { target: 'factor', a: 5, b: 0, c: -80 },
       hints: [
         'Pregunta 1 de la brújula: ¿hay factor común en 5x² y −80? Sí, ambos son divisibles por 5.',
@@ -326,7 +326,7 @@ export const CHECKS_DATA = {
       prompt:
         'Factorizá por agrupación el trinomio 2x² + 7x + 3 partiendo el término central con el producto maestro a·c = 6:',
       expected: '(2x + 1)(x + 3)',
-      placeholder: 'Ej: (2x + 1)(x + 3)',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { target: 'factor', a: 2, b: 7, c: 3 },
       hints: [
         'Como a = 2 y c = 3, el producto maestro es a·c = 2·3 = 6; los dos números que multiplican 6 y suman b = 7 son 1 y 6.',
@@ -351,7 +351,7 @@ export const CHECKS_DATA = {
       prompt:
         'Reconocé la estructura de trinomio cuadrado perfecto y escribí en forma factorizada compacta 4x² + 12x + 9:',
       expected: '(2x + 3)^2',
-      placeholder: 'Ej: (2x + 3)^2',
+      placeholder: 'Ej: 5(x + 4)(x - 7)',
       diagContext: { target: 'factor', a: 4, b: 12, c: 9 },
       hints: [
         'Mirá las dos puntas del trinomio: 4x² es el cuadrado exacto de 2x, y 9 es el cuadrado exacto de 3.',
@@ -378,7 +378,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dada la función cuadrática en forma canónica f(x) = 3(x + 2)² + 1, indicá las coordenadas exactas de su vértice como par ordenado (xᵥ; yᵥ):',
       expected: '(-2; 1)',
-      placeholder: 'Ej: (-2; 1)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { target: 'vertex', a: 3, b: 12, c: 13, xv: -2, yv: 1 },
       hints: [
         'En el molde canónico a(x − xᵥ)² + yᵥ, la abscisa del vértice xᵥ es el valor de x que hace que el interior del paréntesis valga exactamente cero.',
@@ -402,7 +402,7 @@ export const CHECKS_DATA = {
       prompt:
         'Para la función f(x) = −5(x + 1)² − 6, calculá el valor numérico de su ordenada al origen f(0):',
       expected: '-11',
-      placeholder: 'Ej: -11',
+      placeholder: 'Ej: -7/2',
       diagContext: {
         target: 'y_intercept',
         a: -5,
@@ -433,7 +433,7 @@ export const CHECKS_DATA = {
       prompt:
         'Despejá directamente desde la forma canónica (x − 3)² − 4 = 0 y escribí el conjunto de sus raíces entre llaves:',
       expected: '{1; 5}',
-      placeholder: 'Ej: {1; 5}',
+      placeholder: 'Ej: {-4; 7}',
       diagContext: { target: 'roots', a: 1, b: -6, c: 5, xv: 3, yv: -4 },
       hints: [
         'Pasá el 4 sumando al miembro derecho para dejar solo al cuadrado: (x − 3)² = 4.',
@@ -460,7 +460,7 @@ export const CHECKS_DATA = {
       prompt:
         'Resolvé la ecuación cuadrática incompleta x² − 4x = 0 extrayendo factor común (sin tachar la x) e indicá su conjunto solución entre llaves:',
       expected: '{0; 4}',
-      placeholder: 'Ej: {0; 4}',
+      placeholder: 'Ej: {-4; 7}',
       diagContext: { target: 'roots', a: 1, b: -4, c: 0 },
       hints: [
         'Si pasás 4x al otro lado y dividís por x, matás una solución porque estás prohibiendo que x sea cero.',
@@ -484,7 +484,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dada la parábola en forma factorizada f(x) = −2(x + 1)(x − 3), usá la simetría entre sus raíces para hallar las coordenadas del vértice V(xᵥ; yᵥ):',
       expected: '(1; 8)',
-      placeholder: 'Ej: (1; 8)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: { target: 'vertex', a: -2, b: 4, c: 6, xv: 1, yv: 8 },
       hints: [
         'Leé primero las raíces que anulan cada paréntesis: x + 1 = 0 da x₁ = −1, y x − 3 = 0 da x₂ = 3.',
@@ -509,7 +509,7 @@ export const CHECKS_DATA = {
       prompt:
         'Reconstruí la ecuación de la parábola que corta al eje X en x₁ = −2 y en x₂ = 4 y cuya ordenada al origen es f(0) = 16:',
       expected: '-2(x + 2)(x - 4)',
-      placeholder: 'Ej: -2(x + 2)(x - 4)',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: { target: 'factor', a: -2, b: 4, c: 16 },
       hints: [
         'Como conocés las dos raíces x₁ = −2 y x₂ = 4, armá el molde factorizado f(x) = a·(x + 2)·(x − 4) dejando el coeficiente principal "a" listo para despejar.',
@@ -537,7 +537,7 @@ export const CHECKS_DATA = {
       prompt:
         'Completá el cuadrado paso a paso en f(x) = x² − 6x + 2 formando el neutro aditivo (+9 − 9) y escribila en forma canónica:',
       expected: '(x - 3)^2 - 7',
-      placeholder: 'Ej: (x - 3)^2 - 7',
+      placeholder: 'Ej: 5(x + 4)^2 + 7',
       diagContext: {
         target: 'canonical',
         a: 1,
@@ -569,7 +569,7 @@ export const CHECKS_DATA = {
       prompt:
         'Pasá a forma canónica la función f(x) = 3x² − 6x − 1 extrayendo primero el factor común a = 3 de los términos con x:',
       expected: '3(x - 1)^2 - 4',
-      placeholder: 'Ej: 3(x - 1)^2 - 4',
+      placeholder: 'Ej: 5(x + 4)^2 + 7',
       diagContext: {
         target: 'canonical',
         a: 3,
@@ -600,7 +600,7 @@ export const CHECKS_DATA = {
       prompt:
         'En f(x) = −1/2 x² + 2x − 9/2, usá la relación deducida xᵥ = −b/(2a) y evaluá yᵥ = f(xᵥ) para dar las coordenadas del vértice (xᵥ; yᵥ):',
       expected: '(2; -5/2)',
-      placeholder: 'Ej: (2; -5/2) o (2; -2,5)',
+      placeholder: 'Ej: (-4; 7/2)',
       diagContext: {
         target: 'vertex',
         a: -0.5,
@@ -635,7 +635,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dadas la suma S = x₁ + x₂ = 5 y el producto P = x₁ · x₂ = 6 de las raíces de una función cuadrática mónica f(x) = x² + bx + c, escribí su fórmula polinómica usando las relaciones de Cardano-Viète:',
       expected: 'x^2 - 5x + 6',
-      placeholder: 'Ej: x^2 - 5x + 6',
+      placeholder: 'Ej: 7x^2 - 4x + 6',
       diagContext: { target: 'vieta_reconstruct', a: 1, b: -5, c: 6 },
       hints: [
         'Recordá que al distribuir f(x) = (x − x₁)(x − x₂) el término lineal resulta b = −(x₁ + x₂) = −S y el término independiente es c = x₁ · x₂ = P.',
@@ -659,7 +659,7 @@ export const CHECKS_DATA = {
       prompt:
         'En la ecuación 2x² − 10x + c = 0, una de las raíces vale x₁ = 1. Sabiendo que por Cardano-Viète la suma es x₁ + x₂ = −b/a = 5, utilizá el producto x₁ · x₂ = c/a para deducir el valor exacto del término independiente c:',
       expected: 8,
-      placeholder: 'Ej: 8',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'vieta_parameter', a: 2, b: -10, c: 8 },
       hints: [
         'Averiguá primero la segunda raíz x₂: sabiendo que x₁ + x₂ = 5 y que x₁ = 1, al restar obtenés x₂ = 5 − 1 = 4.',
@@ -683,7 +683,7 @@ export const CHECKS_DATA = {
       prompt:
         '¿Para qué valores del parámetro real k la ecuación x² − 6x + k = 0 no tiene ninguna raíz real (su discriminante cumple Δ < 0)? Escribí el conjunto solución de k en notación de intervalo:',
       expected: '(9; +inf)',
-      placeholder: 'Ej: (9; +inf)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'discriminant', a: 1, b: -6, c: 9 },
       hints: [
         'Una ecuación cuadrática no tiene raíces reales cuando el radicando de la resolvente es estrictamente negativo: Δ = b² − 4ac < 0.',
@@ -710,7 +710,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dada la función cuadrática en forma factorizada f(x) = −2(x + 1)(x − 5), determiná su conjunto de ceros C₀ escribiendo las raíces entre llaves:',
       expected: '{-1; 5}',
-      placeholder: 'Ej: {-1; 5}',
+      placeholder: 'Ej: {-4; 7}',
       diagContext: { target: 'roots', a: -2, b: 8, c: 10, xv: 2, yv: 18 },
       hints: [
         'En la forma factorizada a·(x − x₁)·(x − x₂), las raíces son los valores numéricos que anulan cada paréntesis por la propiedad del producto nulo.',
@@ -734,7 +734,7 @@ export const CHECKS_DATA = {
       prompt:
         'Para la parábola f(x) = 2(x − 3)² − 8, con vértice en V(3; −8) y ramas hacia arriba (a = 2 > 0), indicá su intervalo de decrecimiento I↓ sobre el eje X:',
       expected: '(-inf; 3)',
-      placeholder: 'Ej: (-inf; 3)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: {
         target: 'decreasing',
         a: 2,
@@ -765,7 +765,7 @@ export const CHECKS_DATA = {
       prompt:
         'Para que f(x) = (x − 4)² + 2 admita función inversa, se debe restringir su dominio a una rama monótona maximal a partir del vértice V(4; 2). ¿Cuál es la restricción maximal estándar hacia la derecha [xᵥ; +∞)?',
       expected: '[4; +inf)',
-      placeholder: 'Ej: [4; +inf)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: {
         target: 'invertibility',
         a: 1,
@@ -836,7 +836,7 @@ export const CHECKS_DATA = {
       prompt:
         'Dada la parábola f(x) = x² − 4x + 7 y la recta horizontal y = k, ¿para qué valores del parámetro k la recta corta a la parábola en dos puntos distintos (recta secante, Δ_int > 0)? Escribí el intervalo de valores para k:',
       expected: '(3; +inf)',
-      placeholder: 'Ej: (3; +inf)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'roots', a: 1, b: -4, c: 7 },
       hints: [
         'Igualá la parábola con la recta y pasá el parámetro al primer miembro: x² − 4x + (7 − k) = 0.',
@@ -860,7 +860,7 @@ export const CHECKS_DATA = {
       prompt:
         '¿Para qué valores de la ordenada al origen d la recta g(x) = 2x + d resulta completamente exterior a la parábola f(x) = x² + 2x + 5 (sin puntos de contacto, Δ_int < 0)? Escribí el intervalo correspondiente para d:',
       expected: '(-inf; 5)',
-      placeholder: 'Ej: (-inf; 5)',
+      placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'roots', a: 1, b: 0, c: 5 },
       hints: [
         'Formá la ecuación diferencia f(x) − g(x) = 0: x² + 2x + 5 − (2x + d) = x² + (5 − d) = 0.',
@@ -887,7 +887,7 @@ export const CHECKS_DATA = {
       prompt:
         'Un cerco rectangular aprovecha una pared existente y se completan los otros tres lados con 40 metros de alambre. El área en función del ancho x (en metros) es A(x) = x·(40 − 2x) = −2x² + 40x para x ∈ (0; 20). ¿Cuál es el área máxima encerrada (en m²)?',
       expected: 200,
-      placeholder: 'Ej: 200',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'yv', a: -2, b: 40, c: 0, xv: 10, yv: 200 },
       hints: [
         'En la función A(x) = −2x² + 40x tenés a = −2 < 0 (abre hacia abajo), lo que garantiza un máximo absoluto en la cumbre del vértice.',
@@ -911,7 +911,7 @@ export const CHECKS_DATA = {
       prompt:
         'El consumo de combustible de un generador según su potencia p está modelado por C(p) = 2p² − 12p + 50 (cuyo vértice matemático se ubica en pᵥ = 3). Por especificación técnica, el generador solo puede operar en el intervalo restringido p ∈ [5; 8] (el vértice queda afuera). ¿Para qué valor de potencia p se obtiene el consumo mínimo dentro del rango permitido?',
       expected: 5,
-      placeholder: 'Ej: 5',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'xv', a: 2, b: -12, c: 50, xv: 3, yv: 32 },
       hints: [
         '¡Cuidado con usar el vértice ciegamente! El vértice vive en pᵥ = 3, pero ese valor no es físicamente admisible porque está fuera de [5; 8].',
@@ -935,7 +935,7 @@ export const CHECKS_DATA = {
       prompt:
         'Se analiza la función cuadrática f(x) = −x² + 6x en el intervalo cerrado [1; 6]. Su vértice está en xᵥ = 3 con f(3) = 9. Comparando los valores en los extremos f(1) y f(6) con el vértice, ¿cuál es el valor numérico del mínimo absoluto de f(x) en dicho intervalo?',
       expected: 0,
-      placeholder: 'Ej: 0',
+      placeholder: 'Ej: -7/2',
       diagContext: { target: 'yv', a: -1, b: 6, c: 0, xv: 3, yv: 9 },
       hints: [
         'En un intervalo cerrado [a; b], los candidatos a extremos absolutos son siempre los bordes a y b, junto con el vértice xᵥ si cae dentro del intervalo.',
@@ -1182,11 +1182,11 @@ export function initBlackboardController() {
       }
     });
 
-    const initial = location.hash.slice(1);
     const validIds = [...LESSON_SECTIONS.map((s) => s.id), 'sec-retos', 'sec-repaso'];
-    activate(validIds.includes(initial) ? initial : LESSON_SECTIONS[0].id, false);
     content.classList.add('mode-blackboard');
-    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    if (!initBoardAnchors(validIds, (id) => activate(id, false))) {
+      activate(LESSON_SECTIONS[0].id, false);
+    }
   }
 }
 

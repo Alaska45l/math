@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2024">
+  <title>Lenguaje matemático · Alaska Math Lab</title>
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module">
+    import { renderNav } from './js/core/nav.js';
+    renderNav();
+  </script>
+</head>
+
+<body data-page="lenguaje-matematico">
+  <header data-site-nav="lenguaje-matematico"></header>
+
+  <main class="page">
+    <h1>Lenguaje matemático</h1>
+    <p class="intro">Consultá este prólogo cuando una notación o un paso de álgebra te frene en otro laboratorio.</p>
+
+    <nav class="lesson lesson-index" aria-label="Índice de lenguaje matemático">
+      <ul>
+        <li><a href="#simbolos">Qué representa cada símbolo</a></li>
+        <li><a href="#equivalencia">Igualdad, equivalencia e implicación</a></li>
+        <li><a href="#conjuntos">Conjuntos y cuantificadores</a></li>
+        <li><a href="#verificacion">Interpretar y verificar</a></li>
+      </ul>
+    </nav>
+
+    <section class="lesson" id="simbolos" aria-labelledby="simbolos-titulo">
+      <h2 id="simbolos-titulo">Qué representa cada símbolo</h2>
+      <p>Una <strong>expresión</strong> como <var>3x + 5</var> se puede evaluar si conocés <var>x</var>. Al escribir <var>3x + 5 = 20</var> aparece una <strong>ecuación</strong>. Buscamos qué valores de la incógnita <var>x</var> hacen verdadera esa igualdad. En cambio, <var>3(x + 1) = 3x + 3</var> es una <strong>identidad</strong> en ℝ porque la distributiva la hace verdadera para todos los valores reales de <var>x</var>.</p>
+      <p>En <var>f(x) = 3x + 5</var>, <var>x</var> es la entrada que puede variar, <var>f(x)</var> es la salida y 3 y 5 son constantes. En la familia <var>f<sub>m</sub>(x) = mx + 5</var>, el parámetro <var>m</var> selecciona una función. Una vez fijado <var>m</var>, podés variar <var>x</var> dentro del dominio como antes. Si el desafío pide qué valor de <var>m</var> da <var>f<sub>m</sub>(2) = 13</var>, <var>m</var> toma el papel de incógnita en esa ecuación.</p>
+      <p>Recuperá esta diferencia al estudiar <a href="funciones.html#estudio">funciones</a> o al elegir parámetros en <a href="lineal.html#estudio">el laboratorio de rectas</a>.</p>
+    </section>
+
+    <section class="lesson" id="equivalencia" aria-labelledby="equivalencia-titulo">
+      <h2 id="equivalencia-titulo">Igualdad, equivalencia e implicación</h2>
+      <p>Dos ecuaciones son <strong>equivalentes</strong> en un dominio si tienen el mismo conjunto solución. El símbolo ⇔ indica que la afirmación de la izquierda y la de la derecha se implican mutuamente. Con A ⇒ B, la verdad de A alcanza para garantizar B. Para volver de B a A, hace falta justificar esa dirección por separado.</p>
+      <h3>Resolver <var>2(x − 3) = 8</var> en ℝ</h3>
+      <ol class="lesson-steps">
+        <li><var>2(x − 3)/2 = 8/2</var>. Dividir ambos miembros por 2 conserva la igualdad. Multiplicar por 2 recupera la ecuación original.</li>
+        <li><var>x − 3 = 4</var>. El producto <var>2 · (1/2)</var> vale 1.</li>
+        <li><var>x − 3 + 3 = 4 + 3</var>. Sumamos 3 a ambos miembros. Restar 3 deshace el paso.</li>
+        <li><var>x = 7</var>. El par <var>−3 + 3</var> se suma a cero. Verificamos en el enunciado inicial, <var>2(7 − 3) = 8</var>.</li>
+      </ol>
+      <aside class="lesson-conditions">
+        <h3>Condiciones de laboratorio</h3>
+        <p>De <var>y = 2</var> se deduce <var>y² = 4</var>. La ecuación final también admite <var>y = −2</var>. Si el dominio exigía <var>y ≥ 0</var>, ambos pasos son reversibles porque elevar al cuadrado es inyectivo en los no negativos. Al elevar una ecuación al cuadrado, guardá las restricciones y verificá los candidatos en el planteo original.</p>
+        <p>Para dividir por una expresión con incógnita, primero determiná dónde vale cero y tratá esos casos en la ecuación original. Si en <var>x(x − 1) = 0</var> dividís por <var>x</var>, trabajás solamente con <var>x ≠ 0</var> y tenés que recuperar <var>x = 0</var> por separado.</p>
+      </aside>
+      <div class="lesson-practice">
+        <h3>Completá el paso</h3>
+        <p>En <var>3(x + 4) = 6</var>, dividimos ambos miembros por 3 y obtenemos <var>x + 4 = 2</var>. Escribí la operación siguiente, explicá cómo se deshace y verificá tu resultado.</p>
+        <details>
+          <summary>Revisar el desarrollo</summary>
+          <p>Restamos 4 a ambos miembros y queda <var>x = −2</var>. La operación inversa suma 4. En la original, <var>3(−2 + 4) = 6</var>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson" id="conjuntos" aria-labelledby="conjuntos-titulo">
+      <h2 id="conjuntos-titulo">Conjuntos y cuantificadores</h2>
+      <p>Un conjunto reúne elementos. Escribimos <var>x ∈ A</var> cuando <var>x</var> pertenece a <var>A</var>. Si cada elemento de <var>A</var> pertenece a <var>B</var>, escribimos <var>A ⊆ B</var>. El conjunto solución de <var>x² = 4</var> en ℝ es <var>{−2, 2}</var>. En ℝ<sub>≥0</sub> es <var>{2}</var>. El universo elegido determina las soluciones posibles.</p>
+      <p><var>A ∩ B</var> reúne los elementos que están en ambos conjuntos. <var>A ∪ B</var> reúne los que están en al menos uno. El complemento de <var>A</var> reúne los elementos del universo que quedan fuera de <var>A</var>. Si <var>A = {1, 2}</var>, <var>B = {2, 3}</var> y el universo es <var>U = {0, 1, 2, 3}</var>, entonces <var>A ∩ B = {2}</var>, <var>A ∪ B = {1, 2, 3}</var> y <var>U ∖ A = {0, 3}</var>. Esta lectura sirve para <a href="desigualdades.html#estudio">combinar condiciones de una inecuación</a>.</p>
+      <div class="lesson-contrast">
+        <h3>Un valor o todos los valores</h3>
+        <p><var>∀x ∈ ℝ, x² ≥ 0</var> se lee «para todo real <var>x</var>, su cuadrado es no negativo». Una demostración usa que un real positivo y su opuesto tienen el mismo cuadrado positivo, y que el cuadrado de cero es cero. Para refutar «todo cuadrado real es estrictamente positivo», basta el contraejemplo <var>x = 0</var>.</p>
+        <p><var>∃x ∈ ℤ tal que x² = 9</var> se lee «existe un entero cuyo cuadrado es 9». Con <var>x = 3</var> ya probaste la existencia. Si además preguntan por unicidad, <var>x = −3</var> muestra que hay más de un valor.</p>
+      </div>
+      <p>Si A ⇒ B, A es condición <strong>suficiente</strong> para B y B es condición <strong>necesaria</strong> para A. Ser múltiplo entero de 4 alcanza para ser par. Ser par es necesario para ser múltiplo de 4, y 6 muestra que por sí solo es insuficiente. Una condición es necesaria y suficiente cuando valen las dos implicaciones.</p>
+    </section>
+
+    <section class="lesson" id="verificacion" aria-labelledby="verificacion-titulo">
+      <h2 id="verificacion-titulo">Interpretar y verificar</h2>
+      <ol class="lesson-steps">
+        <li>Nombrá la incógnita y anotá su dominio y sus unidades.</li>
+        <li>Traducí cada condición. Elegí una representación que te permita ver cómo se combinan.</li>
+        <li>Justificá los pasos y anotá en qué momento un cálculo produce candidatos.</li>
+        <li>Verificá los candidatos en el planteo inicial e interpretá el resultado en contexto.</li>
+      </ol>
+      <div class="lesson-practice">
+        <h3>Probá sin mirar los ejemplos</h3>
+        <p>Un depósito despacha paquetes enteros de 4 libros. Hoy salieron entre 9 y 20 libros, incluidos ambos límites. ¿Qué totales son posibles? Un parte registra solamente que el total es par. Decidí si ese dato alcanza para asegurar que el total fue uno de los admitidos.</p>
+        <details>
+          <summary>Comparar con una resolución</summary>
+          <p>Si <var>n</var> es el número de paquetes, <var>n</var> es entero y <var>9 ≤ 4n ≤ 20</var>. Dividir por 4 da <var>9/4 ≤ n ≤ 5</var>, así que <var>n ∈ {3, 4, 5}</var>. Los totales posibles son 12, 16 y 20. Todos son pares, pero 14 también es par y no resulta de paquetes enteros de 4. El parte deja abierta esa posibilidad.</p>
+        </details>
+      </div>
+    </section>
+    <p><a href="index.html">Volver a los laboratorios</a></p>
+  </main>
+</body>
+
+</html>

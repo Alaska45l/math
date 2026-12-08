@@ -344,3 +344,13 @@ export function initCurriculumRegistry({
 }
 
 export const registerAllCurricula = initCurriculumRegistry;
+
+export function getInstructionalAnchor({ moduleId, sectionId }) {
+  if (moduleId === MODULE_IDS.FUNCIONES) {
+    return sectionId.replace(/^panel-/, 'teoria-');
+  }
+  if (moduleId === MODULE_IDS.DESIGUALDADES || moduleId === MODULE_IDS.UNIDADES) {
+    return sectionId.replace(/^sec-/, 'teoria-');
+  }
+  return sectionId;
+}

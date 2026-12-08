@@ -5,7 +5,7 @@
  */
 
 import { h, mount, qsa } from "../../core/dom.js";
-import { renderNav, initLessonDock } from "../../core/nav.js";
+import { renderNav, initLessonDock, initBoardAnchors } from "../../core/nav.js";
 import { initGlossary } from "../../core/glossary.js";
 import { isMigrationNeeded, migrateLegacyProgress } from "../../core/learning/migrations.js";
 import {
@@ -517,29 +517,29 @@ export const CHECKS_DATA = {
       family: "monotonia_cuadrantes",
       representation: "verbal",
       difficulty: 3,
-      stage: "interleaving",
-      transferDistance: "far",
+      stage: "retrieval",
+      transferDistance: "near",
       diagnosticIds: ["ignored_negative_k_monotonicity"],
       type: "choice",
-      prompt: "Como g(0) = −3 y g(1) = −1,5 (y −1,5 > −3), ¿es g(x) = −3 · (1/2)ˣ creciente o decreciente?",
+      prompt: "¿Cómo cambia g(x) = −6 · (1/3)ˣ cuando aumenta x?",
       options: [
-        "Estrictamente decreciente, porque la base a = 1/2 es menor que 1",
-        "Estrictamente creciente, porque los valores de y aumentan al aumentar x",
+        "Estrictamente decreciente, porque la base es menor que 1",
+        "Estrictamente creciente, porque el coeficiente negativo invierte el orden de la potencia",
         "Constante, porque los signos son negativos",
       ],
       expected: 1,
-      spec: { k: -3, a: 0.5, expected: 1 },
+      spec: { k: -6, a: 1 / 3, expected: 1 },
       diagnosis: "ignored_negative_k_monotonicity",
       diagnosisMessage: "Al multiplicar por k < 0, el sentido de crecimiento se invierte: si la base decrece hacia 0, al multiplicarla por un negativo sube hacia 0.",
       hints: [
-        "Compará los valores: en x = 0 vale −3; en x = 1 vale −1,5.",
-        "En la recta real, −1,5 está a la derecha de −3 (es mayor).",
+        "Primero detectá cómo cambia (1/3)ˣ sin el coeficiente −6.",
+        "Como comprobación, g(0) = −6 y g(1) = −2. ¿Cuál valor es mayor?",
         "El factor negativo k < 0 refleja la gráfica respecto al eje horizontal e invierte la monotonía.",
       ],
       solution: [
-        "Al avanzar x de 0 a 1, la función pasa de −3 a −1,5.",
-        "Como −1,5 > −3, los valores de la función van subiendo hacia 0.",
-        "Por lo tanto, g(x) = −3 · (1/2)ˣ es estrictamente creciente en todo ℝ.",
+        "Como la base 1/3 es positiva y menor que 1, su potencia disminuye estrictamente al aumentar x.",
+        "Al multiplicar por −6, se invierte el orden y g resulta estrictamente creciente.",
+        "Como control, g pasa de −6 en x = 0 a −2 en x = 1, y sigue acercándose a 0 al aumentar x.",
       ],
     },
   ],
@@ -580,18 +580,18 @@ export const CHECKS_DATA = {
       transferDistance: "near",
       diagnosticIds: [],
       type: "number",
-      prompt: "Continuando con el modelo que pasa por P(1; 6) y Q(3; 54) con base a = 3: (4) hallamos k sustituyendo en P(1; 6): k · 3¹ = 6 ⟹ k = 2, quedando f(x) = 2 · 3ˣ. (5) Comprobá el modelo calculando la imagen del 3.er punto medio f(2).",
-      spec: { value: 18, expected: 18, k: 2, a: 3, x3: 2, context: "verificacion tercer punto f(2)" },
+      prompt: "Otro modelo f(x) = k · aˣ pasa por P(1; 9) y Q(3; 36). La división da a² = 4, así que a = 2. Hallá k y usalo para calcular f(2).",
+      spec: { value: 18, expected: 18, k: 9 / 2, a: 2, x3: 2, context: "verificacion tercer punto f(2)" },
       checkCorrect: (val) => checkNum(val, 18),
       hints: [
-        "La fórmula deducida es f(x) = 2 · 3ˣ.",
-        "Evaluá en x = 2: f(2) = 2 · 3².",
-        "Calculá la potencia 3² = 9 y multiplicala por k = 2 para obtener la ordenada del tercer punto.",
+        "Sustituí x = 1 e y = 9 en f(x) = k · 2ˣ para hallar k.",
+        "La fórmula queda f(x) = (9/2) · 2ˣ. Evaluá en x = 2.",
+        "Calculá 2² = 4 y multiplicá por 9/2 para obtener la ordenada del tercer punto.",
       ],
       solution: [
-        "Sustituimos a = 3 en k · a¹ = 6: k · 3 = 6 ⟹ k = 2. La fórmula es f(x) = 2 · 3ˣ.",
-        "Para comprobar en el tercer punto x = 2, calculamos f(2) = 2 · 3² = 2 · 9.",
-        "f(2) = 18. Verificamos la progresión geométrica: P(1; 6) ─(×3)→ (2; 18) ─(×3)→ Q(3; 54).",
+        "Sustituimos a = 2 en k · a¹ = 9: k · 2 = 9, así que k = 9/2.",
+        "Evaluamos f(2) = (9/2) · 2² = 18.",
+        "Verificamos la razón entre salidas: 18 / 9 = 36 / 18 = 2.",
       ],
     },
     {
@@ -605,7 +605,7 @@ export const CHECKS_DATA = {
       transferDistance: "near",
       diagnosticIds: ["ignored_negative_k_monotonicity"],
       type: "number",
-      prompt: "Reconstruí analíticamente f(x) = k · aˣ con k < 0 sabiendo que pasa por P(1; −6) y Q(3; −54). Al dividir miembro a miembro (−54)/(−6) = 9 ⟹ a = 3 y k = −2, quedando f(x) = −2 · 3ˣ. Comprobá el modelo calculando f(2).",
+      prompt: "Una señal sigue f(x) = k · aˣ. En x = 1 marca −6 y en x = 3 marca −54. Reconstruí el modelo y usalo para hallar la lectura en x = 2.",
       spec: { value: -18, expected: -18, k: -2, a: 3, x3: 2, context: "reconstruccion k negativo f(2) = -18" },
       checkCorrect: (val) => checkNum(val, -18),
       hints: [
@@ -1206,13 +1206,11 @@ export function initBlackboardController() {
     });
 
     // 7. Sincronización de hash inicial
-    const initial = location.hash.slice(1);
-    activate(
-      LESSON_SECTIONS.some((item) => item.id === initial) ? initial : "sec-1",
-      false,
-    );
     content.classList.add("mode-blackboard");
-    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    const boardIds = LESSON_SECTIONS.map(({ id }) => id);
+    if (!initBoardAnchors(boardIds, (id) => activate(id, false))) {
+      activate("sec-1", false);
+    }
   }
 }
 

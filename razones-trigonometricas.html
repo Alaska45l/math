@@ -177,6 +177,25 @@
               <strong>Cuidado con la calculadora en modo RAD:</strong> antes de calcular cualquier razón trigonométrica en grados sexagesimales, verificá que la pantalla indique <strong>DEG</strong> (por ejemplo <span class="eq">sen(30&deg;) = 0,5</span>; en RAD daría <span class="eq">&minus;0,988</span>).
             </div>
 
+            <div class="lesson" id="estudio">
+              <h3 id="semejanza-y-escala">Qué cambia al agrandar un triángulo</h3>
+              <p>Si dos triángulos tienen el mismo ángulo recto y el mismo ángulo agudo, el tercero también coincide. Son semejantes por el criterio ángulo–ángulo, así que sus lados correspondientes difieren por un único factor positivo λ.</p>
+              <ol class="lesson-steps">
+                <li>Para un cateto de 3 cm y una hipotenusa de 5 cm, Pitágoras da 3² + b² = 5². Restá 9 a ambos miembros: b² = 16. Como b es una longitud, b = 4 cm.</li>
+                <li>Al duplicar los lados se obtiene 6, 8 y 10 cm. Respecto del ángulo opuesto al lado de 3 cm, la razón opuesto/hipotenusa pasa de 3/5 a 6/10 y conserva el valor.</li>
+                <li>En general, (λ·opuesto)/(λ·hipotenusa) = opuesto/hipotenusa para λ &gt; 0. Así una razón depende del ángulo elegido y se puede usar para medir sin tener la misma escala.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Antes de aplicar Pitágoras, identificá el ángulo recto y su lado opuesto. La raíz negativa de b² = 16 es una solución algebraica, pero queda fuera del modelo geométrico.</p>
+              <p class="lesson-contrast">En el constructor, predecí si al duplicar los catetos el área se duplica. Probá el triángulo de lados 3, 4 y 5 y su copia doble. Pasá de las medidas del dibujo a la expresión (3λ)(4λ)/2.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá el paso.</strong> Los catetos de un triángulo rectángulo miden 5 y 12 cm. Ya tenés h² = 25 + 144. Calculá h y comprobá la razón cateto menor/hipotenusa en una copia a escala triple.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>h = 13 cm. En la copia, 15/39 = 5/13: el mismo factor 3 multiplica las dos longitudes.</p>
+                </details>
+              </div>
+            </div>
+
             <div data-check="sec-1"></div>
           </section>
 
@@ -226,7 +245,27 @@
             </div>
 
             <div class="trigr-warning-box">
-              <strong>Cuidado con la cota en (0; 1):</strong> como la hipotenusa supera a cualquier cateto, tanto <span class="eq">sen</span> como <span class="eq">cos</span> de un ángulo agudo valen siempre entre <span class="eq">0</span> y <span class="eq">1</span>. Si una fracción te da mayor que <span class="eq">1</span>, invertiste el cociente.
+              <strong>Cuidado con la cota en (0; 1):</strong> como la hipotenusa supera a cualquier cateto, tanto <span class="eq">sen</span> como <span class="eq">cos</span> de un ángulo agudo valen siempre entre <span class="eq">0</span> y <span class="eq">1</span>. Si el supuesto seno o coseno te da mayor que <span class="eq">1</span>, revisá el orden de la división y qué lado identificaste como hipotenusa.
+            </div>
+
+            <div class="lesson">
+              <h3 id="razon-e-inversa">Elegir una razón y recuperar un ángulo</h3>
+              <p>Marcá primero el ángulo de referencia. Elegí la razón que incluya el lado conocido y el buscado. Si la incógnita es el ángulo agudo, usá la función inversa de la razón que conocés.</p>
+              <p>Una rampa sube 1,5 m en 6 m horizontales. Queremos su ángulo α con el suelo y su longitud inclinada.</p>
+              <ol class="lesson-steps">
+                <li>Respecto de α, 1,5 m es el opuesto y 6 m es el adyacente. Por lo tanto, tg α = 1,5/6 = 1/4.</li>
+                <li>En modo DEG, α = arctg(1/4) ≈ 14,04°. La tangente recorre todos los positivos una sola vez entre 0° y 90°, así que hay un único ángulo agudo.</li>
+                <li>Calculá la hipotenusa con Pitágoras: √(6² + 1,5²) = (3/2)√17 m. Tiene que superar 6 m, lo que coincide con su rol de hipotenusa.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La tecla tangente inversa, a menudo escrita tan⁻¹, devuelve un ángulo. El recíproco 1/tg α es otra razón, la cotangente. En un triángulo rectángulo con dos catetos positivos, seno y coseno de un ángulo agudo están entre 0 y 1.</p>
+              <p class="lesson-contrast">Dos catetos iguales forman ángulos complementarios iguales y, por tanto, de 45°. Si miden 1, Pitágoras da hipotenusa √2; así sen 45° = cos 45° = 1/√2 y tg 45° = 1. Si partís en dos un triángulo equilátero de lado 2, obtenés un triángulo rectángulo con hipotenusa 2 y catetos 1 y √3. Del ángulo de 30°, el cateto opuesto mide 1, así que sen 30° = 1/2 y tg 30° = 1/√3.</p>
+              <div class="lesson-practice">
+                <p><strong>Probá sin figura.</strong> La hipotenusa mide 10 m y el cateto opuesto a β mide 5 m. Hallá β, el otro ángulo y el otro cateto.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>sen β = 1/2, por lo que β = 30° y su complemento es 60°. Por Pitágoras, el otro cateto mide √(100 − 25) = 5√3 m.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-2"></div>
@@ -288,7 +327,7 @@
                 <p><strong>3. Resultado:</strong> <span class="eq">h = 20 / (1,7321 &minus; 0,8391) &approx; 22,40 m</span> y ancho del río <span class="eq">d<sub>1</sub> &approx; 18,79 m</span>.</p>
               </div>
               <div class="trigr-fade-panel" data-fade-panel="2" hidden>
-                <p><strong>Tu paso faltante:</strong> Si el observador ve la base de un faro de <span class="eq">10 m</span> con elevación de <span class="eq">35&deg;</span> y la cima con <span class="eq">42&deg;</span> a distancia horizontal <span class="eq">d</span>, completá la ecuación <span class="eq">d&middot;tg(42&deg;) &minus; d&middot;tg(35&deg;) = ___</span> para despejar <span class="eq">d</span> y la altura del acantilado.</p>
+                <p><strong>Tu paso faltante:</strong> Si el observador ve con elevación de <span class="eq">35&deg;</span> la base de un faro de <span class="eq">10 m</span> de altura y con <span class="eq">42&deg;</span> su cima a distancia horizontal <span class="eq">d</span>, completá la ecuación <span class="eq">d&middot;tg(42&deg;) &minus; d&middot;tg(35&deg;) = ___</span> para despejar <span class="eq">d</span> y la altura del acantilado.</p>
               </div>
               <div class="trigr-fade-panel" data-fade-panel="3" hidden>
                 <p><strong>Esqueleto guiado:</strong> Dos pueblos en lados opuestos de una montaña de <span class="eq">650 m</span> miden <span class="eq">24&deg;</span> y <span class="eq">36&deg;</span>. Decidí si las bases <span class="eq">d<sub>1</sub></span> y <span class="eq">d<sub>2</sub></span> se suman o se restan y calculá cada tramo por separado.</p>
@@ -314,6 +353,25 @@
 
             <div class="trigr-warning-box">
               <strong>Cuidado con medir desde la pared vertical:</strong> si un problema dice «ángulo de depresión de <span class="eq">35&deg;</span>», ese ángulo queda respecto de la horizontal superior (no dentro del edificio contra la pared vertical, donde iría <span class="eq">90&deg; &minus; 35&deg; = 55&deg;</span>).
+            </div>
+
+            <div class="lesson">
+              <h3 id="medicion-croquis">Construir el modelo desde la línea de visión</h3>
+              <p>Desde una marca a 12 m de una pared vertical se ve su borde superior con elevación de 30°. El instrumento está a 1,6 m del suelo horizontal. Queremos la altura completa H.</p>
+              <ol class="lesson-steps">
+                <li>Trazá en el croquis la horizontal desde el instrumento hasta la pared. El triángulo tiene adyacente 12 m y opuesto H − 1,6 m.</li>
+                <li>La razón adecuada es tg(30°) = (H − 1,6 m)/(12 m). Multiplicá por 12 m para recuperar la diferencia vertical.</li>
+                <li>Sumá los 1,6 m de la altura del instrumento: H = (1,6 + 12/√3) m = (1,6 + 4√3) m, aproximadamente 8,53 m.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El cálculo requiere terreno horizontal y pared vertical. Con dos observaciones alineadas con el pie del blanco, desde el mismo lado y a la misma cota, la menor elevación corresponde a la distancia horizontal mayor. Si h es la diferencia vertical entre el blanco y la altura común del instrumento, la separación entre las posiciones es h·(cotg α − cotg β) con α &lt; β. Si cambia la dirección horizontal hacia el blanco, necesitás más datos.</p>
+              <p class="lesson-contrast">En el pizarrón, predecí si la distancia horizontal aumenta al bajar el ángulo para una altura fija. Después reconstruí el resultado a partir de d = h/tg α.</p>
+              <div class="lesson-practice">
+                <p><strong>Elegí un modelo.</strong> Un dron está a 36 m sobre terreno plano. La cámara ve un punto del mismo terreno con 30° de depresión. Calculá la distancia horizontal y la de la línea de visión. Explicá por qué no son la misma medida.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>La horizontal y la visual forman 30° en el dron. Como el opuesto mide 36 m, d = 36/tg 30° = 36√3 m y la visual, hipotenusa, mide 36/sen 30° = 72 m.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-3"></div>
@@ -365,6 +423,25 @@
 
             <div class="trigr-warning-box">
               <strong>Cuidado mortal en <span class="eq">s = r &middot; &theta;</span>:</strong> jamás reemplaces <span class="eq">&theta;</span> en grados sexagesimales. Con <span class="eq">r = 3 cm</span> y <span class="eq">30&deg;</span>, calcular <span class="eq">3 &middot; 30 = 90 cm</span> es imposible (toda la circunferencia mide <span class="eq">18,85 cm</span>); primero convertís <span class="eq">30&deg; = &pi;/6 rad</span> para obtener <span class="eq">s = &pi;/2 &approx; 1,57 cm</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="arco-y-cuerda">Distinguir abertura, longitud de arco y cuerda</h3>
+              <p>En un círculo de radio r, el ángulo de una vuelta completa mide 2π rad porque el arco de la vuelta mide 2πr. Un ángulo de 1 rad corta un arco que mide exactamente un radio. Si escalás la figura, arco y radio cambian por el mismo factor y el cociente sigue igual.</p>
+              <ol class="lesson-steps">
+                <li>Para 150° y radio 12 cm, escribí 150° como 150/360 de una vuelta.</li>
+                <li>Multiplicá esa fracción por 2π para hallar θ = 5π/6 rad. El arco mide s = rθ = 12·(5π/6) = 10π cm.</li>
+                <li>El mismo arco ocupa 5/12 de la longitud de la circunferencia 24π cm. Esa verificación usa una fracción de vuelta en vez del radián.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> s es longitud de arco, con unidades de longitud, y θ es una medida angular en radianes. Si se usan grados, convertí la medida antes de aplicar la fórmula.</p>
+              <p class="lesson-contrast">Predecí qué pasa con s al duplicar r y conservar θ. En el conversor verificá primero la medida angular y repetí el cálculo con dos radios. La cuerda une los mismos extremos por el camino recto y suele medir menos.</p>
+              <div class="lesson-practice">
+                <p><strong>Aplicá en otro contexto.</strong> Una rueda de radio 30 cm rueda sin patinar sobre un piso plano. ¿Qué distancia avanza al girar 450°?</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>450° son 5/4 de vuelta, o 5π/2 rad. Sin deslizamiento se recorre un arco de longitud 30·(5π/2) = 75π cm.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-4"></div>
@@ -419,14 +496,14 @@
                 <button type="button" class="pr-chip" data-fade-btn="4">Nivel 4 · Resolución autónoma</button>
               </div>
               <div class="trigr-fade-panel" data-fade-panel="1">
-                <p><strong>1. Triángulo interior:</strong> En un octógono (<span class="eq">n = 8</span>) de lado <span class="eq">L = 20 m</span>, el ángulo central es <span class="eq">360&deg;/8 = 45&deg;</span>. La apotema lo divide en dos semiángulos de <span class="eq">22,5&deg;</span> y medios lados de <span class="eq">10 m</span>.</p>
-                <p><strong>2. Apotema y área:</strong> <span class="eq">tg(22,5&deg;) = 10 / ap &rArr; ap &approx; 24,14 m</span>; perímetro <span class="eq">P = 8 &middot; 20 = 160 m</span> y área <span class="eq">(P &middot; ap)/2 &approx; 1931,37 m&sup2;</span>.</p>
+                <p><strong>1. Triángulo interior:</strong> En un octógono (<span class="eq">n = 8</span>) de lado <span class="eq">L = 16 m</span>, el ángulo central es <span class="eq">360&deg;/8 = 45&deg;</span>. La apotema lo divide en dos semiángulos de <span class="eq">22,5&deg;</span> y medios lados de <span class="eq">8 m</span>.</p>
+                <p><strong>2. Apotema y área:</strong> <span class="eq">tg(22,5&deg;) = 8 / ap &rArr; ap &approx; 19,31 m</span>; perímetro <span class="eq">P = 8 &middot; 16 = 128 m</span> y área <span class="eq">(P &middot; ap)/2 &approx; 1236,08 m&sup2;</span>.</p>
               </div>
               <div class="trigr-fade-panel" data-fade-panel="2" hidden>
-                <p><strong>Tu paso faltante:</strong> En una circunferencia de radio <span class="eq">r = 10 cm</span> con cuerda de ángulo central <span class="eq">60&deg;</span>, completá <span class="eq">cuerda = 2 &middot; 10 &middot; sen(___&deg;)</span>.</p>
+                <p><strong>Tu paso faltante:</strong> En una circunferencia de radio <span class="eq">r = 8 cm</span> con cuerda de ángulo central <span class="eq">90&deg;</span>, completá <span class="eq">cuerda = 2 &middot; 8 &middot; sen(___&deg;)</span>.</p>
               </div>
               <div class="trigr-fade-panel" data-fade-panel="3" hidden>
-                <p><strong>Esqueleto guiado:</strong> En un prisma de <span class="eq">3 &times; 4 &times; 12 cm</span>, hallá primero la diagonal de la base <span class="eq">3 &times; 4</span> y usala como cateto junto con <span class="eq">12</span> para hallar la diagonal espacial.</p>
+                <p><strong>Esqueleto guiado:</strong> En un prisma de <span class="eq">2 &times; 5 &times; 6 cm</span>, hallá primero la diagonal de la base <span class="eq">2 &times; 5</span> y usala como cateto junto con <span class="eq">6</span> para hallar la diagonal espacial.</p>
               </div>
               <div class="trigr-fade-panel" data-fade-panel="4" hidden>
                 <p><strong>Desafío autónomo:</strong> Resolvé los tres chequeos de polígono, cuerda y prisma 3D en esta sección.</p>
@@ -435,6 +512,25 @@
 
             <div class="trigr-warning-box">
               <strong>Cuidado con el semiángulo y con la apotema vs. radio:</strong> dentro del triángulo rectángulo del polígono entra siempre <span class="eq">180&deg;/n</span> (jamás <span class="eq">360&deg;/n</span>), y el radio circunscripto es la hipotenusa (siempre mayor que la apotema).
+            </div>
+
+            <div class="lesson">
+              <h3 id="area-y-pitagoras-espacial">Pasar de una cara plana a una longitud espacial</h3>
+              <p>En un prisma rectangular, la arista vertical es perpendicular a toda dirección en el plano de la base. Eso convierte la diagonal de la base y la arista en los catetos de un segundo triángulo rectángulo.</p>
+              <ol class="lesson-steps">
+                <li>Para una caja de base 20 cm × 30 cm, primero d² = 20² + 30² = 1300 cm². Luego d = 10√13 cm.</li>
+                <li>Si la altura es 60 cm, la diagonal espacial cumple D² = 1300 + 60² = 4900 cm². Luego D = 70 cm.</li>
+                <li>La fórmula compacta D² = 20² + 30² + 60² proviene de sustituir d² por la suma anterior. Las tres aristas usadas son mutuamente perpendiculares.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> En un polígono regular, la apotema llega al punto medio del lado en ángulo recto. El radio llega a un vértice. Para obtener el área, sumá las áreas de los triángulos con altura apotema: A = P·ap/2.</p>
+              <p class="lesson-contrast">Para una abertura central de 120° y radio r, el triángulo de media cuerda usa 60°. La cuerda mide 2r·sen 60° = √3·r, mientras el arco de esa abertura mide 2πr/3.</p>
+              <div class="lesson-practice">
+                <p><strong>Situación autónoma.</strong> Un gabinete rectangular mide 60, 80 y 100 cm en sus tres direcciones interiores. ¿Puede quedar enteramente adentro una varilla de longitud 140 cm y grosor despreciable?</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>La diagonal espacial mide √(60² + 80² + 100²) = 100√2 cm, unos 141,42 cm. La diagonal es la mayor distancia entre puntos del gabinete, porque en cada dirección la separación no supera la arista correspondiente. Como la varilla es más corta, cabe en un segmento de esa diagonal.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-5"></div>
@@ -495,6 +591,25 @@
 
             <div class="trigr-warning-box">
               <strong>Cuidado con unidades mezcladas y ángulos no rectos:</strong> nunca metas <span class="eq">0,426 km</span> junto con <span class="eq">368 m</span> sin convertir primero a la misma unidad, y jamás apliques Pitágoras directo cuando <span class="eq">&gamma; &ne; 90&deg;</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="deducir-teorema-coseno">Deducir la distancia entre dos trayectorias</h3>
+              <p>Ubicá O = (0; 0), A = (a; 0) y B = (b·cos γ; b·sen γ), donde γ es el ángulo entre OA y OB. Las coordenadas de B vienen de sus proyecciones, tal como se formaliza en <a href="funciones-trigonometricas.html#sec-2">la definición cartesiana</a>.</p>
+              <ol class="lesson-steps">
+                <li>Aplicá Pitágoras a la diferencia de coordenadas: AB² = (a − b·cos γ)² + (b·sen γ)².</li>
+                <li>Desarrollá el cuadrado y agrupá b²(cos² γ + sen² γ) = b². Así obtenés AB² = a² + b² − 2ab·cos γ.</li>
+                <li>Si a = 3 km, b = 4 km y γ = 120°, cos 120° = −1/2. Entonces AB² = 9 + 16 + 12 = 37 km² y AB = √37 km, que queda entre 1 km y 7 km.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El teorema del coseno usa el ángulo comprendido entre las longitudes a y b. El teorema del seno relaciona pares lado–ángulo opuesto: igualá las expresiones de área (ab·sen γ)/2 y (bc·sen α)/2 y repetí con el tercer par. Si conocés dos lados y un ángulo no comprendido, verificar si el ángulo suplementario también funciona es indispensable.</p>
+              <p class="lesson-contrast">Con dos lados y ángulo comprendido, buscá la distancia opuesta por coseno. Con un par lado–ángulo opuesto conocido y otro ángulo, el seno permite hallar el lado restante. Pitágoras se recupera cuando el coseno vale cero en el ángulo recto.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá el paso.</strong> Desde un cruce, dos caminos se separan 60°. Dos personas recorren 5 km por caminos distintos. ¿Qué distancia las separa? Verificá el resultado con una propiedad de triángulos.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>AB² = 25 + 25 − 2·5·5·(1/2) = 25 km². La distancia es 5 km. Los dos lados conocidos son iguales y el ángulo comprendido es 60°, de modo que los otros dos ángulos también miden 60° y el triángulo es equilátero.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-6"></div>

@@ -318,7 +318,7 @@ export function annotatedLogFormula(root, config = {}) {
     if (sId === 'sec-6') {
       const isoTok = token('e^(kt) = N/N₀', 'aislar potencia', 'Antes de aplicar ln o log, despejá el coeficiente inicial hasta dejar la potencia completamente sola.', 'blue');
       const timeTok = token(h('span', null, 't = ', frac('ln(N/N₀)', 'k')), 'bajar el tiempo', 'Al aplicar logaritmo en ambos miembros, la incógnita temporal t baja del exponente.', 'yellow');
-      const richterTok = token('ΔM ⇒ × 10^ΔM', 'escala logarítmica', 'Subir ΔM puntos en Richter multiplica la potencia sísmica por 10^ΔM: nunca es una regla de tres lineal.', 'pink');
+      const richterTok = token('ΔM ⇒ × 10^ΔM', 'escala logarítmica', 'En el modelo M = log₁₀(A/A₀), subir ΔM unidades multiplica la amplitud ajustada por 10^ΔM.', 'pink');
       mount(formulaHost, h('span', { class: 'seq-annotated__equation' }, isoTok, '  ⇒  ', timeTok, '   |   ', richterTok));
       return;
     }

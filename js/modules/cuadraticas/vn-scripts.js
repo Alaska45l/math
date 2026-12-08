@@ -377,7 +377,7 @@ export const VN_SCRIPTS = {
     balloon(
       'evaluando',
       'Eje más/menos distancia',
-      'Si en vez de escribir todo sobre una raya larga la separás en dos bloques como x = −b/(2a) ± √(b² − 4ac)/(2a), la fórmula te habla en castellano: parate en el eje de simetría xᵥ = −b/(2a) y caminá la misma distancia a izquierda y derecha.',
+      'Cuando Δ ≥ 0, la resolvente te ubica en el eje xᵥ = −b/(2a) y después caminás la distancia √Δ/(2|a|) hacia cada lado. El valor absoluto del denominador hace que la distancia sea no negativa.',
       '[data-widget="discriminante-vieta"]'
     ),
     balloon(

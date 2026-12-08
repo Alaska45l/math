@@ -2,6 +2,21 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
+import { INTEGRADOR_1_CONFIG } from "../js/modules/jefes/integrador-1.js";
+import { SIMULACRO_GLOBAL_CONFIG } from "../js/modules/jefes/simulacro-global.js";
+
+for (const config of [INTEGRADOR_1_CONFIG, SIMULACRO_GLOBAL_CONFIG]) {
+  for (const { phases } of config.encounters) {
+    for (const phase of phases) {
+      const samples = phase.placeholder?.match(/^Ej\. de formato: (.+)$/)?.[1];
+      for (const sample of samples?.split(" o ") ?? []) {
+        const result = phase.validator(sample);
+        assert.ok(!result.ok && !result.syntaxError, `${phase.id}: el ejemplo debe mostrar cómo responder sin resolver el ítem`);
+      }
+    }
+  }
+}
 
 const ROOT_DIR = path.resolve(".");
 const PORT = 3457;
@@ -131,10 +146,23 @@ await client.send("Emulation.setDeviceMetricsOverride", {
   mobile: false,
 });
 
+async function waitForBrowser(description, predicate) {
+  const timeoutAt = Date.now() + 8000;
+  while (Date.now() < timeoutAt) {
+    if (await client.eval(predicate)) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  console.error(`No se montó a tiempo: ${description}`);
+}
+
+function waitForMount(selector) {
+  return waitForBrowser(selector, `Boolean(document.querySelector(${JSON.stringify(selector)}))`);
+}
+
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/sucesiones.html`,
 });
-await new Promise((r) => setTimeout(r, 1200));
+await waitForMount('[data-widget="funcion"] svg');
 
 const interactionResults = await client.eval(`(async () => {
   const sound = await import('./js/core/sound.js');
@@ -253,9 +281,10 @@ console.log(
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/valor-absoluto.html`,
 });
-await new Promise((r) => setTimeout(r, 1200));
+await waitForMount('[data-widget="distancia-1d"] svg');
 
 const absResults = await client.eval(`(async () => {
+  const { vn } = await import('./js/core/vn.js');
   // Cambiar a vista continua para que todos los widgets tengan layout visible y podamos probar arrastre
   const modeToggle = document.getElementById('seq-mode-toggle');
   if (modeToggle) modeToggle.click();
@@ -336,8 +365,7 @@ const absResults = await client.eval(`(async () => {
     await new Promise((r) => setTimeout(r, 100));
     const tag = document.querySelector('.vn-tag');
     if (tag && tag.textContent.includes('dilema')) doubtBtnWorks = true;
-    const vnClose = document.querySelector('.vn-close');
-    if (vnClose) vnClose.click();
+    vn.close();
     await new Promise((r) => setTimeout(r, 60));
   }
 
@@ -348,8 +376,7 @@ const absResults = await client.eval(`(async () => {
     await new Promise((r) => setTimeout(r, 100));
     const tag = document.querySelector('.vn-tag');
     if (tag && tag.textContent.includes('vértice')) vertexBtnWorks = true;
-    const vnClose = document.querySelector('.vn-close');
-    if (vnClose) vnClose.click();
+    vn.close();
     await new Promise((r) => setTimeout(r, 60));
   }
 
@@ -360,8 +387,7 @@ const absResults = await client.eval(`(async () => {
     await new Promise((r) => setTimeout(r, 100));
     const tag = document.querySelector('.vn-tag');
     if (tag && tag.textContent.includes('rescate')) sec7HelpBtnWorks = true;
-    const vnClose = document.querySelector('.vn-close');
-    if (vnClose) vnClose.click();
+    vn.close();
     await new Promise((r) => setTimeout(r, 60));
   }
 
@@ -743,7 +769,11 @@ await client.send("Emulation.setDeviceMetricsOverride", {
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/exponenciales.html`,
 });
-await new Promise((r) => setTimeout(r, 1100));
+await waitForBrowser("los diez widgets exponenciales", `(() => {
+  if (location.pathname !== '/exponenciales.html') return false;
+  const widgets = [...document.querySelectorAll('[data-widget]')];
+  return widgets.length === 10 && widgets.every((widget) => widget.querySelector('svg'));
+})()`);
 const expResults = await client.eval(`(async () => {
   const sections = [...document.querySelectorAll('.exp-section')];
   const widgets = [...document.querySelectorAll('[data-widget]')];
@@ -1003,7 +1033,13 @@ await client.send("Emulation.setDeviceMetricsOverride", {
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/cuadraticas.html`,
 });
-await new Promise((r) => setTimeout(r, 1100));
+await waitForBrowser("los diez widgets y chequeos de cuadráticas", `(() => {
+  if (location.pathname !== '/cuadraticas.html') return false;
+  const widgets = [...document.querySelectorAll('[data-widget]')];
+  const checks = [...document.querySelectorAll('[data-check]')];
+  return widgets.length === 10 && widgets.every((widget) => widget.querySelector('svg'))
+    && checks.length === 10 && checks.every((check) => check.querySelector('button'));
+})()`);
 const quadResults = await client.eval(`(async () => {
   const sections = [...document.querySelectorAll('.seq-section[id^="sec-"]:not(#sec-retos):not(#sec-repaso)')];
   const widgets = [...document.querySelectorAll('[data-widget]')];
@@ -1240,7 +1276,7 @@ await client.send("Emulation.setDeviceMetricsOverride", {
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/desigualdades.html`,
 });
-await new Promise((r) => setTimeout(r, 1000));
+await waitForMount('#circ-dashboard [data-competency-id]');
 const circResults = await client.eval(`(async () => {
   const circSvg = document.getElementById('circuit');
   const nlSvg = document.getElementById('number-line');
@@ -1340,7 +1376,7 @@ await client.send("Emulation.setDeviceMetricsOverride", {
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/unidades.html`,
 });
-await new Promise((r) => setTimeout(r, 1000));
+await waitForMount('#dim-dashboard [data-competency-id]');
 const dimResults = await client.eval(`(async () => {
   localStorage.clear();
   const probSel = document.getElementById('problem');
@@ -1423,7 +1459,7 @@ await client.send("Emulation.setDeviceMetricsOverride", {
 await client.send("Page.navigate", {
   url: `http://127.0.0.1:${PORT}/funciones.html`,
 });
-await new Promise((r) => setTimeout(r, 1000));
+await waitForMount('#fn-competency-panel [data-competency-id]');
 const fnResults = await client.eval(`(async () => {
   localStorage.clear();
   const titleHasUnidad02 = document.title.includes('Unidad 02') && !document.title.includes('Unidad 8');
@@ -1675,7 +1711,9 @@ for (const lab of NEW_LABS) {
   await client.send("Page.navigate", {
     url: `http://127.0.0.1:${PORT}/${lab.file}`,
   });
-  await new Promise((r) => setTimeout(r, 900));
+  await waitForBrowser(lab.file, `location.pathname === ${JSON.stringify("/" + lab.file)}
+    && document.querySelectorAll('[data-widget] svg').length >= 4
+    && Boolean(document.querySelector('.learning-predict-options button'))`);
 
   const res = await client.eval(`(() => {
     localStorage.clear();
@@ -1825,7 +1863,9 @@ for (const boss of INTEGRATORS) {
     const debriefBtn = Array.from(arena.querySelectorAll('button')).find((b) => b.textContent.includes('6. Debrief'));
     debriefBtn?.click();
     const debriefRendered = Boolean(arena.querySelector('.boss-debrief-card'));
-    const repairLinksCount = arena.querySelectorAll('.boss-repair-box a').length;
+    const links = [...arena.querySelectorAll('.boss-repair-box a')];
+    const repairLinksCount = links.length;
+    const repairLinksHaveAnchors = links.every((link) => link.hash.length > 1);
     const bossStore = JSON.parse(localStorage.getItem('alaska:learning:v1') || '{}');
     const bossEventRecorded = Array.isArray(bossStore?.events) && bossStore.events.length >= 1;
 
@@ -1836,6 +1876,7 @@ for (const boss of INTEGRATORS) {
       phaseAdvanced,
       debriefRendered,
       repairLinksCount,
+      repairLinksHaveAnchors,
       bossEventRecorded,
     };
   })()`);
@@ -1851,6 +1892,7 @@ for (const boss of INTEGRATORS) {
     res.phaseAdvanced &&
     res.debriefRendered &&
     res.repairLinksCount >= 1 &&
+    res.repairLinksHaveAnchors &&
     res.bossEventRecorded &&
     res.viewportOverflowFree &&
     res.consoleErrors.length === 0;
@@ -1878,6 +1920,8 @@ chromeProc.kill();
 server.close();
 
 if (!allResultsOk) {
-  console.error("Falló alguna verificación interactiva.");
+  const groups = { allOk, powRadOk, expOk, quadOk, circOk, dimOk, fnOk, hubOk, newLabsOk, integratorsOk };
+  console.error("Verificaciones interactivas fallidas:", Object.keys(groups).filter((key) => !groups[key]).join(", "));
   process.exit(1);
 }
+console.log("Pasaron las verificaciones de interacciones.");

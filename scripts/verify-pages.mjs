@@ -2,11 +2,18 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
+import {
+  ACTIVE_CURRICULUM_MODULES,
+  getInstructionalAnchor,
+  initCurriculumRegistry,
+} from "../js/core/learning/curriculum-registry.js";
 
 const ROOT_DIR = path.resolve(".");
 const PORT = 3456;
 const PAGES = [
   "index.html",
+  "lenguaje-matematico.html",
   "potencias-raices.html",
   "desigualdades.html",
   "unidades.html",
@@ -25,6 +32,28 @@ const PAGES = [
   "funciones-trigonometricas.html",
   "simulacro-global.html",
 ];
+const LAB_PAGES = new Set(ACTIVE_CURRICULUM_MODULES.map(({ moduleId }) => `${moduleId}.html`));
+
+const curriculum = initCurriculumRegistry();
+assert.equal(curriculum.validation.valid, true, "El grafo curricular debe ser válido");
+const audit = fs.readFileSync(path.join(ROOT_DIR, "INSTRUCTIONAL_AUDIT.md"), "utf8");
+const documentedIds = [...audit.matchAll(/^\| `([a-z_]+\.[a-z0-9_]+)` \|/gm)].map((match) => match[1]);
+const competencyIds = ACTIVE_CURRICULUM_MODULES.flatMap(({ data }) => data.competencies.map(({ id }) => id));
+assert.deepEqual(documentedIds.sort(), competencyIds.sort(), "La matriz debe documentar cada competencia una vez");
+const auditAnchors = new Map();
+for (const [, file, anchor] of audit.matchAll(/\]\(([a-z-]+\.html)#([\w-]+)\)/g)) {
+  if (!auditAnchors.has(file)) auditAnchors.set(file, new Set());
+  auditAnchors.get(file).add(anchor);
+}
+for (const { moduleId, data } of ACTIVE_CURRICULUM_MODULES) {
+  const html = fs.readFileSync(path.join(ROOT_DIR, `${moduleId}.html`), "utf8");
+  const anchors = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  assert.ok(anchors.has("estudio"), `${moduleId} requiere un punto de entrada de estudio`);
+  for (const { sectionId } of data.competencies) {
+    const target = getInstructionalAnchor({ moduleId, sectionId });
+    assert.ok(anchors.has(target), `Falta la sección de reparación ${moduleId}#${target}`);
+  }
+}
 
 const MIME_MAP = {
   ".html": "text/html; charset=utf-8",
@@ -153,6 +182,12 @@ await client.ready;
 
 await client.send("Runtime.enable");
 await client.send("Page.enable");
+
+async function pressEnter() {
+  const key = { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 };
+  await client.send("Input.dispatchKeyEvent", { ...key, type: "keyDown", text: "\r", unmodifiedText: "\r" });
+  await client.send("Input.dispatchKeyEvent", { ...key, type: "keyUp" });
+}
 await client.send("Network.enable");
 
 const results = [];
@@ -198,7 +233,7 @@ for (const pageName of PAGES) {
 
   // Limpiar localStorage antes de navegar para probar estado por defecto
   await client.send("Page.navigate", {
-    url: `http://127.0.0.1:${PORT}/${pageName}`,
+    url: `http://127.0.0.1:${PORT}/${pageName}${LAB_PAGES.has(pageName) ? "#estudio" : ""}`,
   });
 
   // Esperar carga
@@ -342,7 +377,43 @@ for (const pageName of PAGES) {
     overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
     menuHasElevenUnits: document.querySelectorAll('#site-curriculum-drawer .curriculum-card').length === 11,
     hasTwoIntegrators: document.querySelectorAll('#site-curriculum-drawer .site-nav__integrators a').length === 2,
+    hasOptionalPrologue: Boolean(document.querySelector('#site-curriculum-drawer a[href="lenguaje-matematico.html"]')),
   }))()`);
+
+  const lesson = await client.eval(`(() => {
+    const study = document.getElementById('estudio');
+    const summary = Array.from(document.querySelectorAll('.lesson details:not([open]) > summary'))
+      .find((element) => element.getClientRects().length > 0);
+    summary?.focus();
+    return {
+      hasStudyEntry: Boolean(study?.getClientRects().length),
+      summaryFocused: Boolean(summary && document.activeElement === summary),
+    };
+  })()`);
+  let keyboardFeedbackWorks = true;
+  if (LAB_PAGES.has(pageName) || pageName === "lenguaje-matematico.html") {
+    await pressEnter();
+    keyboardFeedbackWorks = lesson.summaryFocused && await client.eval(`Boolean(document.activeElement?.closest('details[open]'))`);
+    await pressEnter();
+  }
+
+  const hiddenAuditAnchors = await client.eval(`(async (anchors) => {
+    const hidden = [];
+    for (const id of anchors) {
+      const target = document.getElementById(id);
+      if (!target) {
+        hidden.push(id);
+        continue;
+      }
+      if (location.hash !== '#' + id) {
+        const changed = new Promise((resolve) => window.addEventListener('hashchange', resolve, { once: true }));
+        location.hash = id;
+        await changed;
+      }
+      if (target.getClientRects().length === 0) hidden.push(id);
+    }
+    return hidden;
+  })(${JSON.stringify([...(auditAnchors.get(pageName) ?? [])])})`);
 
   const intermediateWidths = [];
   for (const width of [768, 1024]) {
@@ -381,6 +452,10 @@ for (const pageName of PAGES) {
     !evalDesktop.overflow &&
     evalWide.menuHasElevenUnits &&
     evalWide.hasTwoIntegrators &&
+    evalWide.hasOptionalPrologue &&
+    (!LAB_PAGES.has(pageName) || lesson.hasStudyEntry) &&
+    keyboardFeedbackWorks &&
+    hiddenAuditAnchors.length === 0 &&
     !evalWide.overflow &&
     intermediateWidths.every((item) => !item.overflow);
 
@@ -412,6 +487,9 @@ for (const pageName of PAGES) {
   console.log(`  Desktop 1280px desborde: ${evalDesktop.overflow}`);
   console.log(`  Desktop 1440px desborde: ${evalWide.overflow}`);
   console.log(`  Mega menú: abre=${evalMobile.drawerOpens}, backdrop=${evalMobile.backdropCloses}, Escape=${evalMobile.escapeCloses}, 11 unidades=${evalWide.menuHasElevenUnits}, 2 integradores=${evalWide.hasTwoIntegrators}`);
+  if (LAB_PAGES.has(pageName)) console.log(`  Entrada de estudio visible: ${lesson.hasStudyEntry}`);
+  if (LAB_PAGES.has(pageName) || pageName === "lenguaje-matematico.html")
+    console.log(`  Autocorrección por teclado: ${keyboardFeedbackWorks}; anclas de auditoría inaccesibles: ${hiddenAuditAnchors.join(", ") || "0"}`);
   for (const item of intermediateWidths)
     console.log(`  Ancho ${item.width}px desborde: ${item.overflow}`);
   console.log(`  Resultado página: ${pageOk ? "PASÓ [OK]" : "FALLÓ [ERROR]"}`);

@@ -7,7 +7,7 @@
  */
 
 import { h, qsa, chalkIcon } from '../../core/dom.js';
-import { renderNav } from '../../core/nav.js';
+import { renderNav, initBoardAnchors } from '../../core/nav.js';
 import { initGlossary } from '../../core/glossary.js';
 import { degToRad } from './logic.js';
 import {
@@ -316,7 +316,7 @@ export const CHECKS_DATA = {
       kind: 'number',
       tol: 0.15,
       prompt:
-        'Desde la orilla de un río se mide un ángulo de elevación de 50° hacia la copa de un árbol en la orilla opuesta. Al retroceder 20 m en línea recta del mismo lado, el ángulo baja a 30°. Calculá la altura del árbol (en m, 2 decimales):',
+        'Desde la orilla de un río se mide un ángulo de elevación de 50° hacia la copa de un árbol en la orilla opuesta. El instrumento está a la misma altura que el pie del árbol. Al retroceder 20 m en la recta que une el primer punto de medición con el pie del árbol, el instrumento se mantiene a esa altura y el ángulo baja a 30°. Calculá la altura del árbol (en m, 2 decimales):',
       expected: 22.4,
       placeholder: 'Ej: 93,14',
       diagContext: {
@@ -812,10 +812,11 @@ function initBlackboardController() {
       if (window.innerWidth <= 1024 && !isCollapsed) setSidebar(true, false);
       else if (window.innerWidth > 1024 && isCollapsed && !savedSidebar) setSidebar(false, false);
     });
-    const initial = location.hash.slice(1);
     const validIds = [...LESSON_SECTIONS.map((sec) => sec.id), 'sec-retos', 'sec-repaso'];
-    activate(validIds.includes(initial) ? initial : LESSON_SECTIONS[0].id, false);
     content.classList.add('mode-blackboard');
+    if (!initBoardAnchors(validIds, (id) => activate(id, false))) {
+      activate(LESSON_SECTIONS[0].id, false);
+    }
   }
 }
 

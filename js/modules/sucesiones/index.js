@@ -4,7 +4,7 @@
  */
 
 import { byId, qsa, mount, h, chalkIcon } from '../../core/dom.js';
-import { renderNav, initLessonDock } from '../../core/nav.js';
+import { renderNav, initLessonDock, initBoardAnchors } from '../../core/nav.js';
 import {
   REPRESENTATION_TYPES,
   LEARNING_STAGES,
@@ -315,7 +315,7 @@ export const CHECKS_DATA = {
       expectedEvidence: 'interpret_predecessor_notation_a_n_minus_1',
       diagnosticIds: [],
       type: 'choice',
-      prompt: 'Para cualquier número de término n, ¿qué representa la expresión matemática <strong>a(n − 1)</strong>?',
+      prompt: 'En una sucesión que empieza en 1, para un índice n ≥ 2, ¿qué representa <strong>a(n − 1)</strong>?',
       options: [
         'El resultado de restarle 1 al valor numérico del término a(n).',
         'El término anterior al n-ésimo término en la sucesión.',
@@ -917,7 +917,7 @@ export const CHECKS_DATA = {
       expectedEvidence: 'convergence_condition_abs_r_lt_1',
       diagnosticIds: [],
       type: 'choice',
-      prompt: '¿Para qué valores de la razón común r una sucesión geométrica converge a 0 cuando n → ∞?',
+      prompt: 'En una sucesión geométrica con a(1) ≠ 0, ¿para qué valores de r converge a 0 cuando n → ∞?',
       options: [
         'Para cualquier r > 1',
         'Únicamente cuando r es un número entero positivo',
@@ -925,13 +925,13 @@ export const CHECKS_DATA = {
         'Cuando r es negativa menor a −1',
       ],
       expected: 2,
-      explanation: '¡Perfecto! Cuando |r| < 1, elevar r a potencias cada vez mayores produce fracciones cada vez más pequeñas que tienden a 0.',
+      explanation: 'Cuando |r| < 1, cada paso reduce la magnitud y los términos se acercan a 0. Con r = 0 se anulan desde el segundo término.',
       hints: [
         'Compará qué sucede con potencias grandes de un número como 2ⁿ frente a (1/2)ⁿ.',
         'Pensá también qué ocurre si r es negativo pero con tamaño pequeño, como (−1/2)ⁿ.',
         'La condición requiere que la magnitud |r| achique el término en cada multiplicación.',
       ],
-      solution: 'Una sucesión geométrica converge a 0 si y solo si <strong>|r| &lt; 1</strong>.',
+      solution: 'Si a(1) ≠ 0, la sucesión geométrica converge a 0 si y solo si <strong>|r| &lt; 1</strong>. Con a(1) = 0 y regla de multiplicación, todos los términos son cero para cualquier r.',
     },
   ],
 };
@@ -1086,14 +1086,6 @@ export function initBlackboardController() {
     });
   });
 
-  // Escuchar cambios de hash (Back/Forward del navegador)
-  window.addEventListener('hashchange', () => {
-    const hashId = window.location.hash.slice(1);
-    if (hashId && LESSON_SECTIONS.some((s) => s.id === hashId)) {
-      setActiveBoard(hashId, { scroll: true, updateHash: false });
-    }
-  });
-
   // Navegación accesible por teclado (Flechas izquierda / derecha)
   window.addEventListener('keydown', (e) => {
     if (!isBlackboardMode) return;
@@ -1115,10 +1107,9 @@ export function initBlackboardController() {
     }
   });
 
-  // Activación inicial respetando hash o arrancando en sec-1
-  const initialHash = window.location.hash.slice(1);
-  const startSec = LESSON_SECTIONS.some((s) => s.id === initialHash) ? initialHash : 'sec-1';
-  setActiveBoard(startSec, { scroll: false, updateHash: false });
+  const boardIds = LESSON_SECTIONS.map(({ id }) => id);
+  const selectBoard = (id) => setActiveBoard(id, { scroll: false, updateHash: false });
+  if (!initBoardAnchors(boardIds, selectBoard)) selectBoard('sec-1');
 }
 
 // Inicializar disparadores de Visual Novel

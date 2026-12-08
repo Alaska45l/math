@@ -73,7 +73,7 @@ export function initRazonWidget(container) {
           react({
             pose: 'colapso',
             tag: 'Raíz prohibida en ℝ',
-            html: `¡Alerta de cortocircuito! Con razón negativa (<span class="eq">r = ${fmt(rVal)}</span>), en <span class="eq">n = 1,5</span> necesitarías calcular <span class="eq">(${fmt(rVal)})<sup>0,5</sup> = √(${fmt(rVal)}) ∉ ℝ</span>. ¡No existe ninguna curva continua real que conecte los puntos alternantes!`,
+            html: `Probá evaluar la misma potencia en <span class="eq">n = 1,5</span>. El exponente sería <span class="eq">n − 1 = 1/2</span> y aparecería <span class="eq">√(${fmt(rVal)}) ∉ ℝ</span>. Podemos unir los puntos con segmentos, pero ese dibujo seguiría otra regla.`,
           });
         }
       },
@@ -89,7 +89,7 @@ export function initRazonWidget(container) {
     ),
     h('label', { class: 'chip chip--toggle' },
       checkboxContinuous,
-      'Intentar trazar curva continua en ℝ'
+      'Extender la ley de potencias a entradas reales'
     )
   );
 
@@ -163,10 +163,12 @@ export function initRazonWidget(container) {
 
     // Diagnóstico del radar de la razón
     let regimeText = '';
-    if (rVal > 1) {
-      regimeText = `Régimen r > 1 (r = ${fmt(rVal)}): Crecimiento exponencial uniforme hacia +∞ sin cambio de signo.`;
+    if (kVal === 0) {
+      regimeText = 'Con primer término 0, la regla multiplicativa produce siempre 0.';
+    } else if (rVal > 1) {
+      regimeText = `Régimen r > 1 (r = ${fmt(rVal)}): La magnitud crece y los términos tienden a ${kVal > 0 ? '+∞' : '−∞'}.`;
     } else if (rVal > 0 && rVal < 1) {
-      regimeText = `Régimen 0 < r < 1 (r = ${fmt(rVal)}): Amortiguación asintótica. Los términos son siempre positivos y se aproximan a 0.`;
+      regimeText = `Régimen 0 < r < 1 (r = ${fmt(rVal)}): Los términos conservan el signo inicial y se aproximan a 0.`;
     } else if (rVal < 0 && rVal > -1) {
       regimeText = `Régimen −1 < r < 0 (r = ${fmt(rVal)}): Alternancia de signos amortiguada. Rebota entre positivo y negativo acercándose a 0.`;
     } else if (rVal < -1) {
@@ -184,17 +186,21 @@ export function initRazonWidget(container) {
       h('span', null, regimeText)
     );
 
-    // Alerta de no continuidad en reales si r < 0
+    // La extensión usa la misma ley de potencias que la sucesión.
     let continuityNotice = null;
     if (tryContinuous) {
       if (rVal < 0) {
         continuityNotice = h('div', { class: 'notice notice--err' },
-          h('strong', null, '¡Bloqueado: Imposible trazar curva continua en ℝ! '),
+          h('strong', null, 'La ley de potencias no está definida en todo ℝ. '),
           h('p', { style: 'margin: 4px 0;' },
             `Para evaluar en un punto no entero intermedio como n = 1,5 tendrías exponente n − 1 = 0,5 = 1/2. `,
-            `Eso exigiría calcular (${fmt(rVal)})^(1/2) = √(${fmt(rVal)}), que es la raíz cuadrada de un número negativo (número imaginario ∉ ℝ). `,
-            `Por esta razón matemática, las sucesiones con r < 0 solo pueden representarse como postes y puntos aislados.`
+            `Eso exigiría calcular (${fmt(rVal)})^(1/2) = √(${fmt(rVal)}), que no tiene valor real. `,
+            'Una interpolación por segmentos podría pasar por los mismos puntos con otra regla.'
           )
+        );
+      } else if (rVal === 0) {
+        continuityNotice = h('div', { class: 'notice notice--info' },
+          'La regla recursiva fija el primer valor y da 0 desde el segundo. La ley de potencia con base 0 no se extiende a todas las entradas reales.'
         );
       } else {
         continuityNotice = h('div', { class: 'notice notice--ok' },

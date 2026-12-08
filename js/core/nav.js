@@ -417,6 +417,23 @@ export function resolveCurrentUnit(current) {
   return { unit: null, itemId: null };
 }
 
+export function initBoardAnchors(boardIds, selectBoard) {
+  function revealAnchor() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return false;
+
+    const boardId = boardIds.find((id) => document.getElementById(id)?.contains(target));
+    if (!boardId) return false;
+
+    selectBoard(boardId);
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    return true;
+  }
+
+  window.addEventListener('hashchange', revealAnchor);
+  return revealAnchor();
+}
+
 function makeCurriculumCard(unit, { activeItemId = null } = {}) {
   const active = unit.status === 'active';
   const links = active
@@ -566,6 +583,10 @@ export function renderNav(root = document.querySelector('[data-site-nav]')) {
       ),
       h('p', { class: 'site-nav__drawer-count' }, countSummary),
     ),
+    h('p', null, h('a', {
+      href: 'lenguaje-matematico.html',
+      'aria-current': current === 'lenguaje-matematico' ? 'page' : null,
+    }, 'Prólogo de lenguaje matemático')),
     h(
       'div',
       { class: 'curriculum-grid' },

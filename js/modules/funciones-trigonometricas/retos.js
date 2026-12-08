@@ -741,19 +741,19 @@ export const TRAPS = [
   },
   {
     id: 'trap-period-and-negative-rep',
-    title: 'Trampa 5 · Confundir período π de tg x con 2π, o dejar representantes negativos',
+    title: 'Trampa 5 · Identificar el período fundamental y reducir el representante',
     subtitle: 'Cuidado al leer gráficos y al escribir clases de congruencia C_α.',
     wrongAttempt: {
       author: 'Automatismo de seno',
       steps: [
-        'Dice que tg x tiene período 2π igual que sen x.',
+        'Dice que 2π es el menor período positivo de tg x.',
         'Escribe C_{−π/3} en lugar de reducir al representante en [0; 2π).',
       ],
     },
     rightApproach: {
       author: 'Precisión de cátedra',
       steps: [
-        'tg x y cotg x tienen período π; sen, cos, sec y cosec tienen período 2π.',
+        'El período fundamental de tg x y cotg x es π. En sen, cos, sec y cosec es 2π.',
         '−π/3 + 2π = 5π/3 ∈ [0; 2π) ⇒ escribir C_{5π/3}.',
       ],
     },
@@ -765,9 +765,9 @@ export const TRAPS = [
         feedback: '¡Exacto! tg(x + π) = tg(x) y −π/3 + 2π = 5π/3 ∈ [0; 2π).',
       },
       {
-        label: 'Período 2π; representante principal −π/3.',
+        label: 'Período fundamental 2π; representante principal −π/3.',
         correct: false,
-        feedback: 'Dos errores juntos: el período de tg x es π y −π/3 es negativo (fuera de [0; 2π)).',
+        feedback: 'π es el menor período positivo de tg x y −π/3 queda fuera de [0; 2π).',
       },
     ],
   },

@@ -1,3 +1,79 @@
+/* Lecturas y prácticas de los laboratorios */
+.lesson {
+  min-width: 0;
+  max-width: 76ch;
+  margin-block: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.lesson[id],
+.lesson [id] {
+  scroll-margin-block-start: 6rem;
+}
+
+.lesson :is(h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.lesson-steps {
+  padding-inline-start: 1.5em;
+}
+
+.lesson-steps > li + li {
+  margin-block-start: .55em;
+}
+
+.lesson :is(var, samp) {
+  color: var(--ink);
+}
+
+.lesson-conditions,
+.lesson-contrast,
+.lesson-practice {
+  margin-block: 1rem;
+  padding: .85rem clamp(.75rem, 2vw, 1.15rem);
+  border-inline-start: 2px solid var(--border-strong);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.lesson-conditions {
+  border-inline-start-color: var(--yellow);
+}
+
+.lesson :is(.lesson-conditions, .lesson-contrast, .lesson-practice) > :first-child {
+  margin-block-start: 0;
+}
+
+.lesson :is(.lesson-conditions, .lesson-contrast, .lesson-practice) > :last-child {
+  margin-block-end: 0;
+}
+
+.lesson details {
+  margin-block: .6rem;
+}
+
+.lesson summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 44px;
+  padding-block: .5rem;
+  color: var(--yellow);
+  cursor: pointer;
+}
+
+.lesson :is(a, summary):focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.lesson-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
 /* ==========================================================================
    components.css — Botones, inputs, chips, badges, fracciones .fr y fichas
    ========================================================================== */

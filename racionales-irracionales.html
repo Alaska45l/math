@@ -171,16 +171,16 @@
               <div class="ri-fade-panel" data-fade-panel="1">
                 <p><strong>1. Factorización:</strong> <span class="eq">P(x) = (x &minus; 1)(x + 1)</span> y <span class="eq">Q(x) = (x &minus; 1)(x + 2)</span>.</p>
                 <p><strong>2. Dominio original:</strong> <span class="eq">Dom(f) = &Ropf; &minus; {&minus;2; 1}</span> (se fijan ambas raíces de <span class="eq">Q</span> antes de simplificar).</p>
-                <p><strong>3. Simplificación y lectura:</strong> para <span class="eq">x &ne; 1</span> vale <span class="eq">(x + 1)/(x + 2)</span>; en <span class="eq">x = 1</span> queda agujero <span class="eq">(1; 2/3)</span>, en <span class="eq">x = &minus;2</span> A.V., A.H. <span class="eq">y = 1</span> y <span class="eq">C<sub>0</sub> = {&minus;1}</span>.</p>
+                <p><strong>3. Simplificación y lectura:</strong> para <span class="eq">x &ne; &minus;2, 1</span> vale <span class="eq">(x + 1)/(x + 2)</span>; en <span class="eq">x = 1</span> queda agujero <span class="eq">(1; 2/3)</span>, en <span class="eq">x = &minus;2</span> A.V., A.H. <span class="eq">y = 1</span> y <span class="eq">C<sub>0</sub> = {&minus;1}</span>.</p>
               </div>
               <div class="ri-fade-panel" data-fade-panel="2" hidden>
-                <p><strong>Tu paso faltante:</strong> En <span class="eq">(4x&sup2; &minus; 8x) / (x&sup3; &minus; 2x&sup2; &minus; 5x + 10) = 4x(x &minus; 2) / ((x &minus; 2)(x&sup2; &minus; 5))</span>, ya sabés que <span class="eq">x = 2</span> se cancela. ¿Cuánto vale la ordenada del agujero en la fórmula simplificada y cuál es <span class="eq">C<sub>0</sub></span>?</p>
+                <p><strong>Tu paso faltante:</strong> En <span class="eq">(3x&sup2; &minus; 3x) / (x&sup3; &minus; x&sup2; &minus; 4x + 4) = 3x(x &minus; 1) / ((x &minus; 1)(x&sup2; &minus; 4))</span>, ya sabés que <span class="eq">x &minus; 1</span> es el factor común. ¿Cuánto vale la ordenada del agujero en la fórmula simplificada y cuál es <span class="eq">C<sub>0</sub></span>?</p>
               </div>
               <div class="ri-fade-panel" data-fade-panel="3" hidden>
                 <p><strong>Esqueleto guiado:</strong> Para <span class="eq">x/(x &minus; 3) &minus; 1/(x &minus; 5) = (2x &minus; 1)/(x&sup2; &minus; 8x + 15)</span>, primero factorizá <span class="eq">x&sup2; &minus; 8x + 15</span> para obtener <span class="eq">M(x)</span>, igualá los numeradores y verificá que ninguna raíz obtenida sea <span class="eq">3</span> ni <span class="eq">5</span>.</p>
               </div>
               <div class="ri-fade-panel" data-fade-panel="4" hidden>
-                <p><strong>Desafío autónomo:</strong> Realizá el estudio completo (<span class="eq">Dom, C<sub>0</sub>, A.V., A.H., f(0)</span>) de <span class="eq">f(x) = (2x + 1)/(3 &minus; x)</span> y comprobalo luego en el Explorador de Asíntotas.</p>
+                <p><strong>Desafío autónomo:</strong> Realizá el estudio completo (<span class="eq">Dom, C<sub>0</sub>, A.V., A.H., f(0)</span>) de <span class="eq">f(x) = (3x + 1)/(5 &minus; x)</span> y comprobalo luego en el Explorador de Asíntotas.</p>
               </div>
             </div>
 
@@ -188,18 +188,39 @@
               <h4>Desafío de contraste · Igualdad funcional vs. equivalencia algebraica</h4>
               <div class="ri-contrast-cols">
                 <div class="ri-contrast-col">
-                  <strong>f(x) = (x&sup2; &minus; 6x + 9) / (x &minus; 3)</strong>
-                  <p>Para <span class="eq">x &ne; 3</span> vale <span class="eq">x &minus; 3</span>, pero en <span class="eq">x = 3</span> divide por cero. <span class="eq">Dom(f) = &Ropf; &minus; {3}</span>.</p>
+                  <strong>f(x) = (x&sup2; &minus; 8x + 16) / (x &minus; 4)</strong>
+                  <p>Para <span class="eq">x &ne; 4</span> vale <span class="eq">x &minus; 4</span>, pero en <span class="eq">x = 4</span> divide por cero. <span class="eq">Dom(f) = &Ropf; &minus; {4}</span>.</p>
                 </div>
                 <div class="ri-contrast-col">
-                  <strong>g(x) = x &minus; 3</strong>
-                  <p>Está definida en <span class="eq">x = 3</span> (<span class="eq">g(3) = 0</span>). <span class="eq">Dom(g) = &Ropf;</span>. Como los dominios difieren, <strong><span class="eq">f &ne; g</span></strong>.</p>
+                  <strong>g(x) = x &minus; 4</strong>
+                  <p>Está definida en <span class="eq">x = 4</span> (<span class="eq">g(4) = 0</span>). <span class="eq">Dom(g) = &Ropf;</span>. Como los dominios difieren, <strong><span class="eq">f &ne; g</span></strong>.</p>
                 </div>
               </div>
             </div>
 
             <div class="ri-warning-box">
               <strong>Cuidado con la tachadura ilegal:</strong> en <span class="eq">(x&sup2; + 2x + 1)/(x + 1)</span> nunca taches sumandos sueltos. Factorizá primero <span class="eq">(x + 1)&sup2;/(x + 1) = x + 1</span> (válido para <span class="eq">x &ne; &minus;1</span>).
+            </div>
+
+            <div class="lesson" id="estudio">
+              <h3 id="mcm-con-dominio">Cómo elegir el denominador común</h3>
+              <p>Antes de operar, recuperá la <a href="polinomios.html#estudio">factorización de polinomios</a>. Cada factor que multiplica al denominador determina un valor excluido si puede valer cero.</p>
+              <p>Sumemos 2/(x − 1) + 1/(x² − 1). Un denominador común permite expresar dos fracciones en partes del mismo tamaño.</p>
+              <ol class="lesson-steps">
+                <li>Factorizá x² − 1 = (x − 1)(x + 1). Los denominadores originales excluyen x = 1 y x = −1.</li>
+                <li>Elegí M(x) = (x − 1)(x + 1). Ambos factores se necesitan una vez. Multiplicar los dos denominadores también funcionaría, pero repetiría x − 1.</li>
+                <li>Para obtener ese denominador en la primera fracción, multiplicá por (x + 1)/(x + 1) = 1. La segunda fracción ya tiene el denominador adecuado.</li>
+                <li>Sumá 2(x + 1) + 1 = 2x + 3. El resultado es (2x + 3)/[(x − 1)(x + 1)], con x ≠ −1, 1. Al probar x = 0, ambos lados dan −3.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si dividís (P/Q) por (R/S), exigí Q ≠ 0 y S ≠ 0 para que las dos fracciones existan, y R ≠ 0 para que la segunda tampoco sea cero.</p>
+              <p class="lesson-contrast">En el inspector, predecí qué valor sigue excluido después de cancelar un factor común. Compará la fórmula original y la reducida en ese valor, y explicá por qué sus dominios pueden diferir.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá el paso.</strong> En 1/(x − 2) − 1/(x − 2)², el denominador común es (x − 2)². Escribí el numerador de la primera fracción con ese denominador y terminá la resta.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>Multiplicá la primera por (x − 2)/(x − 2). Resulta [(x − 2) − 1]/(x − 2)² = (x − 3)/(x − 2)², con x ≠ 2.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-1"></div>
@@ -227,9 +248,9 @@
               </p>
               <p>
                 <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                En una <strong>inecuación racional</strong> como <span class="eq"><span class="fr"><span class="top">7</span><span class="bot">x + 6</span></span> &le; 1</span>,
-                nunca pases <span class="eq">(x + 6)</span> multiplicando porque no conocés su signo. Pasás el <span class="eq">1</span> restando, juntás en una única fracción
-                <span class="eq"><span class="fr"><span class="top">1 &minus; x</span><span class="bot">x + 6</span></span> &le; 0</span> y armás la tabla de signos:
+                En una <strong>inecuación racional</strong> como <span class="eq"><span class="fr"><span class="top">5</span><span class="bot">x + 3</span></span> &le; 1</span>,
+                nunca pases <span class="eq">(x + 3)</span> multiplicando porque no conocés su signo. Pasás el <span class="eq">1</span> restando, juntás en una única fracción
+                <span class="eq"><span class="fr"><span class="top">2 &minus; x</span><span class="bot">x + 3</span></span> &le; 0</span> y armás la tabla de signos:
                 los ceros del numerador pueden llevar corchete en <span class="eq">&le; / &ge;</span>, mientras que las raíces del denominador llevan <strong>paréntesis abierto siempre</strong>.
               </p>
 
@@ -238,7 +259,7 @@
                   <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
                   <strong>Por qué multiplicar por <span class="eq">(x &minus; a)</span> fabrica fantasmas:</strong> la ecuación
                   <span class="eq">A(x) = B(x)</span> implica <span class="eq">(x &minus; a)A(x) = (x &minus; a)B(x)</span>, pero no a la inversa cuando <span class="eq">x = a</span>.
-                  Cuando <span class="eq">(x &minus; a)</span> estaba dividiendo, esa implicación es de un solo sentido y exige comprobar el dominio al cierre.
+                  En el dominio original con <span class="eq">x &ne; a</span>, la multiplicación es reversible. Si se resuelve la ecuación obtenida en todos los reales, hace falta volver a imponer el dominio.
                 </p>
               </div>
             </div>
@@ -259,7 +280,35 @@
             </div>
 
             <div class="ri-warning-box">
-              <strong>Cuidado con el corchete en el polo:</strong> en <span class="eq">(1 &minus; x)/(x + 6) &le; 0</span>, aunque el signo sea <span class="eq">&le;</span>, en <span class="eq">x = &minus;6</span> la expresión no existe. La solución es <span class="eq">(&minus;&infin;; &minus;6) &cup; [1; +&infin;)</span>.
+              <strong>Cuidado con el corchete en el polo:</strong> en <span class="eq">(2 &minus; x)/(x + 3) &le; 0</span>, aunque el signo sea <span class="eq">&le;</span>, en <span class="eq">x = &minus;3</span> la expresión no existe. La solución es <span class="eq">(&minus;&infin;; &minus;3) &cup; [2; +&infin;)</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="signos-y-equivalencia">Elegir el método según la comparación</h3>
+              <p>Una ecuación conserva sus soluciones al multiplicar por un valor distinto de cero. Una inecuación además exige conocer el signo de ese valor. Recuperá esta propiedad en <a href="desigualdades.html#estudio">Desigualdades</a>.</p>
+              <p>Resolvamos (x + 1)/(x − 2) ≥ 2. En vez de multiplicar por x − 2, restamos 2 a los dos miembros.</p>
+              <ol class="lesson-steps">
+                <li>Restringí a x ≠ 2. Reescribí (x + 1)/(x − 2) − 2 como [x + 1 − 2(x − 2)]/(x − 2) = (5 − x)/(x − 2).</li>
+                <li>Localizá 2 y 5. En cada intervalo entre ellos, ni el numerador ni el denominador pasa por cero, de modo que cada uno conserva el signo.</li>
+                <li>Para x &lt; 2 el numerador es positivo y el denominador, negativo. Entre 2 y 5 son positivos. Después de 5 son de signos opuestos.</li>
+                <li>Incluí x = 5 porque el cociente vale cero y la comparación admite igualdad. Excluí x = 2 porque la expresión no existe. Solución: (2; 5].</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para 2/(x − 2) = x/(x − 2), multiplicar por x − 2 en el dominio da 2 = x. La única candidata queda fuera del dominio y la ecuación original no tiene solución.</p>
+              <p class="lesson-contrast">Si tenés una igualdad, buscá un denominador común y reducí a una ecuación de numeradores. Si comparás con una desigualdad, llevá todo a un cociente comparado con cero y conservá los puntos excluidos.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá el paso.</strong> En (x − 1)/(x + 3) &lt; 0 ya se descartó x = −3. Probá x = −2 y decidí qué intervalo entra y si se incluye x = 1.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>En −2 los signos son − y +. Solo es negativo entre −3 y 1. El extremo 1 da cero y queda afuera por la desigualdad estricta.</p>
+                </details>
+              </div>
+              <div class="lesson-practice">
+                <p><strong>Aplicá en otro contexto.</strong> Una media de los datos disponibles se modeló como (3n − 3)/(n − 1), donde n es una cantidad entera de registros y uno está dañado. ¿Para qué valores de n sirve el modelo y cuándo supera 2,5?</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>Se necesita al menos un registro usable, así que n ≥ 2. El numerador tiene el factor 3(n − 1). Para todos los n admisibles da 3, que supera 2,5. En n = 1 la media no existe.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-2"></div>
@@ -307,21 +356,40 @@
             </div>
 
             <div class="ri-contrast-box">
-              <h4>Desafío de contraste · (x&sup2; &minus; 1)/(x &minus; 1) vs. (x &minus; 1)/(x &minus; 1)&sup2;</h4>
+              <h4>Desafío de contraste · (x&sup2; &minus; 4)/(x &minus; 2) vs. (x &minus; 2)/(x &minus; 2)&sup2;</h4>
               <div class="ri-contrast-cols">
                 <div class="ri-contrast-col">
-                  <strong>f(x) = (x&sup2; &minus; 1)/(x &minus; 1)</strong>
-                  <p><span class="eq">mult<sub>P</sub>(1) = 1 &ge; mult<sub>Q</sub>(1) = 1</span>. Se cancela <span class="eq">(x &minus; 1)</span> y queda <span class="eq">x + 1</span> para <span class="eq">x &ne; 1</span>: <strong>punto agujero en <span class="eq">(1; 2)</span></strong>.</p>
+                  <strong>f(x) = (x&sup2; &minus; 4)/(x &minus; 2)</strong>
+                  <p><span class="eq">mult<sub>P</sub>(2) = 1 &ge; mult<sub>Q</sub>(2) = 1</span>. Se cancela <span class="eq">(x &minus; 2)</span> y queda <span class="eq">x + 2</span> para <span class="eq">x &ne; 2</span>: <strong>punto agujero en <span class="eq">(2; 4)</span></strong>.</p>
                 </div>
                 <div class="ri-contrast-col">
-                  <strong>g(x) = (x &minus; 1)/(x &minus; 1)&sup2;</strong>
-                  <p><span class="eq">mult<sub>P</sub>(1) = 1 &lt; mult<sub>Q</sub>(1) = 2</span>. Sobrevive un factor <span class="eq">(x &minus; 1)</span> abajo: queda <span class="eq">1/(x &minus; 1)</span> con <strong>asíntota vertical <span class="eq">x = 1</span></strong>.</p>
+                  <strong>g(x) = (x &minus; 2)/(x &minus; 2)&sup2;</strong>
+                  <p><span class="eq">mult<sub>P</sub>(2) = 1 &lt; mult<sub>Q</sub>(2) = 2</span>. Sobrevive un factor <span class="eq">(x &minus; 2)</span> abajo: queda <span class="eq">1/(x &minus; 2)</span> con <strong>asíntota vertical <span class="eq">x = 2</span></strong>.</p>
                 </div>
               </div>
             </div>
 
             <div class="ri-warning-box">
-              <strong>Cuidado con el agujero sobre el eje X:</strong> en <span class="eq">f(x) = 2x&sup2;/(x&sup2; + x)</span>, <span class="eq">x = 0</span> tiene <span class="eq">mult<sub>P</sub>(0) = 2 &gt; mult<sub>Q</sub>(0) = 1</span>. Da un agujero en <span class="eq">(0; 0)</span>, pero como <span class="eq">0 &notin; Dom(f)</span>, entonces <span class="eq">C<sub>0</sub> = &empty;</span>.
+              <strong>Cuidado con el agujero sobre el eje X:</strong> en <span class="eq">f(x) = 3x&sup2;/(x&sup2; + 2x)</span>, <span class="eq">x = 0</span> tiene <span class="eq">mult<sub>P</sub>(0) = 2 &gt; mult<sub>Q</sub>(0) = 1</span>. Da un agujero en <span class="eq">(0; 0)</span>, pero como <span class="eq">0 &notin; Dom(f)</span>, entonces <span class="eq">C<sub>0</sub> = &empty;</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="limite-local">Del factor que queda al comportamiento gráfico</h3>
+              <p>En torno a un valor excluido a, separá el factor x − a de cada polinomio. Los factores restantes son polinomios que toman valores distintos de cero en a, así que su cociente se aproxima a un número finito no nulo.</p>
+              <ol class="lesson-steps">
+                <li>En f(x) = (x − 1)²/[(x − 1)(x + 2)], el dominio excluye 1 y −2. La fórmula reducida es (x − 1)/(x + 2) en el dominio original.</li>
+                <li>Al acercarte a 1, el numerador se aproxima a cero y el denominador a 3. La curva se acerca a (1; 0), que es un agujero. Como 1 está excluido, la función carece de ceros.</li>
+                <li>Al acercarte a −2, el numerador se aproxima a −3 y el denominador cambia de signo pasando por cero. Por la izquierda el cociente tiende a +∞ y por la derecha tiende a −∞.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Un factor que sobrevive en el denominador provoca un polo. Un factor que sobrevive en el numerador después de cancelar todos los del denominador produce un agujero de altura cero.</p>
+              <p class="lesson-contrast">Predicí el signo a ambos lados del polo en el explorador de agujeros. Observá qué cambia al acercar la sonda y reconstruí el signo con los factores, sin la gráfica.</p>
+              <div class="lesson-practice">
+                <p><strong>Comprobá tu lectura.</strong> Armá una función con una asíntota en x = 3 y un agujero de altura 1 en x = 1. ¿Qué información adicional necesitarías para elegir una única fórmula?</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>Un ejemplo es −2(x − 1)/[(x − 3)(x − 1)], con dominio ℝ excepto 1 y 3. La reducción vale 1 en 1 y estalla cerca de 3. Los rasgos dados admiten múltiples fórmulas, incluso dentro de la familia −2/(x − 3) + k(x − 1) con la exclusión en 1.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-3"></div>
@@ -352,7 +420,7 @@
                   </thead>
                   <tbody>
                     <tr><td><span class="eq">gr(P) &lt; gr(Q)</span></td><td><span class="eq">y = 0</span></td><td><span class="eq">(2x + 1)/(x&sup2; + 1) &rArr; y = 0</span></td></tr>
-                    <tr><td><span class="eq">gr(P) = gr(Q)</span></td><td><span class="eq">y = a<sub>n</sub> / b<sub>m</sub></span> (cociente de líderes)</td><td><span class="eq">(2x + 1)/(3 &minus; x) &rArr; y = 2/(&minus;1) = &minus;2</span></td></tr>
+                    <tr><td><span class="eq">gr(P) = gr(Q)</span></td><td><span class="eq">y = a<sub>n</sub> / b<sub>m</sub></span> (cociente de líderes)</td><td><span class="eq">(3x + 1)/(5 &minus; x) &rArr; y = 3/(&minus;1) = &minus;3</span></td></tr>
                     <tr><td><span class="eq">gr(P) &gt; gr(Q)</span></td><td><strong>No tiene asíntota horizontal</strong></td><td><span class="eq">(x&sup2; &minus; 1)/(x + 2) &rArr;</span> sin A.H.</td></tr>
                   </tbody>
                 </table>
@@ -379,7 +447,26 @@
             </div>
 
             <div class="ri-warning-box">
-              <strong>Cuidado con el denominador desordenado:</strong> en <span class="eq">(2x + 1)/(3 &minus; x)</span> no dividas <span class="eq">2/3</span>. Ordená por grado <span class="eq">(&minus;x + 3)</span> para leer correctamente el coeficiente principal <span class="eq">&minus;1</span> y obtener A.H. <span class="eq">y = &minus;2</span> y A.V. <span class="eq">x = 3</span>.
+              <strong>Cuidado con el denominador desordenado:</strong> en <span class="eq">(3x + 1)/(5 &minus; x)</span> no dividas <span class="eq">3/5</span>. Ordená por grado <span class="eq">(&minus;x + 5)</span> para leer correctamente el coeficiente principal <span class="eq">&minus;1</span> y obtener A.H. <span class="eq">y = &minus;3</span> y A.V. <span class="eq">x = 5</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="asintota-por-division">Por qué la división revela una asíntota</h3>
+              <p>De la <a href="polinomios.html#estudio">división polinómica</a> ya conocés P = Q·C + R, con resto R nulo o de grado menor que Q. En el dominio de P/Q, esto da f = C + R/Q. Al crecer |x|, R/Q tiende a cero porque las potencias que aparecen arriba son menores.</p>
+              <ol class="lesson-steps">
+                <li>Dividí x² − 1 entre x + 2: primero x·(x + 2) = x² + 2x; al restar queda −2x − 1.</li>
+                <li>Después (−2)(x + 2) = −2x − 4; al restar queda 3. En consecuencia, f(x) = x − 2 + 3/(x + 2), con x ≠ −2.</li>
+                <li>Para x = 28, la diferencia respecto de y = x − 2 es 0,1. Para x = −32 es −0,1. A medida que |x| crece, esa diferencia tiende a cero; y = x − 2 es la asíntota oblicua.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Esta recta oblicua requiere un cociente de grado uno. Si el cociente es constante, el mismo argumento da una recta horizontal; si es cero, la horizontal es y = 0.</p>
+              <p class="lesson-contrast">Una asíntota horizontal puede ser cruzada. En x/(x² + 1), y = 0 es la asíntota y f(0) = 0. En la homográfica 3 + 2/(x − 1), alcanzar y = 3 requeriría que 2/(x − 1) sea cero.</p>
+              <div class="lesson-practice">
+                <p><strong>Reconstruí y verificá.</strong> Un gráfico homográfico tiene asíntotas x = 2, y = 3 y pasa por (4; 1). Encontrá su fórmula en la familia k/(x − a) + b y anticipá el lado de y = 3 donde queda la rama izquierda.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>a = 2 y b = 3. El punto da 1 = k/2 + 3, luego k = −4. A la izquierda, −4/(x − 2) es positivo, así que la curva queda arriba de y = 3.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-4"></div>
@@ -409,7 +496,7 @@
               </p>
               <p>
                 <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Al resolver una <strong>ecuación irracional</strong> de índice par como <span class="eq">&radic;(x + 6) = x</span>, la
+                Al resolver una <strong>ecuación irracional</strong> de índice par como <span class="eq">&radic;(x + 12) = x</span>, la
                 <span class="gloss-term" data-gloss="raiz_principal">raíz principal</span> exige además que el miembro derecho sea <span class="eq">&ge; 0</span>.
                 Elevar ambos miembros al cuadrado no es reversible y puede introducir <strong>soluciones extraviadas</strong> que anulan la ecuación polinómica pero fallan al reemplazarlas.
               </p>
@@ -419,7 +506,7 @@
                   <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
                   <strong>El espejo de la rama fantasma:</strong> Al elevar <span class="eq">&radic;g(x) = R(x)</span> al cuadrado obtenés <span class="eq">g(x) = [R(x)]&sup2;</span>,
                   que representa simultáneamente a la curva real <span class="eq">y = +&radic;g(x)</span> y a su reflejo fantasma <span class="eq">y = &minus;&radic;g(x)</span>.
-                  Toda raíz que corta al reflejo negativo es exactamente una solución extraviada.
+                  Las intersecciones con la rama negativa estricta, donde <span class="eq">R(x) &lt; 0</span>, son soluciones extrañas. Donde ambas ramas coinciden en cero, un candidato puede ser válido.
                 </p>
               </div>
             </div>
@@ -442,18 +529,18 @@
                 <button type="button" class="pr-chip" data-fade-btn="4">Nivel 4 · Resolución autónoma</button>
               </div>
               <div class="ri-fade-panel" data-fade-panel="1">
-                <p><strong>1.</strong> En <span class="eq">&radic;(x + 6) = x</span> exigimos <span class="eq">x &ge; &minus;6</span> y <span class="eq">x &ge; 0</span>.</p>
-                <p><strong>2.</strong> Elevando al cuadrado: <span class="eq">x + 6 = x&sup2; &rArr; x&sup2; &minus; x &minus; 6 = 0</span>, candidatas <span class="eq">x = 3</span> y <span class="eq">x = &minus;2</span>.</p>
-                <p><strong>3.</strong> Verificación: <span class="eq">x = &minus;2</span> da <span class="eq">&radic;4 = 2 &ne; &minus;2</span> (extraviada); solo <span class="eq">x = 3</span> verifica <span class="eq">&rArr; S = {3}</span>.</p>
+                <p><strong>1.</strong> En <span class="eq">&radic;(x + 12) = x</span> exigimos <span class="eq">x &ge; &minus;12</span> y <span class="eq">x &ge; 0</span>.</p>
+                <p><strong>2.</strong> Elevando al cuadrado: <span class="eq">x + 12 = x&sup2; &rArr; x&sup2; &minus; x &minus; 12 = 0</span>, candidatas <span class="eq">x = 4</span> y <span class="eq">x = &minus;3</span>.</p>
+                <p><strong>3.</strong> Verificación: <span class="eq">x = &minus;3</span> da <span class="eq">&radic;9 = 3 &ne; &minus;3</span>. En <span class="eq">x = 4</span>, <span class="eq">&radic;16 = 4</span>. Entonces <span class="eq">S = {4}</span>.</p>
               </div>
               <div class="ri-fade-panel" data-fade-panel="2" hidden>
                 <p><strong>Tu paso faltante:</strong> Al resolver <span class="eq">&radic;(2x &minus; 3) = x &minus; 3</span> obtenés las candidatas <span class="eq">x = 2</span> y <span class="eq">x = 6</span>. Reemplazá ambas en la ecuación original y justificá por qué una se descarta.</p>
               </div>
               <div class="ri-fade-panel" data-fade-panel="3" hidden>
-                <p><strong>Esqueleto guiado:</strong> Para <span class="eq">f(x) = 2 &minus; &radic;(3 &minus; x)</span>, planteá <span class="eq">3 &minus; x &ge; 0</span> (atención al signo al despejar), encontrá el vértice de inicio y deducí <span class="eq">Im(f)</span> y <span class="eq">C<sub>0</sub></span>.</p>
+                <p><strong>Esqueleto guiado:</strong> Para <span class="eq">f(x) = 3 &minus; &radic;(5 &minus; x)</span>, planteá <span class="eq">5 &minus; x &ge; 0</span> (atención al signo al despejar), encontrá el vértice de inicio y deducí <span class="eq">Im(f)</span> y <span class="eq">C<sub>0</sub></span>.</p>
               </div>
               <div class="ri-fade-panel" data-fade-panel="4" hidden>
-                <p><strong>Desafío autónomo:</strong> Estudiá <span class="eq">g(x) = { 1/x si x &lt; 0; &radic;x si x &isin; [0; 9] }</span> determinando dominio, <span class="eq">C<sub>0</sub>, C<sup>+</sup>, C<sup>&minus;</sup></span> e imagen.</p>
+                <p><strong>Desafío autónomo:</strong> Estudiá <span class="eq">g(x) = { 1/(x &minus; 1) si x &lt; 0; &radic;x si x &isin; [0; 4] }</span> determinando dominio, <span class="eq">C<sub>0</sub>, C<sup>+</sup>, C<sup>&minus;</sup></span> e imagen.</p>
               </div>
             </div>
 
@@ -461,8 +548,8 @@
               <h4>Desafío de contraste · Índice par vs. índice impar en ecuaciones</h4>
               <div class="ri-contrast-cols">
                 <div class="ri-contrast-col">
-                  <strong>&radic;(x + 6) = x (índice par)</strong>
-                  <p>Exige miembro derecho <span class="eq">x &ge; 0</span>. Aunque <span class="eq">x = &minus;2</span> resuelve <span class="eq">x&sup2; &minus; x &minus; 6 = 0</span>, queda descartada porque <span class="eq">&radic;4 = +2 &ne; &minus;2</span>.</p>
+                  <strong>&radic;(x + 12) = x (índice par)</strong>
+                  <p>Exige miembro derecho <span class="eq">x &ge; 0</span>. Aunque <span class="eq">x = &minus;3</span> resuelve <span class="eq">x&sup2; &minus; x &minus; 12 = 0</span>, queda descartada porque <span class="eq">&radic;9 = 3 &ne; &minus;3</span>.</p>
                 </div>
                 <div class="ri-contrast-col">
                   <strong><sup>3</sup>&radic;(x &minus; 2) = &minus;2 (índice impar)</strong>
@@ -472,7 +559,27 @@
             </div>
 
             <div class="ri-warning-box">
-              <strong>Cuidado con distribuir raíces sobre sumas:</strong> jamás escribas <span class="eq">&radic;(x&sup2; + 9) = x + 3</span> ni <span class="eq">(&radic;x + 2)&sup2; = x + 4</span>. Recordá también invertir el sentido de la desigualdad al despejar <span class="eq">3 &minus; x &ge; 0 &rArr; x &le; 3</span>.
+              <strong>Cuidado con distribuir raíces sobre sumas:</strong> las supuestas igualdades <span class="eq">&radic;(x&sup2; + 9) = x + 3</span> y <span class="eq">(&radic;x + 2)&sup2; = x + 4</span> fallan como identidades. Al probar <span class="eq">x = 1</span>, la primera daría <span class="eq">&radic;10 = 4</span> y la segunda daría <span class="eq">9 = 5</span>. Recordá también invertir el sentido de la desigualdad al despejar <span class="eq">3 &minus; x &ge; 0 &rArr; x &le; 3</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="comparar-con-raices">Cuándo se puede elevar al cuadrado</h3>
+              <p>La <a href="potencias-raices.html#estudio">raíz cuadrada principal</a> es no negativa. El cuadrado crece estrictamente entre números no negativos. Para dos miembros no negativos, elevar al cuadrado preserva y refleja el orden.</p>
+              <p>Resolvamos √(x + 1) ≤ x − 1. Antes de elevar al cuadrado, decidí si el miembro derecho puede ser menor que cero.</p>
+              <ol class="lesson-steps">
+                <li>El radicando exige x ≥ −1. La comparación requiere x − 1 ≥ 0, así que reducimos a x ≥ 1.</li>
+                <li>En ese dominio, elevá al cuadrado: x + 1 ≤ (x − 1)². Restá x + 1 a ambos miembros para obtener 0 ≤ x² − 3x = x(x − 3).</li>
+                <li>Como x ≥ 1, dividir por x positivo conserva el orden: x − 3 ≥ 0. En x = 3 ambos lados originales valen 2; en x = 1 la desigualdad falla. Solución: [3; +∞).</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para √A = B son condición de equivalencia A = B² y B ≥ 0, con A y B definidos. Para √A ≥ B, si B ≤ 0 basta con exigir A ≥ 0; si B &gt; 0, además exigí A ≥ B².</p>
+              <p class="lesson-contrast">El radicando x = 0 separa tres casos: √x existe en 0, 1/√x no existe en 0, y ∛x existe también para x negativo. Al elevar al cuadrado un miembro que puede ser negativo se pierde información de signo.</p>
+              <div class="lesson-practice">
+                <p><strong>Completá el paso.</strong> En √(x − 2) &gt; x − 4, ¿qué pasa en [2; 4)? ¿Qué condición hay que resolver por separado para x ≥ 4?</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>En [2; 4) el miembro derecho es negativo y la raíz existe y es no negativa. Para x ≥ 4, ambos son no negativos, así que la comparación equivale a x − 2 &gt; (x − 4)².</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-5"></div>
@@ -495,7 +602,7 @@
               <p>
                 <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
                 En <span class="eq">f(x) = k &middot; &radic;(ax + b) + c</span>, como <span class="eq">&radic;(ax + b) &ge; 0</span> siempre,
-                el signo de <span class="eq">k</span> determina el <span class="gloss-term" data-gloss="conjunto_imagen">conjunto imagen</span>:
+                para <span class="eq">a &ne; 0</span> y con el dominio máximo, el signo de <span class="eq">k</span> determina el <span class="gloss-term" data-gloss="conjunto_imagen">conjunto imagen</span>:
                 si <span class="eq">k &gt; 0</span>, <span class="eq">Im(f) = [c; +&infin;)</span>; si <span class="eq">k &lt; 0</span>, la curva se refleja hacia abajo y resulta
                 <span class="eq">Im(f) = (&minus;&infin;; c]</span>. El signo de <span class="eq">a</span> decide si el dominio corre a la derecha <span class="eq">[&minus;b/a; +&infin;)</span> o a la izquierda <span class="eq">(&minus;&infin;; &minus;b/a]</span>.
               </p>
@@ -521,7 +628,27 @@
             </div>
 
             <div class="ri-warning-box">
-              <strong>Cuidado con la imagen de <span class="eq">&radic;</span>:</strong> nunca respondas <span class="eq">Im(f) = &Ropf;</span> para una raíz de índice par. Por ejemplo, <span class="eq">f(x) = 2 &minus; &radic;(x + 1)</span> parte en <span class="eq">(&minus;1; 2)</span> y desciende, por lo que <span class="eq">Im(f) = (&minus;&infin;; 2]</span>.
+              <strong>Cuidado con la imagen de <span class="eq">&radic;</span>:</strong> en la familia <span class="eq">k·&radic;(ax + b) + c</span>, la imagen está acotada de un lado. Por ejemplo, <span class="eq">f(x) = 2 &minus; &radic;(x + 1)</span> parte en <span class="eq">(&minus;1; 2)</span> y desciende, por lo que <span class="eq">Im(f) = (&minus;&infin;; 2]</span>.
+            </div>
+
+            <div class="lesson">
+              <h3 id="imagen-con-restriccion">Hallar la imagen cuando un tramo limita el radical</h3>
+              <p>El dominio indica las entradas que se pueden usar. Para hallar la imagen, transformá esas entradas en el orden en que aparecen en la fórmula. La raíz cuadrada es creciente para entradas no negativas.</p>
+              <p>Sea f(x) = 2 − √(x + 1) para −1 ≤ x &lt; 3. Seguimos la frontera de cada operación.</p>
+              <ol class="lesson-steps">
+                <li>Al sumar 1, el radicando recorre [0; 4). Al sacar raíz, recorre [0; 2).</li>
+                <li>Al multiplicar por −1, el orden se invierte y el intervalo queda (−2; 0]. Al sumar 2 resulta Im(f) = (0; 2].</li>
+                <li>La ecuación 2 − √(x + 1) = 0 da x = 3, pero el extremo es abierto. En este tramo, f es positiva en todo su dominio y 0 queda fuera de la imagen.</li>
+              </ol>
+              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para k√(ax + b) + c, la regla del semieje requiere a ≠ 0, k ≠ 0 y el dominio máximo. Si a = 0, la expresión es constante cuando b ≥ 0 y no existe en ℝ cuando b &lt; 0. Si k = 0, sigue siendo necesario que la raíz original exista y la imagen en ese dominio es {c} si hay entradas.</p>
+              <p class="lesson-contrast">Si agregás otra rama con dominio disjunto, uní las imágenes de las dos ramas. Un valor excluido de la primera puede aparecer en la segunda.</p>
+              <div class="lesson-practice">
+                <p><strong>Estudio autónomo.</strong> A la rama del ejemplo se añade f(x) = 1 − x para 3 ≤ x ≤ 5. Hallá el dominio, la imagen y los ceros de la función completa.</p>
+                <details>
+                  <summary>Compará después de resolver</summary>
+                  <p>Dominio [−1; 5]. La segunda rama recorre [−4; −2], así que la imagen es [−4; −2] ∪ (0; 2]. Ninguna rama admite cero dentro de su propio intervalo.</p>
+                </details>
+              </div>
             </div>
 
             <div data-check="sec-6"></div>

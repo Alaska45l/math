@@ -21,7 +21,8 @@ import {
   LEARNING_STAGES,
   TRANSFER_DISTANCES,
 } from './events.js';
-import { resolveCompetencyId } from './competencies.js';
+import { getCompetency, resolveCompetencyId } from './competencies.js';
+import { getInstructionalAnchor } from './curriculum-registry.js';
 import {
   MemoryStorage,
   recordLearningEvent,
@@ -547,10 +548,16 @@ export function buildDebriefReport(session) {
           const prefix = Object.keys(session.repairDirectory).find((p) => cid.startsWith(p));
           if (prefix) {
             const target = session.repairDirectory[prefix];
-            if (!repairMap.has(target.href)) {
-              repairMap.set(target.href, { ...target, competencyIds: [cid] });
-            } else if (!repairMap.get(target.href).competencyIds.includes(cid)) {
-              repairMap.get(target.href).competencyIds.push(cid);
+            const competency = getCompetency(cid);
+            const studySection = competency?.sectionId && getInstructionalAnchor(competency);
+            const href = session.repairDirectory === DEFAULT_UNIT_DIRECTORY && studySection
+              ? `${target.href}#${studySection}`
+              : target.href;
+            if (!repairMap.has(href)) {
+              const label = href === target.href ? target.label : `${target.label} · ${competency.title}`;
+              repairMap.set(href, { ...target, href, label, competencyIds: [cid] });
+            } else if (!repairMap.get(href).competencyIds.includes(cid)) {
+              repairMap.get(href).competencyIds.push(cid);
             }
           }
         }
@@ -768,7 +775,6 @@ export function mountBossArena(host, config, { onEvent, vn, storage } = {}) {
         ]),
         evidencePill,
       ]),
-      h('p', { class: 'boss-phase-meta small muted' }, `Competencias evaluadas: ${(phase.competencyIds || []).join(' · ')}`),
       h('p', { class: 'boss-phase-prompt' }, phase.prompt)
     );
 

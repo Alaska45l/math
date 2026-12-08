@@ -811,3 +811,211 @@
     background: #fff !important;
   }
 }
+
+/* ---------- Lección Teórica Ampliada (Unidad 06 · Polinomios) ---------- */
+.poly-prose h3 {
+  margin: 22px 0 8px;
+  color: var(--yellow);
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+}
+
+.poly-prose ul,
+.poly-prose ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  max-width: 82ch;
+  line-height: 1.65;
+}
+
+.poly-prose li + li {
+  margin-top: 6px;
+}
+
+.poly-eq-block {
+  display: block;
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--yellow);
+  background: rgba(230, 211, 138, 0.06);
+  font-family: var(--font-hand);
+  font-size: 1.14rem;
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.poly-theory-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+@media (max-width: 820px) {
+  .poly-theory-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.poly-worked-example {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line, var(--border));
+  border-left: 3px solid var(--yellow);
+  background: rgba(230, 211, 138, 0.05);
+}
+
+.poly-worked-example__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.poly-worked-example__title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.22rem;
+  color: var(--yellow);
+}
+
+.poly-worked-example__tag {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border: 1px solid var(--yellow);
+  color: var(--yellow);
+}
+
+.poly-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+@media (max-width: 820px) {
+  .poly-contrast-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.poly-contrast-col {
+  padding: 12px 14px;
+  border: 1px solid var(--line, var(--border));
+}
+
+.poly-contrast-col--wrong {
+  border-left: 3px solid var(--pink);
+  background: rgba(227, 161, 161, 0.06);
+}
+
+.poly-contrast-col--right {
+  border-left: 3px solid var(--green);
+  background: rgba(174, 209, 162, 0.06);
+}
+
+.poly-contrast-col__title {
+  margin: 0 0 6px;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.poly-contrast-col--wrong .poly-contrast-col__title {
+  color: var(--pink);
+}
+
+.poly-contrast-col--right .poly-contrast-col__title {
+  color: var(--green);
+}
+
+.poly-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--line, var(--border));
+}
+
+.poly-repr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.poly-repr-table th,
+.poly-repr-table td {
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--line, var(--border));
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.poly-repr-table th {
+  color: var(--yellow);
+  font-family: var(--font-hand);
+  font-size: 1.04rem;
+  background: rgba(230, 211, 138, 0.06);
+}
+
+.poly-repr-table tr:last-child td {
+  border-bottom: none;
+}
+
+.poly-ruffini-table {
+  width: auto;
+  min-width: 280px;
+  border-collapse: collapse;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  text-align: center;
+}
+
+.poly-ruffini-table th,
+.poly-ruffini-table td {
+  padding: 6px 12px;
+  border: 1px solid var(--line, var(--border));
+}
+
+.poly-ruffini-table .is-root {
+  color: var(--blue);
+  font-weight: 700;
+  border-right: 2px solid var(--yellow);
+}
+
+.poly-ruffini-table .is-rem {
+  color: var(--yellow);
+  font-weight: 700;
+  border-left: 2px solid var(--yellow);
+  background: rgba(230, 211, 138, 0.08);
+}
+
+.poly-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+@media (max-width: 920px) {
+  .poly-methods-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.poly-method-card {
+  padding: 13px 15px;
+  border: 1px solid var(--line, var(--border));
+  border-top: 2px solid var(--blue);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.poly-method-card h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--yellow);
+}
