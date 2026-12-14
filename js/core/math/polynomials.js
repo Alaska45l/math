@@ -693,7 +693,7 @@ export function polyDiv(P, Q) {
 /**
  * Synthetic division (Ruffini's Rule) by linear divisor (a*x - b).
  * - ruffini(P, r) divides by (x - r)
- * - ruffini(P, { a, b }) divides by (a*x - b), rescaling quotient = C_0(x) / a.
+ * - ruffini(P, { a, b }) divides by (a*x - b), rescaling quotient = C*(x) / a.
  */
 export function ruffini(P, rootOrSpec) {
   let a = rat(1);

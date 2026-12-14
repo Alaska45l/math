@@ -498,7 +498,7 @@ export function initEcuacionesIrracionales(host) {
 
       renderReadout(board.readout, `Función por tramos · ${pw.title}`, [
         ['Dominio e Imagen', `Dom = ${pw.domText} · Im = ${pw.imText}`],
-        ['Ceros y unicidad', `C₀ = ${analysis.zerosFormatted} · Función válida: ${analysis.isValidFunction ? 'Sí' : 'Colisión en bordes'}`],
+        ['Ceros y unicidad', `Z(f) = ${analysis.zerosFormatted} · Función válida: ${analysis.isValidFunction ? 'Sí' : 'Colisión en bordes'}`],
       ]);
       return;
     }
@@ -561,7 +561,7 @@ export function initEcuacionesIrracionales(host) {
     const radSign = st.b >= 0 ? `+ ${fmt(st.b)}` : `${MINUS} ${fmt(Math.abs(st.b))}`;
     renderReadout(board.readout, `Gráfica radical: f(x) = ${fmt(st.k)}·√(${fmt(aSafe)}x ${radSign}) ${st.c >= 0 ? `+ ${fmt(st.c)}` : `${MINUS} ${fmt(Math.abs(st.c))}`}`, [
       ['Dominio e Imagen', `Dom = ${study.domain.domainFormatted} · Im = ${study.image.formatted}`],
-      ['Ceros y punto inicial', `C₀ = ${study.zerosFormatted} · Vértice inicial: ${study.startPoint?.formatted || '—'}`],
+      ['Ceros y punto inicial', `Z(f) = ${study.zerosFormatted} · Vértice inicial: ${study.startPoint?.formatted || '—'}`],
     ]);
   };
 

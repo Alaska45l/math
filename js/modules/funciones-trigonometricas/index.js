@@ -49,43 +49,43 @@ export const LESSON_SECTIONS = [
   {
     id: 'sec-1',
     chapter: 'Capítulo 1 · Sistemas Angulares, Congruencia y Plano Cartesiano',
-    title: 'Sistemas angulares, congruencia y clases de equivalencia C_α',
+    title: 'Del giro a la dirección',
     short: '1 · Congruencia C_α',
   },
   {
     id: 'sec-2',
     chapter: 'Capítulo 1 · Sistemas Angulares, Congruencia y Plano Cartesiano',
-    title: 'Definición cartesiana (abs, ord, r.v.) y signos en los 4 cuadrantes',
+    title: 'Coordenadas y razones trigonométricas',
     short: '2 · Definición Cartesiana',
   },
   {
     id: 'sec-3',
     chapter: 'Capítulo 2 · Las 6 Funciones Trigonométricas y sus Gráficas',
-    title: 'Seno y coseno: gráficas, análisis completo y biyectividad',
+    title: 'Las gráficas del seno y del coseno',
     short: '3 · Seno y Coseno',
   },
   {
     id: 'sec-4',
     chapter: 'Capítulo 2 · Las 6 Funciones Trigonométricas y sus Gráficas',
-    title: 'Tangente, cotangente, secante y cosecante (dominios diferenciados)',
+    title: 'Tangente, cotangente, secante y cosecante',
     short: '4 · Tg, Cotg, Sec, Cosec',
   },
   {
     id: 'sec-5',
     chapter: 'Capítulo 3 · Identidades, Reducción y Ecuaciones Periódicas',
-    title: 'Ángulos notables, identidad pitagórica, reducción al I cuadrante e identidades',
+    title: 'Valores exactos e identidades',
     short: '5 · Identidades y Reducción',
   },
   {
     id: 'sec-6',
     chapter: 'Capítulo 3 · Identidades, Reducción y Ecuaciones Periódicas',
-    title: 'Ecuaciones trigonométricas, soluciones periódicas en C_α y control de polos',
+    title: 'Ecuaciones y soluciones periódicas',
     short: '6 · Ecuaciones Periódicas',
   },
   {
     id: 'sec-7',
     chapter: 'Capítulo 3 · Identidades, Reducción y Ecuaciones Periódicas',
-    title: 'Estudio integral de restricciones, validez e inversas',
+    title: 'Restricciones e inversas',
     short: '7 · Restricciones e Inversas',
   },
 ];
@@ -679,7 +679,11 @@ function initFadingExamples() {
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const level = btn.getAttribute('data-fade-btn');
-        btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        btns.forEach((b) => {
+          const selected = b === btn;
+          b.classList.toggle('is-active', selected);
+          b.setAttribute('aria-pressed', String(selected));
+        });
         panels.forEach((p) => {
           if (p.getAttribute('data-fade-panel') === level) p.removeAttribute('hidden');
           else p.setAttribute('hidden', '');

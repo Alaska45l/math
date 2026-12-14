@@ -1,6 +1,6 @@
 /**
  * radiografia.js — Submódulo 2: La Radiografía Cartesiana.
- * C₀, C⁺, C⁻, monotonía (↑/↓), extremos locales vs. absolutos,
+ * Z(f), C⁺, C⁻, monotonía (↑/↓), extremos locales vs. absolutos,
  * la trampa "negativa pero creciente" y el Candado del Eje X.
  */
 import { h, s, mount, byId, on, setPressed, chalkIcon } from '../../core/dom.js';
@@ -20,12 +20,12 @@ const X0 = KNOTS[0][0], X1 = KNOTS[KNOTS.length - 1][0];
 const LENSES = [
   {
     id: 'signos',
-    label: 'Lente 1: C₀, C⁺ y C⁻',
+    label: 'Lente 1: Z(f), C⁺ y C⁻',
     title: '¿Arriba o abajo del eje X?',
     body: [
       h('p', null, 'Esta lente solo mira el ', h('strong', null, 'signo'), ' de la salida: si la curva anda por arriba del eje X, por abajo, o justo encima.'),
       h('ul', null,
-        h('li', null, h('strong', null, 'Ceros o raíces: C₀ = {−3; 0; 4}. '), 'Son los x donde la curva toca el eje: ahí f(x) = 0.'),
+        h('li', null, h('strong', null, 'Ceros o raíces: Z(f) = {−3; 0; 4}. '), 'Son los x donde la curva toca el eje: ahí f(x) = 0.'),
         h('li', null, h('strong', null, 'Positividad: C⁺ = [−4; −3) ∪ (0; 4). '), 'Los x para los que la curva queda arriba del eje (f(x) > 0).'),
         h('li', null, h('strong', null, 'Negatividad: C⁻ = (−3; 0) ∪ (4; 5]. '), 'Los x para los que la curva queda abajo (f(x) < 0).'),
       ),
@@ -211,7 +211,7 @@ export function initRadiografia(container) {
         marks.append(dot(r, 0, 'var(--yellow)'));
       });
       const lx = plane.sx(-1.6), ly = plane.sy(0.7);
-      labels.append(label(lx, ly, 'C₀', 'middle', 'var(--yellow)', 'rad-c0'));
+      labels.append(label(lx, ly, 'Z(f)', 'middle', 'var(--yellow)', 'rad-c0'));
     } else if (state.lens === 'monotonia') {
       const pos = { stroke: 'var(--blue)', 'stroke-width': 4 };
       const neg = { stroke: 'var(--ink)', 'stroke-width': 3.5, 'stroke-dasharray': '5 4' };

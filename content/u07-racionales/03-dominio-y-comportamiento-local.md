@@ -1,6 +1,29 @@
 # 3. ¿Qué ocurre cerca de un punto excluido?
 
-**Objetivo: U07.07.** Usá la factorización y conservá el dominio original. No necesitamos una definición formal de límite para esta lectura de factores.
+**Objetivo: U07.07.**
+
+Tres sensores comparten una entrada deshabilitada, $x=1$. ¿Podemos deducir qué mostrarán cuando nos acerquemos a 1 usando otras entradas? Factorizá $x^2-1$ y dividí por $x-1$.
+
+<details>
+<summary>Comprobá tu respuesta</summary>
+
+La regla corta es $x+1$ para $x\ne1$, pero el original sigue sin dar salida en 1.
+
+</details>
+
+## Tres gráficas pierden la misma entrada
+
+Para $x\ne1$, A es $(x^2-1)/(x-1)=x+1$, B es $(x-1)/(x-1)^2=1/(x-1)$ y C es $(x-1)^2(x+1)/(x-1)=(x-1)(x+1)$. Completá primero las dos filas con entradas más alejadas de 1.
+
+| Entrada | A | B | C |
+|---|---:|---:|---:|
+| 0,9 | 1,9 | −10 | −0,19 |
+| 0,99 | 1,99 | −100 | −0,0199 |
+| 1 | Sin valor | Sin valor | Sin valor |
+| 1,01 | 2,01 | 100 | 0,0201 |
+| 1,1 | 2,1 | 10 | 0,21 |
+
+Contrastá los dos primeros casos en el simulador. Para C, volvé al primero y cambiá la multiplicidad de arriba a 2, con la de abajo en 1. Mové la sonda a ambos lados de 1. A y C tienen puntos abiertos en $(1,2)$ y $(1,0)$ respectivamente. En B, dibujá la vertical $x=1$. El signo de $x-1$ explica por qué una rama baja y la otra sube. Los números sugieren el comportamiento y las fórmulas reducidas lo explican.
 
 ## El dominio dice dónde; la factorización explica cómo
 
@@ -8,7 +31,9 @@ Que una fórmula no exista en $x=a$ no predice por sí solo el comportamiento ce
 
 $$ P=(x-a)^m p(x),\qquad Q=(x-a)^n q(x),\qquad p(a)q(a)\ne0. $$
 
-Si $P(a)\ne0$, tomamos $m=0$: no hay factor $x-a$ que extraer de $P$. Análogamente $n=0$ si $Q(a)\ne0$. Si $a$ es un cero del denominador, $n\ge1$ y $a$ sigue excluido de la función original. Cerca de $a$, con $x\ne a$, el cociente es $(x-a)^{m-n}R(x)$, con $R=p/q$. Como $p,q$ son continuos y $q(a)\ne0$, el valor de $R(x)$ se aproxima a $R(a)\ne0$: en un intervalo suficientemente chico conserva ese signo. Por eso, el exponente residual $m-n$ controla qué hace el resto:
+Si $P(a)\ne0$, tomamos $m=0$: no hay factor $x-a$ que extraer de $P$. Análogamente $n=0$ si $Q(a)\ne0$. Si $a$ es un cero del denominador, $n\ge1$ y $a$ sigue excluido de la función original. Cerca de $a$, con $x\ne a$, el cociente es $(x-a)^{m-n}R(x)$, con $R=p/q$. El número $m-n$ cuenta qué queda del factor. Si es negativo, todavía hay copias en el denominador. Si vale cero, el factor desaparece de la regla reducida. Si es positivo, quedan copias en el numerador.
+
+¿Cómo sabemos que $R(x)$ no cambia esa clasificación? Como $p,q$ son continuos y $q(a)\ne0$, $R(x)$ se acerca a $R(a)\ne0$. Por ejemplo, si $R(a)=3$, al acercarnos lo suficiente podemos exigir $2<R(x)<4$. Así, el signo y el tamaño de $R(x)$ son estables en ese entorno. Lo que se hace diminuto o crece sin cota viene del factor $(x-a)^{m-n}$.
 
 | Exponente residual | Qué se observa al acercarse a $a$ | Qué falta en la gráfica |
 |---|---|---|
@@ -18,7 +43,7 @@ Si $P(a)\ne0$, tomamos $m=0$: no hay factor $x-a$ que extraer de $P$. Análogame
 
 Si $P$ es el polinomio cero, no se le asigna una multiplicidad finita: la función es $0$ donde $Q\ne0$ y tiene un agujero de altura $0$ en cada cero real de $Q$.
 
-**Contraste en un mismo lugar.** Cerca de $a=2$, $\frac{x-2}{(x-2)^3}=1/(x-2)^2$ crece positivamente por ambos lados; $\frac{(x-2)(x+1)}{x-2}$ se acerca a $3$ por ambos lados; $\frac{(x-2)^2}{x-2}$ se acerca a $0$ y cambia de signo. Los tres excluyen $2$. En el explorador de agujeros y asíntotas, predecí la altura o el sentido desde cada lado antes de acercar la sonda: una lista de valores observados no explica la diferencia, pero ayuda a poner a prueba tu predicción.
+El conjunto de ceros $Z(f)$ reúne las entradas de $\operatorname{Dom}(f)$ con salida cero. Buscá los ceros del numerador y descartá los del denominador original. Un agujero sobre el eje horizontal sigue fuera del dominio.
 
 ## Un punto faltante no siempre quita una altura
 

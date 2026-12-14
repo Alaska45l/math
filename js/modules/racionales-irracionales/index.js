@@ -80,7 +80,7 @@ export const LESSON_SECTIONS = [
   {
     id: 'sec-6',
     chapter: 'Capítulo 2 · Funciones y Ecuaciones Irracionales',
-    title: 'Gráficas radicales desplazadas, imagen, C₀ y funciones por tramos mixtas',
+    title: 'Gráficas radicales desplazadas, imagen, Z(f) y funciones por tramos mixtas',
     short: '6 · Gráficas y Tramos',
   },
 ];
@@ -378,17 +378,17 @@ export const CHECKS_DATA = {
       diagnosticIds: ['hole_vs_va_multiplicity_confusion'],
       kind: 'solution_set',
       prompt:
-        'Para f(x) = 2x² / (x² + x), ¿cuál es su conjunto de ceros C₀?',
+        'Para f(x) = 2x² / (x² + x), ¿cuál es su conjunto de ceros Z(f)?',
       expected: '∅',
       placeholder: 'Ej: {5} (o sin solución)',
       diagContext: { target: 'rational_zeros', holeX: 0 },
       hints: [
         'Primero hallá el dominio factorizando el denominador: x(x + 1) ≠ 0 excluye x = 0 y x = −1.',
         'Aunque el numerador 2x² se anula únicamente en x = 0, en ese punto hay un agujero en (0; 0).',
-        'Confirmá si x = 0 pertenece o no al dominio original para decidir qué elementos quedan en C₀.',
+        'Confirmá si x = 0 pertenece o no al dominio original para decidir qué elementos quedan en Z(f).',
       ],
       solution:
-        'El único cero del numerador es x = 0, pero 0 ∉ Dom(f) = ℝ − {−1; 0}; por lo tanto C₀ = ∅.',
+        'El único cero del numerador es x = 0, pero 0 ∉ Dom(f) = ℝ − {−1; 0}; por lo tanto Z(f) = ∅.',
     },
     {
       id: 'ri-sec4-q3',

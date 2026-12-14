@@ -1,6 +1,15 @@
 # 4. Leer el extremo del gráfico y reconstruir una familia
 
-**Objetivos: U07.08–U07.09.** Recuperá grados y división de polinomios. Separá dos preguntas: qué pasa cerca de una entrada prohibida y qué pasa a medida que las entradas se alejan de cualquier valor fijo.
+**Objetivos: U07.08–U07.09.**
+
+Un gráfico puede seguir cambiando aunque parezca pegarse a una recta. En $g(x)=2+6/(x^2+1)$ calculá la diferencia con 2 para $x=\pm1,\pm3,\pm10$.
+
+<details>
+<summary>Comprobá tu respuesta</summary>
+
+Las diferencias positivas son 3, 0,6 y $6/101$. Si pedís un error menor a 0,01, basta $|x|\ge25$ porque $6/(25^2+1)<0{,}01$ y el denominador solo aumenta. Podés ajustar la distancia al origen para cualquier tolerancia positiva.
+
+</details>
 
 ## De los factores dominantes a la asíntota
 
@@ -20,6 +29,21 @@ Por ejemplo, $\frac{2x^2+3x-1}{x^2+1}=2+\frac{3x-3}{x^2+1}$. El cociente del res
 <summary>Ver razonamiento</summary>
 
 Si $b\ne0$, el denominador tiene grado $2$. Con $a=0$ el numerador tiene grado $1$ y la altura asintótica es $0$; con $a\ne0$ la altura es $a/b$. Tienen asíntota $y=2$ exactamente los pares con $b\ne0$ y $a=2b$. Por separado, **todos** los modelos alcanzan $2$ en $x=0$: el denominador vale $1$ y el numerador $2$, sin importar los parámetros. Para los modelos con asíntota $y=2$, la diferencia $F_{a,b}(x)-2=3x/(bx^2+1)$ se anula solo allí. Alcanzar una altura y aproximarse a ella en el extremo son hechos distintos. Si $b=0$, el denominador es $1$ y queda un polinomio de grado $2$ o $1$ (el coeficiente $3$ no desaparece). En ningún caso de $b=0$ hay asíntota horizontal.
+
+</details>
+
+## Leer la función completa
+
+**Modelo.** Sea $f(x)=(3x^2-3)/(x^2+x-2)$. Factorizar revela $(x-1)(3x+3)/((x-1)(x+2))$. El dominio excluye $-2$ y $1$ y, allí, $f(x)=3-3/(x+2)$. Su único cero es $-1$. La regla reducida muestra signo positivo para $x<-2$ y para $x>-1$ salvo $1$, y negativo para $-2<x<-1$. En $-2$ la gráfica sube sin cota desde la izquierda y baja sin cota desde la derecha. Al alejarte del origen, $-3/(x+2)$ se achica, así que la separa cada vez menos de $y=3$. En $x=1$ falta el punto $(1,2)$.
+
+Para obtener la imagen, preguntá qué entradas dan una altura $y$. La ecuación $y=3-3/(x+2)$ excluye $3$ y da una única entrada para cada otra altura. La única entrada que daría $2$ es $1$, prohibida. Así, $\operatorname{Im}(f)=\mathbb R\setminus\{2,3\}$.
+
+**Por tu cuenta.** Estudiá $g(x)=(x^2-9)/(x^2-x-6)$. Construí un boceto y acompañalo con dominio, ceros, signos, imagen y comportamiento junto a las exclusiones y lejos del origen.
+
+<details>
+<summary>Ver corrección y criterios</summary>
+
+$g(x)=1+1/(x+2)$ para $x\notin\{-2,3\}$. $Z(g)=\{-3\}$, $g>0$ en $(-\infty,-3)\cup(-2,3)\cup(3,\infty)$ y $g<0$ en $(-3,-2)$. Junto a $-2$ baja sin cota desde la izquierda y sube desde la derecha. La horizontal es $y=1$ y falta el punto $(3,6/5)$. El valor $1$ es imposible y $6/5$ solo tendría preimagen en 3, por lo que $\operatorname{Im}(g)=\mathbb R\setminus\{1,6/5\}$. Comprobá que tu boceto conserve ambas exclusiones y que hayas estudiado las preimágenes de las alturas faltantes.
 
 </details>
 

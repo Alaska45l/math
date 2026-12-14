@@ -1,6 +1,15 @@
 # 5. Raíces reales: invertir sin perder el signo
 
-**Objetivos: U07.10–U07.12.** Recuperá potencias y raíces, inversión de funciones, y diferencia entre implicación y equivalencia.
+**Objetivos: U07.10–U07.12.**
+
+Un despeje produjo dos candidatos para una ecuación con raíz. ¿Cómo puede pasar que uno tenga el cuadrado correcto y aun así falle? Escribí las soluciones de $u^2=9$ y comparalas con $\sqrt9$.
+
+<details>
+<summary>Comprobá tu respuesta</summary>
+
+La primera tiene dos soluciones y la raíz principal devuelve solo la salida no negativa.
+
+</details>
 
 ## ¿Por qué la raíz cuadrada no da dos valores?
 
@@ -57,6 +66,23 @@ En el original, el miembro derecho representa la salida de una raíz principal, 
 <summary>Ver razonamiento</summary>
 
 Es necesario $x\ge-4$ y $x\le2$. En ese intervalo el cuadrado es reversible: $x+4=(2-x)^2$ implica $x(x-5)=0$. Solo $0$ cumple las restricciones, y $\sqrt4=2$. La solución es $\{0\}$.
+
+</details>
+
+## Dos radicales, dos decisiones de signo
+
+**Modelo completo.** Resolvé $\sqrt{x+1}+\sqrt{x-2}=3$.
+
+1. Las dos raíces existen si $x\ge2$. Aislá $\sqrt{x+1}=3-\sqrt{x-2}$. El lado derecho debe ser no negativo, así que también $\sqrt{x-2}\le3$, es decir $x\le11$.
+2. En $[2,11]$ los dos lados son no negativos. Elevar al cuadrado es reversible y da $x+1=x+7-6\sqrt{x-2}$. Conservá el doble producto al desarrollar el cuadrado de una diferencia.
+3. Al reordenar queda $\sqrt{x-2}=1$. Volver a cuadrar es reversible porque ambos lados son no negativos. Resulta $x=3$, que pertenece al intervalo guardado. En el original $\sqrt4+\sqrt1=3$. Es la única solución.
+
+**Por tu cuenta.** Resolvé $\sqrt{x+8}+\sqrt{x-1}=5$. Escribí cuándo cada cuadrado es reversible y verificá las candidatas en el original.
+
+<details>
+<summary>Ver corrección y criterios</summary>
+
+Primero $x\ge1$. Al aislar la primera raíz, $5-\sqrt{x-1}\ge0$ exige $x\le26$. En el intervalo permitido, al cuadrar queda $x+8=x+24-10\sqrt{x-1}$, es decir $\sqrt{x-1}=8/5$. Cuadrar da $x=89/25$. En el original las raíces valen $17/5$ y $8/5$. Verificá que tu procedimiento conserve el intervalo, el término cruzado y la prueba final.
 
 </details>
 

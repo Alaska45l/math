@@ -122,7 +122,7 @@ const TOKEN_NOTES = {
     note: 'Altura exacta donde la recta corta al eje vertical Y: punto (0; b). En problemas reales marca el valor inicial en t = 0.',
   },
   aSeg: {
-    label: 'Abscisa al origen a (raíz C₀)',
+    label: 'Abscisa al origen a (raíz)',
     note: 'Corte exacto con el eje horizontal X: punto (a; 0). Solo aparece en la forma segmentaria x/a + y/b = 1 cuando la recta no es horizontal ni pasa por (0; 0).',
   },
   bSeg: {
@@ -483,7 +483,7 @@ export function createPiecewiseLinearPreview(host) {
       h(
         'div',
         { class: 'muted small' },
-        `Dom = ${study.domain} · Im = ${study.image} · C₀ = ${study.C0} · C⁺ = ${study.CPlus} · C⁻ = ${study.CMinus} · Biyectiva: ${study.isBijective ? 'Sí' : 'No'}`
+        `Dom = ${study.domain} · Im = ${study.image} · Z(f) = ${study.C0} · C⁺ = ${study.CPlus} · C⁻ = ${study.CMinus} · Biyectiva: ${study.isBijective ? 'Sí' : 'No'}`
       )
     );
   }

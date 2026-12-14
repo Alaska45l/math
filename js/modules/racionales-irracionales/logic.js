@@ -85,7 +85,7 @@ export const RI_DIAGNOSTICS = Object.freeze({
     pose: 'sospecha',
     category: 'conceptual',
     message:
-      'Compará las multiplicidades en el punto excluido: si mult_P(a) >= mult_Q(a), el factor se cancela y deja un punto agujero (cuya altura se calcula en la simplificada, sin entrar en C₀). Si mult_P(a) < mult_Q(a), dispara una asíntota vertical.',
+      'Compará las multiplicidades en el punto excluido: si mult_P(a) >= mult_Q(a), el factor se cancela y deja un punto agujero (cuya altura se calcula en la simplificada, sin entrar en Z(f)). Si mult_P(a) < mult_Q(a), dispara una asíntota vertical.',
   },
   inverted_ha_degree_or_coeff_ratio: {
     id: 'inverted_ha_degree_or_coeff_ratio',

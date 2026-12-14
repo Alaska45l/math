@@ -124,7 +124,7 @@ export const EXP_COMPETENCIES = Object.freeze([
     sectionId: 'sec-9',
     chapter: 4,
     order: 9,
-    title: 'Radiografía analítica completa: Dom, Im, asíntota, C₀, C⁺, C⁻ y monotonía',
+    title: 'Radiografía analítica completa: Dom, Im, asíntota, Z(f), C⁺, C⁻ y monotonía',
     description:
       'Realiza el informe exhaustivo de una función trasladada f(x) = c − (1/a)ˣ deduciendo ceros mediante igualación de bases e intervalos de signos coherentes con el crecimiento analítico.',
     prerequisiteIds: ['exponentials.shifts_and_horizontal_asymptote'],

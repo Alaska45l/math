@@ -341,7 +341,7 @@ export function initConstructorRectas(host) {
         rootDot.setAttribute('cy', cy.toFixed(1));
         rootLabel.setAttribute('x', clampPx(cx + 8, board.plotBox.x + 8, board.plotBox.x + board.plotBox.w - 90).toFixed(1));
         rootLabel.setAttribute('y', (cy - 9).toFixed(1));
-        rootLabel.textContent = `C₀(${fmtRat(study.xIntercept.x)}; 0)`;
+        rootLabel.textContent = `Corte (${fmtRat(study.xIntercept.x)}; 0)`;
 
         // Arco α con semieje +X
         if (!study.isHorizontal && study.angleDeg > 1) {
@@ -382,7 +382,7 @@ export function initConstructorRectas(host) {
       readout.replaceChildren(
         h('div', {}, [
           h('strong', {}, `${study.forms.explicit.text} · `),
-          h('span', {}, `m = ${mStr} · α ≈ ${fmtNumberEsAR(study.angleDeg, 1)}° · C₀ = ${study.C0}`),
+          h('span', {}, `m = ${mStr} · α ≈ ${fmtNumberEsAR(study.angleDeg, 1)}° · Z(f) = ${study.C0}`),
         ]),
         h(
           'div',

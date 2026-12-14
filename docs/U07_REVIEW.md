@@ -1,6 +1,12 @@
 # U07 · Revisión independiente de los manuscritos
 
+Las puntuaciones y referencias de la primera intervención corresponden a la versión anterior a la segunda auditoría.
+
 **Dictamen: los 15 objetivos superan el umbral para integrar el contenido.** La revisión matemática no encontró errores graves pendientes en los manuscritos corregidos. La puntuación editorial mínima es **88,75**, la media simple **95,67** y la máxima **100**. El piloto integrado supera también la verificación focalizada; el cierre global queda pendiente de la expansión. Ninguna cifra mide desempeño de estudiantes.
+
+## Revisión focalizada de la segunda intervención
+
+La revisión independiente recalculó las operaciones anidadas, las dos inecuaciones, el estudio completo de dominio, signos e imagen, y las ecuaciones con dos radicales. También comprobó los valores de la tabla local y que los controles del simulador reproduzcan los tres casos. Se corrigieron las recuperaciones iniciales para que el estudiante pueda hacer la cuenta antes de desplegar la respuesta. Los casos con dos radicales consolidan la misma estrategia y se consideran práctica cercana.
 
 ## Método y alcance
 

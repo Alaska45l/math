@@ -365,7 +365,7 @@
       <!-- ====================================================================
            BLOQUE TEÓRICO 2 · VINCULADO A PESTAÑA 2 (#panel-radiografia)
            Competencias:
-           - functions.domain_image_and_sign_sets (C₀, C⁺, C⁻ y Candado del eje X)
+           - functions.domain_image_and_sign_sets (Z(f), C⁺, C⁻ y Candado del eje X)
            - functions.monotonicity_extrema_and_continuity (I↑, I↓, extremos, continuidad, discontinuidades y asíntotas)
            ==================================================================== -->
       <article id="teoria-radiografia" class="fn-theory-block" aria-labelledby="teoria-radiografia-title">
@@ -387,7 +387,7 @@
             Uno de los errores más persistentes al ingresar a la universidad consiste en mezclar coordenadas horizontales (<span class="math">x</span>)
             con alturas verticales (<span class="math">y</span>) cuando se escriben los conjuntos de análisis de una función. Para blindar tu lectura,
             aplicá siempre la regla de oro del laboratorio: <strong>salvo el conjunto imagen <span class="math">Im(f)</span> y el valor de las alturas
-            máximas o mínimas, todos los conjuntos de signos (<span class="math">C₀, C⁺, C⁻</span>) y todos los intervalos de monotonía
+            máximas o mínimas, todos los conjuntos de signos (<span class="math">Z(f), C⁺, C⁻</span>) y todos los intervalos de monotonía
             (<span class="math">I↑, I↓</span>) son subconjuntos del dominio y se leen exclusivamente sobre el eje horizontal X</strong>.
           </p>
           <p>
@@ -397,14 +397,14 @@
           </p>
 
           <code class="fn-eq-block">
-            C₀ = { x ∈ Dom(f) / f(x) = 0 }   ·   C⁺ = { x ∈ Dom(f) / f(x) &gt; 0 }   ·   C⁻ = { x ∈ Dom(f) / f(x) &lt; 0 }
+            Z(f) = { x ∈ Dom(f) / f(x) = 0 }   ·   C⁺ = { x ∈ Dom(f) / f(x) &gt; 0 }   ·   C⁻ = { x ∈ Dom(f) / f(x) &lt; 0 }
           </code>
 
           <ul>
             <li>
-              <strong>Conjunto de ceros o raíces (<span class="math">C₀</span>):</strong> reúne las abscisas <span class="math">x</span> donde la gráfica
+              <strong>Conjunto de ceros o raíces (<span class="math">Z(f)</span>):</strong> reúne las abscisas <span class="math">x</span> donde la gráfica
               corta o toca al eje X. Si son puntos aislados, se escriben entre <strong>llaves</strong> <span class="math">{r₁; r₂; ...}</span> (jamás con
-              paréntesis ni corchetes de intervalo). Si no corta al eje X, se escribe el conjunto vacío <span class="math">C₀ = ∅</span>.
+              paréntesis ni corchetes de intervalo). Si no corta al eje X, se escribe el conjunto vacío <span class="math">Z(f) = ∅</span>.
             </li>
             <li>
               <strong>Conjunto de positividad (<span class="math">C⁺</span>) y negatividad (<span class="math">C⁻</span>):</strong> reúnen los intervalos de
@@ -565,7 +565,7 @@
                 La línea continua pasa por todas las alturas intermedias, por lo que <span class="math">Im(f) = [−4; 3]</span>.
               </li>
               <li>
-                <strong>Ceros y signos.</strong> Las entradas que llevan a una altura nula son <span class="math">C₀ = {−4; −1; 3}</span>.
+                <strong>Ceros y signos.</strong> Las entradas que llevan a una altura nula son <span class="math">Z(f) = {−4; −1; 3}</span>.
                 La curva está sobre el eje horizontal en <span class="math">C⁺ = [−5; −4) ∪ (−1; 3)</span> y debajo en
                 <span class="math">C⁻ = (−4; −1) ∪ (3; 4]</span>. Incluí <span class="math">−5</span> y <span class="math">4</span>
                 en los conjuntos correspondientes porque sus puntos existen y conservan el signo requerido.
@@ -625,7 +625,7 @@
 
           <div class="fn-sim-bridge">
             <strong>Puente al Simulador 2 (Pestaña «Radiografía Cartesiana»):</strong>
-            Activá una por una las cuatro lentes de la Radiografía (Lente 1: <span class="math">C₀, C⁺, C⁻</span>; Lente 2: <span class="math">I↑, I↓</span>;
+            Activá una por una las cuatro lentes de la Radiografía (Lente 1: <span class="math">Z(f), C⁺, C⁻</span>; Lente 2: <span class="math">I↑, I↓</span>;
             Lente 3: Extremos; Lente 4: Sombras de Dominio e Imagen). Observá el Candado encendido sobre el eje X, respondé el desafío del submarino
             y completá los <strong>Chequeos 4, 5 y 6</strong>.
           </div>
@@ -1097,10 +1097,10 @@
                   <td><strong>Sombra sobre el eje X</strong> (<span class="math">Dom</span>) y <strong>sombra sobre el eje Y</strong> (<span class="math">Im</span>), respetando puntos llenos <span class="math">[ ]</span> y huecos <span class="math">( )</span>.</td>
                 </tr>
                 <tr>
-                  <td><strong>Ceros y Signos</strong><br>(<span class="math">C₀, C⁺, C⁻</span>)</td>
-                  <td><span class="math">C₀: f(x) = 0</span><br><span class="math">C⁺: f(x) &gt; 0</span> · <span class="math">C⁻: f(x) &lt; 0</span></td>
+                  <td><strong>Ceros y Signos</strong><br>(<span class="math">Z(f), C⁺, C⁻</span>)</td>
+                  <td><span class="math">Z(f): f(x) = 0</span><br><span class="math">C⁺: f(x) &gt; 0</span> · <span class="math">C⁻: f(x) &lt; 0</span></td>
                   <td>Filas donde la salida <span class="math">y</span> vale <span class="math">0</span>, es positiva (<span class="math">+</span>) o es negativa (<span class="math">−</span>).</td>
-                  <td>Se leen en el <strong>eje X</strong>: cortes con el eje X (<span class="math">C₀</span> entre llaves), tramos sobre el eje X (<span class="math">C⁺</span>) y bajo el eje X (<span class="math">C⁻</span>).</td>
+                  <td>Se leen en el <strong>eje X</strong>: cortes con el eje X (<span class="math">Z(f)</span> entre llaves), tramos sobre el eje X (<span class="math">C⁺</span>) y bajo el eje X (<span class="math">C⁻</span>).</td>
                 </tr>
                 <tr>
                   <td><strong>Monotonía y Extremos</strong><br>(<span class="math">I↑, I↓</span>, máx./mín.)</td>

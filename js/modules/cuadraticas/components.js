@@ -306,7 +306,7 @@ export function threeFormsRosettaStrip(state = { a: 1, b: -6, c: 5 }) {
   let factGiftText = '';
   if (model.discriminant < -1e-9) {
     factEqText = 'No factorizable en ℝ (Δ < 0)';
-    factGiftText = `Sin raíces reales (Δ = ${fmtNumClean(model.discriminant)} < 0 → C₀ = ∅)`;
+    factGiftText = `Sin raíces reales (Δ = ${fmtNumClean(model.discriminant)} < 0 → Z(f) = ∅)`;
   } else if (
     model.radicalDecomposition &&
     !model.radicalDecomposition.isExactRational

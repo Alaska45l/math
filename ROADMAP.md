@@ -269,7 +269,7 @@ Split-Workbench, accesibilidad, rendimiento y correcciones de UX pueden avanzar 
 - [ ] Incorporar actividades guiadas de corrección de procedimiento sobre personaje ficticio.
 - [x] Crear desafíos de traducción entre manipulador, gráfico, tabla, expresión simbólica y explicación verbal.
 - [x] Invertir la dirección de la traducción: del gráfico a la fórmula y de la fórmula al gráfico.
-- [x] Diseñar problemas de transferencia sin el widget que sirvió de apoyo (`transfer.js` y fase `Transferir` de `boss-engine.js`).
+- [x] Diseñar problemas de transferencia sin el widget que sirvió de apoyo (`transfer.js` y fase `Aplicar` de `boss-engine.js`).
 - [x] Evitar presentar varias representaciones simultáneas si no añaden una función cognitiva distinta.
 
 #### Criterios de aceptación
@@ -359,7 +359,7 @@ Un jefe no es un formulario decorado ni una prueba de reflejos. Exige reconocimi
 2. **Predecir:** anticipar su comportamiento.
 3. **Modelar:** elegir variables, restricciones y representación.
 4. **Resolver:** ejecutar operaciones y justificar condiciones.
-5. **Transferir:** resolver una variante nueva sin el andamiaje principal.
+5. **Aplicar.** Resolver una variante después de intercalar tareas de distintas unidades.
 6. **Debrief:** informe de fases independientes vs. asistidas y enlaces directos de reparación por unidad.
 
 #### Simulacro y evaluaciones integradoras

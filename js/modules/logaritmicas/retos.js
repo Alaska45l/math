@@ -121,7 +121,7 @@ export const CHALLENGE_TYPES = [
   },
   {
     id: 'radiografia_log_completa',
-    label: '9. Radiografía analítica (Dom, A.V., C₀)',
+    label: '9. Radiografía analítica (Dom, A.V., Z(f))',
     competencyId: 'logarithms.function_inverse_and_analysis',
     prerequisiteIds: ['logarithms.definition_existence_and_special_bases'],
     diagnosticIds: ['closed_bracket_or_horizontal_asymptote_confusion'],
@@ -849,7 +849,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         stage: 'guided_practice',
         transferDistance: 'near',
         diagnosticIds: typeObj.diagnosticIds,
-        badge: 'Familia 9 · Raíz (C₀) Logarítmica',
+        badge: 'Familia 9 · Raíz (Z(f)) Logarítmica',
         prompt: `Calculá la raíz \`x₀\` (corte con el eje X) de la función \`f(x) = ${fTxt}\`:`,
         inputKind: 'number_or_frac',
         expected: analysis.root,
@@ -865,7 +865,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
           `Planteamos ${fTxt} = 0 ⇒ ${argTxt} = ${baseTxt}^(${-c}) = ${toSimpleFraction(Math.pow(a, -c))}.`,
           `Despejamos x = ${toSimpleFraction(analysis.root)} ∈ ${analysis.domain}.`,
         ],
-        explanation: `La raíz única es C₀ = { ${toSimpleFraction(analysis.root)} }.`,
+        explanation: `La raíz única es Z(f) = { ${toSimpleFraction(analysis.root)} }.`,
       };
     }
 

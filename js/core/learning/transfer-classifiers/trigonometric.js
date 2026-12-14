@@ -175,8 +175,8 @@ export const trigonometricClassifier = Object.freeze({
         ],
         explanation: 'tg(x) = sen(x)/cos(x) y sec(x) = 1/cos(x) excluyen los ceros de cos(x), es decir x = π/2 + kπ (k ∈ ℤ), mientras que cotg(x) y cosec(x) excluyen x = kπ.',
         representation: 'symbolic',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 2,
       });
     } else if (mode === 1) {
@@ -205,8 +205,8 @@ export const trigonometricClassifier = Object.freeze({
         ],
         explanation: `Como −1 ≤ sen(x) ≤ 1, resulta −${amp} + (${shift}) ≤ f(x) ≤ ${amp} + (${shift}), es decir Im(f) = [${lo}; ${hi}].`,
         representation: 'symbolic',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 2,
       });
     } else {
@@ -231,8 +231,8 @@ export const trigonometricClassifier = Object.freeze({
         ],
         explanation: 'Sumar π conserva el dominio y tg(x + π) = (−sen x)/(−cos x) = tg(x), así que π es un período. Si T > 0 fuera otro período, como 0 pertenece al dominio, T también pertenecería y tg(T) = tg(0) = 0. El primer cero positivo es π: sen x no se anula en (0; π) y cos π ≠ 0. Por eso π es el período fundamental.',
         representation: 'symbolic',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 2,
       });
     }

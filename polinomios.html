@@ -918,11 +918,11 @@
                 (como <span class="eq">3x + 1</span> en el Ejercicio 6e de UNMDP p. 65)?
                 Sacando factor común <span class="eq">a &ne; 0</span> del divisor escribimos <strong><span class="eq">ax &minus; b = a &middot; (x &minus; b/a)</span></strong>.
                 Si aplicamos la tabla de Ruffini usando la raíz del divisor <strong><span class="eq">r = b/a</span></strong>, lo que la tabla calcula es la división por el
-                binomio mónico <span class="eq">(x &minus; b/a)</span>, entregando un <em>cociente auxiliar</em> <span class="eq">C<sub>0</sub>(x)</span> y un resto <span class="eq">R</span> tales que:
+                binomio mónico <span class="eq">(x &minus; b/a)</span>, entregando un <em>cociente auxiliar</em> <span class="eq">C<sup>*</sup>(x)</span> y un resto <span class="eq">R</span> tales que:
               </p>
 
               <code class="poly-eq-block">
-                P(x) = (x &minus; b/a) &middot; C<sub>0</sub>(x) + R
+                P(x) = (x &minus; b/a) &middot; C<sup>*</sup>(x) + R
               </code>
 
               <p>
@@ -931,14 +931,14 @@
               </p>
 
               <code class="poly-eq-block">
-                P(x) = [a &middot; (x &minus; b/a)] &middot; [C<sub>0</sub>(x) / a] + R = (ax &minus; b) &middot; [C<sub>0</sub>(x) / a] + R
+                P(x) = [a &middot; (x &minus; b/a)] &middot; [C<sup>*</sup>(x) / a] + R = (ax &minus; b) &middot; [C<sup>*</sup>(x) / a] + R
               </code>
 
               <p>
                 <strong>Conclusión demostrada:</strong> al dividir por <span class="eq">(ax &minus; b)</span> mediante Ruffini con <span class="eq">r = b/a</span>:
                 <strong>1)</strong> el <strong>resto <span class="eq">R = P(b/a)</span> queda intacto</strong> (no se divide por <span class="eq">a</span>), pero
-                <strong>2)</strong> todos los coeficientes del cociente auxiliar <span class="eq">C<sub>0</sub>(x)</span> de la tabla <strong>deben dividirse por <span class="eq">a</span></strong>
-                para obtener el cociente verdadero <span class="eq">C(x) = C<sub>0</sub>(x) / a</span>.
+                <strong>2)</strong> todos los coeficientes del cociente auxiliar <span class="eq">C<sup>*</sup>(x)</span> de la tabla <strong>deben dividirse por <span class="eq">a</span></strong>
+                para obtener el cociente verdadero <span class="eq">C(x) = C<sup>*</sup>(x) / a</span>.
               </p>
 
               <div class="poly-worked-example">
@@ -985,7 +985,7 @@
                             <td>&minus;8/9 &nbsp;((8/3)&middot;(&minus;1/3))</td>
                           </tr>
                           <tr>
-                            <td class="is-root">Auxiliar C₀ | R</td>
+                            <td class="is-root">Auxiliar C<sup>*</sup> | R</td>
                             <td><strong>3</strong></td>
                             <td><strong>1</strong></td>
                             <td><strong>8/3</strong></td>
@@ -994,13 +994,13 @@
                         </tbody>
                       </table>
                     </div>
-                    La fila inferior nos da el cociente auxiliar <span class="eq">C<sub>0</sub>(x) = 3x<sup>2</sup> + x + 8/3</span> (que corresponde a dividir por
+                    La fila inferior nos da el cociente auxiliar <span class="eq">C<sup>*</sup>(x) = 3x<sup>2</sup> + x + 8/3</span> (que corresponde a dividir por
                     <span class="eq">x + 1/3</span>) y el resto exacto <strong><span class="eq">R = &minus;26/9</span></strong>.
                   </li>
                   <li>
                     <strong>Dividir el cociente auxiliar por <span class="eq">a = 3</span>:</strong>
                     <code class="poly-eq-block">
-                      C(x) = C<sub>0</sub>(x) / 3 = (3/3)x<sup>2</sup> + (1/3)x + (8/3)/3 = x<sup>2</sup> + (1/3)x + 8/9   &nbsp;&middot;&nbsp;   R(x) = &minus;26/9
+                      C(x) = C<sup>*</sup>(x) / 3 = (3/3)x<sup>2</sup> + (1/3)x + (8/3)/3 = x<sup>2</sup> + (1/3)x + 8/9   &nbsp;&middot;&nbsp;   R(x) = &minus;26/9
                     </code>
                     (Coincide exactamente con Respuestas UNMDP p. 71 Ej. 6e). Verificación:
                     <span class="eq">(3x + 1)(x<sup>2</sup> + (1/3)x + 8/9) &minus; 26/9 = (3x<sup>3</sup> + 2x<sup>2</sup> + 3x + 8/9) &minus; 26/9 = 3x<sup>3</sup> + 2x<sup>2</sup> + 3x &minus; 2 = P(x)</span>.
@@ -1022,7 +1022,7 @@
                     </li>
                     <li>
                       <strong>No dividir el cociente por <span class="eq">a</span> en <span class="eq">(ax &minus; b)</span> (<code>ruffini_unscaled_nonmonic_quotient</code>):</strong>
-                      entregar <span class="eq">C<sub>0</sub>(x) = 3x<sup>2</sup> + x + 8/3</span> como cociente final al dividir por <span class="eq">3x + 1</span>.
+                      entregar <span class="eq">C<sup>*</sup>(x) = 3x<sup>2</sup> + x + 8/3</span> como cociente final al dividir por <span class="eq">3x + 1</span>.
                     </li>
                     <li>
                       <strong>Confundir resto con cociente o <span class="eq">P(a) = 0</span> con <span class="eq">P(a) = R &ne; 0</span>:</strong>

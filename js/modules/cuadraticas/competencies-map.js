@@ -115,7 +115,7 @@ export const QUAD_COMPETENCIES = Object.freeze([
     sectionId: 'sec-radiografia-cuadratica',
     chapter: 3,
     order: 8,
-    title: 'Radiografía analítica completa: Imagen, C₀, C⁺, C⁻, monotonía y restricción de inversibilidad',
+    title: 'Radiografía analítica completa: Imagen, Z(f), C⁺, C⁻, monotonía y restricción de inversibilidad',
     description:
       'Distingue coordenadas del eje X (dominio, intervalos de crecimiento/decrecimiento, positividad y negatividad) de alturas del eje Y (imagen con corchete cerrado en yᵥ) y restringe ramas para biyectividad.',
     prerequisiteIds: ['quadratics.canonical_form_and_vertex', 'quadratics.discriminant_and_vieta'],

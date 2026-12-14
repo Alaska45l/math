@@ -1,44 +1,94 @@
 # 1. ¿Cuántas veces hay que duplicar?
 
-**Objetivos U09.01 y U09.02.** Recuperá la exponencial real, sus potencias negativas y la diferencia entre existencia y unicidad.
+**Objetivos U09.01 y U09.02.** Justificar que una altura positiva corresponde a un único exponente y convertir entre formas sin confundir argumento y resultado.
 
 ## Cuando la tabla no da la respuesta
 
-Una animación amplía una figura de manera continua: al cabo de cada segundo duplica su ancho y, para una duración de $x$ segundos, el factor de ampliación es $2^x$. ¿Cuándo alcanza exactamente diez veces el ancho inicial? La pregunta no es cuánto da una potencia, sino **qué exponente hace falta**.
+Una animación amplía una figura continuamente. Al cabo de cada segundo duplica su ancho, y a los $x$ segundos el factor de ampliación es $2^x$. ¿Cuándo alcanza exactamente diez veces el ancho inicial?
 
-A los tres segundos el factor es $8$; a los cuatro, $16$. Probar $3{,}5$ da $8\sqrt 2$, mayor que $10$ porque sus cuadrados son $128$ y $100$. Ya sabemos que el instante buscado, si existe, está entre $3$ y $3{,}5$. Podríamos partir el intervalo otra vez. ¿Alcanza con probar cada vez más números?
+**Recuperación.** Calculá $2^3$, $2^4$ y $2^{-1}$. Imaginá ahora dos curvas que pasan por las dos primeras alturas: una las une sin saltos y la otra salta de una a la otra. ¿En cuál podés garantizar que aparece la altura $10$? ¿Qué condición asegura que aparezca una sola vez?
 
-- **Existencia.** Recuperamos de Exponenciales que la curva real es continua: entre dos alturas atraviesa todas las intermedias. Por eso pasa por $10$. Aceptamos aquí esa propiedad de la exponencial real y el resultado sobre valores intermedios; la tabla, por fina que sea, no los demuestra.
-- **Unicidad.** Como $2^x$ es estrictamente creciente, dos instantes distintos no pueden dar la misma altura. La recta horizontal de altura $10$ la corta una sola vez.
+<details>
+<summary>Comprobá las potencias y las dos condiciones</summary>
 
-Llamamos $\log_2 10$ a ese número exacto. Una calculadora muestra aproximadamente $3{,}322$; al elevar $2$ a ese decimal obtenemos una aproximación, no la definición. La animación solo usa $x\ge 0$; para invertir la exponencial **completa** admitimos también tiempos matemáticos negativos.
+Las potencias dan $8$, $16$ y $1/2$. Una curva continua atraviesa las alturas intermedias. Una curva que salta puede omitirlas. Para asegurar que no vuelva a pasar por una altura, alcanza con que suba estrictamente en todo el intervalo. Podés recuperar ambas propiedades en [Exponenciales](../../exponenciales.html#sec-3).
+
+</details>
+
+Sabemos que el instante está entre $3$ y $4$. Para acotar más, probá $2^{3{,}5}=8\sqrt2$. Como $128>100$, sus cuadrados muestran que $8\sqrt2>10$. El instante está entre $3$ y $3{,}5$. Repetir el procedimiento da mejores aproximaciones.
+
+La **existencia** se apoya en la continuidad de la exponencial: entre las alturas $8$ y $16$ atraviesa la altura $10$. La **unicidad** se apoya en su crecimiento estricto: si cambiamos de instante, cambia la altura. Llamamos $\log_2 10$ a ese exponente exacto. El decimal $3{,}322$ solo lo aproxima.
 
 ## Qué invierte el logaritmo
 
-Para $a>0$ y $a\ne1$, la exponencial $E_a:\mathbb R\to(0;+\infty)$ recorre todas las alturas positivas. Si $a>1$, hacia la izquierda se acerca a cero sin tocarlo y hacia la derecha supera cualquier cota; la continuidad completa las alturas intermedias. Si $0<a<1$, escribí $a^x=(1/a)^{-x}$: se intercambian los extremos y la curva es estrictamente decreciente. En ambos casos hay exactamente un exponente para cada argumento positivo. Así queda definida su inversa:
+Elegí una base $a>0$ distinta de $1$. Si $a>1$, la exponencial $a^x$ se acerca a cero hacia la izquierda y supera cualquier altura al avanzar hacia la derecha. Como es continua, recorre todas las alturas positivas. Como es estrictamente creciente, cada altura aparece una sola vez. Si $0<a<1$, podemos escribir $a^x=(1/a)^{-x}$. Cambiar $x$ por $-x$ invierte el recorrido, y cada altura positiva vuelve a aparecer exactamente una vez.
 
-$$ \log_a:(0;+\infty)\to\mathbb R,\qquad \log_a u=y\ \Longleftrightarrow\ a^y=u. $$
+Así definimos la operación inversa de la exponencial real completa. Dada una altura $u>0$, su logaritmo es la entrada $y$ que la produce.
 
-De ida y vuelta: $a^{\log_a u}=u$ para $u>0$ y $\log_a(a^y)=y$ para todo $y$ real. El argumento es positivo; el **resultado** puede ser negativo. Si $a=1$, la altura $1$ se repite y las demás faltan. Si $a=0$ no están definidos los exponentes negativos; si $a<0$ ya falla $1/2$ en los reales. No alcanza con que unas pocas potencias funcionen.
+$$ \log_a u=y\ \Longleftrightarrow\ a^y=u. $$
 
-Con $4^y=1/8$ escribimos $2^{2y}=2^{-3}$: la unicidad da $y=-3/2$. Comprobación: $4^{-3/2}=1/(\sqrt4)^3=1/8$. Para predecir el signo sin calcular, ubicá la altura respecto de $a^0=1$ y mirá en qué sentido avanza la curva. En el explorador, compará la misma altura menor que $1$ con bases recíprocas.
+De ida y vuelta, $a^{\log_a u}=u$ para $u>0$ y $\log_a(a^y)=y$ para todo $y\in\mathbb R$. El argumento $u$ debe ser positivo. El exponente $y$ puede tener cualquier signo. Con base $1$ todas las entradas dan $1$. La base $0$ falla con exponentes negativos y una base negativa falla ya con el exponente $1/2$. Estas bases impiden construir una inversa de la exponencial real completa.
 
-Cuando no aclaramos la base, $\log$ significa base $10$ en este laboratorio; $\ln$ significa base $e$. Por ejemplo, $\log(0{,}01)=-2$ y $\ln(\sqrt e)=1/2$.
+En este laboratorio, $\log$ sin base escrita significa $\log_{10}$ y $\ln$ significa $\log_e$. La base natural $e\approx2{,}71828$ ya apareció [al estudiar tasas continuas](../../exponenciales.html#sec-7). Volveremos a ella cuando necesitemos comparar modelos de tiempo.
 
-**Completá el razonamiento.** Si $(1/4)^y=8$, ¿en qué lado del cero buscarías a $y$? Determiná su valor exacto y escribí la igualdad inversa.
+<!-- Fórmula anotada -->
+
+Antes de usar el explorador, predecí el signo del exponente para obtener la misma altura menor que $1$ con base $2$ y con base $1/2$. Después compará en la gráfica si la salida queda arriba o abajo del eje horizontal. Usá el punto $(1;0)$ como referencia.
+
+<!-- Explorador -->
+
+### Encontrar un exponente exacto
+
+Escribí en cada caso la ecuación exponencial y usala para comprobar tu respuesta.
+
+<!-- Práctica graduada -->
+
+<!-- Nivel 1: Completo -->
+
+Para hallar $\log_4(1/8)$ planteamos $4^y=1/8$. Podemos escribir $4=2^2$ y $1/8=2^{-3}$, luego $2^{2y}=2^{-3}$. La unicidad del exponente da $2y=-3$, así que $y=-3/2$. Se comprueba porque $4^{-3/2}=1/(\sqrt4)^3=1/8$.
+
+<!-- Nivel 2: Paso faltante -->
+
+Para $\log_{1/3}9$ partí de $(1/3)^y=3^2$. Escribí también la base izquierda como potencia de $3$ y determiná $y$.
 
 <details>
-<summary>Comprobá la dirección y el exponente</summary>
+<summary>Compará el paso que faltaba</summary>
 
-La curva baja y $8>1$, de modo que $y<0$. De $2^{-2y}=2^3$ sale $y=-3/2$, es decir, $\log_{1/4}8=-3/2$. Al invertir la base también cambió la altura que estábamos buscando.
+Como $1/3=3^{-1}$, queda $3^{-y}=3^2$. Entonces $y=-2$. En efecto, $(1/3)^{-2}=9$.
 
 </details>
 
-**Decidí sin tabla.** Una pantalla afirma que una curva $y=b^x$ pasa por $(-2;9)$ y luego por $(1;1/3)$. ¿Puede ser una única exponencial real de base válida? En esa curva, ¿cuántas entradas dan altura $7$ y entre qué dos enteros consecutivos están? ¿Y altura $0$?
+<!-- Nivel 3: Práctica con menos ayuda -->
+
+Calculá $\log_2(1/16)$ y justificá el signo antes de calcular. Comprobá tu respuesta en la forma exponencial.
 
 <details>
-<summary>Contrastá tus conclusiones con las dos lecturas</summary>
+<summary>Revisá el signo y la comprobación</summary>
 
-El segundo dato fija $b=1/3$ y el primero coincide porque $(1/3)^{-2}=9$. Las alturas en $-2$ y $-1$ son $9$ y $3$. Hay una única entrada $\log_{1/3}7$ entre esos enteros: la continuidad asegura que existe y el descenso estricto evita una repetición. No hay entrada de altura cero: aproximarse no es alcanzarla.
+Como la base supera $1$ y la altura está debajo de $1$, el exponente es negativo. Puesto que $16=2^4$, su recíproco es $2^{-4}$. Entonces $\log_2(1/16)=-4$.
 
 </details>
+
+<!-- Nivel 4: Práctica autónoma -->
+
+Determiná si existe un resultado real único para $\log_{1/4}8$, $\log_7(-1)$ y $\log_1 1$. Defendé por escrito cada decisión.
+
+<details>
+<summary>Solución y criterios de autocorrección</summary>
+
+$(1/4)^y=8$ equivale a $2^{-2y}=2^3$, por eso $y=-3/2$. La altura $-1$ queda fuera de la imagen de $7^y$. Todas las entradas de $1^y$ dan $1$, así que para esa altura falla la unicidad. Revisá que tu respuesta distinga los dos motivos de inadmisibilidad y que el exponente válido devuelva la altura original.
+
+</details>
+
+<!-- Fin de la práctica graduada -->
+
+**Una curva por identificar.** Una pantalla afirma que $y=b^x$ pasa por $(-2;9)$ y $(1;1/3)$. ¿Puede ser una sola exponencial real? ¿Cuántas entradas dan altura $7$ y entre qué enteros queda esa entrada? ¿Y altura $0$?
+
+<details>
+<summary>Compará tu justificación con una posible solución</summary>
+
+El segundo dato fija $b=1/3$, y el primero coincide porque $(1/3)^{-2}=9$. A $x=-1$ le corresponde $3$. Hay una única entrada $\log_{1/3}7$ entre $-2$ y $-1$: la continuidad da la existencia y el descenso estricto da la unicidad. La altura cero queda fuera de la imagen.
+
+</details>
+
+El inverso convierte una pregunta por una altura en una pregunta por el exponente. En el pizarrón siguiente vamos a usar esta correspondencia para deducir cómo se combinan los logaritmos.

@@ -1,12 +1,23 @@
 # 6. Rastrear entradas y salidas
 
-**Objetivos: U07.13–U07.15.** Recuperá la diferencia entre dominio, imagen y preimagen. Una gráfica no agrega valores donde la fórmula no está definida.
+**Objetivos: U07.13–U07.15.**
+
+Un sensor pierde una entrada. ¿Perdió también la altura que esa entrada habría producido? Buscá qué entradas dan 4 en $x^2$.
+
+<details>
+<summary>Comprobá tu respuesta</summary>
+
+Al retirar 2 se pierde una entrada del dominio, pero $-2$ sigue siendo una preimagen de 4 y mantiene esa altura en la imagen.
+
+</details>
 
 ## Leé las transformaciones en el orden de las operaciones
 
 Para $f(x)=5-2\sqrt{6-3x}$, la cadena es $x\longmapsto 6-3x\longmapsto\sqrt{6-3x}\longmapsto 5-2\sqrt{6-3x}$. El primer paso recorre $[0,\infty)$ cuando $x$ recorre $(-\infty,2]$. La raíz vuelve a recorrer $[0,\infty)$. Finalmente, multiplicar por $-2$ invierte el orden y sumar $5$ desplaza la salida: la imagen es $(-\infty,5]$. En $x=2$ se alcanza el máximo $5$. Corta al eje vertical en $(0,5-2\sqrt6)$ y su único cero es $x=-1/12$: allí el radicando vale $25/4$, como exige $\sqrt{6-3x}=5/2$.
 
 Si la entrada permitida ya está restringida, no presupongas que el radicando recorre todo $[0,\infty)$. Por ejemplo, en $0\le x\le2$ la misma fórmula recorre solo $[5-2\sqrt6,5]$, que **no** contiene $0$. Si en $k\sqrt{ax+b}+c$ tomás $a=0$, la raíz puede dar un valor fijo ($b\ge0$) o no existir en ninguna entrada ($b<0$). Si $k=0$, la salida es $c$ donde la raíz existe; escribir una nueva función constante sobre todo $\mathbb R$ puede ampliar el dominio, no simplificar la función original.
+
+Para $k\sqrt{ax+b}+c$ con $a\ne0$ y dominio máximo, el radicando recorre $[0,\infty)$. La imagen es $[c,\infty)$ si $k>0$ y $(-\infty,c]$ si $k<0$. Si $k=0$, el único valor es $c$ donde la raíz existe. Si $a=0$, la raíz es constante y el dominio es todo $\mathbb R$ si $b\ge0$, o vacío si $b<0$. Para hallar $Z(f)$, preguntá si 0 pertenece a la imagen y resolvé qué entradas permitidas llegan a esa altura.
 
 ## En una definición por tramos, cada regla tiene su propia puerta
 

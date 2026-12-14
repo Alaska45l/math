@@ -407,7 +407,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'base',
       tag: 'Eje X versus Eje Y',
-      html: 'En el estudio completo de funciones de Exactas hay una regla sagrada: <strong>Dominio, Crecimiento (<span class="eq">I↑</span>), Decrecimiento (<span class="eq">I↓</span>), Ceros (<span class="eq">C₀</span>), Positividad (<span class="eq">C⁺</span>) y Negatividad (<span class="eq">C⁻</span>) se leen TODOS en el Eje X</strong>. El único que se lee en el Eje Y es el <strong>Conjunto Imagen <span class="eq">Im(f)</span></strong>.',
+      html: 'En el estudio completo de funciones de Exactas hay una regla sagrada: <strong>Dominio, Crecimiento (<span class="eq">I↑</span>), Decrecimiento (<span class="eq">I↓</span>), Ceros (<span class="eq">Z(f)</span>), Positividad (<span class="eq">C⁺</span>) y Negatividad (<span class="eq">C⁻</span>) se leen TODOS en el Eje X</strong>. El único que se lee en el Eje Y es el <strong>Conjunto Imagen <span class="eq">Im(f)</span></strong>.',
     },
     {
       pose: 'enojada',
@@ -444,8 +444,8 @@ export const VN_SCRIPTS = {
     },
     {
       pose: 'explicando',
-      tag: 'Base 7 · ¿Qué son C₀, C⁺ y C⁻?',
-      html: 'El eje X es la línea de flotación (<span class="eq">y = 0</span>):<br>• <strong>Ceros <span class="eq">C₀</span>:</strong> los puntos exactos donde la gráfica corta al eje X (<span class="eq">f(x) = 0</span>), escritos entre llaves.<br>• <strong>Positividad <span class="eq">C⁺</span>:</strong> los intervalos del eje X donde la gráfica asoma la cabeza arriba del agua (<span class="eq">f(x) &gt; 0</span>).<br>• <strong>Negatividad <span class="eq">C⁻</span>:</strong> los intervalos del eje X donde la gráfica está sumergida bajo el eje X (<span class="eq">f(x) &lt; 0</span>).',
+      tag: 'Base 7 · ¿Qué son Z(f), C⁺ y C⁻?',
+      html: 'El eje X es la línea de flotación (<span class="eq">y = 0</span>):<br>• <strong>Ceros <span class="eq">Z(f)</span>:</strong> los puntos exactos donde la gráfica corta al eje X (<span class="eq">f(x) = 0</span>), escritos entre llaves.<br>• <strong>Positividad <span class="eq">C⁺</span>:</strong> los intervalos del eje X donde la gráfica asoma la cabeza arriba del agua (<span class="eq">f(x) &gt; 0</span>).<br>• <strong>Negatividad <span class="eq">C⁻</span>:</strong> los intervalos del eje X donde la gráfica está sumergida bajo el eje X (<span class="eq">f(x) &lt; 0</span>).',
     },
     {
       pose: 'orgullosa',
@@ -472,18 +472,18 @@ export const VN_SCRIPTS = {
     },
     {
       pose: 'evaluando',
-      tag: '3. Ceros C₀ (Puntos entre llaves)',
-      html: '• <strong>Ceros o Raíces <span class="eq">C₀</span>:</strong> son los valores de <span class="eq">x</span> donde la gráfica corta exactamente a la línea de flotación (<span class="eq">y = 0</span>). Para hallarlos, igualás la fórmula a cero: <span class="eq">|x − 2| − 3 = 0 ⟹ |x − 2| = 3</span>, dando <span class="eq">x = −1</span> y <span class="eq">x = 5</span>.<br><strong>¡Atención con los símbolos!</strong> Como son puntos aislados y no un intervalo continuo de números, en la facultad se escriben obligatoriamente <strong>entre llaves</strong>: <span class="eq">C₀ = {−1; 5}</span>. Si pusieras paréntesis <span class="eq">(−1; 5)</span> parecería un intervalo o un punto cartesiano, y si pusieras corchetes <span class="eq">[−1; 5]</span> incluirías al <span class="eq">0, 1, 2, 3, 4</span> que no son raíces.',
+      tag: '3. Ceros Z(f) (Puntos entre llaves)',
+      html: '• <strong>Ceros o Raíces <span class="eq">Z(f)</span>:</strong> son los valores de <span class="eq">x</span> donde la gráfica corta exactamente a la línea de flotación (<span class="eq">y = 0</span>). Para hallarlos, igualás la fórmula a cero: <span class="eq">|x − 2| − 3 = 0 ⟹ |x − 2| = 3</span>, dando <span class="eq">x = −1</span> y <span class="eq">x = 5</span>.<br><strong>¡Atención con los símbolos!</strong> Como son puntos aislados y no un intervalo continuo de números, en la facultad se escriben obligatoriamente <strong>entre llaves</strong>: <span class="eq">Z(f) = {−1; 5}</span>. Si pusieras paréntesis <span class="eq">(−1; 5)</span> parecería un intervalo o un punto cartesiano, y si pusieras corchetes <span class="eq">[−1; 5]</span> incluirías al <span class="eq">0, 1, 2, 3, 4</span> que no son raíces.',
     },
     {
       pose: 'explicando',
       tag: '4. Positividad C⁺ y Negatividad C⁻',
-      html: 'Imaginá que el eje X es la superficie del agua del mar:<br>• <strong>Positividad <span class="eq">C⁺</span>:</strong> son los intervalos de <span class="eq">x</span> donde la gráfica está <strong>por arriba del agua</strong> (<span class="eq">f(x) &gt; 0</span>).<br>• <strong>Negatividad <span class="eq">C⁻</span>:</strong> los intervalos de <span class="eq">x</span> donde la gráfica está <strong>sumergida bajo el agua</strong> (<span class="eq">f(x) &lt; 0</span>).<br>¿Quién marca la frontera entre estar sumergido o en el aire? ¡Exacto, los Ceros <span class="eq">C₀</span>! En nuestro ejemplo, la punta de la V se hunde entre las dos raíces: <span class="eq">C⁻ = (−1; 5)</span>. Las dos alas que quedan flotando afuera forman <span class="eq">C⁺ = (−∞; −1) ∪ (5; +∞)</span>.<br>Siempre llevan <strong>paréntesis</strong> porque en las raíces exactas la altura es cero (ni positivo ni negativo).',
+      html: 'Imaginá que el eje X es la superficie del agua del mar:<br>• <strong>Positividad <span class="eq">C⁺</span>:</strong> son los intervalos de <span class="eq">x</span> donde la gráfica está <strong>por arriba del agua</strong> (<span class="eq">f(x) &gt; 0</span>).<br>• <strong>Negatividad <span class="eq">C⁻</span>:</strong> los intervalos de <span class="eq">x</span> donde la gráfica está <strong>sumergida bajo el agua</strong> (<span class="eq">f(x) &lt; 0</span>).<br>¿Quién marca la frontera entre estar sumergido o en el aire? ¡Exacto, los Ceros <span class="eq">Z(f)</span>! En nuestro ejemplo, la punta de la V se hunde entre las dos raíces: <span class="eq">C⁻ = (−1; 5)</span>. Las dos alas que quedan flotando afuera forman <span class="eq">C⁺ = (−∞; −1) ∪ (5; +∞)</span>.<br>Siempre llevan <strong>paréntesis</strong> porque en las raíces exactas la altura es cero (ni positivo ni negativo).',
     },
     {
       pose: 'orgullosa',
       tag: '5. La regla mnemotécnica de oro',
-      html: 'Guardate esta chuleta mental para no dudar nunca más en una hoja de parcial:<br>1. <strong>La Imagen <span class="eq">Im(f)</span> es la única que mira el Eje Y</strong> (arranca o frena en la altura <span class="eq">k</span> con corchete).<br>2. <strong>La Monotonía (<span class="eq">I↑ / I↓</span>) mira el Eje X</strong> y siempre se corta en la abscisa del vértice <span class="eq">h</span>.<br>3. <strong>Los signos (<span class="eq">C⁺ / C⁻</span>) miran el Eje X</strong> y siempre se cortan en las raíces <span class="eq">C₀</span>.<br>4. <span class="eq">∪</span> significa «unión» (pegar dos intervalos separados).<br>¡Ahora activá las 4 Lentes en el pizarrón interactivo de abajo para ver brillar cada conjunto sobre los ejes!',
+      html: 'Guardate esta chuleta mental para no dudar nunca más en una hoja de parcial:<br>1. <strong>La Imagen <span class="eq">Im(f)</span> es la única que mira el Eje Y</strong> (arranca o frena en la altura <span class="eq">k</span> con corchete).<br>2. <strong>La Monotonía (<span class="eq">I↑ / I↓</span>) mira el Eje X</strong> y siempre se corta en la abscisa del vértice <span class="eq">h</span>.<br>3. <strong>Los signos (<span class="eq">C⁺ / C⁻</span>) miran el Eje X</strong> y siempre se cortan en las raíces <span class="eq">Z(f)</span>.<br>4. <span class="eq">∪</span> significa «unión» (pegar dos intervalos separados).<br>¡Ahora activá las 4 Lentes en el pizarrón interactivo de abajo para ver brillar cada conjunto sobre los ejes!',
     },
   ],
 

@@ -236,7 +236,7 @@ export function initLaboratorioRuffini(host) {
     }
 
     const rescaleBanner = !isOneRat(ruf.divisorA)
-      ? `Divisor no mónico (${ratToString(ruf.divisorA)}x − (${ratToString(ruf.divisorB)})): cociente reescalado C(x) = C₀(x) / ${ratToString(ruf.divisorA)}`
+      ? `Divisor no mónico (${ratToString(ruf.divisorA)}x − (${ratToString(ruf.divisorB)})): cociente reescalado C(x) = C*(x) / ${ratToString(ruf.divisorA)}`
       : `Teorema del Resto: P(${ratToString(ruf.root)}) = ${ratToString(ruf.remainder)}${ruf.divisible ? ' -> ¡Es raíz y divisor exacto!' : ''}`;
 
     gridLayer.append(

@@ -29,31 +29,31 @@ const CASES = {
   log_filter: [
     {
       id: 'eq_domain_filter',
-      label: 'log₂(x+1) + log₂(x−2) = log₂(4)',
-      domainNote: 'Condición previa: x + 1 > 0 ∧ x − 2 > 0 ⇒ x > 2',
+      label: 'log₂(x+4) + log₂(x−1) = log₂(6)',
+      domainNote: 'Condición previa: x + 4 > 0 ∧ x − 1 > 0 ⇒ x > 1',
       hasTrap: true,
       trapPanText: 'log₂(−1) ∉ ℝ',
-      trapText: '¡Colapso! Si x = −2 ⇒ log₂(−1) + log₂(−4) ∉ ℝ (argumentos negativos).',
+      trapText: 'Con x = −5 los dos argumentos originales son negativos: log₂(−1) y log₂(−6) quedan fuera de ℝ.',
       steps: [
-        { lhs: 'log₂(x+1) + log₂(x−2)', rhs: 'log₂(4)', note: 'Aduana previa: x + 1 > 0 ∧ x − 2 > 0 ⇒ x > 2.' },
-        { lhs: 'log₂((x+1)(x−2))', rhs: 'log₂(4)', note: 'Propiedad del producto en base 2.' },
-        { lhs: 'x² − x − 2', rhs: '4', note: 'Inyectividad del logaritmo: igualamos argumentos.' },
-        { lhs: 'x² − x − 6 = 0', rhs: 'x₁ = 3, x₂ = −2', note: 'La cuadrática arroja dos candidatas algebraicas.' },
-        { lhs: 'Control x > 2', rhs: 'S = { 3 }', note: 'x = 3 cumple (4 > 0 y 1 > 0); x = −2 se descarta por negativizar argumentos.' },
+        { lhs: 'log₂(x+4) + log₂(x−1)', rhs: 'log₂(6)', note: 'Condición inicial: x + 4 > 0 ∧ x − 1 > 0 ⇒ x > 1.' },
+        { lhs: 'log₂((x+4)(x−1))', rhs: 'log₂(6)', note: 'En x > 1 se aplica la propiedad del producto.' },
+        { lhs: 'x² + 3x − 4', rhs: '6', note: 'Por inyectividad, los logaritmos coinciden cuando coinciden sus argumentos.' },
+        { lhs: '(x−2)(x+5) = 0', rhs: 'x₁ = 2, x₂ = −5', note: 'La cuadrática da dos candidatas.' },
+        { lhs: 'Control x > 1', rhs: 'S = { 2 }', note: 'En x = 2 los argumentos son 6 y 1. En x = −5 ambos son negativos.' },
       ],
     },
     {
       id: 'eq_quad_sub_log',
-      label: '(log₃(x−1))² + log₃(x−1) = 6',
-      domainNote: 'Condición previa: x − 1 > 0 ⇒ x > 1 (u = log₃(x−1) ∈ ℝ)',
+      label: '(log₂(x−1))² + log₂(x−1) = 2',
+      domainNote: 'Condición previa: x − 1 > 0 ⇒ x > 1 (u = log₂(x−1) ∈ ℝ)',
       hasTrap: false,
-      trapPanText: 'u = −3 SÍ vale',
-      trapText: '¡Atención! En u = log₃(x−1) ∈ ℝ, u = −3 SÍ genera x = 28/27 > 1.',
+      trapPanText: 'u = −2 sí vale',
+      trapText: 'El valor u = −2 corresponde a x = 5/4 y cumple la restricción de x.',
       steps: [
-        { lhs: '(log₃(x−1))² + log₃(x−1)', rhs: '6', note: 'Condición de existencia: x − 1 > 0 ⇒ x > 1.' },
-        { lhs: 'u = log₃(x−1) ∈ ℝ', rhs: 'u² + u − 6 = 0', note: 'La imagen del logaritmo es todo ℝ: u puede ser negativo.' },
-        { lhs: 'Raíces auxiliares', rhs: 'u₁ = 2, u₂ = −3', note: '¡No descartes u = −3! Ambas pertenecen a la imagen de log₃.' },
-        { lhs: 'x − 1 = 3²  ∨  3⁻³', rhs: 'S = { 28/27; 10 }', note: 'Ambas verifican x > 1: x = 10 y x = 28/27 son válidas.' },
+        { lhs: '(log₂(x−1))² + log₂(x−1)', rhs: '2', note: 'Condición de existencia: x − 1 > 0 ⇒ x > 1.' },
+        { lhs: 'u = log₂(x−1) ∈ ℝ', rhs: 'u² + u − 2 = 0', note: 'La imagen del logaritmo es todo ℝ: u puede ser negativo.' },
+        { lhs: '(u−1)(u+2) = 0', rhs: 'u₁ = 1, u₂ = −2', note: 'Ambos valores pertenecen a la imagen de log₂.' },
+        { lhs: 'x − 1 = 2¹ ∨ 2⁻²', rhs: 'S = { 5/4; 3 }', note: 'x = 3 y x = 5/4 cumplen x > 1 y devuelven los valores auxiliares.' },
       ],
     },
   ],
@@ -90,15 +90,15 @@ const CASES = {
   systems_2x2: [
     {
       id: 'sys_linear_logs',
-      label: '2log(x) + log(y) = 0 ∧ log(x) − log(y) = −3',
+      label: '2log(x) + log(y) = 1 ∧ log(x) − log(y) = 2',
       domainNote: 'Condición previa: x > 0 ∧ y > 0',
       hasTrap: false,
       trapPanText: 'x > 0 ∧ y > 0',
       trapText: 'Controlá x > 0 e y > 0 antes de aceptar el par solución.',
       steps: [
-        { lhs: '2u + v = 0', rhs: 'u − v = −3', note: 'Condición: x > 0, y > 0. Sustituimos u = log(x), v = log(y).' },
-        { lhs: '3u = −3', rhs: 'u = −1, v = 2', note: 'Sumando ambas ecuaciones despejamos u y luego v.' },
-        { lhs: 'x = 10⁻¹, y = 10²', rhs: 'S = { (1/10; 100) }', note: 'Ambas coordenadas positivas verifican el sistema.' },
+        { lhs: '2u + v = 1', rhs: 'u − v = 2', note: 'Condición: x > 0, y > 0. Sustituimos u = log(x), v = log(y).' },
+        { lhs: '3u = 3', rhs: 'u = 1, v = −1', note: 'Sumando ambas ecuaciones despejamos u y luego v.' },
+        { lhs: 'x = 10¹, y = 10⁻¹', rhs: 'S = { (10; 1/10) }', note: 'Ambas coordenadas positivas verifican el sistema.' },
       ],
     },
     {
@@ -133,17 +133,17 @@ export function initWidget(container, options = {}) {
 
   // 0. POE 2 etapas
   const predictBox = createPredictBox({
-    prompt: 'Al resolver log₂(x+1) + log₂(x−2) = log₂(4), obtenemos x₁ = 3 y x₂ = −2. ¿Cuál es el conjunto solución real?',
+    prompt: 'Al resolver log₂(x+4) + log₂(x−1) = log₂(6), obtenemos x₁ = 2 y x₂ = −5. ¿Cuál es el conjunto solución real?',
     options: [
       {
-        label: 'S = { 3 } porque x = −2 vuelve negativos los argumentos originales',
+        label: 'S = { 2 } porque x = −5 vuelve negativos los argumentos originales',
         correct: true,
-        explanation: '¡Exacto! En x = −2 queda log₂(−1) + log₂(−4), que no existen en ℝ.',
+        explanation: '¡Exacto! En x = −5 queda log₂(−1) + log₂(−6), que no existen en ℝ.',
       },
       {
-        label: 'S = { −2; 3 } porque ambas satisfacen la ecuación cuadrática',
+        label: 'S = { −5; 2 } porque ambas satisfacen la ecuación cuadrática',
         correct: false,
-        explanation: 'Unir dos logaritmos en producto introduce raíces extrañas: x = −2 falla la aduana del dominio.',
+        explanation: 'Si ignorás las condiciones originales, la cuadrática admite más valores. En x = −5 ambos argumentos son negativos.',
       },
     ],
     onVerify: () => {

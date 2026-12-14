@@ -360,7 +360,7 @@ export function initAgujeroAsintota(host) {
     const fmtProbe = (v) => (Number.isFinite(v) ? fmt(Number(v.toFixed(2))) : 'indef.');
 
     renderReadout(board.readout, `Estudio en tiempo real · ${spec.label}`, [
-      ['Dominio y C₀', `Dom = ${analysis.domain.domainFormatted} · C₀ = ${analysis.zerosFormatted}`],
+      ['Dominio y Z(f)', `Dom = ${analysis.domain.domainFormatted} · Z(f) = ${analysis.zerosFormatted}`],
       [
         'Discontinuidades',
         analysis.holes.length

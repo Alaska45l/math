@@ -240,7 +240,8 @@ export function evaluateCompetencyMastery(currentEntry, event, context = {}) {
     base.delayedRecallSuccessCount += 1;
   }
 
-  const isTransfer = stage === 'transfer' || event.transferDistance === 'far' || (context.initialRepresentation && representation && representation !== context.initialRepresentation);
+  // A representation change still contributes to coverage. It cannot certify transfer.
+  const isTransfer = event.transferDistance === 'far' || (event.transferDistance == null && stage === 'transfer');
   if (isTransfer) {
     base.transferSuccessCount += 1;
   }

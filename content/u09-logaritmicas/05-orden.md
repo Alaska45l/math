@@ -1,21 +1,38 @@
 # 5. Leer el orden antes de dibujar
 
-**Objetivos U09.09 y U09.10.** Recuperá de Desigualdades qué pasa al multiplicar por un número negativo. En una composición, importa qué hace cada paso con el orden.
+**Objetivos U09.09 y U09.10.** Predecir el recorrido de una curva mediante el orden y reunir signos, cortes, imagen y límites del dominio.
 
 ## Dos inversiones se compensan
 
-Seguí una entrada de $f(x)=\log_{1/2}(4-x)$. La operación $x\mapsto4-x$ invierte el orden; el logaritmo de base $1/2$ lo vuelve a invertir. Por eso, si $x_1<x_2<4$, entonces $4-x_1>4-x_2>0$ y $f(x_1)<f(x_2)$. **La curva sube**, aunque la base sea menor que uno.
+Un indicador devuelve $f(x)=\log_{1/2}(8-x)$. Una persona asegura que, por la base $1/2$, la lectura siempre baja al aumentar $x$. ¿Alcanza con mirar la base?
 
-- La condición $4-x>0$ da $x<4$. El argumento recorre todos los positivos una sola vez, así que la imagen es $\mathbb R$. Con ese codominio, la función es biyectiva: para cualquier salida $y$ se recupera únicamente $x=4-(1/2)^y$.
-- El argumento vale $1$ en $x=3$. Como la función aumenta, $C_0=\{3\}$, $C^-=(-\infty;3)$ y $C^+=(3;4)$. Además, $f(0)=-2$. Los puntos $(0;-2)$ y $(3;0)$ ya fijan dos referencias para un bosquejo.
-- Cuando $x$ se acerca a $4$ por la izquierda, $4-x$ se acerca a cero positivo. Para lograr potencias de $1/2$ tan pequeñas hacen falta exponentes positivos sin cota: la recta $x=4$ es asíntota vertical. Hacia la izquierda, el argumento crece sin cota y la salida baja sin cota.
+**Recuperación.** Escribí los resultados de $8-1$ y $8-2$. Luego compará qué sucede con el orden en pares cualesquiera $x_1<x_2$ al restarlos de $8$. Podés recuperar esta inversión en [Desigualdades](../../desigualdades.html#estudio).
+
+<details>
+<summary>Comprobá la primera inversión</summary>
+
+Las entradas $1<2$ dan $7>6$. Para cualquier par $x_1<x_2$, multiplicar por $-1$ da $-x_1>-x_2$ y sumar $8$ conserva ese nuevo orden.
+
+</details>
+
+Seguimos esos argumentos a través del logaritmo. La operación $x\mapsto8-x$ invierte el orden; el logaritmo de base $1/2$ lo vuelve a invertir. Por eso, si $x_1<x_2<8$, entonces $8-x_1>8-x_2>0$ y $f(x_1)<f(x_2)$. **La curva sube**, aunque la base sea menor que uno.
+
+- La condición $8-x>0$ da $x<8$. El argumento recorre todos los positivos una sola vez, así que la imagen es $\mathbb R$. Con ese codominio, la función es biyectiva: para cualquier salida $y$ se recupera únicamente $x=8-(1/2)^y$.
+- El argumento vale $1$ en $x=7$. Llamamos $Z(f)=\{7\}$ a su conjunto de ceros. Como la función aumenta, su conjunto de negatividad es $C^-=(-\infty;7)$ y el de positividad es $C^+=(7;8)$. Además, $f(0)=-3$. Los puntos $(0;-3)$ y $(7;0)$ ya fijan dos referencias para un bosquejo.
+- Cuando $x$ se acerca a $8$ por la izquierda, $8-x$ se acerca a cero positivo. Para lograr potencias de $1/2$ tan pequeñas hacen falta exponentes positivos sin cota: la recta $x=8$ es asíntota vertical. Hacia la izquierda, el argumento crece sin cota y la salida baja sin cota.
+
+<!-- Fórmula anotada -->
+
+En la radiografía, elegí el caso de base $1/2$ y cambiá el signo de la pendiente interior sin tocar el desplazamiento. Antes de mirar la gráfica, predecí de qué lado de la asíntota habrá entradas y si la curva subirá o bajará. Después contrastá la predicción con los dos sentidos de variación.
+
+<!-- Radiografía -->
 
 **Completá el gráfico mentalmente.** Si ahora graficás $1-f(x)$, ¿qué se conserva? ¿En qué entrada cruza el eje horizontal?
 
 <details>
 <summary>Revisá el efecto de la operación exterior</summary>
 
-Se conservan dominio, imagen y posición de la asíntota. La resta invierte el orden: la nueva curva baja. El cero exige $f(x)=1$, o sea $4-x=1/2$, por lo que $x=7/2$. Cerca de $4$ por la izquierda, esta vez la salida baja sin cota.
+Se conservan dominio, imagen y posición de la asíntota. La resta invierte el orden: la nueva curva baja. El cero exige $f(x)=1$, o sea $8-x=1/2$, por lo que $x=15/2$. Cerca de $8$ por la izquierda, esta vez la salida baja sin cota.
 
 </details>
 
@@ -44,3 +61,5 @@ Por ejemplo, $\log_{1/3}(2x-1)\ge-1$ exige $0<2x-1\le3$, es decir, $1/2<x\le2$. 
 Ambas lecturas existen para $1<x<5$. Como $1=\log_{1/2}(1/2)$, resulta $q(x)=\log_{1/2}((x-1)/2)$. La igualdad de argumentos da $5-x=(x-1)/2$, de donde $x=11/3$ y la altura común es $\log_{1/2}(4/3)$. Para que $p>q$ el argumento de $p$ debe ser **menor**: $5-x<(x-1)/2$. Dentro del dominio, esto deja $(11/3;5)$. Al acercarse a $1$ desde la derecha, $q$ crece sin cota mientras $p$ se acerca a $-2$; al acercarse a $5$ por la izquierda, $p$ crece sin cota y $q$ se acerca a $-1$. Ninguno de los extremos es una entrada común. Una curva sube y la otra baja, de modo que no hay otro encuentro.
 
 </details>
+
+Reconstruir dominio, orden e imagen antes de operar permite decidir dónde hay cruces y qué valores pueden alcanzarse. Usaremos las mismas preguntas al comparar datos y modelos.

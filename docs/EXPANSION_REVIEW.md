@@ -1,6 +1,18 @@
 # U09, U10 y U11 · Revisión independiente de los manuscritos
 
+Las puntuaciones y referencias de la primera intervención corresponden a la versión anterior a la segunda auditoría.
+
 **Los 39 objetivos superaron la revisión editorial y la versión integrada pasó los controles de cierre.** En la versión corregida no quedaron errores matemáticos graves identificados. Sobre 100 puntos: mínimo 92,50, media 97,50 y máximo 100,00. Son valoraciones de las oportunidades de aprendizaje que ofrece el texto. La rama queda revisable; no se publicó y no hay evidencia empírica de desempeño de estudiantes.
+
+## Revisión focalizada de la segunda intervención
+
+| Unidad | Evidencia revisada | Decisión editorial |
+| --- | --- | --- |
+| U09 | [Exponente](../logaritmicas.html#potencia-que-falta), [ecuaciones](../logaritmicas.html#estrategias-logaritmicas) y [modelos](../logaritmicas.html#escala-y-eleccion-de-modelo) | Se revisaron existencia, dominio y admisibilidad en los cuatro niveles. Se precisaron las hipótesis que permiten adoptar interpolaciones continuas y el dominio común del contraejemplo logarítmico. |
+| U10 | [Triángulo auxiliar](../razones-trigonometricas.html#area-y-pitagoras-espacial) y [oblicuángulos](../razones-trigonometricas.html#deducir-teorema-coseno) | Se cotejaron las hipótesis de simetría, áreas y cortes. Los cuatro niveles mantienen la elección de una construcción del rombo. Los chequeos iniciales recuperan Pitágoras y ángulos complementarios. |
+| U11 | [Proyecciones](../funciones-trigonometricas.html#leer-una-oscilacion) y [cocientes](../funciones-trigonometricas.html#estudio-de-cocientes) | Se verificaron el criterio de periodicidad, la minimalidad y el comportamiento de cocientes y recíprocos a ambos lados de sus exclusiones. La tabla se consulta tras construir cada familia. |
+
+La revisión focalizada documenta los cambios y sus comprobaciones. Queda pendiente una nueva puntuación exhaustiva por objetivo con la rúbrica actual y una observación del aprendizaje en estudiantes.
 
 ## Qué se revisó
 

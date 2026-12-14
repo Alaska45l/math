@@ -300,17 +300,17 @@ export function annotatedLogFormula(root, config = {}) {
     }
 
     if (sId === 'sec-4') {
-      const expTok = token('f(x) = 2eˣ − 3', 'exponencial', 'Dom(f) = ℝ, Im(f) = (−3; +∞) con asíntota horizontal y = −3.', 'blue');
-      const mirrorTok = token('espejo y = x', 'simetría diagonal', 'Intercambia (t; f(t)) ↔ (f(t); t), convierte A.H. y = −3 en A.V. x = −3 y permuta Dominio por Imagen.', 'green');
-      const invTok = token(h('span', null, 'f⁻¹(x) = ln(', frac('x + 3', '2'), ')'), 'inversa logarítmica', 'Definida en su dominio natural Dom(f⁻¹) = (−3; +∞) hacia ℝ.', 'yellow');
+      const expTok = token('f(x) = 3eˣ − 2', 'exponencial', 'Dom(f) = ℝ, Im(f) = (−2; +∞) con asíntota horizontal y = −2.', 'blue');
+      const mirrorTok = token('espejo y = x', 'simetría diagonal', 'Intercambia (t; f(t)) ↔ (f(t); t), convierte A.H. y = −2 en A.V. x = −2 y permuta Dominio por Imagen.', 'green');
+      const invTok = token(h('span', null, 'f⁻¹(x) = ln(', frac('x + 2', '3'), ')'), 'inversa logarítmica', 'Definida en su dominio natural Dom(f⁻¹) = (−2; +∞) hacia ℝ.', 'yellow');
       mount(formulaHost, h('span', { class: 'seq-annotated__equation' }, expTok, '  ↔  ', mirrorTok, '  ↔  ', invTok));
       return;
     }
 
     if (sId === 'sec-5') {
-      const domTok = token('mx + d > 0', 'dominio abierto', 'Determina de qué lado de la asíntota vive la gráfica: si m > 0 va a la derecha; si m < 0 (ej. 4 − x > 0) va a la izquierda (−∞; 4).', 'pink');
-      const avTok = token('A.V.: x = −d/m', 'asíntota vertical', 'Recta vertical inalcanzable donde el argumento se anula; siempre lleva paréntesis abierto en el dominio.', 'blue');
-      const rootTok = token('C₀: mx + d = a^(−c/k)', 'raíz única', 'Como Im(f) = ℝ, toda función logarítmica corta al eje X exactamente en un punto.', 'yellow');
+      const domTok = token('mx + d', 'argumento positivo', 'Determina de qué lado de la asíntota vive la gráfica: si m > 0 va a la derecha; si m < 0 (ej. 4 − x > 0) va a la izquierda (−∞; 4).', 'pink');
+      const avTok = token('A.V.: x = −d/m', 'asíntota vertical', 'Con m y k distintos de cero, la salida se hace ilimitada al acercarse al borde del dominio, donde mx + d se anula.', 'blue');
+      const rootTok = token('Z(f): mx + d = a^(−c/k)', 'conjunto de ceros', 'Con m y k distintos de cero y base válida, cada salida real aparece una sola vez. El cero exige logₐ(mx + d) = −c/k.', 'yellow');
       mount(formulaHost, h('span', { class: 'seq-annotated__equation' }, 'f(x) = k·logₐ(', domTok, ') + c   |   ', avTok, '   |   ', rootTok));
       return;
     }

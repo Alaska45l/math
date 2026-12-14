@@ -103,7 +103,7 @@ El sistema debe separar, como mínimo:
 - **Éxito asistido:** correcto con una pista, ejemplo o guía relevante.
 - **Éxito independiente:** correcto sin pistas ni solución visible.
 - **Recuperación demorada:** correcto después de un intervalo sin volver a estudiar el contenido.
-- **Transferencia:** correcto en un problema con superficie, representación o contexto diferentes.
+- **Transferencia lejana:** acierto sin ayuda en una tarea que exige reconstruir el método, reconocer su pertinencia en otro contexto o tomar una decisión que no fue ensayada con la misma estructura. Un cambio de representación amplía la variedad de práctica.
 - **Justificación:** puede explicar por qué el método es válido y qué condiciones lo permiten.
 
 No marcar una competencia como dominada por un único acierto, una racha o el cierre de una sección.
@@ -616,7 +616,7 @@ La infraestructura pedagógica común reside en `js/core/learning/` (apoyada en 
 | `js/core/learning/transfer.js` + `transfer-classifiers/*` | Arquitectura modular por plugins (`shared-ast.js`, `linear.js`, `quadratic.js`, `polynomial.js`, `rational.js`, `radical.js`, `exponential.js`, `logarithmic.js`, `trigonometric.js`) para 8 familias de modelos y 9 familias de retos (`TRANSFER_FAMILIES`), cero imports de `js/modules/*` y guardia estricta contra competencias `unseen`. | Implementado y Validado |
 | `js/core/learning/mysteries.js` | Cuaderno de Misterios Abiertos: catálogo de 13 misterios (Unidades 01–11), tope de 5 abiertos, invariante estricta de no-maestría en exploración abierta y `mountMysteriesNotebook` en `index.html`. | Implementado y Validado |
 | `js/core/learning/dashboard.js` | Panel unificado de competencias y Atlas de Errores (`mountCompetencyDashboard`) reutilizado en los 15 laboratorios. | Implementado y Validado |
-| `js/core/learning/boss-engine.js` | Motor de evaluaciones integradoras de 6 fases (`Reconocer`, `Predecir`, `Modelar`, `Resolver`, `Transferir`, `Debrief`) sin cronómetro punitivo y con registro independiente vs. asistido. | Implementado y Validado |
+| `js/core/learning/boss-engine.js` | Motor de evaluaciones integradoras de 6 fases (`Reconocer`, `Predecir`, `Modelar`, `Resolver`, `Aplicar`, `Debrief`) sin cronómetro punitivo y con registro independiente vs. asistido. | Implementado y Validado |
 | `js/core/learning/migrations.js` | Migraciones no destructivas desde `exponenciales:progreso:v1`, `cuadraticas:progreso:v1`, `potencias_raices:progreso:v1`, `valor_absoluto:progreso:v1` y `sucesiones:progreso:v1`. | Implementado y Validado |
 | `js/core/board-kit.js`, `js/core/math/{polynomials,trigonometry}.js` | Primitivas compartidas POE en 2 etapas (`createPredictBox`), `attachSvgDrag` accesible por teclado, aritmética racional exacta de polinomios/Ruffini/Gauss y trigonometría exacta/congruencias $C_\alpha$. | Implementado y Validado |
 | `js/modules/<modulo>/{competencies-map,learning-adapter}.js` | Adaptadores y mapas de competencias para los 15 laboratorios (`potencias-raices`, `circuitos`/`desigualdades`, `dimensional`/`unidades`, `funciones`, `valor-absoluto`, `sucesiones`, `lineal`, `sistemas`, `cuadraticas`, `polinomios`, `racionales-irracionales`, `exponenciales`, `logaritmicas`, `razones-trigonometricas`, `funciones-trigonometricas`). | Implementado y Validado |
@@ -653,7 +653,7 @@ Cada competencia tiene una sección de referencia y mecanismos de evidencia decl
 | `exponentials.analytical_reconstruction_two_points` | Sec 6 · Constructor 2 Puntos | `formula_desde_dos_puntos` | `swapped_points_in_ratio`, `unfused_system_solution` | Secuencia de 5 pasos para despejar $a$ y $k$ con $k \gtrless 0$. |
 | `exponentials.time_models_rates_and_euler_base` | Sec 7 · Modelos Temporales | `modelo_tiempo_compuesto` | `period_vs_rate_mismatch`, `percentage_asymmetry_decay` | Modelado de vida media, tasas compuestas y base $e$. |
 | `exponentials.shifts_and_horizontal_asymptote` | Sec 8 · Desplazamientos | `imagen_intervalo_asintota` | `asymptote_touching_image_error` | Desplazamiento $k \cdot a^{x-h} + c$, asíntota $y = c$ e imagen abierta. |
-| `exponentials.full_analytical_study` | Sec 9 · Radiografía Exactas | `estudio_completo_exactas` | `used_asymptote_for_roots` | Raíces $C_0$, conjuntos $C^+, C^-$ e imagen en notación UNMDP. |
+| `exponentials.full_analytical_study` | Sec 9 · Radiografía Exactas | `estudio_completo_exactas` | `used_asymptote_for_roots` | Raíces $Z(f)$, conjuntos $C^+, C^-$ e imagen en notación UNMDP. |
 | `exponentials.equations_three_methods_in_reals` | Sec 10 · Balanza de Ecuaciones | `ecuacion_igualacion_factor_comun` | `rejected_valid_or_accepted_spurious_root` | Igualación de bases, factor común y sustitución cuadrática ($u \le 0$). |
 
 #### Módulo de Función Cuadrática (`cuadraticas.html`)
@@ -729,7 +729,7 @@ Los jefes deben comprobar síntesis y transferencia, no solo velocidad, reflejos
 2. **Predecir:** anticipar el comportamiento antes de manipular.
 3. **Modelar:** elegir variables, restricciones y representación.
 4. **Resolver:** ejecutar operaciones y justificar condiciones.
-5. **Transferir:** resolver una variante nueva sin ayudas visuales.
+5. **Aplicar:** resolver una variante nueva sin ayudas visuales.
 6. **Debrief:** analizar los errores y registrar las competencias demostradas.
 
 ### 8.2. Condiciones de victoria

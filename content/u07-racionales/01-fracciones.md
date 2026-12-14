@@ -1,6 +1,15 @@
 # 1. Simplificar sin cambiar el problema
 
-**Objetivos: U07.01–U07.04.** Recuperá la diferencia entre un polinomio y su valor en un punto, la factorización y el dominio de una función.
+**Objetivos: U07.01–U07.04.**
+
+Una planilla usa un cociente que querés acortar conservando exactamente las entradas que admite. Antes de decidir cómo, factorizá $x^2-25$ y buscá el dominio de $1/(x-5)$.
+
+<details>
+<summary>Comprobá tu respuesta</summary>
+
+Después de intentarlo, comprobá que $(x-5)(x+5)$ da el mismo polinomio y que la única entrada excluida es 5.
+
+</details>
 
 ## ¿Qué conserva una simplificación?
 
@@ -47,6 +56,30 @@ Al primero le falta $x-1$ y al segundo le falta $x+3$. Si quitamos una copia de 
 <summary>Ver razonamiento</summary>
 
 La primera propuesta es divisible por ambos denominadores, pero tiene una copia de $x-2$ innecesaria; la segunda tiene una sola copia de $x^2+1$ y no es divisible por el segundo. El mínimo mónico es $(x-2)^2(x^2+1)^2$: bajar cualquiera de los exponentes impediría la divisibilidad por uno de los originales. $x^2+1$ cuenta en el cálculo polinómico, pero no excluye ningún real porque $x^2+1\ge1$. La única exclusión real es $2$.
+
+</details>
+
+## Simplificar operaciones anidadas
+
+En una expresión con paréntesis decidí primero qué denominadores existen y qué fracción actúa de divisor. Después trabajá de adentro hacia afuera.
+
+**Modelo completo.** En $\left(\frac1{x-1}+\frac1{x+1}\right)\div\frac{x}{x-1}-\frac1{x+1}$ se excluyen $-1$ y $1$ por los denominadores y $0$ porque anula el divisor. La suma queda $2x/((x-1)(x+1))$. Multiplicar por $(x-1)/x$ deja $2/(x+1)$. Al restar $1/(x+1)$ queda $1/(x+1)$, con las tres exclusiones originales.
+
+**Parte resuelta.** Para $\left(\frac1{x-2}-\frac1{x+2}\right)\div\frac{x}{x-2}+\frac1{x+2}$ ya están anotadas las exclusiones $-2,0,2$. Obtené el numerador de la resta y completá la simplificación.
+
+<details>
+<summary>Ver corrección</summary>
+
+La resta da $4/((x-2)(x+2))$. Al dividir queda $4/(x(x+2))$ y al sumar resulta $(x+4)/(x(x+2))$, con $x\notin\{-2,0,2\}$.
+
+</details>
+
+**Sin pasos dados.** Simplificá $\left(\frac1x+\frac1{x-3}\right)\div\frac2{x-3}-\frac12$. Escribí las entradas prohibidas y señalá qué paso usa que el divisor sea distinto de cero.
+
+<details>
+<summary>Ver corrección y criterios</summary>
+
+La suma da $(2x-3)/(x(x-3))$. El divisor existe y es distinto de cero si $x\ne3$, así que se puede multiplicar por $(x-3)/2$. Al restar queda $(x-3)/(2x)$, con $x\ne0,3$. Verificá que conservaste $3$ entre las exclusiones y que justificaste la inversión de la fracción completa.
 
 </details>
 

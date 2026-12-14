@@ -100,7 +100,7 @@ export const ABS_COMPETENCIES = Object.freeze([
     order: 7,
     title: 'Estudio analítico completo e inecuaciones con módulo',
     description:
-      'Determina Dominio, Imagen, C₀, C⁺, C⁻, monotonía en el eje X y resuelve ecuaciones e inecuaciones |x − h| ≤ d o ≥ d.',
+      'Determina Dominio, Imagen, Z(f), C⁺, C⁻, monotonía en el eje X y resuelve ecuaciones e inecuaciones |x − h| ≤ d o ≥ d.',
     prerequisiteIds: ['abs.piecewise_decomposition'],
     diagnosticIds: ['confused_x_and_y_in_intervals'],
     exerciseFamilies: ['rango_y_positividad', 'resolver_modulo'],

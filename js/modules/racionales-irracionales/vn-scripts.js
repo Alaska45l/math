@@ -363,7 +363,7 @@ export const VN_SCRIPTS = {
     balloon(
       'pensativa',
       '¿Siempre corta al eje X?',
-      'No siempre. Si f(x) = 3 + √(x + 1), arranca en altura 3 y solo sube: jamás baja hasta y = 0, así que C<sub>0</sub> = ∅.'
+      'No siempre. Si f(x) = 3 + √(x + 1), arranca en altura 3 y solo sube: jamás baja hasta y = 0, así que Z(f) = ∅.'
     ),
     balloon(
       'evaluando',

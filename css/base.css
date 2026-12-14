@@ -111,7 +111,7 @@
      --bg:     superficie de pizarra oscura
      --ink:    blanco tiza: texto principal, fórmulas, ejes, curvas base, catetos Δx y Δy, C⁻ (trazos), I↓ (trazos)
      --muted:  tiza gastada: guías secundarias, cuadrículas, asíntotas mudas, etiquetas sutiles
-     --yellow: "mirá acá": resultados, respuestas, secante/TCP, raíces C₀, lámpara encendida
+     --yellow: "mirá acá": resultados, respuestas, secante/TCP, ceros Z(f), lámpara encendida
      --blue:   entradas, manijas interactivas (P₁, P₂), condiciones de entrada, C⁺, I↑
      --pink:   alerta estricta: error, trampa, "NO es función", quiz incorrecto
      --green:  éxito: correcto / acierto / confirmación, neutro multiplicativo, y NADA más */

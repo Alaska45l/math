@@ -9,7 +9,7 @@
  * Complies with ORIGINAL_REQUEST §R6, PROJECT.md Contract 6, and LEARNING_ARCHITECTURE.md §6.7.
  */
 
-import { createLearningEvent } from './events.js';
+import { createLearningEvent, LEARNING_STAGES, TRANSFER_DISTANCES } from './events.js';
 import { getProgressStore } from './progress-store.js';
 import { resolveCompetencyId } from './competencies.js';
 import {
@@ -440,8 +440,8 @@ function normalizeChallengeShape(ch) {
     answer: expected,
     diagnostics,
     diagnosticIds: diagnostics,
-    stage: 'transfer',
-    transferDistance: 'far',
+    stage: ch.stage ?? LEARNING_STAGES.INTERLEAVING,
+    transferDistance: ch.transferDistance ?? TRANSFER_DISTANCES.NEAR,
   };
 }
 
@@ -554,7 +554,7 @@ export function generateTransferChallenge(
 }
 
 /**
- * Emits and records a normalized transfer learning event to the ProgressStore.
+ * Emits and records a normalized learning event for a shared challenge to the ProgressStore.
  *
  * @param {object} params
  * @returns {object} The created LearningEvent
@@ -568,6 +568,8 @@ export function recordTransferAttempt({
   solutionRevealed = false,
   diagnosticId = null,
   representation = 'symbolic',
+  stage = LEARNING_STAGES.INTERLEAVING,
+  transferDistance = TRANSFER_DISTANCES.NEAR,
   store = null,
 } = {}) {
   const event = createLearningEvent({
@@ -581,8 +583,8 @@ export function recordTransferAttempt({
     solutionRevealed,
     diagnosticId,
     representation,
-    stage: 'transfer',
-    transferDistance: 'far',
+    stage,
+    transferDistance,
   });
 
   const progressStore = store || getProgressStore();

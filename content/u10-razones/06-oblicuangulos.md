@@ -1,10 +1,10 @@
 # 6. Cuando la altura cae fuera del triángulo
 
-**U10.11 y U10.12.** Los problemas de distancias oblicuas pertenecen al capítulo 9. Formular los teoremas del coseno y del seno y estudiar cuándo hay dos triángulos es una ampliación. Sólo necesitás proyecciones, Pitágoras y áreas.
-
 ## La distancia entre dos extremos
 
 Dos senderos rectos parten de $O$ y forman $120^\circ$. Hay una señal $A$ a 7 m por el primero y otra $B$ a 6 m por el segundo. Queremos tender un cable recto entre señales. Sería tentador usar los dos recorridos como catetos. Pero el ángulo recto **no está** en $O$.
+
+Antes de dibujar la perpendicular, imaginá los mismos senderos abiertos a $90^\circ$. ¿Cuánto mediría el cable en ese caso? ¿Esperás que se alargue o se acorte al abrirlos hasta $120^\circ$? Conservá la longitud $\sqrt{85}$ m como referencia para el cálculo.
 
 Dibujá $OA$ hacia la derecha. Trazá la perpendicular desde $B$ a la recta de $OA$ y llamá $F$ al pie. Queda a la izquierda de $O$, porque el ángulo es obtuso. El ángulo entre $OB$ y esa prolongación vale $60^\circ$. Por eso $OF=6\cos60^\circ=3$ m y $BF=6\operatorname{sen}60^\circ=3\sqrt3$ m. Entre $F$ y $A$ hay $3+7=10$ m. El cable mide $\sqrt{100+27}=\sqrt{127}$ m. Es menor que recorrer los dos senderos por $O$, pero mayor que si se cruzaran a $90^\circ$.
 
@@ -15,6 +15,8 @@ $$ c^2=(a-p)^2+h^2=a^2+b^2-2ap. $$
 Con $\gamma$ agudo, $p=b\cos\gamma$. Si es recto, $p=0$. Para un obtuso, $p=-b\cos(180^\circ-\gamma)$. Extendemos entonces el coseno al ángulo recto con valor cero y al obtuso con el negativo del coseno de su suplemento. En los tres casos:
 
 $$ c^2=a^2+b^2-2ab\cos\gamma. $$
+
+En el pizarrón de geometría, cambiá al modo «Puente Oblicuángulo». Antes de pasar de un ángulo menor que $90^\circ$ a uno mayor, anticipá en qué lado de $O$ quedará la proyección y qué signo tendrá el término que corrige a Pitágoras.
 
 **Completá la predicción.** Mantené las dos longitudes del ejemplo y abrí sólo $60^\circ$. ¿En qué lado de $O$ cae la proyección? ¿Qué pasa con la distancia?
 
@@ -36,7 +38,9 @@ Son 8 y 15 m. Con un ángulo recto la distancia sería 17 m; con uno agudo serí
 
 ## ¿Una solución en la pantalla significa un solo triángulo?
 
-Llamemos ahora $a,b,c$ a los lados opuestos a $\alpha,\beta,\gamma$ respectivamente. La altura anterior era $b\operatorname{sen}\gamma$ para un agudo; para un obtuso usamos el seno de su suplemento, porque se conserva la altura. El seno de $90^\circ$ es 1. Podés calcular el doble del área $K$ tomando cualquiera de los tres lados como base:
+Si conocés un ángulo y su lado opuesto en lugar del ángulo entre dos lados, hace falta relacionar pares de lados y ángulos opuestos. Para hacerlo reutilizá la altura, esta vez para medir el área. Marcá un lado como base y probá explicar por qué el área sería la misma si eligieras otra base.
+
+Llamemos ahora $a,b,c$ a los lados opuestos a $\alpha,\beta,\gamma$ respectivamente. La altura anterior era $b\operatorname{sen}\gamma$ para un agudo; para un obtuso usamos el seno de su suplemento, porque se conserva la altura. El seno de $90^\circ$ es 1. Con $a$ como base, el doble del área $K$ vale $ab\operatorname{sen}\gamma$. Hacé el mismo giro de base para obtener las otras expresiones:
 
 $$ 2K=ab\operatorname{sen}\gamma=bc\operatorname{sen}\alpha=ca\operatorname{sen}\beta. $$
 
@@ -62,4 +66,8 @@ Para $a=4$ se requiere $\operatorname{sen}\beta=1$: $90^\circ$ coincide con su s
 
 Como $AC=BC$, los ángulos opuestos son iguales: $\beta=\alpha=30^\circ$. El tercero es $120^\circ$. El supuesto segundo ángulo $\beta=150^\circ$ dejaría $0^\circ$ en $C$. También podés trazar la circunferencia de centro $C$ y radio 6: el segundo rayo ya la corta en $A$, posición descartada. La proyección de $C$ está a $6\cos30^\circ=3\sqrt3$ cm de $A$ sobre el rayo. Por simetría el otro corte se encuentra a $6\sqrt3$ cm de $A$. Sólo éste sirve.
 
+Al cotejar tu escrito, verificá que el dibujo ubica los dos extremos posibles de la pieza o que tu razonamiento angular agota los candidatos. Explicá qué condición elimina el caso degenerado. Informar sólo la cantidad de posiciones deja esa parte sin comprobar.
+
 </details>
+
+Los problemas de distancias oblicuas pertenecen al capítulo 9. Los dos teoremas y el análisis del caso ambiguo son una ampliación. El teorema del coseno compara distancias con Pitágoras y una proyección con signo. El del seno iguala cálculos de una misma área.

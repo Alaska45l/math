@@ -46,15 +46,15 @@ const PRESETS = {
     tMin: -3, tMax: 1.8, tDefault: 1,
   },
   shiftedE: {
-    label: '2eˣ − 3 ↔ ln((x+3)/2)',
-    k: 2, a: Math.E, b: 1, h: 0, c: -3,
-    expLabel: 'f(x) = 2eˣ − 3',
+    label: '3eˣ − 2 ↔ ln((x+2)/3)',
+    k: 3, a: Math.E, b: 1, h: 0, c: -2,
+    expLabel: 'f(x) = 3eˣ − 2',
     tMin: -3, tMax: 1.5, tDefault: 0,
   },
   shiftedHalf: {
-    label: '(1/2)ˣ − 1 ↔ log_(1/2)(x+1)',
-    k: 1, a: 0.5, b: 1, h: 0, c: -1,
-    expLabel: 'f(x) = (1/2)ˣ − 1',
+    label: '(1/2)ˣ − 4 ↔ log_(1/2)(x+4)',
+    k: 1, a: 0.5, b: 1, h: 0, c: -4,
+    expLabel: 'f(x) = (1/2)ˣ − 4',
     tMin: -2.5, tMax: 3, tDefault: -1,
   },
 };
@@ -84,17 +84,17 @@ export function initWidget(container, options = {}) {
 
   // 0. POE 2 etapas
   const predictBox = createPredictBox({
-    prompt: 'Si la exponencial f(x) = 2eˣ − 3 tiene asíntota horizontal y = −3, ¿qué asíntota y dominio tiene su inversa f⁻¹?',
+    prompt: 'Si la exponencial f(x) = 3eˣ − 2 tiene asíntota horizontal y = −2, ¿qué asíntota y dominio tiene su inversa f⁻¹?',
     options: [
       {
-        label: 'Asíntota vertical x = −3 y dominio abierto Dom(f⁻¹) = (−3; +∞)',
+        label: 'Asíntota vertical x = −2 y dominio abierto Dom(f⁻¹) = (−2; +∞)',
         correct: true,
-        explanation: '¡Exacto! Al reflejar respecto de y = x se intercambian las coordenadas: y = −3 pasa a x = −3 y la imagen (−3; +∞) pasa a dominio.',
+        explanation: '¡Exacto! Al reflejar respecto de y = x se intercambian las coordenadas: y = −2 pasa a x = −2 y la imagen (−2; +∞) pasa a dominio.',
       },
       {
-        label: 'Asíntota horizontal y = −3 y dominio Dom(f⁻¹) = ℝ',
+        label: 'Asíntota horizontal y = −2 y dominio Dom(f⁻¹) = ℝ',
         correct: false,
-        explanation: 'La reflexión respecto de y = x gira las rectas horizontales a verticales e intercambia dominio con imagen.',
+        explanation: 'La reflexión respecto de y = x convierte las rectas horizontales en verticales e intercambia dominio con imagen.',
       },
     ],
     onVerify: () => {

@@ -496,7 +496,7 @@ function _generateQuadChallengeRaw(seed, forcedType = 'all', problemIndex = 0) {
         }`,
       },
       CZero: {
-        q: `Dada la función cuadrática en forma factorizada f(x) = ${ana.forms.factored}, determiná su conjunto de ceros C₀ entre llaves:`,
+        q: `Dada la función cuadrática en forma factorizada f(x) = ${ana.forms.factored}, determiná su conjunto de ceros Z(f) entre llaves:`,
         ans: `{${r1}; ${adjR2}}`,
         target: 'roots',
         h1: 'Pista 1 (Orientación): En la forma factorizada a·(x − x₁)·(x − x₂), las raíces son los valores que anulan cada factor por la propiedad del producto nulo.',
@@ -1314,7 +1314,7 @@ export function mountQuadraticRetos(root, { seed, vn } = {}) {
     [
       h('option', { value: 'all' }, 'Todas las familias (Aleatorio)'),
       h('option', { value: 'adaptativo' }, 'Modo Inteligente (Recomendado por Alaska)'),
-      h('option', { value: 'transferencia' }, 'Transferencia Inter-Módulo (Lineal vs. Exponencial vs. Cuadrática)'),
+      h('option', { value: 'transferencia' }, 'Práctica entre módulos'),
       ...CHALLENGE_TYPES.map((fam) => h('option', { value: fam.id }, fam.label)),
     ]
   );
@@ -1595,6 +1595,8 @@ export function mountQuadraticRetos(root, { seed, vn } = {}) {
           hintsUsed: hintIndex,
           solutionRevealed: true,
           representation: ch.representation || 'symbolic',
+          stage: ch.stage,
+          transferDistance: ch.transferDistance,
         });
       } else if (ch.competencyId) {
         try {
@@ -1684,6 +1686,8 @@ export function mountQuadraticRetos(root, { seed, vn } = {}) {
             hintsUsed: hintIndex,
             solutionRevealed: false,
             representation: ch.representation || 'symbolic',
+            stage: ch.stage,
+            transferDistance: ch.transferDistance,
           });
         } else if (ch.competencyId) {
           try {
@@ -1836,6 +1840,8 @@ export function mountQuadraticRetos(root, { seed, vn } = {}) {
             hintsUsed: hintIndex,
             solutionRevealed: false,
             representation: ch.representation || 'symbolic',
+            stage: ch.stage,
+            transferDistance: ch.transferDistance,
           });
         } else if (ch.competencyId) {
           try {
@@ -1938,16 +1944,16 @@ export function mountQuadraticRetos(root, { seed, vn } = {}) {
         });
       adaptiveNote.removeAttribute('hidden');
       if (challenges.length === 0) {
-        adaptiveNote.textContent = 'La transferencia inter-módulo se habilita cuando al menos una competencia de la unidad haya sido introducida.';
+        adaptiveNote.textContent = 'La práctica entre módulos reúne familias que ya empezaste a estudiar.';
         cascadeList.appendChild(
           h(
             'li',
             { class: 'quad-transfer-empty muted' },
-            'Todavía no hay competencias introducidas para transferencia inter-módulo. Explorá o resolvé al menos una sección de la unidad para desbloquear estos retos.'
+            'Explorá un pizarrón de funciones para habilitar un primer reto.'
           )
         );
       } else {
-        adaptiveNote.textContent = 'Desafío de Transferencia Inter-Módulo: discriminación entre modelos Lineales, Exponenciales, Cuadráticos y demás familias introducidas.';
+        adaptiveNote.textContent = 'Compará modelos de las familias que ya estudiaste.';
       }
     } else {
       challenges = generateQuadChallenges(state.seed, state.family, 8);

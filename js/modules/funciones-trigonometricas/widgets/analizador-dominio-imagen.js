@@ -246,7 +246,7 @@ export function initAnalizadorDominioImagen(host) {
         ['Dominio tg(x)', TRIG_FUNCTIONS_SPEC.tan.domainText],
         ['Dominio cosec(x)', TRIG_FUNCTIONS_SPEC.csc.domainText],
         ['Imagen tg vs cosec', `Im(tg) = ℝ  vs  Im(cosec) = ${TRIG_FUNCTIONS_SPEC.csc.imageText}`],
-        ['Período y Ceros', `tg: T = π, ceros C₀∪C_π  |  cosec: T = 2π, ceros ∅`],
+        ['Períodos y ceros', 'T(tg) = π, Z(tg) = C₀ ∪ C_π  |  T(cosec) = 2π, Z(cosec) = ∅'],
       ]);
       return;
     }

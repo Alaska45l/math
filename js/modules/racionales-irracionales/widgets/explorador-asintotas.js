@@ -418,8 +418,8 @@ export function initExploradorAsintotas(host) {
     const rows = [
       ['Función', `f(x) = ${spec.label} · Dom = ${analysis.domain.domainFormatted}`],
       [
-        'Asíntotas y C₀',
-        `A.V.: ${analysis.verticalAsymptotes.map((v) => v.equation).join('; ') || 'ninguna'} · A.H.: ${analysis.horizontalAsymptote.equation} · C₀ = ${analysis.zerosFormatted}`,
+        'Asíntotas y Z(f)',
+        `A.V.: ${analysis.verticalAsymptotes.map((v) => v.equation).join('; ') || 'ninguna'} · A.H.: ${analysis.horizontalAsymptote.equation} · Z(f) = ${analysis.zerosFormatted}`,
       ],
       [
         'Imagen y comportamiento',

@@ -57,7 +57,7 @@ export const RI_COMPETENCIES = Object.freeze([
     order: 3,
     title: 'Dominio, ceros, agujeros vs. asíntotas verticales y asíntotas horizontales',
     description:
-      'Distingue discontinuidades evitables (mult_P >= mult_Q, ordenada evaluada en la simplificada) de asíntotas verticales (mult_P < mult_Q), ubica C₀ dentro del dominio, determina la asíntota horizontal según los grados y reconstruye fórmulas desde gráficos.',
+      'Distingue discontinuidades evitables (mult_P >= mult_Q, ordenada evaluada en la simplificada) de asíntotas verticales (mult_P < mult_Q), ubica Z(f) dentro del dominio, determina la asíntota horizontal según los grados y reconstruye fórmulas desde gráficos.',
     prerequisiteIds: ['rational.simplification_lcm_and_operations'],
     diagnosticIds: [
       'hole_vs_va_multiplicity_confusion',
@@ -137,7 +137,7 @@ export const RI_DIAGNOSTIC_TAXONOMY = Object.freeze({
     category: ERROR_CATEGORIES.CONCEPTUAL,
     pose: 'sospecha',
     competencyId: 'rational.domain_holes_and_asymptotes',
-    shortLabel: 'Confundió punto agujero (mult_P >= mult_Q) con asíntota vertical o lo incluyó en C₀',
+    shortLabel: 'Confundió punto agujero (mult_P >= mult_Q) con asíntota vertical o lo incluyó en Z(f)',
   },
   inverted_ha_degree_or_coeff_ratio: {
     id: 'inverted_ha_degree_or_coeff_ratio',

@@ -75,7 +75,7 @@ export const LOG_COMPETENCIES = Object.freeze([
     order: 4,
     title: 'Inversa de la exponencial, reflexión y estudio analítico completo',
     description:
-      'Construye la función inversa por reflexión respecto de y = x intercambiando dominio, imagen y asíntotas, y realiza la radiografía completa (Dom, Im, asíntota vertical, C₀, C⁺, C⁻, monotonía y biyectividad).',
+      'Construye la función inversa por reflexión respecto de y = x intercambiando dominio, imagen y asíntotas, y realiza la radiografía completa (Dom, Im, asíntota vertical, Z(f), C⁺, C⁻, monotonía y biyectividad).',
     prerequisiteIds: ['logarithms.definition_existence_and_special_bases'],
     diagnosticIds: ['closed_bracket_or_horizontal_asymptote_confusion'],
     exerciseFamilies: ['inversa_explicita_exp_log', 'radiografia_log_completa'],

@@ -19,6 +19,13 @@ import {
 import { validateTrigRatiosAttempt } from '../js/modules/razones-trigonometricas/logic.js';
 import { validateTrigFunctionsAttempt } from '../js/modules/funciones-trigonometricas/logic.js';
 
+import { createBossSession, getCurrentPhase, revealPhaseSolution, selectBossEncounter, submitPhaseAnswer } from '../js/core/learning/boss-engine.js';
+import { createLearningEvent } from '../js/core/learning/events.js';
+import { createProgressStore, MemoryStorage } from '../js/core/learning/progress-store.js';
+import { generateTransferChallenge, getRegisteredModelClassifiers, mulberry32, recordTransferAttempt } from '../js/core/learning/transfer.js';
+import { INTEGRADOR_1_CONFIG } from '../js/modules/jefes/integrador-1.js';
+import { SIMULACRO_GLOBAL_CONFIG } from '../js/modules/jefes/simulacro-global.js';
+
 const degrees = x => x * Math.PI / 180;
 const questions = (module) => Object.values(module).flat();
 const find = (module, id) => questions(module).find(q => q.id === id);
@@ -99,4 +106,99 @@ test('seeded numerical values match the conditions in the prompts', () => {
   }
   assert.deepEqual(seen.decayRates, new Set(['0,231', '0,3', '0,05']));
   assert.equal(seen.observations.size, 2);
+});
+
+
+test('las variantes de las ocho familias de modelos del clasificador se etiquetan como práctica intercalada', () => {
+  const classifiers = getRegisteredModelClassifiers();
+  assert.equal(classifiers.length, 8);
+  for (const classifier of classifiers) {
+    const challenges = classifier.generateChallenges(mulberry32(23), 23, 0);
+    assert.ok(challenges.length > 0);
+    for (const challenge of challenges) {
+      assert.equal(challenge.stage, 'interleaving', challenge.id);
+      assert.equal(challenge.transferDistance, 'near', challenge.id);
+    }
+  }
+});
+
+test('la práctica del clasificador conserva los metadatos sin reescribir el progreso anterior', () => {
+  const storage = new MemoryStorage();
+  let store = createProgressStore({ storage });
+  const families = [
+    'rational_vs_polynomial_domain',
+    'radical_domain_and_symmetry',
+    'logarithmic_exponential_inverse',
+    'trigonometric_periodic_discrimination',
+  ];
+
+  const tasks = families.map(family => generateTransferChallenge({ family, allowUnseen: true, seed: 23, store }));
+  for (const task of tasks) {
+    assert.equal(task.transferDistance, 'near', task.family);
+    assert.equal(task.stage, 'interleaving', task.family);
+  }
+
+  const { competencyIds } = tasks[0];
+  const competencyId = competencyIds[0];
+  recordTransferAttempt({
+    store, competencyIds, exerciseId: 'historial-lejano', correct: true,
+    stage: 'transfer', transferDistance: 'far',
+  });
+  const original = store.exportState().events[0];
+  store = createProgressStore({ storage });
+  const practiced = recordTransferAttempt({
+    store,
+    competencyIds,
+    exerciseId: tasks[0].id,
+    correct: true,
+    representation: 'tabular',
+    stage: tasks[0].stage,
+    transferDistance: tasks[0].transferDistance,
+  });
+  assert.equal(practiced.transferDistance, 'near');
+  const unlabeled = recordTransferAttempt({ store, competencyIds, exerciseId: 'sin-etiquetas', correct: true });
+  assert.equal(unlabeled.transferDistance, 'near');
+  assert.equal(unlabeled.stage, 'interleaving');
+  store.recordLearningEvent(createLearningEvent({
+    type: 'answer_submitted',
+    moduleId: 'racionales-irracionales',
+    exerciseId: 'traduccion-cercana',
+    competencyIds,
+    correct: true,
+    representation: 'verbal',
+    stage: 'transfer',
+    transferDistance: 'near',
+  }));
+  assert.deepEqual(store.exportState().events[0], original);
+  const entry = store.getCompetencyState(competencyId);
+  assert.equal(entry.transferSuccessCount, 1);
+  assert.ok(entry.representationsCovered.includes('verbal'));
+  assert.ok(entry.representationsCovered.includes('tabular'));
+});
+
+test('los integradores guardan práctica cercana tanto al enviar como al revelar', () => {
+  for (const [config, phaseCount] of [[INTEGRADOR_1_CONFIG, 20], [SIMULACRO_GLOBAL_CONFIG, 25]]) {
+    const phases = config.encounters.flatMap(encounter => encounter.phases);
+    assert.equal(phases.length, phaseCount);
+    assert.ok(phases.every(phase => phase.transferDistance === 'near' && phase.stage !== 'transfer'));
+    const storage = new MemoryStorage();
+    const store = createProgressStore({ storage });
+    const session = createBossSession(config, { storage, progressStore: store });
+    const { phase } = getCurrentPhase(session);
+    const correct = phase.options.find(option => option.correct).value;
+    assert.equal(submitPhaseAnswer(session, correct).correct, true);
+    selectBossEncounter(session, 0, 4);
+    revealPhaseSolution(session);
+
+    const [submitted, revealed] = store.exportState().events;
+    assert.equal(submitted.type, 'answer_submitted');
+    assert.equal(submitted.transferDistance, 'near');
+    assert.equal(store.getCompetencyState(phase.competencyIds[0]).transferSuccessCount, 0);
+    assert.equal(revealed.type, 'answer_submitted');
+    assert.equal(revealed.solutionRevealed, true);
+    assert.equal(revealed.transferDistance, 'near');
+    assert.equal(revealed.assistance, 'solution_revealed');
+    const restored = createBossSession(config, { storage, progressStore: store });
+    assert.equal(getCurrentPhase(restored).phase.id, phases[4].id);
+  }
 });

@@ -31,7 +31,7 @@ La unidad de autoría es un objetivo instruccional observable, no un identificad
 ### Contenido consultable, simulación y tutoría
 
 - Las clases `lesson`, `lesson-steps`, `lesson-conditions`, `lesson-contrast` y `lesson-practice` en [components.css](css/components.css) dan ancho de lectura, separación y foco visible a HTML semántico. Los pasos usan listas, las comparaciones usan texto y estructura, y el detalle nativo permite cotejar respuestas por teclado. Las propiedades y la resolución de referencia quedan visibles.
-- El bloque `#estudio` es el acceso inicial a las ampliaciones. Las anclas de los pizarrones permiten ir directo a un prerrequisito o retomar una reparación. Para enlaces entre laboratorios, explicá qué propiedad se recupera y para qué se usa en el nuevo problema.
+- El ancla `#estudio` lleva al inicio del recorrido de estudio. Las anclas de los pizarrones permiten ir directo a un prerrequisito o retomar una reparación. Para enlaces entre laboratorios, explicá qué propiedad se recupera y para qué se usa en el nuevo problema.
 - Los widgets conservan su propósito de experimentar. Una consigna útil anticipa una observación, indica qué variar y qué mantener fijo, y termina pidiendo una explicación simbólica o verbal. Usá texto para precisar qué representan un punto abierto, el signo del eje, la unidad del cociente o un valor excluido.
 - La teoría queda en la página. La Visual Novel conserva el papel de tutora y puede anticipar un error, ofrecer una pregunta o proponer otro modo de mirar el mismo cálculo. La información indispensable tiene una referencia consultable junto a la actividad.
 

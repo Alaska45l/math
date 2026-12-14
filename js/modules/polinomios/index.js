@@ -369,7 +369,7 @@ export const CHECKS_DATA = {
         'La fila inferior de Ruffini da [3, 1, 8/3] y resto −26/9, es decir un cociente auxiliar 3x² + x + 8/3.',
         'Dividí los coeficientes del cociente auxiliar por 3 para recuperar el cociente exacto frente a (3x + 1).',
       ],
-      solution: 'Al dividir C₀(x) = 3x² + x + 8/3 por a = 3 resulta C(x) = x² + (1/3)x + 8/9 (con resto R = −26/9).',
+      solution: 'Al dividir C*(x) = 3x² + x + 8/3 por a = 3 resulta C(x) = x² + (1/3)x + 8/9 (con resto R = −26/9).',
     },
     {
       id: 'sec4-q3',

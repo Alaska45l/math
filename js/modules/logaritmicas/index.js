@@ -91,37 +91,37 @@ export const LESSON_SECTIONS = [
   {
     id: 'sec-1',
     chapter: 'Capítulo 1 · Fundamentos',
-    title: 'Definición, existencia en ℝ y bases especiales (log, ln)',
+    title: 'Encontrar el exponente',
     short: '1 · Definición y Bases',
   },
   {
     id: 'sec-2',
     chapter: 'Capítulo 1 · Fundamentos',
-    title: 'Las 5 propiedades operativas y cambio de base',
+    title: 'Deducir las propiedades y cambiar de base',
     short: '2 · Propiedades',
   },
   {
     id: 'sec-3',
     chapter: 'Capítulo 2 · Ecuaciones',
-    title: 'Ecuaciones logarítmicas, exponenciales no comunes y sistemas 2×2',
+    title: 'Resolver ecuaciones y sistemas',
     short: '3 · Ecuaciones y Sistemas',
   },
   {
     id: 'sec-4',
     chapter: 'Capítulo 3 · Función Logarítmica',
-    title: 'Inversa de la exponencial y reflexión respecto de y = x',
+    title: 'Invertir una función exponencial',
     short: '4 · Espejo e Inversa',
   },
   {
     id: 'sec-5',
     chapter: 'Capítulo 3 · Función Logarítmica',
-    title: 'Radiografía funcional, desplazamientos y cortes',
+    title: 'Reconstruir la gráfica logarítmica',
     short: '5 · Radiografía Log',
   },
   {
     id: 'sec-6',
     chapter: 'Capítulo 4 · Aplicaciones',
-    title: 'Modelos reales de tiempo y escalas logarítmicas (Richter)',
+    title: 'Comparar modelos de tiempo y escalas',
     short: '6 · Modelos y Escalas',
   },
 ];
@@ -531,11 +531,11 @@ export const CHECKS_DATA = {
       transferDistance: 'near',
       diagnosticIds: ['closed_bracket_or_horizontal_asymptote_confusion'],
       type: 'choice',
-      prompt: 'Para `f(x) = log_(1/2)(x + 1)`, ¿cuál es su monotonía, raíz `C₀` y conjunto de positividad `C⁺`?',
+      prompt: 'Para `f(x) = log_(1/2)(x + 1)`, ¿cuál es su monotonía, conjunto de ceros `Z(f)` y conjunto de positividad `C⁺`?',
       options: [
-        'Decreciente en (−1; +∞), raíz C₀ = { 0 } y C⁺ = (−1; 0)',
-        'Creciente en (−1; +∞), raíz C₀ = { 0 } y C⁺ = (0; +∞)',
-        'Decreciente en [−1; +∞), raíz C₀ = { 1 } y C⁺ = (−1; 1)',
+        'Decreciente en (−1; +∞), conjunto de ceros Z(f) = { 0 } y C⁺ = (−1; 0)',
+        'Creciente en (−1; +∞), conjunto de ceros Z(f) = { 0 } y C⁺ = (0; +∞)',
+        'Decreciente en [−1; +∞), conjunto de ceros Z(f) = { 1 } y C⁺ = (−1; 1)',
       ],
       expected: 0,
       diagnosis: 'closed_bracket_or_horizontal_asymptote_confusion',
@@ -670,9 +670,14 @@ function initFadingExamples() {
     const buttons = qsa('[data-fade-btn]', box);
     const panels = qsa('[data-fade-panel]', box);
     buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
       btn.addEventListener('click', () => {
         const target = btn.dataset.fadeBtn;
-        buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.fadeBtn === target));
+        buttons.forEach((button) => {
+          const active = button.dataset.fadeBtn === target;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
         panels.forEach((p) => {
           p.hidden = p.dataset.fadePanel !== target;
         });

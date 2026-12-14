@@ -1,10 +1,10 @@
 # 4. ¿El ángulo crece cuando crece el radio?
 
-**U10.07 y U10.08.** Recuperá la semejanza, la longitud de circunferencia $2\pi r$ y la conversión de unidades. Es el puente al capítulo 10 del cuadernillo de ingreso, página 114.
-
 ## Una abertura, dos escalas
 
-Dibujá dos rayos desde un centro y recorré un cuarto de vuelta entre ellos. En un círculo de radio 2 cm el recorrido es $\pi$ cm; con radio 6 cm es $3\pi$ cm. El arco triplicó su longitud, pero la abertura no cambió. ¿Cómo describirla sin que importe qué círculo elegiste?
+Dibujá dos rayos desde un centro y recorré un cuarto de vuelta entre ellos. Para un círculo de 2 cm de radio, ¿cuánto mide la circunferencia completa? ¿Cuánto mide sólo ese cuarto? Usá la longitud de vuelta $2\pi r$ para calcular el tramo también en un círculo de radio 6 cm.
+
+Resultan $\pi$ cm y $3\pi$ cm. El arco triplicó su longitud, pero la abertura no cambió. ¿Cómo describirla sin que importe qué círculo elegiste?
 
 Si la abertura ocupa una fracción $f$ de vuelta, el arco ocupa la misma fracción de circunferencia: $s=f\,2\pi r$. Para $r>0$, medir el arco **en radios** elimina la escala:
 
@@ -13,6 +13,10 @@ $$ \theta=\frac{s}{r}=2\pi f. $$
 Ésta es la medida no negativa en radianes. Usá las mismas unidades para ambas longitudes: el cociente es adimensional y «rad» señala la convención. Un radián corresponde a recorrer un radio sobre la curva. Si dividís las dos coordenadas de un punto de la circunferencia por el radio, obtenés el punto del mismo rayo a distancia 1 del centro, tomado como origen. Agrandar todo por un factor positivo no altera ese punto normalizado.
 
 Como una vuelta son $360^\circ$ o $2\pi$ rad, convertí grados multiplicando por $\pi/180$ y radianes por $180/\pi$. Cada minuto es $1/60$ de grado, cada segundo $1/3600$. Así $22^\circ30'=22{,}5^\circ$ equivale a $\pi/8$ rad. Un giro horario lleva signo negativo si elegimos positivo el sentido antihorario.
+
+En el conversor, compará un giro de $45^\circ$ con un radio de 4 cm y el mismo giro con un radio de 8 cm. Predecí qué cambia en la longitud y qué se conserva. Multiplicar 4 por 45 daría 180 cm, incluso más que toda la vuelta de radio 4 cm. La abertura equivale a $\pi/4$ rad y el arco mide $\pi$ cm en ese caso.
+
+Este bloque prepara la medición angular del capítulo 10 del cuadernillo de ingreso, página 114.
 
 **Completá la vuelta.** Un mecanismo avanzó $5\pi/12$ rad. ¿Qué ángulo sexagesimal le falta para un cuarto de vuelta? ¿Y si hubiera avanzado sólo $5^\circ12'$?
 

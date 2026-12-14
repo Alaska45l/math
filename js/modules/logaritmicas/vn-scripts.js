@@ -238,12 +238,12 @@ export const VN_SCRIPTS = {
     line(
       "explicando",
       "La asíntota también gira noventa grados",
-      `Fijate qué le pasa a la frontera invisible: si la exponencial tenía una asíntota horizontal en <span class="eq">y = &minus;3</span> con imagen abierta desde menos tres a más infinito, su inversa logarítmica hereda una asíntota vertical en <span class="eq">x = &minus;3</span> con exactamente ese intervalo como dominio.`
+      `Fijate qué le pasa a la frontera invisible: si la exponencial tenía una asíntota horizontal en <span class="eq">y = &minus;2</span> con imagen abierta desde menos dos a más infinito, su inversa logarítmica hereda una asíntota vertical en <span class="eq">x = &minus;2</span> con exactamente ese intervalo como dominio.`
     ),
     line(
       "pensativa",
       "Receta limpia para despejar la inversa",
-      `Para hallar la fórmula explícita de la inversa de <span class="eq">f(x) = 2e<sup>x</sup> &minus; 3</span>, aislás la potencia sumando tres y dividiendo por dos, aplicás logaritmo natural y declarás sin falta el dominio restringido a los valores donde el argumento queda positivo.`
+      `Para hallar la fórmula explícita de la inversa de <span class="eq">f(x) = 3e<sup>x</sup> &minus; 2</span>, aislás la potencia sumando dos y dividiendo por tres, aplicás logaritmo natural y declarás sin falta el dominio restringido a los valores donde el argumento queda positivo.`
     ),
     line(
       "evaluando",
@@ -260,22 +260,22 @@ export const VN_SCRIPTS = {
     line(
       "base",
       "Leer la anatomía completa de un vistazo",
-      `Para estudiar cualquier función logarítmica desplazada, lo primero que mirás es el signo y el borde del argumento. Igualar lo de adentro a cero te entrega inmediatamente la ecuación de la asíntota vertical, y exigir que sea mayor que cero te da el dominio completo.`
+      `Para una función logarítmica con argumento afín, exigí que el argumento sea positivo. Si su pendiente y el factor exterior son distintos de cero, el punto donde se anula el argumento marca la asíntota vertical.`
     ),
     line(
       "sospecha",
       "Cuidado cuando la x tiene signo menos",
-      `Mirá el contraste entre <span class="eq">log<sub>2</sub>(x &minus; 4)</span> y <span class="eq">log<sub>2</sub>(4 &minus; x)</span>. En la segunda, la variable viene restando: para que cuatro menos equis sea positivo necesitás valores menores que cuatro, así que la curva vive a la izquierda de su asíntota vertical y cambia su sentido de crecimiento.`
+      `Compará <span class="eq">log<sub>2</sub>(x &minus; 3)</span> y <span class="eq">log<sub>2</sub>(3 &minus; x)</span>. En la segunda, para que tres menos equis sea positivo necesitás entradas menores que tres. La curva vive a la izquierda de la asíntota y decrece porque el argumento decrece y el logaritmo de base dos crece.`
     ),
     line(
       "explicando",
       "Ceros, ordenada y conjuntos de signos",
-      `Mientras la exponencial puede no tener raíz real cuando no cruza al eje equis, todo logaritmo tiene imagen igual a todos los reales y por eso corta exactamente una vez al eje horizontal. En cambio, puede no tener ordenada al origen si cero queda fuera de su dominio.`
+      `En las curvas logarítmicas desplazadas con pendiente interior y factor exterior distintos de cero, cada altura real aparece una vez. Por eso hay un único cero. Hay ordenada al origen cuando el dominio admite la entrada cero.`
     ),
     line(
       "complice",
       "Biyectividad natural e intersecciones",
-      `Si definís el codominio como todos los reales y el dominio como su intervalo maximal abierto, la función logarítmica es biyectiva sin tener que recortar ramas. Y para hallar el corte entre dos curvas logarítmicas, igualás sus fórmulas respetando la intersección de ambos dominios.`
+      `Con pendiente interior y factor exterior distintos de cero, la curva logarítmica es biyectiva si elegís como codominio todos los reales y como dominio el intervalo abierto donde el argumento es positivo. Y para hallar el corte entre dos curvas logarítmicas, igualás sus fórmulas respetando la intersección de ambos dominios.`
     ),
     line(
       "evaluando",
@@ -373,7 +373,7 @@ export const VN_SCRIPTS = {
     line(
       "feliz",
       "Probá siempre con números chicos",
-      `Si alguna vez en un examen dudás de una propiedad, no adivines a ciegas: elegí base dos, poné cuatro y ocho, y hacé las dos cuentas con números reales. En diez segundos sabés con certeza absoluta si la regla es verdadera o es una trampa.`
+      `Si alguna vez en un examen dudás de una propiedad, no adivines a ciegas: elegí base dos, poné cuatro y ocho, y hacé las dos cuentas con números reales. Un solo contraejemplo refuta una regla general. Si las cuentas coinciden, todavía necesitás justificar la regla.`
     ),
   ],
 
@@ -386,7 +386,7 @@ export const VN_SCRIPTS = {
     line(
       "sospecha",
       "El efecto colateral de juntar productos",
-      `Pensá en multiplicar dos números negativos: menos uno por menos cuatro da más cuatro positivo, aunque cada factor por separado era negativo. Al unir <span class="eq">log<sub>2</sub>(x+1) + log<sub>2</sub>(x&minus;2)</span> en un único producto adentro, dejaste colar valores de equis que vuelven negativos a los paréntesis originales.`
+      `Pensá en multiplicar dos números negativos: menos uno por menos seis da seis, aunque cada factor por separado sea negativo. Si juntás <span class="eq">log<sub>2</sub>(x+4) + log<sub>2</sub>(x&minus;1)</span> en un solo logaritmo, conservá las condiciones de ambos argumentos para excluir el par de factores negativos.`
     ),
     line(
       "explicando",
@@ -396,7 +396,7 @@ export const VN_SCRIPTS = {
     line(
       "base",
       "No confundas x con el valor del logaritmo",
-      `También recordá esta diferencia vital: una cosa es que el argumento adentro deba ser positivo, y otra muy distinta es cuánto puede valer el logaritmo entero. Si la incógnita sustituye al logaritmo completo <span class="eq">u = log<sub>3</sub>(x&minus;1)</span>, un resultado como u igual menos tres es perfectamente válido.`
+      `También recordá esta diferencia vital: una cosa es que el argumento adentro deba ser positivo, y otra muy distinta es cuánto puede valer el logaritmo entero. Si la incógnita sustituye al logaritmo completo <span class="eq">u = log<sub>2</sub>(x&minus;1)</span>, un resultado como u igual menos dos es perfectamente válido.`
     ),
     line(
       "feliz",

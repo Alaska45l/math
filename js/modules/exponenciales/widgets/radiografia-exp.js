@@ -1,7 +1,7 @@
 /**
  * radiografia-exp.js — Widget 9 (F21)
  * Radiografía completa de una función exponencial en ℝ:
- * Dom, Im, asíntota, P_y, C₀, C⁺, C⁻, I_crec, I_dec, y comportamiento en ±∞.
+ * Dom, Im, asíntota, P_y, Z(f), C⁺, C⁻, I_crec, I_dec, y comportamiento en ±∞.
  * Estudio analítico riguroso y casos característicos de examen.
  */
 
@@ -53,13 +53,13 @@ const PRESETS = {
     h: 0,
     c: 1,
     formulaDisplay: 'h(x) = 2 · 3ˣ + 1',
-    note: 'Como k y c son positivos, la curva nunca corta al eje X: C₀ = ∅, C⁺ = ℝ.',
+    note: 'Como k y c son positivos, la curva nunca corta al eje X: Z(f) = ∅, C⁺ = ℝ.',
   },
 };
 
 const HIGHLIGHTS = [
   ['all', 'Vista general'],
-  ['root', 'Raíz C₀'],
+  ['root', 'Raíz'],
   ['intercept', 'Ordenada P_y'],
   ['asymptote', 'Asíntota y = c'],
   ['cpos', 'C⁺ Positividad'],
@@ -271,7 +271,7 @@ export function initWidget(container, options = {}) {
       }
 
       setText(labelIntercept, `P_y(0; ${fmt(y0)})`);
-      setText(labelRoot, `C₀ = { ${fmt(x0)} }`);
+      setText(labelRoot, `Z(f) = { ${fmt(x0)} }`);
 
       const showRoot = hl === 'all' || hl === 'root';
       setVisible(ptRoot, showRoot);
@@ -353,7 +353,7 @@ export function initWidget(container, options = {}) {
       ['2. Conjunto Imagen', `Im(f) = ${analysis.image} (intervalo abierto sin tocar la asíntota)`],
       ['3. Asíntota Horizontal', `Recta ${analysis.asymptote}`],
       ['4. Ordenada al Origen', `P_y = (0; ${fmt(y0)})`],
-      ['5. Conjunto de Ceros C₀', hasRealRoot ? `C₀ = { ${fmt(analysis.root)} }` : 'C₀ = ∅ (la curva no corta al eje X)'],
+      ['5. Conjunto de Ceros Z(f)', hasRealRoot ? `Z(f) = { ${fmt(analysis.root)} }` : 'Z(f) = ∅ (la curva no corta al eje X)'],
       ['6. Positividad C⁺ y Negatividad C⁻', `C⁺ = ${analysis.cPos} | C⁻ = ${analysis.cNeg}`],
       ['7. Monotonía', `Estrictamente ${analysis.monotonicity.toUpperCase()} en todo ℝ (I_${analysis.monotonicity === 'creciente' ? '↑' : '↓'} = ℝ)`],
     ];

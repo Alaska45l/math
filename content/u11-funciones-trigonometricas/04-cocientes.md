@@ -1,57 +1,81 @@
-# 4. Reconstruir cuatro gráficas sin cuatro tablas
+# Reconstruir cuatro gráficas a partir del círculo
 
 <!-- U11.07–U11.09 | trig_functions.six_functions_domains_graphs_and_bijectivity | #estudio-de-cocientes | UNMdP cap. 10, pp. 118–120. -->
 
-**U11.07. Primero, los lugares que no se pueden usar.** Escribí $s=\operatorname{sen}x$ y $c=\cos x$. Los puntos del círculo tienen $s^2+c^2=1$, así que cuando una coordenada se anula la otra vale $1$ o $-1$. No hay un factor nulo común para cancelar.
+## Tangente: seguir el cruce con una vertical
 
-- Tangente $s/c$ y secante $1/c$: excluí $\pi/2+k\pi$. En $k\pi$ la tangente vale cero y la secante vale $1$ o $-1$.
-- Cotangente $c/s$ y cosecante $1/s$: excluí $k\pi$. En $\pi/2+k\pi$ la cotangente se anula y la cosecante vale $1$ o $-1$.
+Dibujá una recta por el origen que pase por $(2;3)$. ¿A qué altura corta la vertical de abscisa $1$? En la recta se conserva la pendiente: reducir a la mitad el avance horizontal reduce a la mitad la altura. El cruce es $(1;3/2)$.
 
-Acá y en lo que sigue $k$ es entero. Ningún recíproco de un real no nulo vale cero: $Z(\sec)=Z(\operatorname{cosec})=\varnothing$. Las dos pendientes son positivas en I y III y negativas en II y IV. El signo de la secante sigue al coseno, el de la cosecante al seno. Como el seno es impar y el coseno par, al reemplazar $x$ por $-x$ cambian de signo ambas pendientes y la cosecante, pero no la secante.
+Hacé lo mismo con el punto unitario $(c;s)$, donde $c=\cos x$ y $s=\operatorname{sen}x$. Para $c\ne0$ la recta que pasa por el origen y ese punto corta a la vertical en $(1;s/c)$. Su altura es $\operatorname{tg}x=s/c$. Si el punto está a la izquierda, prolongá el rayo en la dirección opuesta: la recta es la misma y también su pendiente.
 
-**¿Agujero o asíntota?** Al aproximarte a $\pi/2$ por la izquierda, $c$ es positivo y se acerca a cero; por la derecha es negativo y se acerca a cero. En ambos lados $s$ se acerca a $1$. Por eso tangente y secante crecen sin cota positiva a la izquierda y toman valores negativos de módulo arbitrariamente grande a la derecha. La vertical $x=\pi/2$ es asíntota de ambas. No hay altura definida justo en el polo.
+Dibujá tres cruces sucesivos entre $-\pi/2$ y $\pi/2$: debajo del eje, sobre él y encima. En ese intervalo cada rayo del semiplano derecho determina una altura distinta y el giro antihorario ordena los cruces de abajo a arriba. La tangente crece estrictamente en esa **rama**, el tramo de gráfica entre dos exclusiones consecutivas. Además, dada cualquier altura real $t$, la dirección hacia $(1;t)$ tiene tangente $t$. Esto prueba que su imagen es $\mathbb R$.
 
-En cada exclusión, el denominador cambia de signo y el numerador se mantiene lejos de cero. Para ver por qué no hay cota, cuando el módulo del numerador supera $1/2$ y el del denominador está entre $0$ y $1/(2M)$ en sentido estricto, el módulo del cociente supera $M$, por grande que elijas $M>0$.
+**¿Qué pasa al acercarse a la vertical?** En $\pi/2$ la recta es paralela a la vertical de abscisa $1$ y el cociente no existe. Justo antes, el seno está cerca de $1$ y el coseno es positivo y muy pequeño: la altura es positiva y arbitrariamente grande. Justo después, el seno sigue positivo y el coseno cambia de signo: el cruce queda muy abajo. La gráfica tiene una **asíntota vertical** en esa entrada. Por ejemplo, para superar en módulo cualquier altura $M>0$, basta acercarse tanto que $|s|>1/2$ y $0<|c|<1/(2M)$.
 
-**Completá en otro eje.** Cerca de $x=\pi$, el coseno sigue siendo negativo. ¿Qué signos toma el seno a izquierda y derecha? Reconstruí los dos comportamientos laterales de cotangente y cosecante.
+**Con apoyo.** La dirección $(1;-2)$ da tangente $-2$. Ubicá otra dirección en una vuelta que también la dé y explicá qué sucede con la tangente en $\pi$.
 
 <details>
-<summary>Seguir el signo desde el círculo</summary>
+<summary>Revisar el signo y el cero</summary>
 
-El seno llega a cero desde valores positivos por la izquierda y desde negativos por la derecha. La cotangente va a $-\infty$ por izquierda y a $+\infty$ por derecha. La cosecante hace lo inverso. El símbolo infinito describe la falta de cota, no un valor que la función alcanza.
+La dirección opuesta $(-1;2)$ da el mismo cociente. En $\pi$, el punto unitario es $(-1;0)$ y la tangente vale cero. Recorrer todas las direcciones da $Z(\operatorname{tg})=Z(\operatorname{sen})$ y dominio $\mathbb R\setminus Z(\cos)$.
 </details>
 
-**U11.08. Imagen y forma de las ramas.** Los límites laterales sugieren que una pendiente puede tomar cualquier valor. Probalo sin confiar en el dibujo: dado cualquier real $t$, el rayo por $(1;t)$ tiene tangente $t$ y el que pasa por $(t;1)$ tiene cotangente $t$. Las dos imágenes son $\mathbb R$.
+La media vuelta conserva el cociente y el dominio. Como desde $0$ el siguiente cero está en $\pi$, ningún período positivo menor puede funcionar. Las ramas se repiten cada $\pi$ y cada una crece sin máximos ni mínimos.
 
-En $(-\pi/2;\pi/2)$ cada rayo corta una sola vez la vertical de abscisa $1$. A medida que el rayo gira en sentido positivo, la intersección sube estrictamente: dos alturas distintas en esa recta determinan rayos distintos y la mayor queda más arriba en el barrido. Así crece la tangente. En $(0;\pi)$, la intersección con la horizontal de altura $1$ se mueve de derecha a izquierda: la cotangente decrece estrictamente. Estas ramas se repiten cada media vuelta y no tienen extremos. No compares dos ramas a través de una asíntota como si fueran un solo intervalo.
+## Cotangente: elegir una horizontal
 
-Para ambas recíprocas, $0<|s|\leq1$ o $0<|c|\leq1$ según corresponda. Por eso la imagen queda en $(-\infty;-1]\cup[1;+\infty)$. También se obtiene **todo** ese conjunto: si $|y|\geq1$, el número $1/y$ es una coordenada posible y no nula. Buscá en el círculo un punto con esa coordenada.
+Si ahora medís el avance horizontal por cada unidad de altura, cortá con la horizontal de altura $1$. En el semiplano superior, el rayo de $(c;s)$ corta allí en $(c/s;1)$. Para el inferior, usá su prolongación opuesta. El valor medido es $\operatorname{cotg}x=c/s$. Podés contrastar los dos cruces en la [circunferencia del segundo pizarrón](#coordenadas-normalizadas).
 
-En cada intervalo donde una coordenada conserva el signo, pasar al recíproco invierte el orden: si $a<b$ son del mismo signo, $1/a-1/b=(b-a)/(ab)>0$. Cortá en los polos y también en los extremos de la proyección:
-
-- En una vuelta, la secante crece de $0$ a $\pi$ y decrece de $\pi$ a $2\pi$, **por separado** en los trozos que dejan los polos $\pi/2$ y $3\pi/2$. Los números de estos intervalos son entradas, no alturas.
-- La cosecante decrece donde crece el seno y crece donde decrece, siempre cortando en los ceros del denominador. Por ejemplo, en $(0;\pi/2]$ baja hasta $1$ y en $[\pi/2;\pi)$ vuelve a subir sin cota.
-
-Comprobá el orden en una rama negativa: de $2\pi/3$ a $\pi$, el coseno baja de $-1/2$ a $-1$; la secante sube de $-2$ a $-1$. Sobre el polo no podés comparar del mismo modo: el producto de los denominadores ya no sería positivo al elegir puntos de signos opuestos.
-
-Cada una tiene mínimos locales de valor $1$ donde su denominador alcanza $1$, y máximos locales de valor $-1$ donde alcanza $-1$. No hay extremos absolutos porque hay ramas sin cota de ambos signos.
-
-**U11.09. ¿Cuánto hay que trasladar la gráfica?** Media vuelta envía $(c;s)$ a $(-c;-s)$. Los cocientes no cambian, y sus exclusiones también se trasladan sobre sí mismas. Para tangente, el primer cero después de $0$ es $\pi$; para cotangente, el siguiente después de $\pi/2$ es $3\pi/2$. En cada caso $\pi$ funciona y un período menor colocaría un cero donde no lo hay.
-
-Secante y cosecante cambian de signo tras media vuelta. Eso descarta $\pi$, pero **no descarta por sí solo cualquier otro período menor que una vuelta**. Ambas se repiten tras $2\pi$. La secante vale $1$ justo donde el coseno es $1$; la cosecante vale $1$ justo donde el seno es $1$. Esas posiciones reaparecen solo cada $2\pi$: esa es la prueba de minimalidad.
-
-**Dos curvas sin etiqueta.** A y B son dos de las seis funciones. Ambas faltan en $3\pi/2$; justo a su izquierda A toma valores positivos sin cota y B negativos sin cota. ¿Cuáles son? Deducí qué sucede a su derecha, si alguna alcanza $1/3$ y si coinciden al trasladarlas una media vuelta sobre sí mismas.
+**Reconstrucción con menos apoyo.** En el tramo $(0;\pi)$, dibujá la horizontal y hacé girar un rayo del primer al segundo cuadrante. ¿En qué sentido se mueve el cruce? ¿Qué direcciones quedan excluidas? Construí una dirección para un valor real cualquiera $t$ y usá un cero para decidir cuándo vuelve a empezar la gráfica.
 
 <details>
-<summary>Reconstruir las dos curvas</summary>
+<summary>Reconstruir la gráfica de la cotangente</summary>
 
-El polo selecciona tangente y secante. A la izquierda del polo el seno y el coseno son negativos: A es la tangente y B la secante. A la derecha, el coseno se vuelve positivo y el seno sigue negativo; A va a $-\infty$ y B a $+\infty$ al aproximarse desde ese lado. Solo A admite $1/3$, por ejemplo en la dirección de $(3;1)$. Al trasladarlas $\pi$, A coincide consigo misma, B cambia de signo.
+El cruce va de derecha a izquierda, así que la rama decrece estrictamente sin extremos. La dirección de $(t;1)$ da cualquier valor $t$. Las entradas horizontales quedan fuera: el dominio es $\mathbb R\setminus Z(\operatorname{sen})$. En $\pi/2+k\pi$ el valor es cero, por lo que $Z(\operatorname{cotg})=Z(\cos)$. Media vuelta conserva dominio y cociente, y los ceros consecutivos distan $\pi$: el período fundamental es $\pi$.
 </details>
 
-**Diseñá un contraejemplo.** Alguien afirma que si dos gráficas tienen exactamente las mismas asíntotas verticales, deben tener igual período fundamental y la misma imagen. Buscá un par distinto de A y B que decida la cuestión. Explicá además cómo reconocer cada miembro cerca de cero sin consultar una tabla.
+**Chequeo del mecanismo.** Cerca de $x=\pi$, la abscisa se mantiene negativa. ¿Qué le pasa al signo de la cotangente a cada lado? ¿Qué ocurre exactamente en $x=\pi$?
 
 <details>
-<summary>Una refutación completa</summary>
+<summary>Comparar los dos lados</summary>
 
-Cotangente y cosecante comparten las verticales $x=k\pi$. La primera tiene período fundamental $\pi$ e imagen real completa; la segunda, período $2\pi$ y no admite valores de módulo menor que uno. Cerca de cero y a la derecha ambas son grandes y positivas, por lo que solo el signo no las distingue. Allí el seno es positivo y el coseno es menor que uno: $0<\operatorname{cotg}x<\operatorname{cosec}x$. Si solo hay una curva, buscá su cero en $\pi/2$: únicamente lo tiene la cotangente.
+El seno es positivo a la izquierda y negativo a la derecha, acercándose a cero en ambos casos. El cociente se hace arbitrariamente negativo a la izquierda y arbitrariamente positivo a la derecha. En $x=\pi$ la cotangente no está definida; la tangente sí existe allí y vale cero.
+</details>
+
+## Secante y cosecante: mirar el efecto del recíproco
+
+Tomá la inversa **multiplicativa** de una proyección, es decir, dividí uno por su valor. Con el coseno obtenés $\sec x=1/c$ y con el seno, $\operatorname{cosec}x=1/s$. Cada recíproco conserva el signo de su denominador. Por ejemplo, pasar de $c=-1/2$ a $c=-1$ hace pasar la secante de $-2$ a $-1$: la secante sube mientras el coseno baja.
+
+Podés justificar la inversión del orden en un mismo lado de cero: si $a<b$ tienen igual signo, $1/a-1/b=(b-a)/(ab)>0$. Esto permite reconstruir cualquier rama usando los tramos de subida y bajada de la proyección, siempre cortando donde esta se anula. Por ejemplo, en $(0;\pi/2]$ el seno crece hasta $1$, así que la cosecante baja hasta $1$; en $[\pi/2;\pi)$ el seno decrece hacia cero y la cosecante sube sin cota.
+
+Si el módulo de la proyección está entre cero y uno y es distinto de cero, su recíproco tiene módulo al menos uno. ¿Aparecen todos esos valores? Para cualquier $y$ con $|y|\geq1$, buscá en el círculo la coordenada $1/y$. Existe y es no nula. Entonces la imagen de ambas recíprocas es $(-\infty;-1]\cup[1;+\infty)$ y ninguna tiene ceros. El valor $1$ es un mínimo local donde el denominador vale $1$ y $-1$ es un máximo local donde vale $-1$. Cerca de un cero de la proyección hay valores arbitrariamente grandes de ambos signos, así que no hay extremos absolutos.
+
+**Comprobación con una frontera.** En $x=\pi$, la secante existe y vale $-1$. ¿Cómo se comporta la cosecante en las cercanías de ese ángulo? ¿Puede ser $1/2$ en alguna otra entrada?
+
+<details>
+<summary>Verificar la deducción desde el denominador</summary>
+
+El seno se acerca a cero por valores positivos antes de $\pi$ y negativos después. La cosecante se hace arbitrariamente positiva antes y negativa después; no existe en $\pi$. Para que valiera $1/2$, el seno tendría que valer $2$, fuera de su imagen.
+</details>
+
+Media vuelta conserva las exclusiones pero cambia el signo de cada recíproco. Una vuelta completa sí conserva todas sus salidas. Para descartar **todos** los períodos positivos menores que $2\pi$, mirá dónde vale $1$: en la secante sucede cuando el coseno vale $1$ y en la cosecante cuando el seno vale $1$. En ambos casos se necesita una vuelta completa para repetir esa salida.
+
+## Contrastar las seis funciones
+
+Las exclusiones dependen del denominador; de ahí que una pendiente y un recíproco puedan compartir dominio y aun así tener imágenes y períodos distintos. Para deducir la paridad, reemplazá $x$ por $-x$: $c$ se conserva y $s$ cambia de signo. Tangente, cotangente y cosecante también cambian de signo; secante lo conserva. En los ejes, volvé al denominador para decidir si la salida existe.
+
+**Dos curvas sin etiqueta.** A y B son dos de las seis funciones. Ambas faltan en $3\pi/2$. Al acercarte por la izquierda, A toma valores positivos sin cota y B negativos sin cota. Identificá ambas. Después deducí qué sucede por derecha, si alguna alcanza $1/3$ y si media vuelta conserva cada gráfica.
+
+<details>
+<summary>Solución y criterios de autocorrección</summary>
+
+En $3\pi/2$ se anula el coseno: las candidatas son tangente y secante. A la izquierda, seno y coseno son negativos, así que A es la tangente y B la secante. A la derecha el coseno es positivo y el seno sigue negativo, de modo que A se hace arbitrariamente negativa y B, positiva. Solo A admite $1/3$, por ejemplo en la dirección de $(3;1)$. Media vuelta conserva A y cambia el signo de B. Revisá que hayas usado cada pista: denominador para reducir candidatos, signos a los dos lados, una dirección o una imposibilidad para la imagen y una regla de traslación válida en todo el dominio.
+</details>
+
+**Cierre escrito.** Alguien afirma que dos gráficas con exactamente las mismas asíntotas verticales tienen el mismo período fundamental y la misma imagen. Buscá otro par, distinto de A y B, que permita evaluar la afirmación. Distinguí las dos curvas a partir de un dato observable, sin mirar la tabla.
+
+<details>
+<summary>Solución y criterios de autocorrección</summary>
+
+Cotangente y cosecante comparten las verticales $x=k\pi$, pero la primera tiene período $\pi$ e imagen real completa, mientras la segunda tiene período $2\pi$ y solo admite módulos mayores o iguales a uno. Para distinguirlas, podés buscar el cero en $\pi/2$: solo lo tiene la cotangente. Tu refutación tiene que justificar las asíntotas comunes, exhibir una diferencia de período o de imagen y dar un criterio que sirva para reconocer cada curva.
 </details>

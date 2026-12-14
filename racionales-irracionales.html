@@ -119,36 +119,20 @@
               <h2 class="seq-section__title">1. Expresiones Algebraicas Racionales, Simplificación con Dominio y M(x)</h2>
             </header>
 
-            <p class="ri-phrase">
-              <strong>En una frase:</strong> Simplificar una fracción polinómica consiste en factorizar arriba y abajo para cancelar factores comunes, manteniendo excluidos los ceros del denominador original, aunque se cancele su factor.
-            </p>
-
-            <div class="ri-prose">
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Una <strong>expresión algebraica racional</strong> tiene la forma
-                <span class="eq"><span class="fr"><span class="top">P(x)</span><span class="bot">Q(x)</span></span></span>,
-                donde <span class="eq">P(x)</span> y <span class="eq">Q(x)</span> son polinomios y <span class="eq">Q(x)</span> no es el polinomio nulo.
-                Para simplificar, primero factorizás numerador y denominador y recién después suprimís los factores comunes,
-                declarando siempre el <strong>dominio de validez</strong> a partir del denominador original.
-              </p>
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Para sumar o restar fracciones con distinto denominador se factorizan los denominadores y se arma el
-                <strong>polinomio múltiplo común mínimo <span class="eq">M(x)</span></strong>: el producto de todos los
-                <span class="gloss-term" data-gloss="factor_primo">factores primos</span> comunes y no comunes elevados a su
-                <strong>mayor multiplicidad</strong>. Al dividir <span class="eq">(P/Q) : (R/S)</span> se invierte la segunda fracción
-                (<span class="eq">(P/Q) &middot; (S/R)</span>), por lo que quedan excluidas las raíces de <span class="eq">Q</span>, de <span class="eq">S</span> y de <span class="eq">R</span>.
-              </p>
-
-              <div class="ri-extension-box">
-                <p>
-                  <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
-                  <strong>Aduana de factores:</strong> Pensá la barra de fracción como un filtro multiplicativo.
-                  Si un paréntesis multiplica a todo el numerador y a todo el denominador, puede cancelarse dejando una etiqueta de advertencia en el dominio;
-                  si un término está separado por <span class="eq">+</span> o <span class="eq">&minus;</span>, la aduana bloquea cualquier tachadura.
-                </p>
-              </div>
+            <!-- Fuente editorial: content/u07-racionales/01-fracciones.md -->
+            <div class="lesson" id="estudio">
+              <p><strong>Para repasar:</strong> <a href="polinomios.html#estudio">factorización de polinomios</a>, <a href="funciones.html#estudio">dominio de una función</a>.</p>
+              <p>Una planilla tarda en calcular un cociente. Querés acortar la fórmula y conservar exactamente las entradas que admite. ¿Qué tendrías que verificar además de que las cuentas coincidan?</p>
+              <p>Primero factorizá <span class="eq">x²−25</span> y averiguá para qué <span class="eq">x</span> existe <span class="eq">1/(x−5)</span>.</p>
+              <details><summary>Comprobá la factorización y el dominio</summary><p>La factorización es <span class="eq">(x−5)(x+5)</span> y el cociente admite cualquier real salvo 5. El dominio reúne todas las entradas permitidas.</p></details>
+              <h3>¿Qué conserva una simplificación?</h3>
+              <p>Cuando el numerador y el denominador son polinomios, llamamos <strong>racional</strong> a su cociente. El denominador no puede ser el polinomio cero y sus ceros quedan fuera del dominio.</p>
+              <p>La expresión <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></math> permite calcular un cociente para cada real salvo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>. El denominador <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>3</mn></math> no es el polinomio cero, pero <strong>su valor en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> sí es cero</strong>. Esa distinción importa: exigimos que el denominador no sea el polinomio cero para que la fórmula tenga sentido, y después miramos en qué puntos concretos se puede evaluar.</p>
+              <p>Al factorizar, aparece <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></math>. Para todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mn>3</mn></math>, el factor <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>3</mn></math> es distinto de cero y podemos dividir numerador y denominador por él. Así obtenemos</p>
+              <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>+</mo><mn>3</mn></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtext>para </mtext><mi>x</mi><mo>≠</mo><mn>3</mn><mo>.</mo></math></div>
+              <p>No dividimos por cero «y después lo arreglamos»: el razonamiento nunca incluyó <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>. La fórmula <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>3</mn></math> con su dominio natural <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math> define otra función. Restringida a <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi><mo>⧵</mo><mo>{</mo><mn>3</mn><mo>}</mo></math>, define la misma función que el cociente original. Fijado el mismo codominio (acá, el conjunto de los reales), dos funciones son iguales cuando tienen el mismo dominio y coinciden en cada entrada; compartir valores en las entradas comunes no alcanza.</p>
+              <p><strong>Contraejemplo al atajo visual.</strong> En <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></math> no se cancelan las <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>: son sumandos, no factores de todo el numerador y de todo el denominador. En <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math>, el cociente vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><mn>2</mn></math>, no <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo stretchy="false">/</mo><mn>5</mn></math>.</p>
+              <p><strong>Predicción en el inspector de dominio.</strong> Antes de probar una fórmula que permita cancelar, anotá qué puntos faltan y qué dará la fórmula reducida en uno de ellos. En el punto excluido no se compara un valor del original con el reducido: se compara la ausencia de valor con el valor que tendría una extensión.</p>
             </div>
 
             <div class="vn-trigger-row">
@@ -186,35 +170,7 @@
               </div>
             </div>
 
-            <div class="ri-contrast-box">
-              <h4>Desafío de contraste · Igualdad funcional vs. equivalencia algebraica</h4>
-              <div class="ri-contrast-cols">
-                <div class="ri-contrast-col">
-                  <strong>f(x) = (x&sup2; &minus; 8x + 16) / (x &minus; 4)</strong>
-                  <p>Para <span class="eq">x &ne; 4</span> vale <span class="eq">x &minus; 4</span>, pero en <span class="eq">x = 4</span> divide por cero. <span class="eq">Dom(f) = &Ropf; &minus; {4}</span>.</p>
-                </div>
-                <div class="ri-contrast-col">
-                  <strong>g(x) = x &minus; 4</strong>
-                  <p>Está definida en <span class="eq">x = 4</span> (<span class="eq">g(4) = 0</span>). <span class="eq">Dom(g) = &Ropf;</span>. Como los dominios difieren, <strong><span class="eq">f &ne; g</span></strong>.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ri-warning-box">
-              <strong>Cuidado con la tachadura ilegal:</strong> en <span class="eq">(x&sup2; + 2x + 1)/(x + 1)</span> nunca taches sumandos sueltos. Factorizá primero <span class="eq">(x + 1)&sup2;/(x + 1) = x + 1</span> (válido para <span class="eq">x &ne; &minus;1</span>).
-            </div>
-
-            <!-- Fuente editorial: content/u07-racionales/01-fracciones.md -->
-            <div class="lesson" id="estudio">
-              <p><strong>Para repasar:</strong> <a href="polinomios.html#estudio">factorización de polinomios</a>, <a href="funciones.html#estudio">dominio de una función</a>.</p>
-              <p>Recuperá la diferencia entre un polinomio y su valor en un punto, la factorización y el dominio de una función.</p>
-              <h3>¿Qué conserva una simplificación?</h3>
-              <p>La expresión <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></math> permite calcular un cociente para cada real salvo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>. El denominador <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>3</mn></math> no es el polinomio cero, pero <strong>su valor en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> sí es cero</strong>. Esa distinción importa: exigimos que el denominador no sea el polinomio cero para que la fórmula tenga sentido, y después miramos en qué puntos concretos se puede evaluar.</p>
-              <p>Al factorizar, aparece <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></math>. Para todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mn>3</mn></math>, el factor <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>3</mn></math> es distinto de cero y podemos dividir numerador y denominador por él. Así obtenemos</p>
-              <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac><mo>=</mo><mi>x</mi><mo>+</mo><mn>3</mn></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtext>para </mtext><mi>x</mi><mo>≠</mo><mn>3</mn><mo>.</mo></math></div>
-              <p>No dividimos por cero «y después lo arreglamos»: el razonamiento nunca incluyó <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>. La fórmula <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>3</mn></math> con su dominio natural <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math> define otra función. Restringida a <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi><mo>⧵</mo><mo>{</mo><mn>3</mn><mo>}</mo></math>, define la misma función que el cociente original. Fijado el mismo codominio (acá, el conjunto de los reales), dos funciones son iguales cuando tienen el mismo dominio y coinciden en cada entrada; compartir valores en las entradas comunes no alcanza.</p>
-              <p><strong>Contraejemplo al atajo visual.</strong> En <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></math> no se cancelan las <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>: son sumandos, no factores de todo el numerador y de todo el denominador. En <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math>, el cociente vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><mn>2</mn></math>, no <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo stretchy="false">/</mo><mn>5</mn></math>.</p>
-              <p><strong>Predicción en el inspector de dominio.</strong> Antes de probar una fórmula que permita cancelar, anotá qué puntos faltan y qué dará la fórmula reducida en uno de ellos. En el punto excluido no se compara un valor del original con el reducido: se compara la ausencia de valor con el valor que tendría una extensión.</p>
+            <div class="lesson">
               <h3 id="mcm-con-dominio">Por qué el denominador común usa máximos</h3>
               <p>Para sumar <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo stretchy="false">]</mo></math>, un denominador común debe ser divisible por ambos denominadores. Necesita al menos dos copias de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>1</mn></math> por el primero y al menos tres de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>2</mn></math> por el segundo. Tomar exactamente esas cantidades basta: contiene todos los factores requeridos por cada uno. En general, se toman los factores irreducibles de la unión y <strong>la mayor multiplicidad por factor</strong>. Una multiplicidad menor dejaría algún denominador sin dividirlo; una mayor no es necesaria. Elegir el múltiplo mónico fija la libertad de multiplicar por constantes no nulas. Un irreducible real como <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> sigue contando para la divisibilidad aunque no excluya ningún real.</p>
               <p>En el ejemplo, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></math>. La primera fracción necesita dos copias más de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>2</mn></math> y la segunda, una más de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>1</mn></math>:</p>
@@ -232,6 +188,13 @@
               <summary>Ver razonamiento</summary>
               <p>La primera propuesta es divisible por ambos denominadores, pero tiene una copia de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math> innecesaria; la segunda tiene una sola copia de <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> y no es divisible por el segundo. El mínimo mónico es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math>: bajar cualquiera de los exponentes impediría la divisibilidad por uno de los originales. <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> cuenta en el cálculo polinómico, pero no excluye ningún real porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>≥</mo><mn>1</mn></math>. La única exclusión real es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>.</p>
               </details>
+              <h3>Simplificar operaciones anidadas</h3>
+              <p>En una expresión con paréntesis decidí primero qué denominadores existen y qué fracción actúa de divisor. Después trabajá de adentro hacia afuera.</p>
+              <p><strong>Modelo completo.</strong> En <span class="eq">(1/(x−1) + 1/(x+1)) ÷ (x/(x−1)) − 1/(x+1)</span> se excluyen −1 y 1 por los denominadores y 0 porque anula el divisor. La suma queda <span class="eq">2x/((x−1)(x+1))</span>. Multiplicar por <span class="eq">(x−1)/x</span> deja <span class="eq">2/(x+1)</span>. Al restar resulta <span class="eq">1/(x+1)</span>, con las tres exclusiones originales.</p>
+              <p><strong>Parte resuelta.</strong> Para <span class="eq">(1/(x−2) − 1/(x+2)) ÷ (x/(x−2)) + 1/(x+2)</span> ya están anotadas las exclusiones −2, 0 y 2. Obtené el numerador de la resta y completá la simplificación.</p>
+              <details><summary>Ver corrección</summary><p>La resta da <span class="eq">4/((x−2)(x+2))</span>. Al dividir queda <span class="eq">4/(x(x+2))</span> y al sumar resulta <span class="eq">(x+4)/(x(x+2))</span>, con <span class="eq">x∉{−2; 0; 2}</span>.</p></details>
+              <p><strong>Sin pasos dados.</strong> Simplificá <span class="eq">(1/x + 1/(x−3)) ÷ (2/(x−3)) − 1/2</span>. Escribí las entradas prohibidas y señalá qué paso usa que el divisor sea distinto de cero.</p>
+              <details><summary>Ver corrección y criterios</summary><p>La suma da <span class="eq">(2x−3)/(x(x−3))</span>. El divisor existe y es distinto de cero si <span class="eq">x≠3</span>, así que se puede multiplicar por <span class="eq">(x−3)/2</span>. Al restar queda <span class="eq">(x−3)/(2x)</span>, con <span class="eq">x≠0,3</span>. Verificá que conservaste 3 entre las exclusiones y que justificaste la inversión de la fracción completa.</p></details>
               <h3>De un modelo a una decisión propia</h3>
               <p>En el primer cociente, <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>9</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></math>, la fórmula reducida es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>3</mn></math> y el punto excluido es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>. La decisión no fue «tachar el factor parecido», sino <strong>identificar dónde es legal dividir por él</strong>.</p>
               <p><strong>Completá la decisión.</strong> En <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math>, ya está hecha la factorización <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></math>. ¿Qué afirmación completa podés hacer sobre su comparación con <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math>?</p>
@@ -246,6 +209,8 @@
               </details>
             </div>
 
+            <div class="lesson"><p><strong>Para cerrar.</strong> Una fórmula reducida existe en una entrada prohibida por el original. ¿Qué información tiene que acompañar a la regla nueva?</p></div>
+
             <div data-check="sec-1"></div>
           </section>
 
@@ -258,58 +223,12 @@
               <h2 class="seq-section__title">2. Ecuaciones e Inecuaciones Racionales</h2>
             </header>
 
-            <p class="ri-phrase">
-              <strong>En una frase:</strong> En ecuaciones racionales multiplicás por <span class="eq">M(x)</span> y descartás cualquier raíz prohibida por el denominador; en inecuaciones llevás todo a cero y estudiás signos sin reincorporar entradas excluidas, sean agujeros o polos.
-            </p>
-
-            <div class="ri-prose">
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Para resolver una <strong>ecuación racional</strong> declarás primero las restricciones de cada denominador,
-                llevás todos los términos al múltiplo común mínimo <span class="eq">M(x)</span> e igualás a cero el numerador resultante <span class="eq">N(x) = 0</span>.
-                Al final, cualquier candidato que anule algún denominador original queda automáticamente descartado (incluso pudiendo quedar <span class="eq">S = &empty;</span>).
-              </p>
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                En una <strong>inecuación racional</strong> como <span class="eq"><span class="fr"><span class="top">5</span><span class="bot">x + 3</span></span> &le; 1</span>,
-                solo podés multiplicar por <span class="eq">(x + 3)</span> tras separar los casos de signo y excluir <span class="eq">x = &minus;3</span>. Pasás el <span class="eq">1</span> restando, juntás en una única fracción
-                <span class="eq"><span class="fr"><span class="top">2 &minus; x</span><span class="bot">x + 3</span></span> &le; 0</span> y armás la tabla de signos:
-                los ceros del numerador pueden llevar corchete en <span class="eq">&le; / &ge;</span>, mientras que las raíces del denominador llevan <strong>paréntesis abierto siempre</strong>.
-              </p>
-
-              <div class="ri-extension-box">
-                <p>
-                  <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
-                  <strong>Por qué multiplicar por <span class="eq">(x &minus; a)</span> fabrica fantasmas:</strong> la ecuación
-                  <span class="eq">A(x) = B(x)</span> implica <span class="eq">(x &minus; a)A(x) = (x &minus; a)B(x)</span>, pero no a la inversa cuando <span class="eq">x = a</span>.
-                  En el dominio original con <span class="eq">x &ne; a</span>, la multiplicación es reversible. Si se resuelve la ecuación obtenida en todos los reales, hace falta volver a imponer el dominio.
-                </p>
-              </div>
-            </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec2">¿Por qué pasa esto? · Explicación de Alaska</button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec2-base">Base desde cero: lo que nadie te explica</button>
-            </div>
-
-            <div class="ri-step-box">
-              <h4>Protocolo en 4 pasos para ecuaciones e inecuaciones racionales</h4>
-              <ol>
-                <li>Declarar el dominio de validez (<span class="eq">Q<sub>i</sub>(x) &ne; 0</span>) antes de despejar.</li>
-                <li>Llevar todo a un único denominador común <span class="eq">M(x)</span> (en inecuaciones, comparar siempre contra <span class="eq">0</span>).</li>
-                <li>Resolver <span class="eq">N(x) = 0</span> (ecuaciones) o analizar los signos de cada factor de <span class="eq">N</span> y <span class="eq">Q</span> (inecuaciones).</li>
-                <li>Excluir de la solución todos los ceros de los denominadores originales, incluso si un factor se canceló.</li>
-              </ol>
-            </div>
-
-            <div class="ri-warning-box">
-              <strong>Cuidado con el corchete en el polo:</strong> en <span class="eq">(2 &minus; x)/(x + 3) &le; 0</span>, aunque el signo sea <span class="eq">&le;</span>, en <span class="eq">x = &minus;3</span> la expresión no existe. La solución es <span class="eq">(&minus;&infin;; &minus;3) &cup; [2; +&infin;)</span>.
-            </div>
-
             <!-- Fuente editorial: content/u07-racionales/02-ecuaciones-e-inecuaciones.md -->
             <div class="lesson">
               <p><strong>Para repasar:</strong> <a href="desigualdades.html#estudio">desigualdades y tablas de signos</a>, <a href="polinomios.html#estudio">factorización de polinomios</a>.</p>
-              <p>Recuperá qué significa que dos ecuaciones sean equivalentes, cuándo cambia el sentido de una desigualdad y cómo se factoriza un polinomio.</p>
+              <p>Al eliminar denominadores obtenés una ecuación más simple. ¿Cómo decidís si sus soluciones responden al problema inicial?</p>
+              <p>Compará <span class="eq">2&lt;3</span> antes y después de multiplicar por −1.</p>
+              <details><summary>Comprobá el efecto del signo</summary><p>Resulta <span class="eq">−2&gt;−3</span>. Multiplicar por un número negativo invierte el orden. Si el signo del factor varía con <span class="eq">x</span>, primero necesitás saber en qué intervalo estás.</p></details>
               <h3 id="signos-y-equivalencia">Ecuaciones: cada paso vive en un dominio</h3>
               <p>Una ecuación de fracciones no pregunta si una ecuación que obtuvimos después tiene solución; pregunta <strong>en qué entradas definidas</strong> se igualan sus miembros. Por ejemplo, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math> solo se plantea para <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mn>1</mn></math>. En ese dominio, multiplicar por <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>1</mn></math> es reversible:</p>
               <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇔</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo>⇔</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>0</mn></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>≠</mo><mn>1</mn><mo stretchy="false">)</mo><mo>.</mo></math></div>
@@ -363,17 +282,24 @@
               </table>
               </div>
               <p>El signo no cambia al cruzar <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> por su multiplicidad par, y el valor ahí es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>. El <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> separa intervalos aunque no altere el signo. El <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> lo invierte, pero no se evalúa. Solución: <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mn>1</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo stretchy="false">)</mo></math>.</p>
-              <p><strong>Completá la decisión.</strong> Para <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>4</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>≥</mo><mn>0</mn></math>, ya sabés que el signo es positivo a la derecha de <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math> y negativo a su izquierda fuera de los cortes. ¿Qué extremos o puntos aislados quedan?</p>
+              <p><strong>Completá la decisión.</strong> Para <span class="eq">(x³+6x²−32)/(x²−7x+10)≥0</span>, ya sabés que <span class="eq">x=2</span> es una raíz común. Completá ambas factorizaciones y justificá qué extremos o puntos aislados quedan.</p>
               <details>
               <summary>Ver razonamiento</summary>
-              <p>Queda <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>{</mo><mo>−</mo><mn>4</mn><mo>}</mo><mo>∪</mo><mo stretchy="false">(</mo><mn>5</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. El cero <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>4</mn></math> se incluye aunque ningún intervalo a su alrededor satisfaga la desigualdad. <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math> quedan excluidos.</p>
+              <p>Al dividir por <span class="eq">x−2</span> obtenés <span class="eq">(x+4)²</span> arriba y <span class="eq">x−5</span> abajo. El signo es positivo a la derecha de 5 y negativo a su izquierda salvo en el cero y las exclusiones. Queda <span class="eq">{−4} ∪ (5;+∞)</span>. El cero −4 se incluye aunque ningún intervalo a su alrededor satisfaga la desigualdad. 2 y 5 quedan excluidos.</p>
               </details>
-              <p><strong>Probá por tu cuenta.</strong> Un umbral se activa cuando el valor de la expresión <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></math> es al menos <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>. Determiná <strong>todas</strong> las entradas que lo activan. ¿Es posible que una entrada active el umbral aunque ninguna entrada inmediatamente a sus lados lo active? Justificá.</p>
+              <p><strong>Por tu cuenta.</strong> Un umbral se activa cuando <span class="eq">(x³−6x²+4x+11)/(−x²+x+2)</span> es al menos 1. Determiná todas las entradas que lo activan y justificá si puede haber una entrada aislada que supere o iguale el umbral.</p>
               <details>
               <summary>Ver razonamiento</summary>
-              <p>Restar <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> y cancelar es reversible para <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∉</mo><mo>{</mo><mo>−</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>}</mo></math>. El signo de <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></math> es positivo en <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="false">)</mo></math>, y negativo en <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo stretchy="false">)</mo></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>3</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. En <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> el numerador se anula y el denominador no: se activa exactamente en <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∪</mo><mo>{</mo><mn>3</mn><mo>}</mo></math>. El punto aislado <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> cumple porque el umbral incluye la igualdad y el factor de multiplicidad par no invierte el signo; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> no son entradas aceptables.</p>
+              <p>Restar 1 deja un numerador <span class="eq">x³−5x²+3x+9=(x+1)(x−3)²</span> y un denominador <span class="eq">−x²+x+2=(x+1)(2−x)</span>. Cancelar es reversible para <span class="eq">x≠−1,2</span>. El reducido es positivo a la izquierda de 2 y negativo a la derecha salvo en el cero 3. Se activa en <span class="eq">(−∞;−1)∪(−1;2)∪{3}</span>. El punto 3 queda aislado porque el factor cuadrado no invierte el signo y el umbral incluye la igualdad. Comprobá que tu tabla distinga ambos puntos prohibidos del cero permitido.</p>
               </details>
             </div>
+
+            <div class="vn-trigger-row">
+              <button type="button" class="pr-btn" data-vn-trigger="sec2">¿Por qué pasa esto? · Explicación de Alaska</button>
+              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec2-base">Base desde cero: lo que nadie te explica</button>
+            </div>
+
+            <div class="lesson"><p><strong>Para cerrar.</strong> Explicá por qué un cero permitido puede quedar aislado en una solución, mientras una exclusión del dominio nunca se incluye.</p></div>
 
             <div data-check="sec-2"></div>
           </section>
@@ -387,64 +313,40 @@
               <h2 class="seq-section__title">3. Función Racional: Dominio, Ceros, Puntos Agujero vs. Asíntotas Verticales</h2>
             </header>
 
-            <p class="ri-phrase">
-              <strong>En una frase:</strong> Si <span class="eq">P</span> no es el polinomio cero y <span class="eq">Q(a) = 0</span>, la multiplicidad decide el destino: si <span class="eq">mult<sub>P</sub>(a) &ge; mult<sub>Q</sub>(a)</span> deja un agujero finito; si <span class="eq">mult<sub>P</sub>(a) &lt; mult<sub>Q</sub>(a)</span> dispara una asíntota vertical.
-            </p>
-
-            <div class="ri-prose">
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                El <strong>dominio</strong> de <span class="eq">f(x) = P(x)/Q(x)</span> es <span class="eq">&Ropf; &minus; {x : Q(x) = 0}</span>.
-                Sus <strong>raíces o ceros (<span class="eq">C<sub>0</sub></span>)</strong> son las raíces reales de <span class="eq">P(x)</span> que <strong>pertenecen al dominio de <span class="eq">f</span></strong> (nunca una raíz común cancelada).
-                Cuando <span class="eq">P</span> no es el polinomio cero, para todo valor excluido <span class="eq">x = a</span>: si <span class="eq">mult<sub>P</sub>(a) &ge; mult<sub>Q</sub>(a)</span> hay un <strong>punto agujero</strong> cuya ordenada se calcula evaluando la expresión simplificada en <span class="eq">a</span> (no pertenece al gráfico);
-                si <span class="eq">mult<sub>P</sub>(a) &lt; mult<sub>Q</sub>(a)</span> hay una <strong>asíntota vertical</strong> de ecuación <span class="eq">x = a</span>. Si <span class="eq">P &equiv; 0</span>, la función vale cero en su dominio y los puntos excluidos son agujeros de altura cero.
-              </p>
-
-              <div data-ri-formula="rational" data-preset="hole-vs-va"></div>
-
-              <div class="ri-extension-box">
-                <p>
-                  <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
-                  <strong>Sonda numérica de cercanía:</strong> Podés mover la sonda hacia <span class="eq">x = a &plusmn; 0,01</span> en el pizarrón para observar en vivo cómo un agujero converge a un valor finito estable mientras una asíntota vertical explota en magnitud.
-                </p>
+            <!-- Fuente editorial: content/u07-racionales/03-dominio-y-comportamiento-local.md -->
+            <div class="lesson">
+              <p><strong>Para repasar:</strong> <a href="polinomios.html#estudio">factorización y multiplicidades</a>, <a href="funciones.html#estudio">dominio e imagen</a>.</p>
+              <p>Tres sensores comparten una entrada deshabilitada, <span class="eq">x=1</span>. ¿Podemos deducir qué mostrarán cuando nos acerquemos a 1 usando otras entradas?</p>
+              <p>Factorizá <span class="eq">x²−1</span> y dividí por <span class="eq">x−1</span>.</p>
+              <details><summary>Comprobá la cancelación de factores</summary><p>La regla corta es <span class="eq">x+1</span> para <span class="eq">x≠1</span>. En 1 la regla original sigue sin dar salida.</p></details>
+              <h3>Tres gráficas pierden la misma entrada</h3>
+              <p>Para <span class="eq">x≠1</span>, el cociente A, <span class="eq">(x²−1)/(x−1)</span>, vale <span class="eq">x+1</span>. El cociente B, <span class="eq">(x−1)/(x−1)²</span>, vale <span class="eq">1/(x−1)</span>. El cociente C, <span class="eq">(x−1)²(x+1)/(x−1)</span>, vale <span class="eq">(x−1)(x+1)</span>. Antes de mirar la tabla, probá <span class="eq">x=0,9</span> y <span class="eq">x=1,1</span> en los tres.</p>
+              <div class="ri-table-wrap">
+                <table class="ri-table">
+                  <caption>Salidas de los tres cocientes a ambos lados de 1</caption>
+                  <thead><tr><th scope="col">Entrada</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">0,9</th><td>1,9</td><td>−10</td><td>−0,19</td></tr>
+                    <tr><th scope="row">0,99</th><td>1,99</td><td>−100</td><td>−0,0199</td></tr>
+                    <tr><th scope="row">1</th><td>Sin valor</td><td>Sin valor</td><td>Sin valor</td></tr>
+                    <tr><th scope="row">1,01</th><td>2,01</td><td>100</td><td>0,0201</td></tr>
+                    <tr><th scope="row">1,1</th><td>2,1</td><td>10</td><td>0,21</td></tr>
+                  </tbody>
+                </table>
               </div>
-            </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec3">¿Por qué pasa esto? · Explicación de Alaska</button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec3-base">Base desde cero: lo que nadie te explica</button>
+              <p>Para contrastar tus predicciones en el simulador, elegí los dos primeros casos para A y B. Para C, volvé al primero y cambiá la multiplicidad de arriba a 2 y dejá la de abajo en 1. Mové la sonda a ambos lados de 1. En A y C, marcá el punto abierto en <span class="eq">(1;2)</span> y <span class="eq">(1;0)</span>, respectivamente. En B, dibujá la vertical <span class="eq">x=1</span>: el signo de <span class="eq">x−1</span> explica por qué una rama baja y la otra sube. Los números sugieren el comportamiento y las fórmulas reducidas lo explican.</p>
             </div>
 
             <div class="pr-workbench">
               <div class="pr-widget" data-widget="agujero-asintota"></div>
             </div>
 
-            <div class="ri-contrast-box">
-              <h4>Desafío de contraste · (x&sup2; &minus; 4)/(x &minus; 2) vs. (x &minus; 2)/(x &minus; 2)&sup2;</h4>
-              <div class="ri-contrast-cols">
-                <div class="ri-contrast-col">
-                  <strong>f(x) = (x&sup2; &minus; 4)/(x &minus; 2)</strong>
-                  <p><span class="eq">mult<sub>P</sub>(2) = 1 &ge; mult<sub>Q</sub>(2) = 1</span>. Se cancela <span class="eq">(x &minus; 2)</span> y queda <span class="eq">x + 2</span> para <span class="eq">x &ne; 2</span>: <strong>punto agujero en <span class="eq">(2; 4)</span></strong>.</p>
-                </div>
-                <div class="ri-contrast-col">
-                  <strong>g(x) = (x &minus; 2)/(x &minus; 2)&sup2;</strong>
-                  <p><span class="eq">mult<sub>P</sub>(2) = 1 &lt; mult<sub>Q</sub>(2) = 2</span>. Sobrevive un factor <span class="eq">(x &minus; 2)</span> abajo: queda <span class="eq">1/(x &minus; 2)</span> con <strong>asíntota vertical <span class="eq">x = 2</span></strong>.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ri-warning-box">
-              <strong>Cuidado con el agujero sobre el eje X:</strong> en <span class="eq">f(x) = 3x&sup2;/(x&sup2; + 2x)</span>, <span class="eq">x = 0</span> tiene <span class="eq">mult<sub>P</sub>(0) = 2 &gt; mult<sub>Q</sub>(0) = 1</span>. Da un agujero en <span class="eq">(0; 0)</span>, pero como <span class="eq">0 &notin; Dom(f)</span>, entonces <span class="eq">C<sub>0</sub> = &empty;</span>.
-            </div>
-
-            <!-- Fuente editorial: content/u07-racionales/03-dominio-y-comportamiento-local.md -->
             <div class="lesson">
-              <p><strong>Para repasar:</strong> <a href="polinomios.html#estudio">factorización y multiplicidades</a>, <a href="funciones.html#estudio">dominio e imagen</a>.</p>
-              <p>Usá la factorización y conservá el dominio original. No necesitamos una definición formal de límite para esta lectura de factores.</p>
               <h3 id="limite-local">El dominio dice dónde; la factorización explica cómo</h3>
               <p>Que una fórmula no exista en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mi>a</mi></math> no predice por sí solo el comportamiento cercano. Si los polinomios <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> son no nulos, escribí sus factores cerca de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math>:</p>
               <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mi>m</mi></msup><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mi>q</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn><mo>.</mo></math></div>
-              <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn></math>, tomamos <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>=</mo><mn>0</mn></math>: no hay factor <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mi>a</mi></math> que extraer de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math>. Análogamente <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>=</mo><mn>0</mn></math> si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn></math>. Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> es un cero del denominador, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>≥</mo><mn>1</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> sigue excluido de la función original. Cerca de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math>, con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mi>a</mi></math>, el cociente es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></msup><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>, con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi><mo>=</mo><mi>p</mi><mo stretchy="false">/</mo><mi>q</mi></math>. Como <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>,</mo><mi>q</mi></math> son continuos y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn></math>, el valor de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> se aproxima a <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn></math>: en un intervalo suficientemente chico conserva ese signo. Por eso, el exponente residual <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>−</mo><mi>n</mi></math> controla qué hace el resto:</p>
+              <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn></math>, tomamos <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>=</mo><mn>0</mn></math>: no hay factor <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mi>a</mi></math> que extraer de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math>. Análogamente <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>=</mo><mn>0</mn></math> si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≠</mo><mn>0</mn></math>. Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> es un cero del denominador, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi><mo>≥</mo><mn>1</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math> sigue excluido de la función original. Cerca de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi></math>, con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mi>a</mi></math>, el cociente es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mrow><mi>m</mi><mo>−</mo><mi>n</mi></mrow></msup><mi>R</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>, con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>R</mi><mo>=</mo><mi>p</mi><mo stretchy="false">/</mo><mi>q</mi></math>. El número <span class="eq">m−n</span> cuenta qué queda del factor. Si es negativo, quedan copias en el denominador. Si vale cero, ese factor se cancela. Si es positivo, quedan copias en el numerador.</p>
+              <p>¿Por qué el otro factor no cambia la clasificación? <span class="eq">R(x)=p(x)/q(x)</span> se acerca a <span class="eq">R(a)≠0</span> porque ambos polinomios son continuos y <span class="eq">q(a)≠0</span>. Si, por ejemplo, <span class="eq">R(a)=3</span>, al acercarte lo suficiente podés exigir <span class="eq">2&lt;R(x)&lt;4</span>. Su signo es estable y su magnitud queda acotada lejos de cero. La aproximación a cero o el crecimiento sin cota vienen de <span class="eq">(x−a)<sup>m−n</sup></span>.</p>
               <div class="ri-table-wrap">
               <table class="ri-table">
               <thead>
@@ -474,7 +376,15 @@
               </table>
               </div>
               <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math> es el polinomio cero, no se le asigna una multiplicidad finita: la función es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> donde <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi><mo>≠</mo><mn>0</mn></math> y tiene un agujero de altura <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> en cada cero real de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>.</p>
-              <p><strong>Contraste en un mismo lugar.</strong> Cerca de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo>=</mo><mn>2</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math> crece positivamente por ambos lados; <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math> se acerca a <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> por ambos lados; <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math> se acerca a <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> y cambia de signo. Los tres excluyen <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>. En el explorador de agujeros y asíntotas, predecí la altura o el sentido desde cada lado antes de acercar la sonda: una lista de valores observados no explica la diferencia, pero ayuda a poner a prueba tu predicción.</p>
+              <p>En los ejemplos, contar copias de <span class="eq">x−1</span> basta para reconocer el tipo de gráfica. Las posibilidades de la tabla generalizan esas tres observaciones.</p>
+              <p>El conjunto de ceros <span class="eq">Z(f)</span> reúne las entradas de <span class="eq">Dom(f)</span> donde la salida vale cero. Para un cociente buscá los ceros del numerador y descartá los del denominador original. Un agujero sobre el eje horizontal sigue fuera del dominio.</p>
+            </div>
+
+            <div class="lesson">
+              <div data-ri-formula="rational" data-preset="hole-vs-va"></div>
+            </div>
+
+            <div class="lesson">
               <h3>Un punto faltante no siempre quita una altura</h3>
               <p>La función dada por <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>, con su dominio natural, coincide con <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math> salvo en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>. El gráfico pierde el punto <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo stretchy="false">)</mo></math>, pero <strong>la imagen aún contiene <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></strong>: se obtiene con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math>. Si consideramos la misma regla restringida a <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mn>0</mn></math> (y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mn>1</mn></math>), sí falta esa altura porque ya no existe otra preimagen de <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>. Para decidir si falta la altura hay que mirar <strong>todas</strong> sus preimágenes permitidas, no solo el punto perforado.</p>
               <h3>Tres decisiones sobre el mismo tipo de corte</h3>
@@ -491,6 +401,13 @@
               </details>
             </div>
 
+            <div class="vn-trigger-row">
+              <button type="button" class="pr-btn" data-vn-trigger="sec3">¿Por qué pasa esto? · Explicación de Alaska</button>
+              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec3-base">Base desde cero: lo que nadie te explica</button>
+            </div>
+
+            <div class="lesson"><p><strong>Para cerrar.</strong> Nombrá dos cocientes con el mismo dominio y distinto comportamiento junto a un corte. Decí qué factor hace la diferencia.</p></div>
+
             <div data-check="sec-3"></div>
           </section>
 
@@ -503,56 +420,11 @@
               <h2 class="seq-section__title">4. Asíntotas Horizontales, Estudio Completo y Reconstrucción Gráfica</h2>
             </header>
 
-            <p class="ri-phrase">
-              <strong>En una frase:</strong> Con numerador no nulo, para valores muy grandes de <span class="eq">|x|</span> mandan los grados de <span class="eq">P(x)</span> y <span class="eq">Q(x)</span>: gana abajo <span class="eq">&rArr; y = 0</span>, empatan <span class="eq">&rArr; y = a<sub>n</sub>/b<sub>m</sub></span>, gana arriba <span class="eq">&rArr;</span> no hay asíntota horizontal.
-            </p>
-
-            <div class="ri-prose">
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Si el numerador es el polinomio cero, la función vale cero en su dominio y su altura asintótica es <span class="eq">y = 0</span>. Con numerador no nulo, hay <span class="gloss-term" data-gloss="asintota_horizontal">asíntota horizontal</span> si <span class="eq">gr(P) &le; gr(Q)</span>:
-              </p>
-              <div class="ri-table-wrap">
-                <table class="ri-table">
-                  <thead>
-                    <tr><th>Comparación de grados</th><th>Asíntota horizontal</th><th>Ejemplo</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td><span class="eq">gr(P) &lt; gr(Q)</span></td><td><span class="eq">y = 0</span></td><td><span class="eq">(2x + 1)/(x&sup2; + 1) &rArr; y = 0</span></td></tr>
-                    <tr><td><span class="eq">gr(P) = gr(Q)</span></td><td><span class="eq">y = a<sub>n</sub> / b<sub>m</sub></span> (cociente de líderes)</td><td><span class="eq">(3x + 1)/(5 &minus; x) &rArr; y = 3/(&minus;1) = &minus;3</span></td></tr>
-                    <tr><td><span class="eq">gr(P) &gt; gr(Q)</span></td><td><strong>No tiene asíntota horizontal</strong></td><td><span class="eq">(x&sup2; &minus; 1)/(x + 2) &rArr;</span> sin A.H.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div data-ri-formula="rational" data-preset="homographic"></div>
-
-              <div class="ri-extension-box">
-                <p>
-                  <span class="ri-curriculum-tag is-extension">Ampliación didáctica (fuera del programa de ingreso)</span>
-                  Con <span class="eq">P</span> no nulo y <span class="eq">gr(P) = gr(Q) + 1</span>, la curva se aproxima a una recta inclinada llamada <em>asíntota oblicua</em> (cociente de la división polinómica).
-                  <strong>Aviso oficial:</strong> el programa de ingreso UNMDP llega únicamente hasta confirmar que <strong>no hay asíntota horizontal</strong> cuando <span class="eq">gr(P) &gt; gr(Q)</span>.
-                </p>
-              </div>
-            </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec4">¿Por qué pasa esto? · Explicación de Alaska</button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec4-base">Base desde cero: lo que nadie te explica</button>
-            </div>
-
-            <div class="pr-workbench">
-              <div class="pr-widget" data-widget="explorador-asintotas"></div>
-            </div>
-
-            <div class="ri-warning-box">
-              <strong>Cuidado con el denominador desordenado:</strong> en <span class="eq">(3x + 1)/(5 &minus; x)</span> no dividas <span class="eq">3/5</span>. Ordená por grado <span class="eq">(&minus;x + 5)</span> para leer correctamente el coeficiente principal <span class="eq">&minus;1</span> y obtener A.H. <span class="eq">y = &minus;3</span> y A.V. <span class="eq">x = 5</span>.
-            </div>
-
             <!-- Fuente editorial: content/u07-racionales/04-comportamiento-global.md -->
             <div class="lesson">
               <p><strong>Para repasar:</strong> <a href="polinomios.html#estudio">grados y división de polinomios</a>.</p>
-              <p>Recuperá grados y división de polinomios. Separá dos preguntas: qué pasa cerca de una entrada prohibida y qué pasa a medida que las entradas se alejan de cualquier valor fijo.</p>
+              <p>Un gráfico puede seguir cambiando aunque parezca pegarse a una recta. En <span class="eq">g(x)=2+6/(x²+1)</span>, calculá la diferencia con 2 para <span class="eq">x=±1, ±3, ±10</span>. ¿Qué tamaño tiene el error y de qué lado de 2 queda?</p>
+              <details><summary>Comprobá las diferencias</summary><p>Las diferencias son 3, 0,6 y <span class="eq">6/101</span> para las tres distancias al origen. La fracción es siempre positiva. Si pedís un error menor a 0,01, basta <span class="eq">|x|≥25</span>, porque <span class="eq">6/(25²+1)&lt;0,01</span> y el denominador solo aumenta. Esa misma idea permite ajustar cualquier tolerancia positiva.</p></details>
               <h3 id="asintota-por-division">De los factores dominantes a la asíntota</h3>
               <p>Decir que <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mi>L</mi></math> es una asíntota horizontal significa que la diferencia <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>L</mi></math> se acerca a <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> hacia un extremo del eje <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>. No significa que la gráfica no la corte. Por ejemplo, para <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo stretchy="false">/</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn></math> se acerca a <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> en ambos extremos y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></math>.</p>
               <p>Supongamos <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>,</mo><mi>Q</mi></math> no nulos y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> de grado <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>, coeficiente principal <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>≠</mo><mn>0</mn></math>. Al dividir numerador y denominador por <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mi>n</mi></msup></math> para estudiar entradas grandes en magnitud:</p>
@@ -567,6 +439,22 @@
               <summary>Ver razonamiento</summary>
               <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>≠</mo><mn>0</mn></math>, el denominador tiene grado <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>. Con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo>=</mo><mn>0</mn></math> el numerador tiene grado <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> y la altura asintótica es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>; con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo>≠</mo><mn>0</mn></math> la altura es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo stretchy="false">/</mo><mi>b</mi></math>. Tienen asíntota <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>2</mn></math> exactamente los pares con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>≠</mo><mn>0</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo>=</mo><mn>2</mn><mi>b</mi></math>. Por separado, <strong>todos</strong> los modelos alcanzan <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>0</mn></math>: el denominador vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> y el numerador <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>, sin importar los parámetros. Para los modelos con asíntota <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>2</mn></math>, la diferencia <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>F</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn><mi>x</mi><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>b</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></math> se anula solo allí. Alcanzar una altura y aproximarse a ella en el extremo son hechos distintos. Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>=</mo><mn>0</mn></math>, el denominador es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> y queda un polinomio de grado <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> o <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> (el coeficiente <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> no desaparece). En ningún caso de <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>=</mo><mn>0</mn></math> hay asíntota horizontal.</p>
               </details>
+            </div>
+
+            <div class="lesson">
+              <div data-ri-formula="rational" data-preset="homographic"></div>
+            </div>
+
+            <div class="pr-workbench">
+              <div class="pr-widget" data-widget="explorador-asintotas"></div>
+            </div>
+
+            <div class="lesson">
+              <h3>Leer la función completa</h3>
+              <p><strong>Modelo.</strong> Sea <span class="eq">f(x)=(3x²−3)/(x²+x−2)</span>. Al factorizar resulta <span class="eq">(x−1)(3x+3)/((x−1)(x+2))</span>. El dominio excluye −2 y 1 y, en ese dominio, <span class="eq">f(x)=3−3/(x+2)</span>. Su único cero es −1. La regla reducida muestra signo positivo para <span class="eq">x&lt;−2</span> y para <span class="eq">x&gt;−1</span> salvo 1. Es negativa para <span class="eq">−2&lt;x&lt;−1</span>. En −2, la gráfica sube sin cota desde la izquierda y baja sin cota desde la derecha. Al alejarte del origen, <span class="eq">−3/(x+2)</span> se achica en magnitud, así que la separa cada vez menos de <span class="eq">y=3</span>. En <span class="eq">x=1</span> falta el punto <span class="eq">(1;2)</span>.</p>
+              <p>Para obtener la imagen, preguntá qué entradas dan una altura <span class="eq">y</span>. La ecuación <span class="eq">y=3−3/(x+2)</span> excluye 3 y da una única entrada para cada otra altura. La única entrada que daría 2 es 1, prohibida. Así, <span class="eq">Im(f)=ℝ ∖ {2;3}</span>.</p>
+              <p><strong>Por tu cuenta.</strong> Estudiá <span class="eq">g(x)=(x²−9)/(x²−x−6)</span>. Construí un boceto y acompañalo con dominio, ceros, signos, imagen y comportamiento junto a las exclusiones y lejos del origen.</p>
+              <details><summary>Ver corrección y criterios</summary><p><span class="eq">g(x)=1+1/(x+2)</span> para <span class="eq">x∉{−2;3}</span>. <span class="eq">Z(g)={−3}</span>, <span class="eq">g&gt;0</span> en <span class="eq">(−∞;−3)∪(−2;3)∪(3;+∞)</span> y <span class="eq">g&lt;0</span> en <span class="eq">(−3;−2)</span>. Junto a −2 baja sin cota desde la izquierda y sube desde la derecha. La horizontal es <span class="eq">y=1</span> y falta el punto <span class="eq">(3;6/5)</span>. El valor 1 es imposible y 6/5 solo tendría preimagen en 3, por lo que <span class="eq">Im(g)=ℝ ∖ {1;6/5}</span>. Comprobá que tu boceto conserve ambas exclusiones y que hayas estudiado las preimágenes de las alturas faltantes.</p></details>
               <h3>Reconstruir es proponer y justificar, no adivinar</h3>
               <p>Buscamos una función con asíntotas <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn></math> e <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi><mo>=</mo><mn>1</mn></math>, un agujero en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>3</mn></math> y valor <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>. Elegimos primero la familia <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>+</mo><mi>C</mi><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></math>: si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi><mo>≠</mo><mn>0</mn></math>, respeta ambas asíntotas. <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math> da <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>=</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo stretchy="false">/</mo><mn>2</mn></math>, por lo que <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi><mo>=</mo><mn>2</mn></math>. Su fórmula reducida es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></math>. Para excluir <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> sin cambiar los demás valores, escribimos</p>
               <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>∉</mo><mo>{</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo>}</mo><mo>.</mo></math></div>
@@ -583,6 +471,13 @@
               </details>
             </div>
 
+            <div class="vn-trigger-row">
+              <button type="button" class="pr-btn" data-vn-trigger="sec4">¿Por qué pasa esto? · Explicación de Alaska</button>
+              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec4-base">Base desde cero: lo que nadie te explica</button>
+            </div>
+
+            <div class="lesson"><p><strong>Para cerrar.</strong> Para cualquier boceto distinguí el comportamiento cerca de una entrada prohibida del comportamiento al alejarte del origen.</p></div>
+
             <div data-check="sec-4"></div>
           </section>
 
@@ -595,41 +490,45 @@
               <h2 class="seq-section__title">5. Función Irracional, Dominio Par vs. Impar y Ecuaciones con Soluciones Extraviadas</h2>
             </header>
 
-            <p class="ri-phrase">
-              <strong>En una frase:</strong> La paridad del índice fija qué radicandos admite una raíz real. En una ecuación, elevar a potencia par es reversible si ambos miembros existen y son no negativos; si no imponés ese signo, verificá cada candidato en la original.
-            </p>
-
-            <div class="ri-prose">
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Una <strong>función irracional</strong> presenta la variable dentro de una operación de radicación:
-                <span class="eq">f(x) = k &middot; <sup>n</sup>&radic;g(x)</span>. Si el <span class="gloss-term" data-gloss="indice_raiz">índice</span> <span class="eq">n</span> es <strong>impar</strong>,
-                <span class="eq">Dom(f) = Dom(g)</span> para esta forma simple.
-                Si <span class="eq">n</span> es <strong>par</strong>, exigimos que el <span class="gloss-term" data-gloss="radicando">radicando</span> cumpla
-                <span class="eq">g(x) &ge; 0</span>, además de que <span class="eq">g(x)</span> exista. Si la fórmula tiene un denominador, comprobá el denominador entero. Solo cuando la raíz es el denominador o un factor de este, la raíz en sí debe ser distinta de cero.
-              </p>
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Al resolver una <strong>ecuación irracional</strong> de índice par como <span class="eq">&radic;(x + 12) = x</span>, la
-                <span class="gloss-term" data-gloss="raiz_principal">raíz principal</span> exige además que el miembro derecho sea <span class="eq">&ge; 0</span>.
-                Si olvidás el signo al cuadrar, aparecen posibles <strong>soluciones extraviadas</strong>: satisfacen la ecuación polinómica pero no la original.
-              </p>
-
-              <div class="ri-extension-box">
-                <p>
-                  <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
-                  <strong>El espejo de la rama fantasma:</strong> Al elevar <span class="eq">&radic;g(x) = R(x)</span> al cuadrado obtenés <span class="eq">g(x) = [R(x)]&sup2;</span>,
-                  que representa simultáneamente a la curva real <span class="eq">y = +&radic;g(x)</span> y a su reflejo fantasma <span class="eq">y = &minus;&radic;g(x)</span>.
-                  Las intersecciones con la rama negativa estricta, donde <span class="eq">R(x) &lt; 0</span>, son soluciones extrañas. Donde ambas ramas coinciden en cero, un candidato puede ser válido.
-                </p>
-              </div>
+            <!-- Fuente editorial: content/u07-racionales/05-radicales-y-ecuaciones.md -->
+            <div class="lesson">
+              <p><strong>Para repasar:</strong> <a href="potencias-raices.html#estudio">potencias y raíces</a>, <a href="funciones.html#estudio">funciones e inversas</a>.</p>
+              <p>Un despeje produce dos candidatos para una ecuación con raíz. ¿Cómo puede pasar que uno tenga el cuadrado correcto y aun así falle?</p>
+              <p>¿Cuáles son las soluciones de <span class="eq">u²=9</span>? ¿Qué devuelve <span class="eq">√9</span>?</p>
+              <details><summary>Comprobá el cuadrado y la raíz principal</summary><p>La ecuación admite 3 y −3. La raíz principal devuelve 3, la salida no negativa.</p></details>
+              <h3>¿Por qué la raíz cuadrada no da dos valores?</h3>
+              <p>Si elevamos al cuadrado, <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> terminan en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math>, de modo que la función <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>↦</mo><msup><mi>t</mi><mn>2</mn></msup></math> sobre todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math> no tiene inversa. En cambio, para <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mi>v</mi></math> se cumple <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></math>: el cuadrado es estrictamente creciente en <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. Como es continuo, comienza en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> y crece sin cota, su imagen en esa rama es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. Ahí sí existe una inversa, y es la raíz principal <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mphantom><mi>x</mi></mphantom></msqrt></math>. La ecuación <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn></math> tiene dos soluciones, pero el símbolo <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>4</mn></msqrt></math> designa solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>. Por esta misma razón, <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msup><mi>t</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo></math>, no siempre <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>.</p>
+              <p>Para cualquier entero par positivo, la potencia también es estrictamente creciente en la rama no negativa: si <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mi>v</mi></math>, multiplicar conserva el orden entre las potencias. Para un entero impar positivo, la potencia es estrictamente creciente incluso entre negativos (podés comparar magnitudes y luego cambiar el signo), y recorre todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math>. Su raíz real no necesita restringir el signo de entrada ni el de salida.</p>
+              <p><strong>Decidí sin pistas.</strong> Dos estudiantes simplifican <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></msqrt></math> como <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mroot><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><mn>3</mn></mroot></math> también como <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math>. ¿En qué entradas es válida cada igualdad? Explicá cómo darías una fórmula para la primera sin usar radicales, que funcione en todos los reales.</p>
+              <details>
+              <summary>Ver razonamiento</summary>
+              <p>La raíz cuadrada devuelve la magnitud no negativa: vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math> solo cuando <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mn>2</mn></math>, y vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>−</mo><mi>x</mi></math> cuando <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>&lt;</mo><mn>2</mn></math>. Una fórmula en todo el dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">|</mo></math>. La raíz cúbica es la inversa de la potencia cúbica en todos los reales, así que la segunda igualdad vale siempre.</p>
+              </details>
+              <h3>El dominio se obtiene siguiendo todas las operaciones</h3>
+              <p>Para que <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></msqrt></math> exista en los reales, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> primero debe existir y luego debe ser no negativo. Por ejemplo, para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></msqrt></math> se necesita <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mo>−</mo><mn>2</mn></math> <strong>y</strong> que el cociente sea no negativo. Los cortes son <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>: el cociente es positivo a la izquierda de <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> y a la derecha de <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>, y negativo entre ambos. El dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">[</mo><mn>1</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>.</p>
+              <p>Ahora compará <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi></msqrt></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><msqrt><mi>x</mi></msqrt></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msqrt><mi>x</mi></msqrt><mo stretchy="false">)</mo></math>. La primera acepta <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>; la segunda no, porque el denominador entero se anula allí. La tercera sí lo acepta, porque el denominador total es siempre al menos <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> donde la raíz existe. La regla no es «si hay una raíz en el denominador, su argumento debe ser positivo», sino <strong>exigí que exista cada operación y que el denominador entero no sea cero</strong>. Si la raíz par es por sí sola el denominador o es un factor del denominador, entonces sí debe ser estrictamente positiva.</p>
+              <p><strong>Decidí sin pistas.</strong> Encontrá y compará los dominios de estas tres expresiones. Justificá en cada una si puede quedar prohibido un valor donde el radicando existe:</p>
+              <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><msqrt><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></msqrt></mfrac><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mroot><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mn>3</mn></mroot></mfrac><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mroot><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mn>3</mn></mroot></mrow></mfrac><mo>.</mo></math></div>
+              <details>
+              <summary>Ver razonamiento</summary>
+              <p>En las tres, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math> está prohibido porque no existe el radicando. En la primera, el cociente debe ser estrictamente positivo: el dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mn>1</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. En la segunda, la raíz existe incluso para radicandos negativos, pero no puede ser cero en el denominador: el dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi><mo>⧵</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>}</mo></math>. En la tercera, prohibimos la raíz igual a <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math>, no igual a <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>. Resolver <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math> con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mo>−</mo><mn>2</mn></math> da <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">/</mo><mn>2</mn></math>. El dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi><mo>⧵</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>;</mo><mo>−</mo><mn>1</mn><mo stretchy="false">/</mo><mn>2</mn><mo>}</mo></math>; en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math> el denominador es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>.</p>
+              </details>
+              <h3 id="comparar-con-raices">Elevar al cuadrado: ¿ida o ida y vuelta?</h3>
+              <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>A</mi></msqrt><mo>=</mo><mi>B</mi></math> en los reales, necesariamente <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>≥</mo><mn>0</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><msup><mi>B</mi><mn>2</mn></msup></math>. La vuelta también vale donde <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> están definidos, porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msup><mi>B</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo stretchy="false">|</mo><mi>B</mi><mo stretchy="false">|</mo><mo>=</mo><mi>B</mi></math> para <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>≥</mo><mn>0</mn></math>. Si omitimos ese signo, el cuadrado da apenas una condición necesaria. Podemos imponerlo desde el comienzo o comprobar cada candidato en la expresión original. Con varias raíces, volver a aislar un radical no elimina la necesidad de vigilar signos y probar los candidatos.</p>
+              <p><strong>Modelo.</strong> Para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi><mo>+</mo><mn>1</mn></msqrt><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></math>, se necesita <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mn>1</mn></math> por el miembro derecho (que además garantiza <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>1</mn><mo>≥</mo><mn>0</mn></math>). En ese rango, cuadrar es reversible y da <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math>, o <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>. Se conserva solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>; en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> los cuadrados coinciden, pero <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>≠</mo><mo>−</mo><mn>1</mn></math>.</p>
+              <p><strong>Completá la decisión.</strong> Para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></msqrt><mo>=</mo><mi>x</mi></math> ya obtuviste al cuadrar los candidatos <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math>. No vuelvas a resolver la cuadrática: explicá cuál vive en el problema original y qué condición perdió el despeje.</p>
+              <details>
+              <summary>Ver razonamiento</summary>
+              <p>En el original, el miembro derecho representa la salida de una raíz principal, así que tiene que ser no negativo. <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> funciona porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>9</mn></msqrt><mo>=</mo><mn>3</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math> falla porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>1</mn></msqrt><mo>=</mo><mn>1</mn></math>, no <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math>.</p>
+              </details>
+              <p><strong>Probá por tu cuenta.</strong> Hallá todas las entradas de <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi><mo>+</mo><mn>4</mn></msqrt><mo>=</mo><mn>2</mn><mo>−</mo><mi>x</mi></math>. Mostrá cómo sabés que no dejaste ninguna afuera ni incorporaste una inválida.</p>
+              <details>
+              <summary>Ver razonamiento</summary>
+              <p>Es necesario <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mo>−</mo><mn>4</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≤</mo><mn>2</mn></math>. En ese intervalo el cuadrado es reversible: <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math> implica <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>. Solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> cumple las restricciones, y <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>2</mn></math>. La solución es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>{</mo><mn>0</mn><mo>}</mo></math>.</p>
+              </details>
             </div>
 
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec5">¿Por qué pasa esto? · Explicación de Alaska</button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec5-base">Base desde cero: lo que nadie te explica</button>
-            </div>
-
+            <div class="lesson"><p>Antes de comprobar un candidato en el simulador, anotá si podría igualar a una raíz principal por su signo.</p></div>
             <div class="pr-workbench">
               <div class="pr-widget" data-widget="ecuaciones-irracionales"></div>
             </div>
@@ -661,61 +560,25 @@
               </div>
             </div>
 
-            <div class="ri-contrast-box">
-              <h4>Desafío de contraste · Índice par vs. índice impar en ecuaciones</h4>
-              <div class="ri-contrast-cols">
-                <div class="ri-contrast-col">
-                  <strong>&radic;(x + 12) = x (índice par)</strong>
-                  <p>Exige miembro derecho <span class="eq">x &ge; 0</span>. Aunque <span class="eq">x = &minus;3</span> resuelve <span class="eq">x&sup2; &minus; x &minus; 12 = 0</span>, queda descartada porque <span class="eq">&radic;9 = 3 &ne; &minus;3</span>.</p>
-                </div>
-                <div class="ri-contrast-col">
-                  <strong><sup>3</sup>&radic;(x &minus; 2) = &minus;2 (índice impar)</strong>
-                  <p>La raíz cúbica admite resultados negativos en <span class="eq">&Ropf;</span>. Al elevar al cubo da <span class="eq">x &minus; 2 = &minus;8 &rArr; x = &minus;6</span>, solución perfectamente válida.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="ri-warning-box">
-              <strong>Cuidado con distribuir raíces sobre sumas:</strong> las supuestas igualdades <span class="eq">&radic;(x&sup2; + 9) = x + 3</span> y <span class="eq">(&radic;x + 2)&sup2; = x + 4</span> fallan como identidades. Al probar <span class="eq">x = 1</span>, la primera daría <span class="eq">&radic;10 = 4</span> y la segunda daría <span class="eq">9 = 5</span>. Recordá también invertir el sentido de la desigualdad al despejar <span class="eq">3 &minus; x &ge; 0 &rArr; x &le; 3</span>.
-            </div>
-
-            <!-- Fuente editorial: content/u07-racionales/05-radicales-y-ecuaciones.md -->
             <div class="lesson">
-              <p><strong>Para repasar:</strong> <a href="potencias-raices.html#estudio">potencias y raíces</a>, <a href="funciones.html#estudio">funciones e inversas</a>.</p>
-              <p>Recuperá potencias y raíces, inversión de funciones, y diferencia entre implicación y equivalencia.</p>
-              <h3>¿Por qué la raíz cuadrada no da dos valores?</h3>
-              <p>Si elevamos al cuadrado, <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> terminan en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math>, de modo que la función <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>↦</mo><msup><mi>t</mi><mn>2</mn></msup></math> sobre todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math> no tiene inversa. En cambio, para <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mi>v</mi></math> se cumple <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mi>u</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>v</mi><mo>+</mo><mi>u</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></math>: el cuadrado es estrictamente creciente en <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. Como es continuo, comienza en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> y crece sin cota, su imagen en esa rama es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. Ahí sí existe una inversa, y es la raíz principal <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mphantom><mi>x</mi></mphantom></msqrt></math>. La ecuación <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>4</mn></math> tiene dos soluciones, pero el símbolo <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>4</mn></msqrt></math> designa solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>. Por esta misma razón, <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msup><mi>t</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo></math>, no siempre <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>.</p>
-              <p>Para cualquier entero par positivo, la potencia también es estrictamente creciente en la rama no negativa: si <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>u</mi><mo>&lt;</mo><mi>v</mi></math>, multiplicar conserva el orden entre las potencias. Para un entero impar positivo, la potencia es estrictamente creciente incluso entre negativos (podés comparar magnitudes y luego cambiar el signo), y recorre todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math>. Su raíz real no necesita restringir el signo de entrada ni el de salida.</p>
-              <p><strong>Decidí sin pistas.</strong> Dos estudiantes simplifican <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></msqrt></math> como <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mroot><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><mn>3</mn></mroot></math> también como <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math>. ¿En qué entradas es válida cada igualdad? Explicá cómo darías una fórmula para la primera sin usar radicales, que funcione en todos los reales.</p>
-              <details>
-              <summary>Ver razonamiento</summary>
-              <p>La raíz cuadrada devuelve la magnitud no negativa: vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>−</mo><mn>2</mn></math> solo cuando <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mn>2</mn></math>, y vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn><mo>−</mo><mi>x</mi></math> cuando <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>&lt;</mo><mn>2</mn></math>. Una fórmula en todo el dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">|</mo></math>. La raíz cúbica es la inversa de la potencia cúbica en todos los reales, así que la segunda igualdad vale siempre.</p>
-              </details>
-              <h3>El dominio se obtiene siguiendo todas las operaciones</h3>
-              <p>Para que <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></msqrt></math> exista en los reales, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math> primero debe existir y luego debe ser no negativo. Por ejemplo, para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></msqrt></math> se necesita <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mo>−</mo><mn>2</mn></math> <strong>y</strong> que el cociente sea no negativo. Los cortes son <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>: el cociente es positivo a la izquierda de <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> y a la derecha de <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>, y negativo entre ambos. El dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">[</mo><mn>1</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>.</p>
-              <p>Ahora compará <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi></msqrt></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><msqrt><mi>x</mi></msqrt></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msqrt><mi>x</mi></msqrt><mo stretchy="false">)</mo></math>. La primera acepta <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>; la segunda no, porque el denominador entero se anula allí. La tercera sí lo acepta, porque el denominador total es siempre al menos <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math> donde la raíz existe. La regla no es «si hay una raíz en el denominador, su argumento debe ser positivo», sino <strong>exigí que exista cada operación y que el denominador entero no sea cero</strong>. Si la raíz par es por sí sola el denominador o es un factor del denominador, entonces sí debe ser estrictamente positiva.</p>
-              <p><strong>Decidí sin pistas.</strong> Encontrá y compará los dominios de estas tres expresiones. Justificá en cada una si puede quedar prohibido un valor donde el radicando existe:</p>
-              <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><msqrt><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></msqrt></mfrac><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mroot><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mn>3</mn></mroot></mfrac><mo>,</mo></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mroot><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><mn>3</mn></mroot></mrow></mfrac><mo>.</mo></math></div>
-              <details>
-              <summary>Ver razonamiento</summary>
-              <p>En las tres, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>2</mn></math> está prohibido porque no existe el radicando. En la primera, el cociente debe ser estrictamente positivo: el dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∪</mo><mo stretchy="false">(</mo><mn>1</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. En la segunda, la raíz existe incluso para radicandos negativos, pero no puede ser cero en el denominador: el dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi><mo>⧵</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>}</mo></math>. En la tercera, prohibimos la raíz igual a <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math>, no igual a <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>. Resolver <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></math> con <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≠</mo><mo>−</mo><mn>2</mn></math> da <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">/</mo><mn>2</mn></math>. El dominio es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi><mo>⧵</mo><mo>{</mo><mo>−</mo><mn>2</mn><mo>;</mo><mo>−</mo><mn>1</mn><mo stretchy="false">/</mo><mn>2</mn><mo>}</mo></math>; en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>1</mn></math> el denominador es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math>.</p>
-              </details>
-              <h3 id="comparar-con-raices">Elevar al cuadrado: ¿ida o ida y vuelta?</h3>
-              <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>A</mi></msqrt><mo>=</mo><mi>B</mi></math> en los reales, necesariamente <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>≥</mo><mn>0</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><msup><mi>B</mi><mn>2</mn></msup></math>. La vuelta también vale donde <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi></math> están definidos, porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><msup><mi>B</mi><mn>2</mn></msup></msqrt><mo>=</mo><mo stretchy="false">|</mo><mi>B</mi><mo stretchy="false">|</mo><mo>=</mo><mi>B</mi></math> para <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>≥</mo><mn>0</mn></math>. Si omitimos ese signo, el cuadrado da apenas una condición necesaria. Podemos imponerlo desde el comienzo o comprobar cada candidato en la expresión original. Con varias raíces, volver a aislar un radical no elimina la necesidad de vigilar signos y probar los candidatos.</p>
-              <p><strong>Modelo.</strong> Para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi><mo>+</mo><mn>1</mn></msqrt><mo>=</mo><mi>x</mi><mo>−</mo><mn>1</mn></math>, se necesita <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mn>1</mn></math> por el miembro derecho (que además garantiza <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>1</mn><mo>≥</mo><mn>0</mn></math>). En ese rango, cuadrar es reversible y da <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math>, o <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>. Se conserva solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>; en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> los cuadrados coinciden, pero <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mo>≠</mo><mo>−</mo><mn>1</mn></math>.</p>
-              <p><strong>Completá la decisión.</strong> Para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></msqrt><mo>=</mo><mi>x</mi></math> ya obtuviste al cuadrar los candidatos <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math>. No vuelvas a resolver la cuadrática: explicá cuál vive en el problema original y qué condición perdió el despeje.</p>
-              <details>
-              <summary>Ver razonamiento</summary>
-              <p>En el original, el miembro derecho representa la salida de una raíz principal, así que tiene que ser no negativo. <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math> funciona porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>9</mn></msqrt><mo>=</mo><mn>3</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math> falla porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>1</mn></msqrt><mo>=</mo><mn>1</mn></math>, no <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>1</mn></math>.</p>
-              </details>
-              <p><strong>Probá por tu cuenta.</strong> Hallá todas las entradas de <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi><mo>+</mo><mn>4</mn></msqrt><mo>=</mo><mn>2</mn><mo>−</mo><mi>x</mi></math>. Mostrá cómo sabés que no dejaste ninguna afuera ni incorporaste una inválida.</p>
-              <details>
-              <summary>Ver razonamiento</summary>
-              <p>Es necesario <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mo>−</mo><mn>4</mn></math> y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≤</mo><mn>2</mn></math>. En ese intervalo el cuadrado es reversible: <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>+</mo><mn>4</mn><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math> implica <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></math>. Solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math> cumple las restricciones, y <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>4</mn></msqrt><mo>=</mo><mn>2</mn></math>. La solución es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>{</mo><mn>0</mn><mo>}</mo></math>.</p>
-              </details>
+              <h3>Dos radicales, dos decisiones de signo</h3>
+              <p><strong>Modelo completo.</strong> Resolvé <span class="eq">√(x+1) + √(x−2) = 3</span>.</p>
+              <ol class="lesson-steps">
+                <li>Las dos raíces existen si <span class="eq">x≥2</span>. Aislá <span class="eq">√(x+1)=3−√(x−2)</span>. El lado derecho debe ser no negativo, así que también <span class="eq">√(x−2)≤3</span>, es decir <span class="eq">x≤11</span>.</li>
+                <li>En <span class="eq">[2;11]</span> los dos lados son no negativos. Elevar al cuadrado es reversible y da <span class="eq">x+1=x+7−6√(x−2)</span>. Conservá el doble producto al desarrollar el cuadrado de una diferencia.</li>
+                <li>Al reordenar queda <span class="eq">√(x−2)=1</span>. Volver a cuadrar es reversible porque ambos lados son no negativos. Resulta <span class="eq">x=3</span>, que pertenece al intervalo guardado. En el original <span class="eq">√4+√1=3</span>. Es la única solución.</li>
+              </ol>
+              <p><strong>Por tu cuenta.</strong> Resolvé <span class="eq">√(x+8)+√(x−1)=5</span>. Escribí cuándo cada cuadrado es reversible y verificá las candidatas en el original.</p>
+              <details><summary>Ver corrección y criterios</summary><p>Primero <span class="eq">x≥1</span>. Al aislar la primera raíz, <span class="eq">5−√(x−1)≥0</span> exige <span class="eq">x≤26</span>. En el intervalo permitido, al cuadrar queda <span class="eq">x+8=x+24−10√(x−1)</span>, es decir <span class="eq">√(x−1)=8/5</span>. Cuadrar da <span class="eq">x=89/25</span>. En el original las raíces valen <span class="eq">17/5</span> y <span class="eq">8/5</span>. Verificá que tu procedimiento conserve el intervalo, el término cruzado y la prueba final.</p></details>
               <p><strong>Ampliación: comparaciones con radicales.</strong> En <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>A</mi></msqrt><mo>≥</mo><mi>B</mi></math>, una vez que ambas expresiones existen y <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>≥</mo><mn>0</mn></math>, si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>≤</mo><mn>0</mn></math> la comparación se cumple directamente. Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>B</mi><mo>&gt;</mo><mn>0</mn></math> se puede comparar <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi></math> con <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>B</mi><mn>2</mn></msup></math> porque el cuadrado conserva el orden entre no negativos. Para <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mi>x</mi></msqrt><mo>≥</mo><mn>3</mn><mo>−</mo><mi>x</mi></math>, el tramo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mn>3</mn></math> ya satisface la desigualdad; en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>3</mn></math>, usar <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>≥</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></math> produce <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>9</mn><mo>≤</mo><mn>0</mn></math>. Su raíz inferior es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>7</mn><mo>−</mo><msqrt><mn>13</mn></msqrt><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mn>2</mn></math> y la superior excede <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math>. Al reunir tramos queda <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mo stretchy="false">(</mo><mn>7</mn><mo>−</mo><msqrt><mn>13</mn></msqrt><mo stretchy="false">)</mo><mo stretchy="false">/</mo><mn>2</mn><mo>,</mo><mi>∞</mi><mo>)</mo></mrow></math>. No es el mismo problema si la desigualdad es estricta o si cambia de sentido: primero volvé a razonar qué permite el signo.</p>
-              <p><strong>Predicción en el widget de ecuaciones.</strong> Antes de comprobar un candidato, escribí si podría igualar a una raíz principal aun antes de hacer la cuenta. Diferenciá «está en el dominio de la raíz» de «es una solución de la igualdad original».</p>
             </div>
+
+            <div class="vn-trigger-row">
+              <button type="button" class="pr-btn" data-vn-trigger="sec5">¿Por qué pasa esto? · Explicación de Alaska</button>
+              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec5-base">Base desde cero: lo que nadie te explica</button>
+            </div>
+
+            <div class="lesson"><p><strong>Para cerrar.</strong> Antes de cuadrar, escribí qué signos hacen reversible ese paso. Después verificá en la igualdad original.</p></div>
 
             <div data-check="sec-5"></div>
           </section>
@@ -726,53 +589,27 @@
           <section class="seq-section" id="sec-6">
             <header class="seq-section__header">
               <div class="seq-section__tag">Submódulo 2 · Irracionales · Pizarrón 6 de 6</div>
-              <h2 class="seq-section__title">6. Gráficas Radicales Desplazadas, Imagen, C₀ y Funciones por Tramos Mixtas</h2>
+              <h2 class="seq-section__title">6. Gráficas Radicales Desplazadas, Imagen, Ceros y Funciones por Tramos Mixtas</h2>
             </header>
-
-            <p class="ri-phrase">
-              <strong>En una frase:</strong> En <span class="eq">k&radic;(ax+b) + c</span>, con <span class="eq">a &ne; 0</span>, <span class="eq">k &ne; 0</span> y dominio natural completo, el punto donde se anula el radicando marca el extremo <span class="eq">(x<sub>0</sub>; c)</span> de la curva radical y fija simultáneamente el borde cerrado del dominio y del conjunto imagen.
-            </p>
-
-            <div class="ri-prose">
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                En <span class="eq">f(x) = k &middot; &radic;(ax + b) + c</span>, como <span class="eq">&radic;(ax + b) &ge; 0</span> siempre,
-                para <span class="eq">a &ne; 0</span> y con el dominio máximo, si además <span class="eq">k &ne; 0</span>, su signo determina el <span class="gloss-term" data-gloss="conjunto_imagen">conjunto imagen</span>:
-                si <span class="eq">k &gt; 0</span>, <span class="eq">Im(f) = [c; +&infin;)</span>; si <span class="eq">k &lt; 0</span>, la curva se refleja hacia abajo y resulta
-                <span class="eq">Im(f) = (&minus;&infin;; c]</span>. El signo de <span class="eq">a</span> decide si el dominio corre a la derecha <span class="eq">[&minus;b/a; +&infin;)</span> o a la izquierda <span class="eq">(&minus;&infin;; &minus;b/a]</span>.
-              </p>
-              <p>
-                <span class="ri-curriculum-tag is-official">Programa Oficial UNMDP</span>
-                Las <strong>funciones definidas por tramos</strong> pueden combinar ramas racionales, cuadráticas, lineales y radicales sobre intervalos disjuntos.
-                Para leer dominio, ceros, positividad e imagen es indispensable respetar qué extremo lleva punto cerrado (corchete) y cuál punto abierto (paréntesis).
-              </p>
-
-              <div data-ri-formula="radical" data-preset="reflected"></div>
-
-              <div class="ri-extension-box">
-                <p>
-                  <span class="ri-curriculum-tag is-extension">Ampliación didáctica</span>
-                  <strong>Exploración continua de traslaciones:</strong> Cambiá al <em>Modo 2</em> del pizarrón de ecuaciones irracionales (o usá los controles <span class="eq">k, a, b, c</span>) para ver cómo el vértice de partida mueve al mismo tiempo la frontera del dominio y de la imagen, y comparar las dos funciones por tramos clásicas.
-                </p>
-              </div>
-            </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec6">¿Por qué pasa esto? · Explicación de Alaska</button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec6-base">Base desde cero: lo que nadie te explica</button>
-            </div>
-
-            <div class="ri-warning-box">
-              <strong>Cuidado con la imagen de <span class="eq">&radic;</span>:</strong> en la familia <span class="eq">k·&radic;(ax + b) + c</span>, con <span class="eq">a</span> y <span class="eq">k</span> no nulos y todo su dominio natural, la imagen es un semieje cerrado. En un tramo restringido, primero seguí las entradas habilitadas. Por ejemplo, <span class="eq">f(x) = 2 &minus; &radic;(x + 1)</span> parte en <span class="eq">(&minus;1; 2)</span> y desciende, por lo que <span class="eq">Im(f) = (&minus;&infin;; 2]</span>.
-            </div>
 
             <!-- Fuente editorial: content/u07-racionales/06-graficas-y-tramos.md -->
             <div class="lesson">
               <p><strong>Para repasar:</strong> <a href="funciones.html#estudio">dominio, imagen y transformaciones</a>, <a href="potencias-raices.html#estudio">raíces reales</a>.</p>
-              <p>Recuperá la diferencia entre dominio, imagen y preimagen. Una gráfica no agrega valores donde la fórmula no está definida.</p>
+              <p>Un sensor pierde una entrada. ¿Perdió también la altura que esa entrada habría producido?</p>
+              <p>Para <span class="eq">x²</span>, encontrá todas las entradas que dan 4 y decidí qué pasa con la imagen si se retira 2.</p>
+              <details><summary>Comprobá el efecto sobre la imagen</summary><p>El dominio pierde 2, pero −2 sigue dando 4. Una entrada con cierta salida se llama preimagen de esa salida.</p></details>
               <h3 id="imagen-con-restriccion">Leé las transformaciones en el orden de las operaciones</h3>
               <p>Para <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>6</mn><mo>−</mo><mn>3</mn><mi>x</mi></msqrt></math>, la cadena es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>⟼</mo><mn>6</mn><mo>−</mo><mn>3</mn><mi>x</mi><mo>⟼</mo><msqrt><mn>6</mn><mo>−</mo><mn>3</mn><mi>x</mi></msqrt><mo>⟼</mo><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>6</mn><mo>−</mo><mn>3</mn><mi>x</mi></msqrt></math>. El primer paso recorre <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math> cuando <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math> recorre <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mn>2</mn><mo stretchy="false">]</mo></math>. La raíz vuelve a recorrer <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. Finalmente, multiplicar por <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> invierte el orden y sumar <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math> desplaza la salida: la imagen es <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mo form="prefix">−</mo><mi>∞</mi><mo>;</mo><mn>5</mn><mo stretchy="false">]</mo></math>. En <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mn>2</mn></math> se alcanza el máximo <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math>. Corta al eje vertical en <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>0</mn><mo>;</mo><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>6</mn></msqrt><mo stretchy="false">)</mo></math> y su único cero es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">/</mo><mn>12</mn></math>: allí el radicando vale <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>25</mn><mo stretchy="false">/</mo><mn>4</mn></math>, como exige <math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>6</mn><mo>−</mo><mn>3</mn><mi>x</mi></msqrt><mo>=</mo><mn>5</mn><mo stretchy="false">/</mo><mn>2</mn></math>.</p>
               <p>Si la entrada permitida ya está restringida, no presupongas que el radicando recorre todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mi>∞</mi><mo stretchy="false">)</mo></math>. Por ejemplo, en <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>2</mn></math> la misma fórmula recorre solo <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>5</mn><mo>−</mo><mn>2</mn><msqrt><mn>6</mn></msqrt><mo>;</mo><mn>5</mn><mo stretchy="false">]</mo></math>, que <strong>no</strong> contiene <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0</mn></math>. Si en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi><msqrt><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></msqrt><mo>+</mo><mi>c</mi></math> tomás <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>a</mi><mo>=</mo><mn>0</mn></math>, la raíz puede dar un valor fijo (<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>≥</mo><mn>0</mn></math>) o no existir en ninguna entrada (<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>b</mi><mo>&lt;</mo><mn>0</mn></math>). Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi><mo>=</mo><mn>0</mn></math>, la salida es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math> donde la raíz existe; escribir una nueva función constante sobre todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℝ</mi></math> puede ampliar el dominio, no simplificar la función original.</p>
+              <p>Para <span class="eq">k√(ax+b)+c</span> con <span class="eq">a≠0</span> y dominio máximo, el radicando recorre <span class="eq">[0;+∞)</span>. La imagen es <span class="eq">[c;+∞)</span> si <span class="eq">k&gt;0</span> y <span class="eq">(−∞;c]</span> si <span class="eq">k&lt;0</span>. Si <span class="eq">k=0</span>, la salida es siempre <span class="eq">c</span> donde la raíz existe. Si <span class="eq">a=0</span>, la raíz es constante y el dominio es todo <span class="eq">ℝ</span> si <span class="eq">b≥0</span>, o vacío si <span class="eq">b&lt;0</span>.</p>
+              <p>Para hallar los ceros, preguntá si la altura 0 pertenece a la imagen y resolvé qué entradas permitidas llegan a ella.</p>
+            </div>
+
+            <div class="lesson">
+              <div data-ri-formula="radical" data-preset="reflected"></div>
+            </div>
+
+            <div class="lesson">
               <h3>En una definición por tramos, cada regla tiene su propia puerta</h3>
               <p>Para esta función,</p>
               <div class="ri-table-wrap"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo rspace="0.17em">{</mo><mtable columnalign="left" class="cases"><mtr><mtd><msqrt><mi>x</mi><mo>+</mo><mn>2</mn></msqrt></mtd><mtd><mi>x</mi><mo>&lt;</mo><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd><mn>3</mn><mo>−</mo><msqrt><mi>x</mi><mo>−</mo><mn>2</mn></msqrt></mtd><mtd><mn>2</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>3</mn><mo>,</mo></mtd></mtr></mtable></mrow></math></div>
@@ -802,6 +639,13 @@
               <p>Si <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> es la posición marcada, la pierna del triángulo paralela a la guía mide <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo></math> y la otra <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math>. Pitágoras da distancia al cuadrado <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn></math>. Sumar <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">|</mo><mi>t</mi><mo stretchy="false">|</mo><mo>+</mo><mn>4</mn></math> mediría un recorrido quebrado sobre los dos catetos, no la distancia en línea recta; en <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mn>3</mn></math>, por ejemplo, la suma da <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>7</mn></math> y la hipotenusa mide <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math>. La distancia no es negativa, de modo que el modelo para la pantalla es <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn></msqrt></math>. En el segmento <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo stretchy="false">]</mo></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>t</mi><mn>2</mn></msup></math> recorre <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>0</mn><mo>;</mo><mn>9</mn><mo stretchy="false">]</mo></math>, así que la distancia recorre <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">[</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo stretchy="false">]</mo></math>. Ese segmento está disponible en el primer ensayo y ya realiza todas las lecturas: la de <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>−</mo><mn>2</mn></math> coincide con la de <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>. En el segundo ensayo, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mn>0</mn></math> era la única preimagen de <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math>, porque <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></math> implica <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mn>0</mn></math>. <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>∈</mo><mo stretchy="false">(</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo stretchy="false">]</mo></math> sigue disponible y produce todo <math xmlns="http://www.w3.org/1998/Math/MathML"><mo stretchy="false">(</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo stretchy="false">]</mo></math>. La única lectura nueva que se pierde es <math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math> m.</p>
               </details>
             </div>
+
+            <div class="vn-trigger-row">
+              <button type="button" class="pr-btn" data-vn-trigger="sec6">¿Por qué pasa esto? · Explicación de Alaska</button>
+              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec6-base">Base desde cero: lo que nadie te explica</button>
+            </div>
+
+            <div class="lesson"><p><strong>Para cerrar.</strong> Trazá un mismo nivel en dos ramas y contá sus preimágenes. Esto permite decidir qué altura se pierde cuando cambia la ventana de entradas.</p></div>
 
             <div data-check="sec-6"></div>
           </section>

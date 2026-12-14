@@ -109,7 +109,7 @@ export const linearClassifier = Object.freeze({
         'exponentials.tables_additive_vs_multiplicative',
         'quadratics.sum_product_factoring',
       ],
-      prompt: `Observá los 4 puntos de la tabla: ${tableStr}. Verificando toda la muestra, ¿qué modelo describe esta relación? Escribí «lineal», «exponencial» o «cuadratica».`,
+      prompt: `Observá los 4 puntos de la tabla: ${tableStr}. ¿Cuál de estos modelos ajusta toda la muestra: «lineal», «exponencial» o «cuadratica»?`,
       expected: 'lineal',
       diagnostics: ['additive_vs_multiplicative_confusion'],
       hints: [
@@ -119,8 +119,8 @@ export const linearClassifier = Object.freeze({
       ],
       explanation: `Con paso uniforme Δx = ${stepX}, los primeros saltos Δy valen siempre ${dy} (pendiente m = ${m}). Corresponde al modelo lineal f(x) = ${m}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 
@@ -136,7 +136,7 @@ export const linearClassifier = Object.freeze({
         'linear.definition_slope_and_intercept',
         'exponentials.tables_additive_vs_multiplicative',
       ],
-      prompt: `Observá los 4 puntos de la tabla: ${tableStr}. Verificando toda la muestra, ¿qué modelo describe esta relación? Escribí «lineal», «exponencial» o «cuadratica».`,
+      prompt: `Observá los 4 puntos de la tabla: ${tableStr}. ¿Cuál de estos modelos ajusta toda la muestra: «lineal», «exponencial» o «cuadratica»?`,
       expected: 'lineal',
       diagnostics: ['additive_vs_multiplicative_confusion'],
       hints: [
@@ -144,10 +144,10 @@ export const linearClassifier = Object.freeze({
         `En cada paso se suma exactamente ${dy}, de modo que el cociente Δy/Δx es siempre m = ${m}.`,
         'Nombrá la familia de funciones cuya razón de cambio media es constante en todo intervalo.',
       ],
-      explanation: `La razón de cambio Δy/Δx = ${m} se mantiene constante para todo par de puntos: es una función lineal.`,
+      explanation: `La razón de cambio Δy/Δx = ${m} se mantiene constante entre los puntos de la tabla. El modelo lineal reproduce toda la muestra.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 
@@ -169,7 +169,7 @@ export const linearClassifier = Object.freeze({
         'exponentials.tables_additive_vs_multiplicative',
         'quadratics.canonical_form_and_vertex',
       ],
-      prompt: `Identificá el invariante de la tabla ${fitTable} (lineal, exponencial o cuadrática) y escribí la expresión algebraica exacta de f(x) que ajusta los datos:`,
+      prompt: `Entre los modelos lineal, exponencial y cuadrático, encontrá cuál ajusta la tabla ${fitTable} y escribí su fórmula exacta:`,
       expected: formula,
       diagnostics: ['additive_vs_multiplicative_confusion'],
       hints: [
@@ -179,8 +179,8 @@ export const linearClassifier = Object.freeze({
       ],
       explanation: `Al tener diferencias constantes Δy = ${mFit} y valor inicial f(0) = ${bFit}, el modelo ajustado es lineal: f(x) = ${formula}.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -211,8 +211,8 @@ export const linearClassifier = Object.freeze({
       ],
       explanation: `Al expandir queda (x² + ${sumPQ}x + ${prodPQ}) − x² = ${sumPQ}x + ${prodPQ}. El término cuadrático se cancela (a = 0), por lo que es una falsa cuadrática que define una función lineal de pendiente m = ${sumPQ}.`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 

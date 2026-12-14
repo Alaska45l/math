@@ -1,6 +1,15 @@
 # 2. Resolver sin ampliar el conjunto de soluciones
 
-**Objetivos: U07.05–U07.06.** Recuperá qué significa que dos ecuaciones sean equivalentes, cuándo cambia el sentido de una desigualdad y cómo se factoriza un polinomio.
+**Objetivos: U07.05–U07.06.**
+
+Al eliminar denominadores obtenés una ecuación más simple. ¿Cómo decidís si sus soluciones responden al problema inicial? Compará $2<3$ antes y después de multiplicar por $-1$.
+
+<details>
+<summary>Comprobá tu respuesta</summary>
+
+Resulta $-2>-3$: el signo del factor importará al resolver una desigualdad.
+
+</details>
 
 ## Ecuaciones: cada paso vive en un dominio
 
@@ -49,20 +58,20 @@ marcamos tres cortes: $-2$ (cero admisible), $1$ (excluido aunque se cancele) y 
 
 El signo no cambia al cruzar $-2$ por su multiplicidad par, y el valor ahí es $0$. El $1$ separa intervalos aunque no altere el signo. El $3$ lo invierte, pero no se evalúa. Solución: $(-\infty,1)\cup(1,3)$.
 
-**Completá la decisión.** Para $\frac{(x-2)(x+4)^2}{(x-2)(x-5)}\ge0$, ya sabés que el signo es positivo a la derecha de $5$ y negativo a su izquierda fuera de los cortes. ¿Qué extremos o puntos aislados quedan?
+**Completá la decisión.** Para $\frac{x^3+6x^2-32}{x^2-7x+10}\ge0$, ya sabés que $x=2$ es una raíz común. Completá ambas factorizaciones y justificá qué extremos o puntos aislados quedan.
 
 <details>
 <summary>Ver razonamiento</summary>
 
-Queda $\{-4\}\cup(5,\infty)$. El cero $-4$ se incluye aunque ningún intervalo a su alrededor satisfaga la desigualdad. $2$ y $5$ quedan excluidos.
+Al dividir por $x-2$, obtenés $(x+4)^2$ arriba y $x-5$ abajo. El signo es positivo a la derecha de $5$ y negativo a su izquierda salvo en el cero y las exclusiones. Queda $\{-4\}\cup(5,\infty)$. El cero $-4$ se incluye aunque ningún intervalo a su alrededor satisfaga la desigualdad. $2$ y $5$ quedan excluidos.
 
 </details>
 
-**Probá por tu cuenta.** Un umbral se activa cuando el valor de la expresión $1+\frac{(x+1)(x-3)^2}{(x+1)(2-x)}$ es al menos $1$. Determiná **todas** las entradas que lo activan. ¿Es posible que una entrada active el umbral aunque ninguna entrada inmediatamente a sus lados lo active? Justificá.
+**Probá por tu cuenta.** Un umbral se activa cuando el valor de la expresión $\frac{x^3-6x^2+4x+11}{-x^2+x+2}$ es al menos $1$. Determiná **todas** las entradas que lo activan. ¿Es posible que una entrada active el umbral aunque ninguna entrada inmediatamente a sus lados lo active? Justificá.
 
 <details>
 <summary>Ver razonamiento</summary>
 
-Restar $1$ y cancelar es reversible para $x\ne-1,2$. El signo de $(x-3)^2/(2-x)$ es positivo en $(-\infty,-1)$ y $(-1,2)$, y negativo en $(2,3)$ y $(3,\infty)$. En $3$ el numerador se anula y el denominador no: se activa exactamente en $(-\infty,-1)\cup(-1,2)\cup\{3\}$. El punto aislado $3$ cumple porque el umbral incluye la igualdad y el factor de multiplicidad par no invierte el signo; $-1$ y $2$ no son entradas aceptables.
+Restar $1$ deja un numerador $x^3-5x^2+3x+9=(x+1)(x-3)^2$ y un denominador $-x^2+x+2=(x+1)(2-x)$. Cancelar es reversible para $x\ne-1,2$. El signo de $(x-3)^2/(2-x)$ es positivo en $(-\infty,-1)$ y $(-1,2)$, y negativo en $(2,3)$ y $(3,\infty)$. En $3$ el numerador se anula y el denominador no: se activa exactamente en $(-\infty,-1)\cup(-1,2)\cup\{3\}$. El punto aislado $3$ cumple porque el umbral incluye la igualdad y el factor de multiplicidad par no invierte el signo; $-1$ y $2$ no son entradas aceptables.
 
 </details>

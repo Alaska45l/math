@@ -238,7 +238,7 @@ const FN_DIAG_DEFS = Object.freeze({
     pose: 'lentes-brillo',
     competencyId: 'functions.domain_image_and_sign_sets',
     message:
-      'Candado del eje X: los conjuntos Dom(f), C₀, C⁺, C⁻, I↑ e I↓ se leen proyectando sobre el eje X, nunca copiando alturas del eje Y.',
+      'Candado del eje X: los conjuntos Dom(f), Z(f), C⁺, C⁻, I↑ e I↓ se leen proyectando sobre el eje X, nunca copiando alturas del eje Y.',
   },
   confused_negative_with_decreasing: {
     id: 'confused_negative_with_decreasing',
