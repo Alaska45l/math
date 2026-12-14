@@ -191,7 +191,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         family: type,
         representation: 'symbolic',
         difficulty: 1,
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         diagnosticIds: typeObj.diagnosticIds,
         badge: 'Familia 1 · Definición Exacta',
@@ -268,7 +268,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       family: type,
       representation: 'verbal',
       difficulty: 2,
-      stage: 'transfer',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 1 · Aduana de Existencia',
@@ -406,7 +406,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       family: type,
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'transfer',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 3 · Propiedades en Base e',
@@ -448,7 +448,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         family: type,
         representation: 'symbolic',
         difficulty: 2,
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         diagnosticIds: typeObj.diagnosticIds,
         badge: 'Familia 4 · Cambio de Base con Raíz',
@@ -549,8 +549,8 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         family: type,
         representation: 'symbolic',
         difficulty: 3,
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'guided_practice',
+        transferDistance: 'near',
         diagnosticIds: typeObj.diagnosticIds,
         badge: 'Familia 5 · Sustitución u = logₐ(…) ∈ ℝ',
         prompt: `Resolvé en ℝ y escribí el conjunto solución (formato Exactas \`{x₁; x₂}\`): \`(log_${base}(x − ${-shift}))²${bTerm} = ${rhsVal}\``,
@@ -592,7 +592,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       family: type,
       representation: 'symbolic',
       difficulty: 2,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 5 · Filtro de Raíz Extraña',
@@ -643,7 +643,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         family: type,
         representation: 'symbolic',
         difficulty: 3,
-        stage: 'transfer',
+        stage: 'guided_practice',
         transferDistance: 'near',
         diagnosticIds: typeObj.diagnosticIds,
         badge: 'Familia 6 · Sustitución u = eˣ > 0',
@@ -723,7 +723,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       family: type,
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 7 · Sistema Logarítmico 2×2',
@@ -796,7 +796,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       family: type,
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 8 · Fórmula Explícita de f⁻¹',
@@ -844,9 +844,9 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
         competencyId: typeObj.competencyId,
         prerequisiteIds: typeObj.prerequisiteIds,
         family: type,
-        representation: 'graphical',
+        representation: 'symbolic',
         difficulty: 2,
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         diagnosticIds: typeObj.diagnosticIds,
         badge: 'Familia 9 · Raíz (C₀) Logarítmica',
@@ -923,8 +923,8 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
       family: type,
       representation: 'verbal',
       difficulty: 2,
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       diagnosticIds: typeObj.diagnosticIds,
       badge: 'Familia 10 · Escala de Richter',
       prompt: `En un modelo de magnitudes decimales \`M = log(A/A₀)\`, con amplitud ajustada A, la segunda magnitud es \`${fmt(m2)}\` y la primera es \`${fmt(m1)}\`. ¿Cuál es el cociente A₂ / A₁?`,
@@ -954,6 +954,7 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
   const k = randChoice(rng, [0.231, 0.3, 0.05]);
   const res = solveRealWorldLogModel({ kind: 'lake_decay', k, remainingFraction: 0.5 });
   const tApprox = Math.round((Math.log(2) / k) * 100) / 100;
+  const rateText = fmt(k, 3);
   return {
     seed,
     type,
@@ -962,11 +963,11 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
     family: type,
     representation: 'verbal',
     difficulty: 3,
-    stage: 'transfer',
-    transferDistance: 'far',
+    stage: 'guided_practice',
+    transferDistance: 'near',
     diagnosticIds: typeObj.diagnosticIds,
     badge: 'Familia 10 · Tiempo de Semidesintegración',
-    prompt: `Una sustancia decrece según \`y(t) = y₀ · e^(−${fmt(k)}·t)\` (t en años). ¿Cuántos años tarda en reducirse al 50% de su cantidad inicial? (Aproximá a 2 decimales)`,
+    prompt: `Una sustancia decrece según \`y(t) = y₀ · e^(−${rateText}·t)\` (t en años). ¿Cuántos años tarda en reducirse al 50% de su cantidad inicial? (Aproximá a 2 decimales)`,
     inputKind: 'number',
     expected: tApprox,
     numericTolerance: 0.05,
@@ -975,14 +976,14 @@ export function generateLogChallenge(seed, forcedType = 'all', problemIndex = 0)
     diagContext: { target: 'model_time', expected: tApprox },
     hints: [
       'Reemplazá y(t) = 0,5 · y₀ y simplificá y₀ de ambos miembros antes de aplicar logaritmos.',
-      `Queda e^(−${fmt(k)}·t) = 0,5. Aplicá logaritmo natural ln en ambos lados.`,
-      `Despejá t dividiendo ln(0,5) por (−${fmt(k)}) y redondeá a dos decimales.`,
+      `Queda e^(−${rateText}·t) = 0,5. Aplicá logaritmo natural ln en ambos lados.`,
+      `Despejá t dividiendo ln(0,5) por (−${rateText}) y redondeá a dos decimales.`,
     ],
     solution: [
-      `Planteamos 0,5 · y₀ = y₀ · e^(−${fmt(k)}·t) ⇒ e^(−${fmt(k)}·t) = 0,5.`,
-      `Aplicamos ln: −${fmt(k)}·t = ln(0,5) ⇒ t = −ln(0,5) / ${fmt(k)} ≈ ${fmt(tApprox)} años.`,
+      `Planteamos 0,5 · y₀ = y₀ · e^(−${rateText}·t) ⇒ e^(−${rateText}·t) = 0,5.`,
+      `Aplicamos ln: −${rateText}·t = ln(0,5) ⇒ t = −ln(0,5) / ${rateText} ≈ ${fmt(tApprox)} años.`,
     ],
-    explanation: `Al aislar la potencia y aplicar ln resulta t = ln(2) / ${fmt(k)} ≈ ${fmt(tApprox)} años.`,
+    explanation: `Al aislar la potencia y aplicar ln resulta t = ln(2) / ${rateText} ≈ ${fmt(tApprox)} años.`,
   };
 }
 
@@ -1474,8 +1475,8 @@ export function mountLogRetos(root = document.querySelector('#log-challenges')) 
             hintsUsed: hintStep,
             solutionRevealed: true,
             representation: ch.representation || 'symbolic',
-            stage: ch.stage || 'transfer',
-            transferDistance: ch.transferDistance || 'far',
+            stage: ch.stage || 'guided_practice',
+            transferDistance: ch.transferDistance || 'near',
           });
           notifyCompetencyDashboardUpdate();
         } catch {}
@@ -1532,8 +1533,8 @@ export function mountLogRetos(root = document.querySelector('#log-challenges')) 
             hintsUsed: hintStep,
             solutionRevealed: false,
             representation: ch.representation || 'symbolic',
-            stage: ch.stage || 'transfer',
-            transferDistance: ch.transferDistance || 'far',
+            stage: ch.stage || 'guided_practice',
+            transferDistance: ch.transferDistance || 'near',
           });
           notifyCompetencyDashboardUpdate();
         } catch {}
@@ -1564,8 +1565,8 @@ export function mountLogRetos(root = document.querySelector('#log-challenges')) 
           solutionRevealed: false,
           diagnosticId: diag?.id || null,
           representation: ch.representation || 'symbolic',
-          stage: ch.stage || 'transfer',
-          transferDistance: ch.transferDistance || 'far',
+          stage: ch.stage || 'guided_practice',
+          transferDistance: ch.transferDistance || 'near',
         });
         notifyCompetencyDashboardUpdate();
       } catch {}

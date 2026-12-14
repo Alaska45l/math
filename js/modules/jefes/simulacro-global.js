@@ -927,7 +927,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           solution: 'El producto de dos logaritmos NO se transforma en suma; la propiedad aplica al logaritmo de un producto.',
           validator: (v) =>
             v === 'A'
-              ? { ok: true, feedback: '¡Bien auditado! log_a(M)·log_a(N) ≠ log_a(M) + log_a(N).' }
+              ? { ok: true, feedback: '¡Bien auditado! Igualar el producto con la suma no es una identidad. En base 2, con M = N = 8, el producto vale 9 y la suma vale 6; con M = N = 4 ambas dan 4, pero eso es una coincidencia.' }
               : {
                   ok: false,
                   diagnosticId: 'false_quotient_or_product_of_logs',

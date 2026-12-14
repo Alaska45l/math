@@ -60,9 +60,13 @@ El [sitio de ingresantes de Exactas UNMDP](https://exactas.mdp.edu.ar/estudiante
 | Implementación | Modelo heredado, medio | Integrar el contenido aprobado sin cambiar los contratos del sitio. |
 | Revisión matemática independiente | GPT-6.3 Astra, xhigh | Contrastar hipótesis, deducciones y soluciones del manuscrito. |
 | Revisión pedagógica independiente | GPT-6.3 Astra, alto | Resolver con los preparativos declarados y revisar ayudas, secuencia y autonomía. |
-| QA funcional y visual focalizado | Asignación posterior a la integración | Verificar cambios y registrar pruebas con el mínimo trabajo visual. |
+| QA funcional y revisión focalizada de renderizado | Modelo y esfuerzo no consignados | Pruebas locales U07 y expansión, verificación global de páginas e interacciones y verificación puntual tras el último ajuste. Sin capturas. |
 
 En este corte no se publica un nombre no verificado para el modelo heredado ni se dispone de una medición verificable de tokens por rol. El presupuesto orientativo no sustituye ese dato. La orquestación acepta, rechaza o solicita cambios sobre evidencia; iniciar una revisión no implica aprobar el material.
+
+### Estado al cierre de esta rama
+
+Completados el piloto U07, su comparación editorial y la expansión U09–U11. Los 15 objetivos del piloto y los 39 de expansión superaron la rúbrica; los informes conservan la evidencia por objetivo y distinguen evaluación del manuscrito, de la página y del banco. El entrenamiento y la práctica ya no se interpretan como transferencia o recuperación demorada solo por una etiqueta. Las pruebas focalizadas y los controles de navegador están detallados en [U07](U07_REVIEW.md) y la [expansión](EXPANSION_REVIEW.md); el [informe de evaluación](EXPANSION_ASSESSMENT.md) registra lo que el banco aún no puede medir. La fase de validación empírica sigue pendiente. No se dispone de un cómputo verificable del consumo de tokens de la operación.
 
 ### Propuesta de validación con estudiantes
 

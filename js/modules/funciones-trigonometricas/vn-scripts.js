@@ -19,7 +19,7 @@ export const VN_SCRIPTS = {
       pose: 'base',
       tag: 'Vueltas completas en el plano',
       highlightSelector: '[data-widget="explorador-congruencia"]',
-      html: '¿Qué tienen en común girar <span class="eq">&minus;870&deg;</span> y girar <span class="eq">31&pi;/6</span> radianes? Que aunque uno dé vueltas hacia atrás y el otro hacia adelante, ambos rayos terminan apuntando exactamente al mismo lugar: <span class="eq">210&deg; = 7&pi;/6</span>.',
+      html: '¿Qué tienen en común girar <span class="eq">&minus;450&deg;</span> y girar <span class="eq">11&pi;/2</span> radianes? Los dos giros terminan en el mismo rayo: al reducir una medida negativa y la otra positiva, ambas dan <span class="eq">270&deg; = 3&pi;/2</span>.',
     },
     {
       pose: 'pensativa',
@@ -35,13 +35,13 @@ export const VN_SCRIPTS = {
     {
       pose: 'lentes-brillo',
       tag: 'No dejes representantes negativos',
-      html: 'Ojo con un detalle que cuesta puntos: si dejás escrito <span class="eq">C<sub>&minus;&pi;/3</sub></span>, la clase es la misma que <span class="eq">C<sub>5&pi;/3</sub></span>, pero en el examen te piden reducir al representante principal en <span class="eq">[0; 2&pi;)</span>.',
+      html: 'Ojo con un detalle que cuesta puntos: si dejás escrito <span class="eq">C<sub>&minus;3&pi;/4</sub></span>, la clase es la misma que <span class="eq">C<sub>5&pi;/4</sub></span>, pero en el examen te piden reducir al representante principal en <span class="eq">[0; 2&pi;)</span>.',
     },
     {
       pose: 'evaluando',
       tag: 'Desenrollá el espiral',
       highlightSelector: '[data-widget="explorador-congruencia"]',
-      html: 'Probá en el explorador el preset <span class="eq">&minus;870&deg; vs 31&pi;/6</span> y mové el deslizador de vueltas <span class="eq">k</span>: vas a ver los dos espirales caer sobre el mismo rayo terminal.',
+      html: 'Mové el deslizador de vueltas <span class="eq">k</span> del explorador: el largo del giro cambia, pero su rayo terminal no.',
     },
   ],
 
@@ -65,7 +65,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'explicando',
       tag: 'Y si el ángulo es negativo',
-      html: 'Con <span class="eq">&minus;&pi;/3</span> estás un sexto de media vuelta hacia atrás. Sumale una vuelta completa (<span class="eq">+2&pi; = +6&pi;/3</span>) y caés derechito en <span class="eq">5&pi;/3</span>.',
+      html: 'Con <span class="eq">&minus;3&pi;/4</span> recorrés tres octavos de una vuelta hacia atrás. Al sumar <span class="eq">2&pi; = 8&pi;/4</span>, encontrás <span class="eq">5&pi;/4</span> en el intervalo principal.',
     },
     {
       pose: 'feliz',
@@ -279,13 +279,13 @@ export const VN_SCRIPTS = {
     {
       pose: 'complice',
       tag: 'Racionalizar sin dejar raíces abajo',
-      html: 'Si te piden valores exactos y te queda <span class="eq">&minus;4 / &radic;7</span>, multiplicá numerador y denominador por <span class="eq">&radic;7</span> para entregar el formato elegante de cátedra: <span class="eq">&minus;4&radic;7 / 7</span>.',
+      html: 'Si te queda <span class="eq">&minus;5 / &radic;3</span> y piden racionalizar, multiplicá numerador y denominador por <span class="eq">&radic;3</span>. El valor no cambia y queda <span class="eq">&minus;5&radic;3/3</span>.',
     },
     {
       pose: 'evaluando',
       tag: 'Probalo con el caso Global',
       highlightSelector: '[data-widget="detector-cuadrantes"]',
-      html: 'Elegí <span class="eq">sen &alpha; = &minus;3/4, tg &alpha; &gt; 0</span> en el detector: vas a ver cómo ambas condiciones encierran a <span class="eq">&alpha;</span> en el cuadrante III y calculan las 6 razones exactas.',
+      html: 'Elegí el ejemplo <span class="eq">sen &alpha; = &minus;3/5</span> en el tercer cuadrante. Antes de mirar el resultado, anticipá el signo del coseno y si la tangente es positiva o negativa.',
     },
   ],
 
@@ -293,7 +293,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'empatia',
       tag: 'Exacto no significa decimal',
-      html: 'Cuando un enunciado dice «calculá en forma exacta», guardar la calculadora científica es tu mejor jugada: la respuesta lleva fracciones y raíces como <span class="eq">&radic;3/2</span> o <span class="eq">&minus;4&radic;7/7</span>, no decimales redondeados.',
+      html: 'Cuando un enunciado dice «calculá en forma exacta», guardar la calculadora científica es tu mejor jugada: la respuesta puede llevar fracciones y raíces como <span class="eq">&radic;3/2</span> o <span class="eq">&minus;5&radic;3/3</span>, no decimales redondeados.',
     },
     {
       pose: 'explicando',
@@ -322,13 +322,13 @@ export const VN_SCRIPTS = {
       pose: 'base',
       tag: 'Una ecuación, infinitas vueltas',
       highlightSelector: '[data-widget="soluciones-periodicas"]',
-      html: 'Resolver <span class="eq">cos x = 1/2</span> en <span class="eq">&Ropf;</span> no termina con un solo número: la recta <span class="eq">y = 1/2</span> corta al círculo en dos ángulos del primer giro (<span class="eq">&pi;/3</span> y <span class="eq">5&pi;/3</span>), y cada uno genera toda su clase de congruencia.',
+      html: 'Resolver <span class="eq">cos x = &radic;2/2</span> en <span class="eq">&Ropf;</span> no termina con un solo número: la recta vertical de abscisa <span class="eq">&radic;2/2</span> corta al círculo en dos ángulos del primer giro (<span class="eq">&pi;/4</span> y <span class="eq">7&pi;/4</span>), y cada uno genera toda su clase de congruencia.',
     },
     {
       pose: 'colapso',
       tag: '¡No te olvides la segunda rama!',
       highlightSelector: '[data-widget="soluciones-periodicas"]',
-      html: 'La calculadora solo devuelve una rama (por ejemplo <span class="eq">&pi;/3</span>). Además, si despejás <span class="eq">4cos<sup>2</sup> x &minus; 1 = 0</span>, aparecen dos valores (<span class="eq">cos x = +1/2</span> y <span class="eq">cos x = &minus;1/2</span>), que en un giro dan cuatro soluciones.',
+      html: 'La calculadora devuelve un representante principal. Pero al despejar <span class="eq">4cos<sup>2</sup> x &minus; 3 = 0</span> aparecen dos valores de coseno, <span class="eq">+&radic;3/2</span> y <span class="eq">&minus;&radic;3/2</span>. Cada uno corresponde a dos ángulos en un giro.',
     },
     {
       pose: 'panico',
@@ -345,7 +345,7 @@ export const VN_SCRIPTS = {
       pose: 'evaluando',
       tag: 'Mirá los polos rechazados en rosa',
       highlightSelector: '[data-widget="soluciones-periodicas"]',
-      html: 'Activá el caso de exclusión de polo en el visor de soluciones periódicas: vas a ver el anillo rosa abierto en <span class="eq">&pi;/2</span> mostrando por qué <span class="eq">1 &minus; sen(&pi;/2) = 0</span> NO sirve si anula <span class="eq">cos(&pi;/2)</span> abajo.',
+      html: 'Primero pensá en <span class="eq">(1 + sen x)/cos x</span>: en <span class="eq">3&pi;/2</span> se anula el numerador, pero también se anula el denominador. ¿Qué debería señalar el visor cuando una candidata cae en una exclusión?',
     },
   ],
 
@@ -374,7 +374,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'feliz',
       tag: 'Unión ordenada de clases',
-      html: 'Cuando estés en <span class="eq">&Ropf;</span>, reducí cada ángulo al intervalo <span class="eq">[0; 2&pi;)</span> y unilos con <span class="eq">&cup;</span>, por ejemplo <span class="eq">S = C<sub>&pi;/3</sub> &cup; C<sub>4&pi;/3</sub></span>.',
+      html: 'Cuando estés en <span class="eq">&Ropf;</span>, reducí cada ángulo al intervalo <span class="eq">[0; 2&pi;)</span> y unilos con <span class="eq">&cup;</span>, por ejemplo <span class="eq">S = C<sub>&pi;/4</sub> &cup; C<sub>7&pi;/4</sub></span> para <span class="eq">cos x = &radic;2/2</span>.',
     },
   ],
 
@@ -388,7 +388,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'lentes-brillo',
       tag: 'Las 3 trampas de Verdadero/Falso',
-      html: 'Primero: <span class="eq">sen x = 7/2</span> es falsa porque <span class="eq">7/2 = 3,5 &notin; [&minus;1; 1]</span>. Segundo: <span class="eq">tg x = &minus;8</span> o <span class="eq">tg x = 15</span> sí tienen solución real porque <span class="eq">Im(tg) = &Ropf;</span>. Tercero: <span class="eq">cos x &gt; 0</span> en <span class="eq">[0; 2&pi;)</span> ocurre en dos tramos: <span class="eq">[0; &pi;/2) &cup; (3&pi;/2; 2&pi;)</span>.',
+      html: 'Por ejemplo, <span class="eq">sen x = 5/4</span> no tiene solución porque <span class="eq">5/4</span> está fuera de su imagen. En cambio, <span class="eq">tg x = &minus;12</span> sí tiene solución: la tangente toma cualquier valor real. Para <span class="eq">cos x &lt; 0</span>, mirá dónde la abscisa es negativa: en <span class="eq">(&pi;/2; 3&pi;/2)</span>.',
     },
     {
       pose: 'eureka',

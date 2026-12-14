@@ -174,12 +174,12 @@ export const VN_SCRIPTS = {
     line(
       "complice",
       "El salvavidas del cambio de base",
-      `¿Necesitás operar con <span class="eq">log<sub>&radic;b</sub>(2)</span> o calcular un logaritmo en base siete con calculadora? El cambio de base transforma cualquier base incómoda en un cociente limpio: <span class="eq">log<sub>a</sub>(x) = log<sub>b</sub>(x) / log<sub>b</sub>(a)</span>, siempre con el argumento arriba y la base abajo.`
+      `¿Necesitás hallar un logaritmo en base siete con una calculadora que solo trae teclas para logaritmo decimal y natural? El cambio de base transforma cualquier base incómoda en un cociente limpio: <span class="eq">log<sub>a</sub>(x) = log<sub>b</sub>(x) / log<sub>b</sub>(a)</span>, siempre con el argumento arriba y la base abajo.`
     ),
     line(
       "lentes-brillo",
       "Cuidado con las falsas distributivas",
-      `Acá cae la mayoría en los parciales: el logaritmo de una suma jamás se separa en suma de logaritmos, y multiplicar dos logaritmos sueltos tampoco se junta sumando sus argumentos. Ante cualquier duda, enchufá números sencillos y verificá que las cuentas no coinciden.`
+      `Acá cae la mayoría en los parciales: el logaritmo de una suma jamás se separa en suma de logaritmos, y el producto de dos logaritmos tampoco se convierte en un logaritmo único mediante las leyes de suma y resta. Ante cualquier duda, enchufá números sencillos y verificá que las cuentas no coinciden.`
     ),
     line(
       "evaluando",
@@ -201,12 +201,12 @@ export const VN_SCRIPTS = {
     line(
       "explicando",
       "Unificar y aplicar definición o inyectividad",
-      `Primero condensamos los logaritmos de igual base con las propiedades operativas hasta dejar un único logaritmo igualado a otro o a un número. En <span class="eq">log<sub>2</sub>(x+1) + log<sub>2</sub>(x&minus;2) = log<sub>2</sub>(4)</span>, la cuadrática arroja tres y menos dos, pero menos dos se descarta porque negativiza ambos argumentos.`
+      `Dentro del dominio podemos condensar una suma de logaritmos de la misma base. En <span class="eq">log<sub>2</sub>(x+2) + log<sub>2</sub>(x&minus;1) = log<sub>2</sub>(18)</span>, el dominio exige <span class="eq">x &gt; 1</span>. La cuadrática <span class="eq">x<sup>2</sup> + x &minus; 20 = 0</span> da cuatro y menos cinco. Solo cuatro pertenece al dominio; menos cinco hace negativos los dos argumentos, aunque su producto sea positivo.`
     ),
     line(
       "complice",
       "El contraste clave en las cuadráticas",
-      `¡Ojo con mezclar sustituciones! Cuando hacés <span class="eq">u = e<sup>x</sup></span>, solo sirven raíces positivas porque la exponencial jamás es negativa ni cero. En cambio, cuando sustituís <span class="eq">u = log<sub>3</sub>(x&minus;1)</span>, la imagen del logaritmo cubre todo el eje real, así que una u negativa sí produce una solución válida.`
+      `¡Ojo con mezclar sustituciones! Cuando hacés <span class="eq">u = e<sup>x</sup></span>, solo sirven raíces positivas porque la exponencial jamás es negativa ni cero. En cambio, en <span class="eq">u = log<sub>2</sub>(x+4)</span> con <span class="eq">x &gt; &minus;4</span>, todo número real es un valor posible de u. Por ejemplo, <span class="eq">u = &minus;2</span> corresponde a <span class="eq">x = &minus;15/4</span>.`
     ),
     line(
       "feliz",
@@ -302,12 +302,12 @@ export const VN_SCRIPTS = {
     line(
       "unamused",
       "La trampa de la escala de Richter",
-      `Mucho cuidado cuando modelás terremotos con <span class="eq">M = log(p)</span>. Como la escala es logarítmica en base diez, cada punto entero que sube la magnitud multiplica la potencia por diez. Pasar de magnitud cuatro coma uno a ocho coma dos no duplica la fuerza: la multiplica por diez elevado a cuatro coma uno.`
+      `En el modelo decimal <span class="eq">M = log(A/A<sub>0</sub>)</span> para amplitudes ajustadas, cada unidad más de magnitud multiplica por diez la amplitud. Por ejemplo, pasar de 3,5 a 5,5 multiplica por cien la amplitud ajustada. Este cociente no describe la fuerza ni la energía liberada.`
     ),
     line(
       "pensativa",
       "Coherencia estricta de unidades",
-      `Antes de meter números en la fórmula, chequeá las unidades de medida del enunciado. Si la altura del árbol está en centímetros y te preguntan cuándo alcanza dos metros, convertí primero a doscientos centímetros; y si la presión pide altura en kilómetros, pasá tres mil quinientos metros a tres coma cinco kilómetros.`
+      `Antes de meter números en la fórmula, chequeá las unidades de medida del enunciado. Si un modelo recibe una altitud en kilómetros, los mil ochocientos metros de una estación se ingresan como 1,8 kilómetros.`
     ),
     line(
       "evaluando",

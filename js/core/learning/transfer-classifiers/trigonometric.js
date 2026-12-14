@@ -229,7 +229,7 @@ export const trigonometricClassifier = Object.freeze({
           'Al dividir (−sen(x)) / (−cos(x)), los signos menos se cancelan y se recupera exactamente tg(x).',
           'Indicá la medida exacta de media vuelta en radianes.',
         ],
-        explanation: 'Para todo x en el dominio de la tangente, tg(x + π) = (−sen x)/(−cos x) = tg(x), por lo que su período fundamental es π.',
+        explanation: 'Sumar π conserva el dominio y tg(x + π) = (−sen x)/(−cos x) = tg(x), así que π es un período. Si T > 0 fuera otro período, como 0 pertenece al dominio, T también pertenecería y tg(T) = tg(0) = 0. El primer cero positivo es π: sen x no se anula en (0; π) y cos π ≠ 0. Por eso π es el período fundamental.',
         representation: 'symbolic',
         stage: 'transfer',
         transferDistance: 'far',
