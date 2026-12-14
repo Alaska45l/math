@@ -1,6 +1,6 @@
 # Arquitectura instruccional de Alaska Math Lab
 
-La entrada a cada tema ofrece una explicación que el estudiante puede consultar mientras practica y después de equivocarse. [La arquitectura de aprendizaje](LEARNING_ARCHITECTURE.md) describe el uso posterior de la práctica, la evaluación y el repaso. [La auditoría instruccional](INSTRUCTIONAL_AUDIT.md) vincula las explicaciones y actividades con cada competencia activa.
+La entrada a cada tema ofrece una explicación que el estudiante puede consultar mientras practica y después de equivocarse. [La arquitectura de aprendizaje](LEARNING_ARCHITECTURE.md) describe el uso posterior de la práctica, la evaluación y el repaso. [La auditoría instruccional](INSTRUCTIONAL_AUDIT.md) vincula las explicaciones y actividades con cada competencia activa. El [estándar de contenido](CONTENT_STANDARD.md) define la aceptación editorial por objetivo y separa sus evidencias del comportamiento del motor.
 
 ## Fundamento y decisiones de diseño
 
@@ -19,6 +19,8 @@ Un estudio reciente comparó ejemplos correctos e incorrectos en tareas de repar
 
 ## Anatomía de las lecciones
 
+La unidad de autoría es un objetivo instruccional observable, no un identificador persistido, un widget ni un pizarrón. Una competencia puede necesitar varios objetivos y un objetivo puede requerir más de una actividad. Vinculá cada objetivo con su competencia, prerrequisitos, fuente y anclas existentes. Usá la siguiente secuencia como repertorio, no como plantilla fija.
+
 1. Plantear una necesidad matemática, recuperar el prerrequisito y enlazar su explicación cuando se pueda reparar en el sitio. El [prólogo de lenguaje matemático](lenguaje-matematico.html) queda disponible desde el inicio, el mapa y los laboratorios.
 2. Dar una definición operativa con notación, hipótesis, ejemplos y un caso que obligue a mirar la frontera. En «Condiciones de laboratorio», identificar el dominio original, las operaciones reversibles y las equivalencias que exigen una hipótesis.
 3. Desarrollar una deducción cuando los prerrequisitos lo permitan. Etiquetar las observaciones geométricas o los argumentos intuitivos cuando el rigor completo pertenezca a otro curso.
@@ -35,7 +37,7 @@ Un estudio reciente comparó ejemplos correctos e incorrectos en tareas de repar
 
 ### Práctica y evidencia de autonomía
 
-Una actividad estática de autocorrección permite resolver por cuenta propia y comparar procedimientos. La apertura de una solución en ese material carece de entrega verificable y queda fuera del progreso. En los chequeos, generadores e integradores, los adaptadores registran las ayudas de la actividad con los contratos existentes. Una entrega que registra pista o solución se conserva como asistida. Ver un ejemplo general en otra página es parte del estudio y el sitio carece de seguimiento de esa lectura a nivel de intento.
+Una actividad estática de autocorrección permite resolver por cuenta propia y comparar procedimientos. La apertura de una solución en ese material carece de entrega verificable y queda fuera del progreso. En los chequeos, generadores e integradores, los adaptadores registran las ayudas de la actividad con los contratos existentes. Una entrega que registra pista o solución se conserva como asistida. Ver un ejemplo general en otra página es parte del estudio y el sitio carece de seguimiento de esa lectura a nivel de intento. Un ítem que indica un procedimiento puede medir ejecución, pero no la elección autónoma. Ni un nuevo coeficiente ni un decorado narrativo constituyen transferencia por sí solos.
 
 Durante los integradores, las consignas y los ejemplos de formato mantienen la orientación sobre cómo ingresar la respuesta sin mostrar el resultado del ítem. El Debrief vuelve a la sección que explica la competencia de la fase. El prólogo tampoco introduce competencias, barreras ni claves de almacenamiento.
 
@@ -44,7 +46,8 @@ Durante los integradores, las consignas y los ejemplos de formato mantienen la o
 - **Contenido.** Una persona que conoce solo los prerrequisitos declarados puede explicar el objeto y resolver un caso distinto del ejemplo. La revisión busca aplicaciones indebidas, condiciones perdidas, casos degenerados y respuestas que se deducen por formato o reconocimiento superficial.
 - **Progresión.** La práctica guiada exige resolver una parte, la autónoma exige empezar sin desarrollo visible y la de transferencia representa un cambio matemático verificable. El enunciado de la evaluación evita anticipar el método salvo cuando ejecutarlo sea el objetivo explícito.
 - **Integración.** Los ejemplos y deducciones se leen junto al tema, los enlaces llegan a anclas visibles, el teclado permite navegar y revelar correcciones, el contenido se adapta a pantallas pequeñas y las convenciones de eventos y persistencia siguen siendo válidas.
-- **Verificación.** Ejecutar `node --test`, `node scripts/verify-pages.mjs` y `node scripts/verify-interactions.mjs`. Contrastar manualmente las deducciones, las soluciones exactas y las decisiones de modelado en una revisión independiente. La matriz indica el alcance de la evidencia por competencia.
+- **Aceptación editorial.** Aplicar la [rúbrica por objetivo](CONTENT_STANDARD.md#rúbrica-editorial-provisional) con revisión matemática y pedagógica independientes de la autoría. Documentar deducciones, soluciones, decisiones de modelado, brechas y desvíos del manuscrito tras integrarlo. La matriz indica el alcance de la evidencia por competencia.
+- **Verificación técnica.** Usar pruebas focalizadas mientras se trabaja, y en integración ejecutar la suite disponible de Node, `node scripts/verify-pages.mjs` y `node scripts/verify-interactions.mjs`. Comprobar por la entrada real del estudiante; reservar las capturas para cambios visuales o dudas concretas. Informar qué pruebas se pudieron ejecutar en esa copia, no reutilizar resultados históricos como evidencia.
 - **Validación con estudiantes.** Comparar aprendizaje inicial, recuperación demorada, explicación de hipótesis y transferencia con consignas de dificultad equivalente. Una evaluación de utilidad de las ayudas debe observar también cuándo y cómo las consulta el estudiante.
 
 La verificación bibliográfica amplía la [bibliografía de la arquitectura de aprendizaje](LEARNING_ARCHITECTURE.md#13-bibliografía-y-fuentes). Para atribución curricular se cotejaron el índice y los contenidos de la transcripción entregada con la información institucional pública del ingreso. [Facultad de Ciencias Exactas y Naturales, UNMDP](https://exactas.mdp.edu.ar/estudiantes/ingresantes/)

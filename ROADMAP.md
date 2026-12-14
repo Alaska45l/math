@@ -1,8 +1,8 @@
 # ROADMAP — Alaska Math Lab
 
 **Estado del documento:** hoja de ruta activa.
-**Última revisión:** 5 de noviembre de 2026.
-**Principio rector:** construir primero la infraestructura que permite aprender y medir aprendizaje; después ampliar la experiencia narrativa y la gamificación.
+**Última revisión:** 13 de diciembre de 2026.
+**Principio rector:** la infraestructura está al servicio de la matemática y de su enseñanza. La reconstrucción editorial prioriza lo que el estudiante puede comprender, deducir y aplicar por cuenta propia.
 
 Este roadmap organiza la evolución técnica y pedagógica del repositorio. No es una promesa de fechas ni una afirmación de que las funciones descritas ya estén implementadas. Cada elemento utiliza un estado explícito y debe cambiarse sólo después de inspeccionar el código y verificar sus criterios de aceptación.
 
@@ -22,6 +22,7 @@ El documento se coordina con:
 - **LEARNING_ARCHITECTURE.md:** especificación pedagógica, fundamentos científicos, modelo de competencias, eventos, estados y evaluación.
 - **DESIGN_PHILOSOPHY.md:** sistema visual, interacción, narrativa, feedback, accesibilidad y reglas de experiencia.
 - **README.md:** descripción pública del producto y capacidades disponibles.
+- **[INSTRUCTIONAL_ARCHITECTURE.md](INSTRUCTIONAL_ARCHITECTURE.md) y [CONTENT_STANDARD.md](CONTENT_STANDARD.md):** diseño de lecciones, trazabilidad de objetivos y criterios de aceptación editorial.
 
 ---
 
@@ -29,19 +30,20 @@ El documento se coordina con:
 
 ### 2.1. Orden de lectura obligatorio
 
-Antes de cambiar código:
+Antes de cambiar código, contenido o evaluación:
 1. Leer README.md y reconocer las capacidades realmente implementadas.
 2. Leer este ROADMAP.md para identificar fase, dependencias, estado y aceptación.
 3. Leer LEARNING_ARCHITECTURE.md cuando el cambio afecte contenido, ejercicios, errores, progreso, tutoría, motivación, adaptación o evaluación.
-4. Leer DESIGN_PHILOSOPHY.md cuando afecte interfaz, interacción, visualización, movimiento, tipografía, color, sonido, Alaska o mundo narrativo.
-5. Inspeccionar los módulos, pruebas y estilos afectados. Los documentos orientan; el código existente determina el comportamiento real que debe preservarse.
+4. Leer [INSTRUCTIONAL_ARCHITECTURE.md](INSTRUCTIONAL_ARCHITECTURE.md) **y** [CONTENT_STANDARD.md](CONTENT_STANDARD.md) si afecta teoría, enseñanza, práctica o evaluación. Son obligatorios para autoría, implementación y revisión editorial.
+5. Leer DESIGN_PHILOSOPHY.md cuando afecte interfaz, interacción, visualización, movimiento, tipografía, color, sonido, Alaska o mundo narrativo.
+6. Inspeccionar los módulos, pruebas y estilos afectados. Los documentos orientan; el código existente determina el comportamiento real que debe preservarse.
 
 ### 2.2. Jerarquía ante conflictos
 
 - La corrección matemática y los contratos funcionales del código probado prevalecen sobre una preferencia visual o narrativa.
-- LEARNING_ARCHITECTURE.md define el comportamiento de aprendizaje esperado.
+- LEARNING_ARCHITECTURE.md define el comportamiento del sistema de aprendizaje. INSTRUCTIONAL_ARCHITECTURE.md define cómo se enseña; CONTENT_STANDARD.md define qué evidencias y revisiones permiten aceptar el contenido.
 - DESIGN_PHILOSOPHY.md define cómo se presenta ese comportamiento.
-- Este roadmap define secuencia, alcance y aceptación, pero no autoriza a ignorar las dos especificaciones anteriores.
+- Este roadmap define secuencia, alcance y aceptación, pero no sustituye las especificaciones anteriores.
 - README.md describe el estado actual; no es una fuente de especificación técnica detallada.
 
 Si dos documentos entran en conflicto, no elegir silenciosamente. Corregir el documento que tenga la responsabilidad de esa decisión y registrar el cambio en el mismo conjunto de trabajo.
@@ -57,7 +59,7 @@ Si dos documentos entran en conflicto, no elegir silenciosamente. Corregir el do
 | Bloqueado | Depende de una decisión, dato o componente que todavía falta. |
 | Validado | Implementado y comprobado con pruebas técnicas y criterios pedagógicos aplicables. |
 
-No marcar como Validado un mecanismo sólo porque el código funciona. La validez pedagógica necesita observación o evaluación del aprendizaje.
+Indicar siempre qué se comprobó. Una verificación técnica, una aprobación editorial y una validación empírica con estudiantes son resultados distintos.
 
 ### 2.4. Reglas de ejecución para agentes
 
@@ -371,7 +373,7 @@ Un jefe no es un formulario decorado ni una prueba de reflejos. Exige reconocimi
 
 ### Fase 8 — Validación pedagógica y expansión curricular
 
-**Estado:** Expansión curricular de las 11 unidades Implementada y Validada (15 laboratorios, 88 competencias, DAG verificado); validación empírica longitudinal Planificada.
+**Estado:** Cobertura curricular de las 11 unidades implementada (15 laboratorios, 88 competencias, DAG verificado). Reconstrucción editorial en evaluación; validación empírica longitudinal planificada.
 **Prioridad:** P1 continua; validación empírica P3.
 **Dependencias:** instrumentación de Fase 1 y funciones de Fases 2–4.
 
@@ -385,6 +387,13 @@ Un jefe no es un formulario decorado ni una prueba de reflejos. Exige reconocimi
 - [x] Unidad 10 · Razones trigonométricas (`razones-trigonometricas.html`) y Unidad 11 · Funciones trigonométricas (`funciones-trigonometricas.html`, contrato compartido `js/core/math/trigonometry.js`).
 
 Cada módulo reutiliza la arquitectura de competencias, diagnósticos y evidencia, conservando una representación visual apropiada a su estructura matemática.
+
+#### Reconstrucción editorial (en evaluación)
+
+- Empezar por U07, Racionales e irracionales, con objetivos atómicos, manuscrito separado de la implementación y dos revisiones independientes. Preservar el progreso y la arquitectura estática.
+- Comparar U07 antes y después por objetivo, usando la [rúbrica editorial](CONTENT_STANDARD.md#rúbrica-editorial-provisional). No extender el método si la versión piloto no cumple los criterios de aceptación o no puede sostenerse sin duplicar trabajo.
+- Tras la aceptación del piloto, avanzar en paralelo en U09 y U10 cuando sea útil. Coordinar los puentes de U10 antes de cerrar U11: construir la trigonometría canónica antes de aplicar transformaciones. U11 se mantiene como deuda crítica.
+- Ampliar diversidad y autonomía en bancos e integradores y separar los resultados editoriales, técnicos y empíricos. La [línea de base y el plan de reconstrucción](docs/EDITORIAL_BASELINE.md) reúnen alcance, responsables por fase, decisiones y verificación.
 
 #### Validación empírica (pendiente de campo)
 
@@ -475,7 +484,7 @@ Los indicadores de experiencia explican la usabilidad; no sustituyen las métric
 
 Un cambio que afecta una experiencia pedagógica se considera listo sólo cuando:
 
-- El objetivo de aprendizaje está definido.
+- El objetivo de aprendizaje está definido y, si cambia el contenido, hay evidencia diferenciada de enseñanza, práctica y evaluación según [CONTENT_STANDARD.md](CONTENT_STANDARD.md).
 - El comportamiento matemático está validado con casos normales y de borde.
 - Los diagnósticos tienen ejemplos positivos y negativos.
 - La interacción funciona con teclado y touch cuando corresponda.
@@ -483,7 +492,7 @@ Un cambio que afecta una experiencia pedagógica se considera listo sólo cuando
 - El estado persiste o se descarta según una decisión explícita.
 - La experiencia se mantiene legible en móvil y escritorio.
 - Se respetan movimiento reducido y preferencias de sonido.
-- Hay pruebas automáticas pertinentes.
+- Hay pruebas automáticas pertinentes. Matemática y enseñanza nuevas o reescritas tienen revisión independiente y aceptación por separado; las pruebas de software no las sustituyen.
 - La documentación afectada refleja el estado real.
 - Se informa qué se verificó y qué no.
 
