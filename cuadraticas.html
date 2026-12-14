@@ -151,104 +151,110 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                En el colegio suelen enseñar a multiplicar dos paréntesis como <span class="eq">(x + 3) &middot; (x + 2)</span>
-                dibujando un arcoíris de flechitas mecánicas («el primero con el primero, el primero con el segundo...»).
-                El problema de las recetas sin dibujo es que en medio de un examen te olvidás de una flecha y perdés todo el ejercicio.
-                Miremos qué pasa en el mundo físico: imaginá un terreno rectangular cuyo ancho mide <span class="eq">x + 3</span> metros
-                y cuyo alto mide <span class="eq">x + 2</span> metros. Si trazás una línea vertical donde termina <span class="eq">x</span>
-                y otra horizontal donde termina <span class="eq">x</span>, el terreno queda partido en <strong>cuatro parcelas</strong> a la vista:
-                un cuadrado principal de área <span class="eq">x<sup>2</sup></span>, dos franjas rectangulares de áreas
-                <span class="eq">3x</span> y <span class="eq">2x</span>, y una esquina numérica de <span class="eq">3 &middot; 2 = 6</span>.
-                Al sumar las cuatro parcelas y juntar las dos franjas del mismo tipo (<span class="eq">3x + 2x = 5x</span>),
-                nace la <span class="gloss-term" data-gloss="forma_polinomica">forma polinómica</span>
-                <span class="eq">x<sup>2</sup> + 5x + 6</span>.
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    En el colegio suelen enseñar a multiplicar dos paréntesis como <span class="eq">(x + 3) &middot; (x + 2)</span>
+                    dibujando un arcoíris de flechitas mecánicas («el primero con el primero, el primero con el segundo...»).
+                    El problema de las recetas sin dibujo es que en medio de un examen te olvidás de una flecha y perdés todo el ejercicio.
+                    Miremos qué pasa en el mundo físico: imaginá un terreno rectangular cuyo ancho mide <span class="eq">x + 3</span> metros
+                    y cuyo alto mide <span class="eq">x + 2</span> metros. Si trazás una línea vertical donde termina <span class="eq">x</span>
+                    y otra horizontal donde termina <span class="eq">x</span>, el terreno queda partido en <strong>cuatro parcelas</strong> a la vista:
+                    un cuadrado principal de área <span class="eq">x<sup>2</sup></span>, dos franjas rectangulares de áreas
+                    <span class="eq">3x</span> y <span class="eq">2x</span>, y una esquina numérica de <span class="eq">3 &middot; 2 = 6</span>.
+                    Al sumar las cuatro parcelas y juntar las dos franjas del mismo tipo (<span class="eq">3x + 2x = 5x</span>),
+                    nace la <span class="gloss-term" data-gloss="forma_polinomica">forma polinómica</span>
+                    <span class="eq">x<sup>2</sup> + 5x + 6</span>.
+                  </p>
 
-              <p>
-                ¿Y qué pasa cuando en un paréntesis aparece una resta, como en <span class="eq">(x &minus; 4)(x + 7)</span>?
-                Aunque en una maderera nadie vende tablas de «<span class="eq">&minus;4</span> metros», el modelo de área funciona
-                como una <strong>contabilidad exacta de superficies y descuentos</strong>: las parcelas con signo positivo suman área
-                (<span class="eq">x<sup>2</sup></span> y <span class="eq">+7x</span>) y las parcelas que multiplican por <span class="eq">&minus;4</span>
-                descuentan área (<span class="eq">&minus;4x</span> y <span class="eq">&minus;28</span>), dejando un saldo neto de
-                <span class="eq">x<sup>2</sup> + 3x &minus; 28</span>.
-              </p>
+                  <p>
+                    ¿Y qué pasa cuando en un paréntesis aparece una resta, como en <span class="eq">(x &minus; 4)(x + 7)</span>?
+                    Aunque en una maderera nadie vende tablas de «<span class="eq">&minus;4</span> metros», el modelo de área funciona
+                    como una <strong>contabilidad exacta de superficies y descuentos</strong>: las parcelas con signo positivo suman área
+                    (<span class="eq">x<sup>2</sup></span> y <span class="eq">+7x</span>) y las parcelas que multiplican por <span class="eq">&minus;4</span>
+                    descuentan área (<span class="eq">&minus;4x</span> y <span class="eq">&minus;28</span>), dejando un saldo neto de
+                    <span class="eq">x<sup>2</sup> + 3x &minus; 28</span>.
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>Los dos Productos Notables vistos con los ojos</h4>
-                <p>
-                  <strong>1. Cuadrado de un binomio <span class="eq">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>:</strong>
-                  Cuando el terreno es un cuadrado perfecto de lado <span class="eq">x + 3</span> por <span class="eq">x + 3</span>,
-                  además del cuadrado <span class="eq">x<sup>2</sup></span> y la esquina <span class="eq">3<sup>2</sup> = 9</span>,
-                  en las diagonales aparecen <strong>dos rectángulos gemelos</strong> de área <span class="eq">3x</span> cada uno.
-                  Juntos suman el doble producto <span class="eq">+6x</span>. Por eso <span class="eq">(x + 3)<sup>2</sup></span>
-                  jamás es <span class="eq">x<sup>2</sup> + 9</span>.
-                </p>
-                <p>
-                  <strong>2. Diferencia de cuadrados <span class="eq">(a + b)(a &minus; b) = a<sup>2</sup> &minus; b<sup>2</sup></span>:</strong>
-                  Cuando multiplicás una suma por su resta conjugada, como <span class="eq">(x + 3)(x &minus; 3)</span>,
-                  una franja lateral suma <span class="eq">+3x</span> y la otra descuenta exactamente <span class="eq">&minus;3x</span>.
-                  Los dos rectángulos cruzados son opuestos y se neutralizan sumando <span class="eq">0</span>, dejando únicamente
-                  <span class="eq">x<sup>2</sup> &minus; 9</span>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>Los dos Productos Notables vistos con los ojos</h4>
+                    <p>
+                      <strong>1. Cuadrado de un binomio <span class="eq">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span>:</strong>
+                      Cuando el terreno es un cuadrado perfecto de lado <span class="eq">x + 3</span> por <span class="eq">x + 3</span>,
+                      además del cuadrado <span class="eq">x<sup>2</sup></span> y la esquina <span class="eq">3<sup>2</sup> = 9</span>,
+                      en las diagonales aparecen <strong>dos rectángulos gemelos</strong> de área <span class="eq">3x</span> cada uno.
+                      Juntos suman el doble producto <span class="eq">+6x</span>. Por eso <span class="eq">(x + 3)<sup>2</sup></span>
+                      jamás es <span class="eq">x<sup>2</sup> + 9</span>.
+                    </p>
+                    <p>
+                      <strong>2. Diferencia de cuadrados <span class="eq">(a + b)(a &minus; b) = a<sup>2</sup> &minus; b<sup>2</sup></span>:</strong>
+                      Cuando multiplicás una suma por su resta conjugada, como <span class="eq">(x + 3)(x &minus; 3)</span>,
+                      una franja lateral suma <span class="eq">+3x</span> y la otra descuenta exactamente <span class="eq">&minus;3x</span>.
+                      Los dos rectángulos cruzados son opuestos y se neutralizan sumando <span class="eq">0</span>, dejando únicamente
+                      <span class="eq">x<sup>2</sup> &minus; 9</span>.
+                    </p>
+                  </div>
+
+                  <p>
+                    Llamamos <strong>función cuadrática</strong> a toda relación que, una vez abiertos todos los paréntesis y agrupados los términos semejantes,
+                    queda vestida como <span class="eq">f(x) = ax<sup>2</sup> + bx + c</span> con el coeficiente principal
+                    <strong><span class="eq">a &ne; 0</span></strong>. Esa última condición no es un capricho burocrático: si al desarrollar una expresión
+                    como <span class="eq">f(n) = 2(n &minus; 1)<sup>2</sup> &minus; 2n<sup>2</sup></span> los términos con <span class="eq">n<sup>2</sup></span>
+                    se cancelan entre sí (<span class="eq">2n<sup>2</sup> &minus; 2n<sup>2</sup> = 0</span>), lo que parecía una parábola se desinfla y queda la recta
+                    <span class="eq">f(n) = &minus;4n + 2</span>.
+                  </p>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec1-area">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec1-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
               </div>
 
-              <p>
-                Llamamos <strong>función cuadrática</strong> a toda relación que, una vez abiertos todos los paréntesis y agrupados los términos semejantes,
-                queda vestida como <span class="eq">f(x) = ax<sup>2</sup> + bx + c</span> con el coeficiente principal
-                <strong><span class="eq">a &ne; 0</span></strong>. Esa última condición no es un capricho burocrático: si al desarrollar una expresión
-                como <span class="eq">f(n) = 2(n &minus; 1)<sup>2</sup> &minus; 2n<sup>2</sup></span> los términos con <span class="eq">n<sup>2</sup></span>
-                se cancelan entre sí (<span class="eq">2n<sup>2</sup> &minus; 2n<sup>2</sup> = 0</span>), lo que parecía una parábola se desinfla y queda la recta
-                <span class="eq">f(n) = &minus;4n + 2</span>.
-              </p>
-            </div>
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Predecí qué región representa cada producto cruzado. Después de observarlo, repetí la cuenta por distributiva con un término negativo y señalá dónde se acaba la interpretación como área.</p>
 
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec1-area">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec1-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Predecí qué región representa cada producto cruzado. Después de observarlo, repetí la cuenta por distributiva con un término negativo y señalá dónde se acaba la interpretación como área.</p>
-
-              <div class="pr-widget" data-widget="modelo-area-binomios"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con la trampa de examen:</strong> En <span class="eq">(2 &minus; 3x)<sup>2</sup></span>, la tentación automática es
-              repartir el exponente y escribir <span class="eq">4 &minus; 9x<sup>2</sup></span>. ¡Error doble! Primero, te comiste el doble producto
-              <span class="eq">2 &middot; 2 &middot; (&minus;3x) = &minus;12x</span>; segundo, el cuadrado de <span class="eq">&minus;3x</span> es
-              <span class="eq">(&minus;3x) &middot; (&minus;3x) = +9x<sup>2</sup></span> positivo. El desarrollo verdadero es
-              <span class="eq">9x<sup>2</sup> &minus; 12x + 4</span>.
-            </div>
-
-            <div class="lesson" id="estudio">
-              <h3>Del área al producto de expresiones</h3>
-              <p>En el modelo geométrico, cada parte de un lado se multiplica por cada parte del otro. La distributiva conserva esa cuenta aunque alguna parte sea negativa y ya no pueda interpretarse como longitud. Recuperá <a href="potencias-raices.html#estudio">el significado de elevar al cuadrado</a>.</p>
-              <ol class="lesson-steps">
-                <li>Escribí <span class="eq">(2x − 3)² = (2x − 3)(2x − 3)</span>.</li>
-                <li>Distribuí ambos términos. Queda <span class="eq">4x² − 6x − 6x + 9 = 4x² − 12x + 9</span>. Los dos términos intermedios proceden de productos cruzados diferentes.</li>
-                <li>En <span class="eq">F(x) = (2x − 3)² − 4x²</span> el término principal se cancela. Queda <span class="eq">−12x + 9</span>, una función afín como las de <a href="lineal.html#sec-pendiente-estudio">la unidad anterior</a>.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Una expresión representa una cuadrática solo si, después de agrupar, el coeficiente de <span class="eq">x²</span> es no nulo y no hay términos de grado mayor. Para diferenciar el cuadrado del producto de conjugados, observá si los términos intermedios se suman o se cancelan.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>En <span class="eq">(x + 5)(x − 5)</span>, escribí los dos productos intermedios y completá el desarrollo.</p>
-                <details><summary>Revisar el paso</summary><p>Queda <span class="eq">x² − 5x + 5x − 25 = x² − 25</span>.</p></details>
+                <div class="pr-widget" data-widget="modelo-area-binomios"></div>
               </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Decidí si <span class="eq">F(x) = (x + 2)(x − 2) − (x − 1)²</span> es cuadrática. Justificá el grado.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>La diferencia es <span class="eq">x² − 4 − (x² − 2x + 1) = 2x − 5</span>. El mayor término no nulo tiene exponente 1.</p></details>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con la trampa de examen:</strong> En <span class="eq">(2 &minus; 3x)<sup>2</sup></span>, la tentación automática es
+                  repartir el exponente y escribir <span class="eq">4 &minus; 9x<sup>2</sup></span>. ¡Error doble! Primero, te comiste el doble producto
+                  <span class="eq">2 &middot; 2 &middot; (&minus;3x) = &minus;12x</span>; segundo, el cuadrado de <span class="eq">&minus;3x</span> es
+                  <span class="eq">(&minus;3x) &middot; (&minus;3x) = +9x<sup>2</sup></span> positivo. El desarrollo verdadero es
+                  <span class="eq">9x<sup>2</sup> &minus; 12x + 4</span>.
+                </div>
+
+                <div class="lesson" id="estudio">
+                  <h3>Del área al producto de expresiones</h3>
+                  <p>En el modelo geométrico, cada parte de un lado se multiplica por cada parte del otro. La distributiva conserva esa cuenta aunque alguna parte sea negativa y ya no pueda interpretarse como longitud. Recuperá <a href="potencias-raices.html#estudio">el significado de elevar al cuadrado</a>.</p>
+                  <ol class="lesson-steps">
+                    <li>Escribí <span class="eq">(2x − 3)² = (2x − 3)(2x − 3)</span>.</li>
+                    <li>Distribuí ambos términos. Queda <span class="eq">4x² − 6x − 6x + 9 = 4x² − 12x + 9</span>. Los dos términos intermedios proceden de productos cruzados diferentes.</li>
+                    <li>En <span class="eq">F(x) = (2x − 3)² − 4x²</span> el término principal se cancela. Queda <span class="eq">−12x + 9</span>, una función afín como las de <a href="lineal.html#sec-pendiente-estudio">la unidad anterior</a>.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Una expresión representa una cuadrática solo si, después de agrupar, el coeficiente de <span class="eq">x²</span> es no nulo y no hay términos de grado mayor. Para diferenciar el cuadrado del producto de conjugados, observá si los términos intermedios se suman o se cancelan.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>En <span class="eq">(x + 5)(x − 5)</span>, escribí los dos productos intermedios y completá el desarrollo.</p>
+                    <details><summary>Revisar el paso</summary><p>Queda <span class="eq">x² − 5x + 5x − 25 = x² − 25</span>.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Decidí si <span class="eq">F(x) = (x + 2)(x − 2) − (x − 1)²</span> es cuadrática. Justificá el grado.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>La diferencia es <span class="eq">x² − 4 − (x² − 2x + 1) = 2x − 5</span>. El mayor término no nulo tiene exponente 1.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-area-binomios"></div>
               </div>
             </div>
-
-            <div data-check="sec-area-binomios"></div>
           </section>
 
           <!-- ================================================================
@@ -262,87 +268,93 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                Factorizar un polinomio no es aprender una regla marciana: es simplemente <strong>rebobinar la película del Pizarrón 1</strong>.
-                Hace un minuto teníamos las medidas de los lados <span class="eq">(x + m)(x + n)</span> y calculábamos el área total desplegada.
-                Ahora nos dan el área total ya sumada, por ejemplo <span class="eq">x<sup>2</sup> + 5x + 6</span>, y queremos descubrir cuánto medían
-                la base y la altura originales.
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    Factorizar un polinomio no es aprender una regla marciana: es simplemente <strong>rebobinar la película del Pizarrón 1</strong>.
+                    Hace un minuto teníamos las medidas de los lados <span class="eq">(x + m)(x + n)</span> y calculábamos el área total desplegada.
+                    Ahora nos dan el área total ya sumada, por ejemplo <span class="eq">x<sup>2</sup> + 5x + 6</span>, y queremos descubrir cuánto medían
+                    la base y la altura originales.
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>La pista del detective: dónde viven la Suma y el Producto</h4>
-                <p>
-                  Si desarrollamos con letras generales el producto de dos binomios con coeficiente principal <span class="eq">a = 1</span>,
-                  las cuatro parcelas del rectángulo nos revelan el secreto:
-                </p>
-                <p class="eq">
-                  (x + m) &middot; (x + n) = x<sup>2</sup> + mx + nx + m &middot; n = x<sup>2</sup> + (m + n)x + m &middot; n
-                </p>
-                <p>
-                  Comparando término a término con <span class="eq">x<sup>2</sup> + bx + c</span>, quedan al descubierto las dos condiciones:
-                  buscamos dos números <span class="eq">m</span> y <span class="eq">n</span> tales que su <strong>producto sea el número suelto <span class="eq">c</span></strong>
-                  (<span class="eq">m &middot; n = c</span>) y su <strong>suma sea el coeficiente lineal <span class="eq">b</span></strong>
-                  (<span class="eq">m + n = b</span>).
-                </p>
+                  <div class="quad-step-box">
+                    <h4>La pista del detective: dónde viven la Suma y el Producto</h4>
+                    <p>
+                      Si desarrollamos con letras generales el producto de dos binomios con coeficiente principal <span class="eq">a = 1</span>,
+                      las cuatro parcelas del rectángulo nos revelan el secreto:
+                    </p>
+                    <p class="eq">
+                      (x + m) &middot; (x + n) = x<sup>2</sup> + mx + nx + m &middot; n = x<sup>2</sup> + (m + n)x + m &middot; n
+                    </p>
+                    <p>
+                      Comparando término a término con <span class="eq">x<sup>2</sup> + bx + c</span>, quedan al descubierto las dos condiciones:
+                      buscamos dos números <span class="eq">m</span> y <span class="eq">n</span> tales que su <strong>producto sea el número suelto <span class="eq">c</span></strong>
+                      (<span class="eq">m &middot; n = c</span>) y su <strong>suma sea el coeficiente lineal <span class="eq">b</span></strong>
+                      (<span class="eq">m + n = b</span>).
+                    </p>
+                  </div>
+
+                  <p>
+                    Para no adivinar a ciegas, leé primero los signos como una brújula:
+                    si el producto <span class="eq">c</span> es <strong>positivo</strong>, ambos números tienen obligatoriamente el <strong>mismo signo</strong>
+                    (ambos positivos si <span class="eq">b &gt; 0</span>, como en <span class="eq">x<sup>2</sup> + 5x + 6 = (x + 2)(x + 3)</span>;
+                    ambos negativos si <span class="eq">b &lt; 0</span>, como en <span class="eq">x<sup>2</sup> &minus; 5x + 6 = (x &minus; 2)(x &minus; 3)</span>).
+                    En cambio, si el producto <span class="eq">c</span> es <strong>negativo</strong>, uno es positivo y el otro es negativo, y gana en tamaño
+                    absoluto el que lleva el signo de <span class="eq">b</span>: por ejemplo, en <span class="eq">x<sup>2</sup> &minus; x &minus; 42</span>,
+                    los divisores vecinos <span class="eq">&minus;7</span> y <span class="eq">+6</span> multiplican <span class="eq">&minus;42</span> y suman
+                    <span class="eq">&minus;1</span>, dando <span class="eq">(x &minus; 7)(x + 6)</span>.
+                  </p>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec2-balanza">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec2-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
               </div>
 
-              <p>
-                Para no adivinar a ciegas, leé primero los signos como una brújula:
-                si el producto <span class="eq">c</span> es <strong>positivo</strong>, ambos números tienen obligatoriamente el <strong>mismo signo</strong>
-                (ambos positivos si <span class="eq">b &gt; 0</span>, como en <span class="eq">x<sup>2</sup> + 5x + 6 = (x + 2)(x + 3)</span>;
-                ambos negativos si <span class="eq">b &lt; 0</span>, como en <span class="eq">x<sup>2</sup> &minus; 5x + 6 = (x &minus; 2)(x &minus; 3)</span>).
-                En cambio, si el producto <span class="eq">c</span> es <strong>negativo</strong>, uno es positivo y el otro es negativo, y gana en tamaño
-                absoluto el que lleva el signo de <span class="eq">b</span>: por ejemplo, en <span class="eq">x<sup>2</sup> &minus; x &minus; 42</span>,
-                los divisores vecinos <span class="eq">&minus;7</span> y <span class="eq">+6</span> multiplican <span class="eq">&minus;42</span> y suman
-                <span class="eq">&minus;1</span>, dando <span class="eq">(x &minus; 7)(x + 6)</span>.
-              </p>
-            </div>
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Predecí los signos de los factores cuando el producto es positivo y la suma es negativa. Compará dos pares, uno que acierta solo el producto y otro que también acierta la suma.</p>
 
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec2-balanza">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec2-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Predecí los signos de los factores cuando el producto es positivo y la suma es negativa. Compará dos pares, uno que acierta solo el producto y otro que también acierta la suma.</p>
-
-              <div class="pr-widget" data-widget="balanza-suma-producto"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con invertir suma y producto:</strong> Un tropiezo frecuente bajo presión es buscar dos números que
-              <em>sumen</em> <span class="eq">c</span> y <em>multipliquen</em> <span class="eq">b</span>. Recordá siempre el modelo de área:
-              la esquina sin <span class="eq">x</span> nace de multiplicar las dos constantes (<span class="eq">m &middot; n = c</span>), mientras que las
-              dos tiras con <span class="eq">x</span> se suman entre sí (<span class="eq">m + n = b</span>).
-            </div>
-
-            <div class="lesson">
-              <h3>De los coeficientes a los factores</h3>
-              <p>Factorizar permite detectar ceros y reutilizar el producto nulo. Primero buscá qué factores comparten todos los términos y observá si el trinomio restante es mónico.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">2x² − 2x − 12</span>, extraé 2. Queda <span class="eq">2(x² − x − 6)</span>. Al desarrollar <span class="eq">(x + m)(x + n)</span> se obtiene <span class="eq">x² + (m + n)x + mn</span>.</li>
-                <li>Buscá un par de producto −6 y suma −1. Los candidatos de signos opuestos incluyen <span class="eq">−3</span> y 2, que suman −1. Por lo tanto <span class="eq">2x² − 2x − 12 = 2(x − 3)(x + 2)</span>.</li>
-                <li>Verificá al expandir. El producto central da <span class="eq">−3x + 2x = −x</span> y el término independiente da −6 antes de reponer el factor 2.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El método de pares enteros puede fallar aunque existan factores reales. En <span class="eq">x² − 2</span> los factores reales son <span class="eq">x − √2</span> y <span class="eq">x + √2</span>, sin par entero correspondiente.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>Para <span class="eq">x² + 2x − 15</span> tenés el par <span class="eq">5, −3</span>. Escribí y comprobá los factores.</p>
-                <details><summary>Revisar el paso</summary><p><span class="eq">(x + 5)(x − 3)</span> produce el término lineal <span class="eq">2x</span> y el independiente −15.</p></details>
+                <div class="pr-widget" data-widget="balanza-suma-producto"></div>
               </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Factorizá <span class="eq">3x² − 15x + 18</span> y comprobá qué valores lo anulan.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>Extraé 3 y elegí −2 y −3, de suma −5 y producto 6. Queda <span class="eq">3(x − 2)(x − 3)</span>, que se anula en 2 y 3.</p></details>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con invertir suma y producto:</strong> Un tropiezo frecuente bajo presión es buscar dos números que
+                  <em>sumen</em> <span class="eq">c</span> y <em>multipliquen</em> <span class="eq">b</span>. Recordá siempre el modelo de área:
+                  la esquina sin <span class="eq">x</span> nace de multiplicar las dos constantes (<span class="eq">m &middot; n = c</span>), mientras que las
+                  dos tiras con <span class="eq">x</span> se suman entre sí (<span class="eq">m + n = b</span>).
+                </div>
+
+                <div class="lesson">
+                  <h3>De los coeficientes a los factores</h3>
+                  <p>Factorizar permite detectar ceros y reutilizar el producto nulo. Primero buscá qué factores comparten todos los términos y observá si el trinomio restante es mónico.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">2x² − 2x − 12</span>, extraé 2. Queda <span class="eq">2(x² − x − 6)</span>. Al desarrollar <span class="eq">(x + m)(x + n)</span> se obtiene <span class="eq">x² + (m + n)x + mn</span>.</li>
+                    <li>Buscá un par de producto −6 y suma −1. Los candidatos de signos opuestos incluyen <span class="eq">−3</span> y 2, que suman −1. Por lo tanto <span class="eq">2x² − 2x − 12 = 2(x − 3)(x + 2)</span>.</li>
+                    <li>Verificá al expandir. El producto central da <span class="eq">−3x + 2x = −x</span> y el término independiente da −6 antes de reponer el factor 2.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> El método de pares enteros puede fallar aunque existan factores reales. En <span class="eq">x² − 2</span> los factores reales son <span class="eq">x − √2</span> y <span class="eq">x + √2</span>, sin par entero correspondiente.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>Para <span class="eq">x² + 2x − 15</span> tenés el par <span class="eq">5, −3</span>. Escribí y comprobá los factores.</p>
+                    <details><summary>Revisar el paso</summary><p><span class="eq">(x + 5)(x − 3)</span> produce el término lineal <span class="eq">2x</span> y el independiente −15.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Factorizá <span class="eq">3x² − 15x + 18</span> y comprobá qué valores lo anulan.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>Extraé 3 y elegí −2 y −3, de suma −5 y producto 6. Queda <span class="eq">3(x − 2)(x − 3)</span>, que se anula en 2 y 3.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-balanza-suma-producto"></div>
               </div>
             </div>
-
-            <div data-check="sec-balanza-suma-producto"></div>
           </section>
 
           <!-- ================================================================
@@ -356,90 +368,96 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                ¿Por qué cuando delante de <span class="eq">x<sup>2</sup></span> hay un número distinto de <span class="eq">1</span>
-                —como en <span class="eq">2x<sup>2</sup> + 7x + 3</span>— ya no alcanza con buscar divisores de <span class="eq">3</span>
-                que sumen <span class="eq">7</span>? Porque ese coeficiente <span class="eq">a = 2</span> multiplica a una de las tiras laterales
-                del rectángulo. Para reconstruir las cuatro parcelas originales sin adivinar, buscamos dos números <span class="eq">m</span> y <span class="eq">n</span>
-                que multiplicados den el <strong>producto de las puntas <span class="eq">a &middot; c</span></strong>
-                (acá <span class="eq">2 &middot; 3 = 6</span>) y sumados den el término central <span class="eq">b = 7</span>.
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    ¿Por qué cuando delante de <span class="eq">x<sup>2</sup></span> hay un número distinto de <span class="eq">1</span>
+                    —como en <span class="eq">2x<sup>2</sup> + 7x + 3</span>— ya no alcanza con buscar divisores de <span class="eq">3</span>
+                    que sumen <span class="eq">7</span>? Porque ese coeficiente <span class="eq">a = 2</span> multiplica a una de las tiras laterales
+                    del rectángulo. Para reconstruir las cuatro parcelas originales sin adivinar, buscamos dos números <span class="eq">m</span> y <span class="eq">n</span>
+                    que multiplicados den el <strong>producto de las puntas <span class="eq">a &middot; c</span></strong>
+                    (acá <span class="eq">2 &middot; 3 = 6</span>) y sumados den el término central <span class="eq">b = 7</span>.
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>Cocina paso a paso de la Factorización por Agrupación</h4>
-                <p>
-                  En <span class="eq">2x<sup>2</sup> + 7x + 3</span>, los números que multiplican <span class="eq">6</span> y suman <span class="eq">7</span>
-                  son <span class="eq">1</span> y <span class="eq">6</span>. Esos dos números sirven para <strong>desarmar el término del medio</strong>
-                  <span class="eq">7x = 1x + 6x</span> y volver a ver las cuatro parcelas:
-                </p>
-                <p class="eq">
-                  2x<sup>2</sup> + 7x + 3 = (2x<sup>2</sup> + 1x) + (6x + 3) = x &middot; (2x + 1) + 3 &middot; (2x + 1) = (2x + 1) &middot; (x + 3)
-                </p>
-                <p>
-                  <strong>Peligro del signo menos en el tercer término:</strong> Si al desarmar <span class="eq">3x<sup>2</sup> &minus; 10x + 8</span>
-                  te queda <span class="eq">3x<sup>2</sup> &minus; 6x &minus; 4x + 8</span>, en la primera pareja sacás <span class="eq">3x(x &minus; 2)</span>.
-                  Para que en la segunda pareja <span class="eq">&minus;4x + 8</span> aparezca idéntico el paréntesis <span class="eq">(x &minus; 2)</span>,
-                  tenés que extraer <strong><span class="eq">&minus;4</span> negativo</strong>: como <span class="eq">+8 : (&minus;4) = &minus;2</span>,
-                  queda <span class="eq">&minus;4(x &minus; 2)</span>, cerrando limpio en <span class="eq">(3x &minus; 4)(x &minus; 2)</span>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>Cocina paso a paso de la Factorización por Agrupación</h4>
+                    <p>
+                      En <span class="eq">2x<sup>2</sup> + 7x + 3</span>, los números que multiplican <span class="eq">6</span> y suman <span class="eq">7</span>
+                      son <span class="eq">1</span> y <span class="eq">6</span>. Esos dos números sirven para <strong>desarmar el término del medio</strong>
+                      <span class="eq">7x = 1x + 6x</span> y volver a ver las cuatro parcelas:
+                    </p>
+                    <p class="eq">
+                      2x<sup>2</sup> + 7x + 3 = (2x<sup>2</sup> + 1x) + (6x + 3) = x &middot; (2x + 1) + 3 &middot; (2x + 1) = (2x + 1) &middot; (x + 3)
+                    </p>
+                    <p>
+                      <strong>Peligro del signo menos en el tercer término:</strong> Si al desarmar <span class="eq">3x<sup>2</sup> &minus; 10x + 8</span>
+                      te queda <span class="eq">3x<sup>2</sup> &minus; 6x &minus; 4x + 8</span>, en la primera pareja sacás <span class="eq">3x(x &minus; 2)</span>.
+                      Para que en la segunda pareja <span class="eq">&minus;4x + 8</span> aparezca idéntico el paréntesis <span class="eq">(x &minus; 2)</span>,
+                      tenés que extraer <strong><span class="eq">&minus;4</span> negativo</strong>: como <span class="eq">+8 : (&minus;4) = &minus;2</span>,
+                      queda <span class="eq">&minus;4(x &minus; 2)</span>, cerrando limpio en <span class="eq">(3x &minus; 4)(x &minus; 2)</span>.
+                    </p>
+                  </div>
+
+                  <p>
+                    Para enfrentar cualquier polinomio en un parcial sin entrar en pánico, seguí la <strong>Brújula de 5 Preguntas</strong> en orden:
+                    <strong>1.º</strong> ¿Hay un factor común en todos los términos que achique los números? (ej. en <span class="eq">5x<sup>2</sup> &minus; 80</span>
+                    sacás el <span class="eq">5</span> y queda <span class="eq">5(x<sup>2</sup> &minus; 16)</span>);
+                    <strong>2.º</strong> ¿Es una diferencia de cuadrados?;
+                    <strong>3.º</strong> ¿Es un trinomio cuadrado perfecto? (ej. <span class="eq">4x<sup>2</sup> + 12x + 9 = (2x + 3)<sup>2</sup></span>);
+                    <strong>4.º</strong> Si <span class="eq">a = 1</span>, ¿sale por suma-producto?;
+                    <strong>5.º</strong> Si <span class="eq">a &ne; 1</span>, ¿sale por agrupación con <span class="eq">a &middot; c</span>?
+                  </p>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec3-agrupacion">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec3-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
               </div>
 
-              <p>
-                Para enfrentar cualquier polinomio en un parcial sin entrar en pánico, seguí la <strong>Brújula de 5 Preguntas</strong> en orden:
-                <strong>1.º</strong> ¿Hay un factor común en todos los términos que achique los números? (ej. en <span class="eq">5x<sup>2</sup> &minus; 80</span>
-                sacás el <span class="eq">5</span> y queda <span class="eq">5(x<sup>2</sup> &minus; 16)</span>);
-                <strong>2.º</strong> ¿Es una diferencia de cuadrados?;
-                <strong>3.º</strong> ¿Es un trinomio cuadrado perfecto? (ej. <span class="eq">4x<sup>2</sup> + 12x + 9 = (2x + 3)<sup>2</sup></span>);
-                <strong>4.º</strong> Si <span class="eq">a = 1</span>, ¿sale por suma-producto?;
-                <strong>5.º</strong> Si <span class="eq">a &ne; 1</span>, ¿sale por agrupación con <span class="eq">a &middot; c</span>?
-              </p>
-            </div>
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Elegí por anticipado los dos números en el término lineal. Con el tablero, confirmá cuál binomio se repite al agrupar.</p>
 
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec3-agrupacion">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec3-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Elegí por anticipado los dos números en el término lineal. Con el tablero, confirmá cuál binomio se repite al agrupar.</p>
-
-              <div class="pr-widget" data-widget="agrupacion-estrategia"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con olvidarte del factor común inicial:</strong> Si en <span class="eq">4x<sup>2</sup> + 18x &minus; 10</span>
-              sacás primero el factor común <span class="eq">2</span> para trabajar más liviano con <span class="eq">2x<sup>2</sup> + 9x &minus; 5</span>,
-              ese <span class="eq">2</span> sigue siendo parte de la función y debe quedar multiplicando adelante en la respuesta final:
-              <span class="eq">2(2x &minus; 1)(x + 5)</span>.
-            </div>
-
-            <div class="lesson">
-              <h3>Por qué se descompone el término lineal</h3>
-              <p>Si <span class="eq">(ux + v)(wx + z)</span> se desarrolla, el coeficiente principal es <span class="eq">uw</span>, el término independiente es <span class="eq">vz</span> y los aportes lineales son <span class="eq">uz</span> y <span class="eq">vw</span>. Su producto es <span class="eq">(uw)(vz) = ac</span>, y su suma es <span class="eq">b</span>.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">6x² + x − 2</span>, buscamos dos números de producto −12 y suma 1. Son 4 y −3. Reescribí <span class="eq">6x² + 4x − 3x − 2</span>.</li>
-                <li>Agrupá para extraer <span class="eq">2x(3x + 2) − 1(3x + 2)</span>. Extraer el binomio común produce <span class="eq">(2x − 1)(3x + 2)</span>.</li>
-                <li>Comprobá por distributiva que los términos cruzados suman <span class="eq">4x − 3x = x</span>. Si detectás antes una diferencia de cuadrados, como en <span class="eq">9x² − 4</span>, reconocé los conjugados directamente.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si no aparecen candidatos enteros, podés completar el cuadrado o usar la resolvente. Si el trinomio tiene factor común, conservá ese factor al volver de la expresión reducida a la original.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>Para <span class="eq">2x² − x − 3</span> ya elegiste <span class="eq">2</span> y <span class="eq">−3</span>. Agrupá <span class="eq">2x² + 2x − 3x − 3</span>.</p>
-                <details><summary>Revisar el paso</summary><p><span class="eq">2x(x + 1) − 3(x + 1) = (2x − 3)(x + 1)</span>.</p></details>
+                <div class="pr-widget" data-widget="agrupacion-estrategia"></div>
               </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Elegí y justificá un camino para factorizar <span class="eq">18x² − 8</span>.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>Sacá 2 y reconocé la diferencia <span class="eq">(3x)² − 2²</span>. Resulta <span class="eq">2(3x − 2)(3x + 2)</span>. Expandir lo verifica.</p></details>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con olvidarte del factor común inicial:</strong> Si en <span class="eq">4x<sup>2</sup> + 18x &minus; 10</span>
+                  sacás primero el factor común <span class="eq">2</span> para trabajar más liviano con <span class="eq">2x<sup>2</sup> + 9x &minus; 5</span>,
+                  ese <span class="eq">2</span> sigue siendo parte de la función y debe quedar multiplicando adelante en la respuesta final:
+                  <span class="eq">2(2x &minus; 1)(x + 5)</span>.
+                </div>
+
+                <div class="lesson">
+                  <h3>Por qué se descompone el término lineal</h3>
+                  <p>Si <span class="eq">(ux + v)(wx + z)</span> se desarrolla, el coeficiente principal es <span class="eq">uw</span>, el término independiente es <span class="eq">vz</span> y los aportes lineales son <span class="eq">uz</span> y <span class="eq">vw</span>. Su producto es <span class="eq">(uw)(vz) = ac</span>, y su suma es <span class="eq">b</span>.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">6x² + x − 2</span>, buscamos dos números de producto −12 y suma 1. Son 4 y −3. Reescribí <span class="eq">6x² + 4x − 3x − 2</span>.</li>
+                    <li>Agrupá para extraer <span class="eq">2x(3x + 2) − 1(3x + 2)</span>. Extraer el binomio común produce <span class="eq">(2x − 1)(3x + 2)</span>.</li>
+                    <li>Comprobá por distributiva que los términos cruzados suman <span class="eq">4x − 3x = x</span>. Si detectás antes una diferencia de cuadrados, como en <span class="eq">9x² − 4</span>, reconocé los conjugados directamente.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si no aparecen candidatos enteros, podés completar el cuadrado o usar la resolvente. Si el trinomio tiene factor común, conservá ese factor al volver de la expresión reducida a la original.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>Para <span class="eq">2x² − x − 3</span> ya elegiste <span class="eq">2</span> y <span class="eq">−3</span>. Agrupá <span class="eq">2x² + 2x − 3x − 3</span>.</p>
+                    <details><summary>Revisar el paso</summary><p><span class="eq">2x(x + 1) − 3(x + 1) = (2x − 3)(x + 1)</span>.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Elegí y justificá un camino para factorizar <span class="eq">18x² − 8</span>.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>Sacá 2 y reconocé la diferencia <span class="eq">(3x)² − 2²</span>. Resulta <span class="eq">2(3x − 2)(3x + 2)</span>. Expandir lo verifica.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-agrupacion-estrategia"></div>
               </div>
             </div>
-
-            <div data-check="sec-agrupacion-estrategia"></div>
           </section>
 
           <!-- ================================================================
@@ -453,93 +471,99 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                Si venís del laboratorio de Valor Absoluto, esta estructura te va a resultar recontra familiar:
-                en <span class="eq">a|x &minus; h| + k</span> los escalones subían de forma rígida (<span class="eq">1, 2, 3&hellip;</span>)
-                formando una «V» puntiaguda. Ahora cambiamos las barras de módulo por un paréntesis al cuadrado y obtenemos la
-                <span class="gloss-term" data-gloss="forma_canonica">forma canónica</span>:
-                <span class="eq">f(x) = a(x &minus; x<sub>v</sub>)<sup>2</sup> + y<sub>v</sub></span>.
-                Al elevar al cuadrado respecto de la <span class="gloss-term" data-gloss="parabola_matriz">parábola matriz</span>
-                <span class="eq">y = x<sup>2</sup></span>, cuando te alejás <span class="eq">1, 2, 3</span> unidades horizontalmente desde el
-                <span class="gloss-term" data-gloss="vertice_parabola">vértice</span>, la altura salta como los cuadrados
-                <strong><span class="eq">1a, 4a, 9a</span></strong>, dibujando esa curva suave llamada <strong>parábola</strong>.
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    Si venís del laboratorio de Valor Absoluto, esta estructura te va a resultar recontra familiar:
+                    en <span class="eq">a|x &minus; h| + k</span> los escalones subían de forma rígida (<span class="eq">1, 2, 3&hellip;</span>)
+                    formando una «V» puntiaguda. Ahora cambiamos las barras de módulo por un paréntesis al cuadrado y obtenemos la
+                    <span class="gloss-term" data-gloss="forma_canonica">forma canónica</span>:
+                    <span class="eq">f(x) = a(x &minus; x<sub>v</sub>)<sup>2</sup> + y<sub>v</sub></span>.
+                    Al elevar al cuadrado respecto de la <span class="gloss-term" data-gloss="parabola_matriz">parábola matriz</span>
+                    <span class="eq">y = x<sup>2</sup></span>, cuando te alejás <span class="eq">1, 2, 3</span> unidades horizontalmente desde el
+                    <span class="gloss-term" data-gloss="vertice_parabola">vértice</span>, la altura salta como los cuadrados
+                    <strong><span class="eq">1a, 4a, 9a</span></strong>, dibujando esa curva suave llamada <strong>parábola</strong>.
+                  </p>
 
-              <p>
-                ¿Por qué la coordenada horizontal del vértice (<span class="eq">x<sub>v</sub></span>) se lee con el <strong>signo cambiado</strong>
-                respecto al paréntesis? No es brujería: como cualquier número real elevado al cuadrado da siempre <strong><span class="eq">0</span> o positivo</strong>,
-                el paréntesis <span class="eq">(x &minus; x<sub>v</sub>)<sup>2</sup></span> toca su piso más bajo posible únicamente cuando su interior
-                vale exactamente <strong>cero</strong> (<span class="eq">x &minus; x<sub>v</sub> = 0 &rArr; x = x<sub>v</sub></span>).
-                Justo en ese valor de <span class="eq">x</span> el término cuadrático se apaga y la altura de la curva queda clavada en <span class="eq">y<sub>v</sub></span>.
-                El signo del coeficiente <span class="eq">a</span> decide la <span class="gloss-term" data-gloss="concavidad">concavidad</span>:
-                si <span class="eq">a &gt; 0</span> abre las ramas hacia arriba (<span class="eq">&cup;</span>) teniendo un piso <strong>mínimo</strong>;
-                si <span class="eq">a &lt; 0</span> abre hacia abajo (<span class="eq">&cap;</span>) teniendo un techo <strong>máximo</strong>.
-              </p>
+                  <p>
+                    ¿Por qué la coordenada horizontal del vértice (<span class="eq">x<sub>v</sub></span>) se lee con el <strong>signo cambiado</strong>
+                    respecto al paréntesis? No es brujería: como cualquier número real elevado al cuadrado da siempre <strong><span class="eq">0</span> o positivo</strong>,
+                    el paréntesis <span class="eq">(x &minus; x<sub>v</sub>)<sup>2</sup></span> toca su piso más bajo posible únicamente cuando su interior
+                    vale exactamente <strong>cero</strong> (<span class="eq">x &minus; x<sub>v</sub> = 0 &rArr; x = x<sub>v</sub></span>).
+                    Justo en ese valor de <span class="eq">x</span> el término cuadrático se apaga y la altura de la curva queda clavada en <span class="eq">y<sub>v</sub></span>.
+                    El signo del coeficiente <span class="eq">a</span> decide la <span class="gloss-term" data-gloss="concavidad">concavidad</span>:
+                    si <span class="eq">a &gt; 0</span> abre las ramas hacia arriba (<span class="eq">&cup;</span>) teniendo un piso <strong>mínimo</strong>;
+                    si <span class="eq">a &lt; 0</span> abre hacia abajo (<span class="eq">&cap;</span>) teniendo un techo <strong>máximo</strong>.
+                  </p>
 
-              <div data-quad-formula="canonical" data-a="2" data-b="-12" data-c="14"></div>
+                  <div data-quad-formula="canonical" data-a="2" data-b="-12" data-c="14"></div>
 
-              <div class="quad-step-box">
-                <h4>Cómo hallar las raíces desde la Forma Canónica sin desarrollar todo el polinomio</h4>
-                <p>
-                  Si tenés <span class="eq">2(x &minus; 3)<sup>2</sup> &minus; 8 = 0</span>, expandir el cuadrado para después aplicar la resolvente
-                  es trabajar el doble. Despejá directamente el paréntesis al cuadrado:
-                </p>
-                <p class="eq">
-                  2(x &minus; 3)<sup>2</sup> = 8 &rArr; (x &minus; 3)<sup>2</sup> = 4 &rArr; &radic;((x &minus; 3)<sup>2</sup>) = &radic;4 &rArr; |x &minus; 3| = 2
-                </p>
-                <p>
-                  Recordando que <span class="eq">&radic;(u<sup>2</sup>) = |u|</span> abre dos caminos simétricos (<span class="eq">x &minus; 3 = &pm;2</span>),
-                  sumás <span class="eq">3</span> y obtenés al instante <span class="eq">x<sub>1</sub> = 3 &minus; 2 = 1</span> y
-                  <span class="eq">x<sub>2</sub> = 3 + 2 = 5</span>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>Cómo hallar las raíces desde la Forma Canónica sin desarrollar todo el polinomio</h4>
+                    <p>
+                      Si tenés <span class="eq">2(x &minus; 3)<sup>2</sup> &minus; 8 = 0</span>, expandir el cuadrado para después aplicar la resolvente
+                      es trabajar el doble. Despejá directamente el paréntesis al cuadrado:
+                    </p>
+                    <p class="eq">
+                      2(x &minus; 3)<sup>2</sup> = 8 &rArr; (x &minus; 3)<sup>2</sup> = 4 &rArr; &radic;((x &minus; 3)<sup>2</sup>) = &radic;4 &rArr; |x &minus; 3| = 2
+                    </p>
+                    <p>
+                      Recordando que <span class="eq">&radic;(u<sup>2</sup>) = |u|</span> abre dos caminos simétricos (<span class="eq">x &minus; 3 = &pm;2</span>),
+                      sumás <span class="eq">3</span> y obtenés al instante <span class="eq">x<sub>1</sub> = 3 &minus; 2 = 1</span> y
+                      <span class="eq">x<sub>2</sub> = 3 + 2 = 5</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec4-canonica">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec4-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
+              </div>
+
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Predecí qué valor de entrada anula el paréntesis. Al mover el vértice, elegí dos entradas a igual distancia y comprobá que coinciden las salidas.</p>
+
+                <div class="pr-widget" data-widget="canonica-vertice"></div>
+              </div>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con confundir <span class="eq">y<sub>v</sub></span> con la ordenada al origen:</strong>
+                  En <span class="eq">f(x) = &minus;5(x + 1)<sup>2</sup> &minus; 6</span>, el vértice es <span class="eq">(&minus;1; &minus;6)</span>,
+                  pero la curva <strong>NO</strong> corta al eje Y en <span class="eq">&minus;6</span>. Para hallar la ordenada al origen hay que evaluar
+                  <span class="eq">x = 0</span>: <span class="eq">f(0) = &minus;5(0 + 1)<sup>2</sup> &minus; 6 = &minus;5 &minus; 6 = &minus;11</span>.
+                </div>
+
+                <div class="lesson">
+                  <h3>Vértice, altura y raíces por distancia</h3>
+                  <p>En una cuadrática canónica <span class="eq">y = a(x − h)² + k</span>, entradas a la misma distancia de <span class="eq">h</span> dan la misma altura. <a href="valor-absoluto.html#estudio">La identidad √(u²) = |u|</a> recupera esa distancia con el signo correcto.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">f(x) = −2(x + 1)² + 8</span>, el cuadrado se anula en <span class="eq">x = −1</span>. El vértice es <span class="eq">(−1; 8)</span> y todas las demás alturas son menores que 8.</li>
+                    <li>Igualá a cero y restá 8 de ambos miembros. Al dividir por −2 queda <span class="eq">(x + 1)² = 4</span>. Aplicar raíz principal da <span class="eq">|x + 1| = 2</span>.</li>
+                    <li>Resuelve <span class="eq">x + 1 = 2</span> o <span class="eq">x + 1 = −2</span>. Las soluciones son 1 y −3. En ambas, <span class="eq">−2·4 + 8 = 0</span>.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para <span class="eq">u² = s</span>, hay dos valores de <span class="eq">u</span> si <span class="eq">s &gt; 0</span>, uno si <span class="eq">s = 0</span> y ninguno en ℝ si <span class="eq">s &lt; 0</span>. El coeficiente <span class="eq">a</span> debe ser no nulo antes de dividir.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>De <span class="eq">3(x − 2)² − 12 = 0</span> ya llegaste a <span class="eq">|x − 2| = 2</span>. Obtené y comprobá las raíces.</p>
+                    <details><summary>Revisar el paso</summary><p>Resulta <span class="eq">x = 4</span> o <span class="eq">x = 0</span>. En ambas entradas el cuadrado vale 4 y <span class="eq">3·4 − 12 = 0</span>.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Hallá el vértice de <span class="eq">f(x) = −(x − 4)² − 2</span>. Decidí si corta al eje X y calculá el corte con el eje Y.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>El vértice es <span class="eq">(4; −2)</span>, que es su altura máxima. Por eso no existe raíz real. Al evaluar en 0 se obtiene <span class="eq">−16 − 2 = −18</span>.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-canonica-vertice"></div>
               </div>
             </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec4-canonica">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec4-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Predecí qué valor de entrada anula el paréntesis. Al mover el vértice, elegí dos entradas a igual distancia y comprobá que coinciden las salidas.</p>
-
-              <div class="pr-widget" data-widget="canonica-vertice"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con confundir <span class="eq">y<sub>v</sub></span> con la ordenada al origen:</strong>
-              En <span class="eq">f(x) = &minus;5(x + 1)<sup>2</sup> &minus; 6</span>, el vértice es <span class="eq">(&minus;1; &minus;6)</span>,
-              pero la curva <strong>NO</strong> corta al eje Y en <span class="eq">&minus;6</span>. Para hallar la ordenada al origen hay que evaluar
-              <span class="eq">x = 0</span>: <span class="eq">f(0) = &minus;5(0 + 1)<sup>2</sup> &minus; 6 = &minus;5 &minus; 6 = &minus;11</span>.
-            </div>
-
-            <div class="lesson">
-              <h3>Vértice, altura y raíces por distancia</h3>
-              <p>En una cuadrática canónica <span class="eq">y = a(x − h)² + k</span>, entradas a la misma distancia de <span class="eq">h</span> dan la misma altura. <a href="valor-absoluto.html#estudio">La identidad √(u²) = |u|</a> recupera esa distancia con el signo correcto.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">f(x) = −2(x + 1)² + 8</span>, el cuadrado se anula en <span class="eq">x = −1</span>. El vértice es <span class="eq">(−1; 8)</span> y todas las demás alturas son menores que 8.</li>
-                <li>Igualá a cero y restá 8 de ambos miembros. Al dividir por −2 queda <span class="eq">(x + 1)² = 4</span>. Aplicar raíz principal da <span class="eq">|x + 1| = 2</span>.</li>
-                <li>Resuelve <span class="eq">x + 1 = 2</span> o <span class="eq">x + 1 = −2</span>. Las soluciones son 1 y −3. En ambas, <span class="eq">−2·4 + 8 = 0</span>.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para <span class="eq">u² = s</span>, hay dos valores de <span class="eq">u</span> si <span class="eq">s &gt; 0</span>, uno si <span class="eq">s = 0</span> y ninguno en ℝ si <span class="eq">s &lt; 0</span>. El coeficiente <span class="eq">a</span> debe ser no nulo antes de dividir.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>De <span class="eq">3(x − 2)² − 12 = 0</span> ya llegaste a <span class="eq">|x − 2| = 2</span>. Obtené y comprobá las raíces.</p>
-                <details><summary>Revisar el paso</summary><p>Resulta <span class="eq">x = 4</span> o <span class="eq">x = 0</span>. En ambas entradas el cuadrado vale 4 y <span class="eq">3·4 − 12 = 0</span>.</p></details>
-              </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Hallá el vértice de <span class="eq">f(x) = −(x − 4)² − 2</span>. Decidí si corta al eje X y calculá el corte con el eje Y.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>El vértice es <span class="eq">(4; −2)</span>, que es su altura máxima. Por eso no existe raíz real. Al evaluar en 0 se obtiene <span class="eq">−16 − 2 = −18</span>.</p></details>
-              </div>
-            </div>
-
-            <div data-check="sec-canonica-vertice"></div>
           </section>
 
           <!-- ================================================================
@@ -553,92 +577,98 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                Si la forma canónica te regala el vértice en bandeja, la
-                <span class="gloss-term" data-gloss="forma_factorizada">forma factorizada</span>
-                <span class="eq">f(x) = a(x &minus; x<sub>1</sub>)(x &minus; x<sub>2</sub>)</span> te regala los
-                <strong>puntos donde la parábola pisa el suelo del eje X (sus raíces <span class="eq">x<sub>1</sub></span> y <span class="eq">x<sub>2</sub></span>)</strong>.
-                Funciona gracias a la <span class="gloss-term" data-gloss="propiedad_producto_cero">propiedad del producto cero</span>:
-                para que una multiplicación dé <span class="eq">0</span>, alcanza con que cualquiera de los paréntesis valga <span class="eq">0</span>
-                (<span class="eq">x = x<sub>1</sub></span> o <span class="eq">x = x<sub>2</sub></span>).
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    Si la forma canónica te regala el vértice en bandeja, la
+                    <span class="gloss-term" data-gloss="forma_factorizada">forma factorizada</span>
+                    <span class="eq">f(x) = a(x &minus; x<sub>1</sub>)(x &minus; x<sub>2</sub>)</span> te regala los
+                    <strong>puntos donde la parábola pisa el suelo del eje X (sus raíces <span class="eq">x<sub>1</sub></span> y <span class="eq">x<sub>2</sub></span>)</strong>.
+                    Funciona gracias a la <span class="gloss-term" data-gloss="propiedad_producto_cero">propiedad del producto cero</span>:
+                    para que una multiplicación dé <span class="eq">0</span>, alcanza con que cualquiera de los paréntesis valga <span class="eq">0</span>
+                    (<span class="eq">x = x<sub>1</sub></span> o <span class="eq">x = x<sub>2</sub></span>).
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>El atajo del espejo: cómo hallar el vértice promediando las raíces</h4>
-                <p>
-                  Como toda parábola es perfectamente simétrica respecto de su
-                  <span class="gloss-term" data-gloss="eje_simetria">eje de simetría</span>, el vértice cae siempre
-                  <strong>justo a mitad de camino entre las dos raíces</strong> (su promedio aritmético):
-                </p>
-                <p class="eq">
-                  x<sub>v</sub> = <span class="fr"><span class="top">x<sub>1</sub> + x<sub>2</sub></span><span class="bar"></span><span class="bot">2</span></span>
-                  &emsp;&rArr;&emsp; y<sub>v</sub> = f(x<sub>v</sub>)
-                </p>
-                <p>
-                  Una vez que calculaste ese punto medio <span class="eq">x<sub>v</sub></span>, simplemente lo metés adentro de la fórmula factorizada
-                  para saber qué tan alto o qué tan bajo llega el vértice (<span class="eq">y<sub>v</sub> = f(x<sub>v</sub>)</span>), ¡sin necesidad de
-                  expandir el polinomio!
-                </p>
+                  <div class="quad-step-box">
+                    <h4>El atajo del espejo: cómo hallar el vértice promediando las raíces</h4>
+                    <p>
+                      Como toda parábola es perfectamente simétrica respecto de su
+                      <span class="gloss-term" data-gloss="eje_simetria">eje de simetría</span>, el vértice cae siempre
+                      <strong>justo a mitad de camino entre las dos raíces</strong> (su promedio aritmético):
+                    </p>
+                    <p class="eq">
+                      x<sub>v</sub> = <span class="fr"><span class="top">x<sub>1</sub> + x<sub>2</sub></span><span class="bar"></span><span class="bot">2</span></span>
+                      &emsp;&rArr;&emsp; y<sub>v</sub> = f(x<sub>v</sub>)
+                    </p>
+                    <p>
+                      Una vez que calculaste ese punto medio <span class="eq">x<sub>v</sub></span>, simplemente lo metés adentro de la fórmula factorizada
+                      para saber qué tan alto o qué tan bajo llega el vértice (<span class="eq">y<sub>v</sub> = f(x<sub>v</sub>)</span>), ¡sin necesidad de
+                      expandir el polinomio!
+                    </p>
+                  </div>
+
+                  <div data-quad-formula="factored" data-a="-2" data-b="4" data-c="6"></div>
+
+                  <p>
+                    Cuando aparece una cuadrática incompleta como <span class="eq">x<sup>2</sup> &minus; 4x = 0</span>, la tentación escolar número uno es
+                    pasar el <span class="eq">4x</span> al otro lado (<span class="eq">x<sup>2</sup> = 4x</span>) y «tachar una <span class="eq">x</span> de cada lado»
+                    para decir que <span class="eq">x = 4</span>. ¡Trampa mortal de parcial! Cuando dividís ambos lados por <span class="eq">x</span>, estás asumiendo
+                    en secreto que <span class="eq">x</span> no vale cero (porque dividir por cero está prohibido), y al hacerlo <strong>matás la solución <span class="eq">x = 0</span></strong>.
+                    El camino limpio es sacar <strong>factor común</strong>: <span class="eq">x &middot; (x &minus; 4) = 0</span>. Ahora tenés dos piezas multiplicándose
+                    que dan cero: o vale cero la primera (<span class="eq">x<sub>1</sub> = 0</span>) o vale cero la segunda (<span class="eq">x &minus; 4 = 0 &rArr; x<sub>2</sub> = 4</span>).
+                  </p>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec5-factorizada">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec5-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
               </div>
 
-              <div data-quad-formula="factored" data-a="-2" data-b="4" data-c="6"></div>
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Antes de cambiar la separación entre las raíces, anticipá el eje. Mirá qué pasa cuando ambas abscisas coinciden y explicalo con el cuadrado.</p>
 
-              <p>
-                Cuando aparece una cuadrática incompleta como <span class="eq">x<sup>2</sup> &minus; 4x = 0</span>, la tentación escolar número uno es
-                pasar el <span class="eq">4x</span> al otro lado (<span class="eq">x<sup>2</sup> = 4x</span>) y «tachar una <span class="eq">x</span> de cada lado»
-                para decir que <span class="eq">x = 4</span>. ¡Trampa mortal de parcial! Cuando dividís ambos lados por <span class="eq">x</span>, estás asumiendo
-                en secreto que <span class="eq">x</span> no vale cero (porque dividir por cero está prohibido), y al hacerlo <strong>matás la solución <span class="eq">x = 0</span></strong>.
-                El camino limpio es sacar <strong>factor común</strong>: <span class="eq">x &middot; (x &minus; 4) = 0</span>. Ahora tenés dos piezas multiplicándose
-                que dan cero: o vale cero la primera (<span class="eq">x<sub>1</sub> = 0</span>) o vale cero la segunda (<span class="eq">x &minus; 4 = 0 &rArr; x<sub>2</sub> = 4</span>).
-              </p>
-            </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec5-factorizada">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec5-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Antes de cambiar la separación entre las raíces, anticipá el eje. Mirá qué pasa cuando ambas abscisas coinciden y explicalo con el cuadrado.</p>
-
-              <div class="pr-widget" data-widget="factorizada-simetria"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado al reconstruir una parábola desde sus raíces:</strong> Si te dicen que una parábola corta al eje X en
-              <span class="eq">&minus;1</span> y en <span class="eq">3</span> y pasa por <span class="eq">(0; 6)</span>, no escribas
-              solamente <span class="eq">(x + 1)(x &minus; 3)</span>. Tenés que incluir adelante el coeficiente principal <span class="eq">a</span>:
-              planteás <span class="eq">f(x) = a(x + 1)(x &minus; 3)</span>, reemplazás <span class="eq">6 = a(1)(&minus;3)</span> y despejás
-              <span class="eq">a = &minus;2</span>.
-            </div>
-
-            <div class="lesson">
-              <h3>Dos ceros y una altura reconstruyen la forma factorizada</h3>
-              <p>El producto cero ubica las raíces. La separación respecto de su punto medio explica la simetría: si <span class="eq">m = (r₁ + r₂)/2</span> y <span class="eq">d = (r₂ − r₁)/2</span>, el producto es <span class="eq">(x − m + d)(x − m − d) = (x − m)² − d²</span>.</p>
-              <ol class="lesson-steps">
-                <li>Con raíces −1 y 5, la forma es <span class="eq">f(x) = a(x + 1)(x − 5)</span>. El eje de simetría es <span class="eq">x = 2</span>.</li>
-                <li>Si <span class="eq">f(1) = 16</span>, sustituí: <span class="eq">16 = a·2·(−4) = −8a</span>. Así <span class="eq">a = −2</span>.</li>
-                <li>El vértice tiene altura <span class="eq">f(2) = −2·3·(−3) = 18</span>. El factor principal negativo y la forma canónica <span class="eq">−2((x − 2)² − 9)</span> confirman que es un máximo.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si la parábola tiene raíz doble, los dos factores coinciden. Sin raíces reales no existe una forma factorizada en factores lineales reales. Para fijar <span class="eq">a</span> mediante un punto adicional, su abscisa debe ser distinta de las raíces.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>Con raíces <span class="eq">−3</span> y <span class="eq">1</span>, el punto <span class="eq">(0; −6)</span> da <span class="eq">−6 = −3a</span>. Completá la ecuación y ubicá el eje.</p>
-                <details><summary>Revisar el paso</summary><p><span class="eq">a = 2</span>, así que <span class="eq">f(x) = 2(x + 3)(x − 1)</span>. El eje es <span class="eq">x = −1</span>.</p></details>
+                <div class="pr-widget" data-widget="factorizada-simetria"></div>
               </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Construí una cuadrática de raíz doble 3 que pase por <span class="eq">(1; 8)</span> y explicá cómo se ve el cero en la gráfica.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>Es <span class="eq">f(x) = a(x − 3)²</span> y <span class="eq">8 = 4a</span>, de modo que <span class="eq">a = 2</span>. Toca el eje en <span class="eq">(3; 0)</span> y queda por encima a ambos lados.</p></details>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado al reconstruir una parábola desde sus raíces:</strong> Si te dicen que una parábola corta al eje X en
+                  <span class="eq">&minus;1</span> y en <span class="eq">3</span> y pasa por <span class="eq">(0; 6)</span>, no escribas
+                  solamente <span class="eq">(x + 1)(x &minus; 3)</span>. Tenés que incluir adelante el coeficiente principal <span class="eq">a</span>:
+                  planteás <span class="eq">f(x) = a(x + 1)(x &minus; 3)</span>, reemplazás <span class="eq">6 = a(1)(&minus;3)</span> y despejás
+                  <span class="eq">a = &minus;2</span>.
+                </div>
+
+                <div class="lesson">
+                  <h3>Dos ceros y una altura reconstruyen la forma factorizada</h3>
+                  <p>El producto cero ubica las raíces. La separación respecto de su punto medio explica la simetría: si <span class="eq">m = (r₁ + r₂)/2</span> y <span class="eq">d = (r₂ − r₁)/2</span>, el producto es <span class="eq">(x − m + d)(x − m − d) = (x − m)² − d²</span>.</p>
+                  <ol class="lesson-steps">
+                    <li>Con raíces −1 y 5, la forma es <span class="eq">f(x) = a(x + 1)(x − 5)</span>. El eje de simetría es <span class="eq">x = 2</span>.</li>
+                    <li>Si <span class="eq">f(1) = 16</span>, sustituí: <span class="eq">16 = a·2·(−4) = −8a</span>. Así <span class="eq">a = −2</span>.</li>
+                    <li>El vértice tiene altura <span class="eq">f(2) = −2·3·(−3) = 18</span>. El factor principal negativo y la forma canónica <span class="eq">−2((x − 2)² − 9)</span> confirman que es un máximo.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si la parábola tiene raíz doble, los dos factores coinciden. Sin raíces reales no existe una forma factorizada en factores lineales reales. Para fijar <span class="eq">a</span> mediante un punto adicional, su abscisa debe ser distinta de las raíces.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>Con raíces <span class="eq">−3</span> y <span class="eq">1</span>, el punto <span class="eq">(0; −6)</span> da <span class="eq">−6 = −3a</span>. Completá la ecuación y ubicá el eje.</p>
+                    <details><summary>Revisar el paso</summary><p><span class="eq">a = 2</span>, así que <span class="eq">f(x) = 2(x + 3)(x − 1)</span>. El eje es <span class="eq">x = −1</span>.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Construí una cuadrática de raíz doble 3 que pase por <span class="eq">(1; 8)</span> y explicá cómo se ve el cero en la gráfica.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>Es <span class="eq">f(x) = a(x − 3)²</span> y <span class="eq">8 = 4a</span>, de modo que <span class="eq">a = 2</span>. Toca el eje en <span class="eq">(3; 0)</span> y queda por encima a ambos lados.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-factorizada-simetria"></div>
               </div>
             </div>
-
-            <div data-check="sec-factorizada-simetria"></div>
           </section>
 
           <!-- ================================================================
@@ -652,84 +682,90 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                La mayoría de las veces te tiran la cuadrática vestida en forma polinómica (<span class="eq">f(x) = ax<sup>2</sup> + bx + c</span>),
-                donde el único dato gratis es la ordenada al origen <span class="eq">f(0) = c</span>, pero tanto el vértice como las raíces están escondidos.
-                En vez de memorizar la fórmula <span class="eq">x<sub>v</sub> = &minus;b / (2a)</span> como un versito ciego, abramos la cocina completa
-                con el método geométrico de <span class="gloss-term" data-gloss="completar_cuadrado">completar el cuadrado</span>.
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    La mayoría de las veces te tiran la cuadrática vestida en forma polinómica (<span class="eq">f(x) = ax<sup>2</sup> + bx + c</span>),
+                    donde el único dato gratis es la ordenada al origen <span class="eq">f(0) = c</span>, pero tanto el vértice como las raíces están escondidos.
+                    En vez de memorizar la fórmula <span class="eq">x<sub>v</sub> = &minus;b / (2a)</span> como un versito ciego, abramos la cocina completa
+                    con el método geométrico de <span class="gloss-term" data-gloss="completar_cuadrado">completar el cuadrado</span>.
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>La cocina completa paso a paso: de <span class="eq">x<sup>2</sup> &minus; 6x + 2</span> a <span class="eq">(x &minus; 3)<sup>2</sup> &minus; 7</span></h4>
-                <p>
-                  <strong>Paso 1 (Partir las alas):</strong> Tomamos el término lineal <span class="eq">&minus;6x</span> y lo partimos en dos mitades iguales
-                  de <span class="eq">&minus;3x</span> para armar los dos bordes de un cuadrado de lado <span class="eq">(x &minus; 3)</span>.
-                </p>
-                <p>
-                  <strong>Paso 2 (Fabricar el neutro aditivo <span class="eq">+0</span>):</strong> Para cerrar la esquina de ese cuadrado de lado
-                  <span class="eq">(x &minus; 3)</span> nos falta un cuadradito numérico de <span class="eq">(&minus;3)<sup>2</sup> = 9</span>.
-                  Como no podemos alterar la función, sumamos y restamos <span class="eq">9</span> en el mismo renglón (que equivale a sumar <span class="eq">+0</span>):
-                </p>
-                <p class="eq">
-                  x<sup>2</sup> &minus; 6x + 2 = (x<sup>2</sup> &minus; 6x + 9) &minus; 9 + 2 = (x &minus; 3)<sup>2</sup> &minus; 7
-                </p>
-                <p>
-                  <strong>Paso 3 (¿Y si <span class="eq">a &ne; 1</span>?):</strong> En <span class="eq">ax<sup>2</sup> + bx + c</span>, primero extraemos
-                  <span class="eq">a</span> de los términos con <span class="eq">x</span>: <span class="eq">a[x<sup>2</sup> + (b/a)x] + c</span>.
-                  La mitad del coeficiente lineal dentro del corchete es <span class="eq">b / (2a)</span>, por lo que el cuadrado se cierra en
-                  <span class="eq">(x + b/(2a))<sup>2</sup></span>. ¡De ahí nace para siempre que el vértice vive en
-                  <strong><span class="eq">x<sub>v</sub> = &minus;b / (2a)</span></strong>!
-                </p>
+                  <div class="quad-step-box">
+                    <h4>La cocina completa paso a paso: de <span class="eq">x<sup>2</sup> &minus; 6x + 2</span> a <span class="eq">(x &minus; 3)<sup>2</sup> &minus; 7</span></h4>
+                    <p>
+                      <strong>Paso 1 (Partir las alas):</strong> Tomamos el término lineal <span class="eq">&minus;6x</span> y lo partimos en dos mitades iguales
+                      de <span class="eq">&minus;3x</span> para armar los dos bordes de un cuadrado de lado <span class="eq">(x &minus; 3)</span>.
+                    </p>
+                    <p>
+                      <strong>Paso 2 (Fabricar el neutro aditivo <span class="eq">+0</span>):</strong> Para cerrar la esquina de ese cuadrado de lado
+                      <span class="eq">(x &minus; 3)</span> nos falta un cuadradito numérico de <span class="eq">(&minus;3)<sup>2</sup> = 9</span>.
+                      Como no podemos alterar la función, sumamos y restamos <span class="eq">9</span> en el mismo renglón (que equivale a sumar <span class="eq">+0</span>):
+                    </p>
+                    <p class="eq">
+                      x<sup>2</sup> &minus; 6x + 2 = (x<sup>2</sup> &minus; 6x + 9) &minus; 9 + 2 = (x &minus; 3)<sup>2</sup> &minus; 7
+                    </p>
+                    <p>
+                      <strong>Paso 3 (¿Y si <span class="eq">a &ne; 1</span>?):</strong> En <span class="eq">ax<sup>2</sup> + bx + c</span>, primero extraemos
+                      <span class="eq">a</span> de los términos con <span class="eq">x</span>: <span class="eq">a[x<sup>2</sup> + (b/a)x] + c</span>.
+                      La mitad del coeficiente lineal dentro del corchete es <span class="eq">b / (2a)</span>, por lo que el cuadrado se cierra en
+                      <span class="eq">(x + b/(2a))<sup>2</sup></span>. ¡De ahí nace para siempre que el vértice vive en
+                      <strong><span class="eq">x<sub>v</sub> = &minus;b / (2a)</span></strong>!
+                    </p>
+                  </div>
+
+                  <div data-quad-rosetta="true" data-a="1" data-b="-6" data-c="5"></div>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec6-completar">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec6-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
               </div>
 
-              <div data-quad-rosetta="true" data-a="1" data-b="-6" data-c="5"></div>
-            </div>
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Predecí el valor de la pieza que cierra el cuadrado. Antes de salir del modelo visual, escribí cuánto suma y cuánto resta en la expresión completa.</p>
 
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec6-completar">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec6-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Predecí el valor de la pieza que cierra el cuadrado. Antes de salir del modelo visual, escribí cuánto suma y cuánto resta en la expresión completa.</p>
-
-              <div class="pr-widget" data-widget="completar-cuadrado"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con el factor <span class="eq">a</span> al salir del corchete:</strong> En <span class="eq">3x<sup>2</sup> &minus; 6x &minus; 1</span>,
-              al armar <span class="eq">3[(x<sup>2</sup> &minus; 2x + 1) &minus; 1] &minus; 1</span>, ese <span class="eq">&minus;1</span> restado adentro del corchete
-              está multiplicado por el <span class="eq">3</span> de adelante: sale como <span class="eq">&minus;3</span>, dando
-              <span class="eq">3(x &minus; 1)<sup>2</sup> &minus; 4</span> (y no <span class="eq">&minus;2</span>).
-            </div>
-
-            <div class="lesson">
-              <h3>Completar el cuadrado cuando el factor principal es negativo</h3>
-              <p>Al pasar a forma canónica, agregá y quitá la misma cantidad dentro del mismo paréntesis. El factor que queda afuera multiplica también al término que se quita.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">f(x) = −2x² + 8x − 3</span>, separá <span class="eq">−2(x² − 4x) − 3</span>. En el corchete, la mitad de −4 es −2 y su cuadrado es 4.</li>
-                <li>Reagrupá <span class="eq">−2(x² − 4x + 4 − 4) − 3 = −2((x − 2)² − 4) − 3</span>.</li>
-                <li>Distribuí el factor de afuera para obtener <span class="eq">−2(x − 2)² + 8 − 3 = −2(x − 2)² + 5</span>. Comprobá que la altura en <span class="eq">x = 0</span> sigue siendo −3 y que el vértice es <span class="eq">(2; 5)</span>.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para comparar expresiones, expandí la forma canónica si tenés dudas. Agregar 4 dentro y restar 4 fuera, cuando <span class="eq">a ≠ 1</span>, cambia la expresión.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>En <span class="eq">3x² + 12x + 5</span> ya escribiste <span class="eq">3((x + 2)² − 4) + 5</span>. ¿Cuál es el vértice?</p>
-                <details><summary>Revisar el paso</summary><p><span class="eq">3(x + 2)² − 7</span> da vértice <span class="eq">(−2; −7)</span>.</p></details>
+                <div class="pr-widget" data-widget="completar-cuadrado"></div>
               </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Completá el cuadrado en <span class="eq">2x² − 4x + 9</span> y decidí si se anula en los reales.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">2(x² − 2x + 1 − 1) + 9 = 2(x − 1)² + 7</span>. Su mínimo es 7 y no se anula.</p></details>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con el factor <span class="eq">a</span> al salir del corchete:</strong> En <span class="eq">3x<sup>2</sup> &minus; 6x &minus; 1</span>,
+                  al armar <span class="eq">3[(x<sup>2</sup> &minus; 2x + 1) &minus; 1] &minus; 1</span>, ese <span class="eq">&minus;1</span> restado adentro del corchete
+                  está multiplicado por el <span class="eq">3</span> de adelante: sale como <span class="eq">&minus;3</span>, dando
+                  <span class="eq">3(x &minus; 1)<sup>2</sup> &minus; 4</span> (y no <span class="eq">&minus;2</span>).
+                </div>
+
+                <div class="lesson">
+                  <h3>Completar el cuadrado cuando el factor principal es negativo</h3>
+                  <p>Al pasar a forma canónica, agregá y quitá la misma cantidad dentro del mismo paréntesis. El factor que queda afuera multiplica también al término que se quita.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">f(x) = −2x² + 8x − 3</span>, separá <span class="eq">−2(x² − 4x) − 3</span>. En el corchete, la mitad de −4 es −2 y su cuadrado es 4.</li>
+                    <li>Reagrupá <span class="eq">−2(x² − 4x + 4 − 4) − 3 = −2((x − 2)² − 4) − 3</span>.</li>
+                    <li>Distribuí el factor de afuera para obtener <span class="eq">−2(x − 2)² + 8 − 3 = −2(x − 2)² + 5</span>. Comprobá que la altura en <span class="eq">x = 0</span> sigue siendo −3 y que el vértice es <span class="eq">(2; 5)</span>.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Para comparar expresiones, expandí la forma canónica si tenés dudas. Agregar 4 dentro y restar 4 fuera, cuando <span class="eq">a ≠ 1</span>, cambia la expresión.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>En <span class="eq">3x² + 12x + 5</span> ya escribiste <span class="eq">3((x + 2)² − 4) + 5</span>. ¿Cuál es el vértice?</p>
+                    <details><summary>Revisar el paso</summary><p><span class="eq">3(x + 2)² − 7</span> da vértice <span class="eq">(−2; −7)</span>.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Completá el cuadrado en <span class="eq">2x² − 4x + 9</span> y decidí si se anula en los reales.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">2(x² − 2x + 1 − 1) + 9 = 2(x − 1)² + 7</span>. Su mínimo es 7 y no se anula.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-completar-cuadrado"></div>
               </div>
             </div>
-
-            <div data-check="sec-completar-cuadrado"></div>
           </section>
 
           <!-- ================================================================
@@ -743,85 +779,91 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                La famosa <strong>Fórmula Resolvente</strong> (o de Bhaskara) no cayó del cielo: es simplemente igualar a cero la forma canónica
-                obtenida en el Pizarrón 6 y despejar la <span class="eq">x</span>. Si en lugar de memorizar un bloque compacto la escribís separada en dos
-                términos, su significado geométrico salta a la vista:
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    La famosa <strong>Fórmula Resolvente</strong> (o de Bhaskara) no cayó del cielo: es simplemente igualar a cero la forma canónica
+                    obtenida en el Pizarrón 6 y despejar la <span class="eq">x</span>. Si en lugar de memorizar un bloque compacto la escribís separada en dos
+                    términos, su significado geométrico salta a la vista:
+                  </p>
 
-              <div data-quad-formula="resolvente" data-a="1" data-b="-6" data-c="2"></div>
+                  <div data-quad-formula="resolvente" data-a="1" data-b="-6" data-c="2"></div>
 
-              <p>
-                El primer término <span class="eq">&minus;b / (2a)</span> te para en el eje de simetría <span class="eq">x<sub>v</sub></span>, y el segundo término
-                suma y resta la distancia horizontal <span class="eq">√Δ/(2|a|)</span> cuando <span class="eq">Δ ≥ 0</span>. Por eso lo que está adentro de la raíz cuadrada —el
-                <span class="gloss-term" data-gloss="discriminante">discriminante</span>
-                <strong><span class="eq">&Delta; = b<sup>2</sup> &minus; 4ac</span></strong>— decide cuántas veces la parábola corta al eje X:
-              </p>
+                  <p>
+                    El primer término <span class="eq">&minus;b / (2a)</span> te para en el eje de simetría <span class="eq">x<sub>v</sub></span>, y el segundo término
+                    suma y resta la distancia horizontal <span class="eq">√Δ/(2|a|)</span> cuando <span class="eq">Δ ≥ 0</span>. Por eso lo que está adentro de la raíz cuadrada —el
+                    <span class="gloss-term" data-gloss="discriminante">discriminante</span>
+                    <strong><span class="eq">&Delta; = b<sup>2</sup> &minus; 4ac</span></strong>— decide cuántas veces la parábola corta al eje X:
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>Los tres veredictos del Radar &Delta; y las Propiedades de Cardano-Vieta</h4>
-                <p>
-                  &bull; <strong>Si <span class="eq">&Delta; &gt; 0</span>:</strong> La raíz cuadrada de un positivo existe y es mayor que cero; caminás esa distancia
-                  a izquierda y derecha de <span class="eq">x<sub>v</sub></span> y tenés <strong>2 raíces reales distintas</strong>
-                  (si los coeficientes son enteros, racionales cuando <span class="eq">&Delta;</span> es un cuadrado perfecto e irracionales en el caso contrario, como <span class="eq">3 &pm; &radic;7</span>).<br />
-                  &bull; <strong>Si <span class="eq">&Delta; = 0</span>:</strong> Sumás y restás cero (<span class="eq">x<sub>v</sub> &pm; 0</span>); las dos raíces
-                  se funden en <strong>1 única raíz real doble</strong> (<span class="eq">x<sub>1</sub> = x<sub>2</sub> = x<sub>v</sub></span>) y la parábola es
-                  <strong>tangente al eje X</strong>.<br />
-                  &bull; <strong>Si <span class="eq">&Delta; &lt; 0</span>:</strong> En <span class="eq">&Ropf;</span> no existe la raíz cuadrada de un número negativo;
-                  la parábola flota entera arriba o abajo del eje X y <strong>no tiene raíces reales (<span class="eq">Z(f) = &empty;</span>)</strong>.
-                </p>
-                <p>
-                  Además, por las relaciones de <span class="gloss-term" data-gloss="cardano_vieta">Cardano-Vieta</span>, al sumar las dos ramas de la resolvente
-                  las raíces cuadradas se cancelan dando <strong><span class="eq">x<sub>1</sub> + x<sub>2</sub> = &minus;b / a</span></strong>, y al multiplicarlas
-                  por diferencia de cuadrados queda <strong><span class="eq">x<sub>1</sub> &middot; x<sub>2</sub> = c / a</span></strong>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>Los tres veredictos del Radar &Delta; y las Propiedades de Cardano-Vieta</h4>
+                    <p>
+                      &bull; <strong>Si <span class="eq">&Delta; &gt; 0</span>:</strong> La raíz cuadrada de un positivo existe y es mayor que cero; caminás esa distancia
+                      a izquierda y derecha de <span class="eq">x<sub>v</sub></span> y tenés <strong>2 raíces reales distintas</strong>
+                      (si los coeficientes son enteros, racionales cuando <span class="eq">&Delta;</span> es un cuadrado perfecto e irracionales en el caso contrario, como <span class="eq">3 &pm; &radic;7</span>).<br />
+                      &bull; <strong>Si <span class="eq">&Delta; = 0</span>:</strong> Sumás y restás cero (<span class="eq">x<sub>v</sub> &pm; 0</span>); las dos raíces
+                      se funden en <strong>1 única raíz real doble</strong> (<span class="eq">x<sub>1</sub> = x<sub>2</sub> = x<sub>v</sub></span>) y la parábola es
+                      <strong>tangente al eje X</strong>.<br />
+                      &bull; <strong>Si <span class="eq">&Delta; &lt; 0</span>:</strong> En <span class="eq">&Ropf;</span> no existe la raíz cuadrada de un número negativo;
+                      la parábola flota entera arriba o abajo del eje X y <strong>no tiene raíces reales (<span class="eq">Z(f) = &empty;</span>)</strong>.
+                    </p>
+                    <p>
+                      Además, por las relaciones de <span class="gloss-term" data-gloss="cardano_vieta">Cardano-Vieta</span>, al sumar las dos ramas de la resolvente
+                      las raíces cuadradas se cancelan dando <strong><span class="eq">x<sub>1</sub> + x<sub>2</sub> = &minus;b / a</span></strong>, y al multiplicarlas
+                      por diferencia de cuadrados queda <strong><span class="eq">x<sub>1</sub> &middot; x<sub>2</sub> = c / a</span></strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec7-discriminante">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec7-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
+              </div>
+
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Antes de mover un coeficiente, predecí si el discriminante va a cambiar el número de ceros. Después explicá cuántos valores de 2ax + b produce la ecuación del cuadrado.</p>
+
+                <div class="pr-widget" data-widget="discriminante-vieta"></div>
+              </div>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con los signos cuando <span class="eq">b</span> es negativo:</strong> Si <span class="eq">b = &minus;6</span>, adelante en la
+                  resolvente va <span class="eq">&minus;b = &minus;(&minus;6) = +6</span> positivo, y adentro del discriminante va
+                  <span class="eq">(&minus;6)<sup>2</sup> = +36</span> positivo. Escribir <span class="eq">&minus;6<sup>2</sup> = &minus;36</span> arruina todo el discriminante.
+                </div>
+
+                <div class="lesson">
+                  <h3>De la ecuación cuadrática al discriminante</h3>
+                  <p>Cuando reconocer los factores no es directo, completar el cuadrado da una forma general de despejar las raíces y detectar cuándo existen.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">ax² + bx + c = 0</span> con <span class="eq">a ≠ 0</span>, multiplicá por <span class="eq">4a</span>, restá <span class="eq">4ac</span> y sumá <span class="eq">b²</span> en ambos miembros. Queda <span class="eq">4a²x² + 4abx + b² = b² − 4ac</span>.</li>
+                    <li>La izquierda es <span class="eq">(2ax + b)²</span>. Si <span class="eq">Δ ≥ 0</span>, obtenés <span class="eq">2ax + b = ±√Δ</span>. Restá <span class="eq">b</span> y dividí por <span class="eq">2a</span> para recuperar <span class="eq">x = (−b ± √Δ)/(2a)</span>.</li>
+                    <li>Para <span class="eq">−2x² + 3x + 2 = 0</span>, <span class="eq">Δ = 9 + 16 = 25</span>. La resolvente da 2 y −1/2. Su suma es <span class="eq">3/2 = −b/a</span> y su producto es <span class="eq">−1 = c/a</span>. Estas relaciones también se leen al desarrollar <span class="eq">a(x − x₁)(x − x₂)</span> y comparar coeficientes.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si el coeficiente cuadrático se anula con un parámetro, tratá ese valor por separado porque la fórmula divide por <span class="eq">2a</span>. Un discriminante negativo descarta soluciones reales solo mientras la ecuación sea cuadrática.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>En <span class="eq">2x² + 5x + 2 = 0</span> ya calculaste <span class="eq">Δ = 9</span>. Terminá con la resolvente y comprobá la suma y el producto.</p>
+                    <details><summary>Revisar el paso</summary><p><span class="eq">x = (−5 ± 3)/4</span> da −1/2 y −2. Suman −5/2 y multiplican 1, como indica Viète.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Determiná para qué <span class="eq">k</span> la ecuación <span class="eq">(k − 1)x² + 2x − 3 = 0</span> tiene exactamente una solución real distinta.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>Si <span class="eq">k = 1</span>, queda <span class="eq">2x − 3 = 0</span>, con raíz 3/2. Para los demás valores <span class="eq">Δ = 4 + 12(k − 1) = 12k − 8</span>. Una raíz doble exige <span class="eq">k = 2/3</span>. Ambos valores sirven.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-discriminante-vieta"></div>
               </div>
             </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec7-discriminante">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec7-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Antes de mover un coeficiente, predecí si el discriminante va a cambiar el número de ceros. Después explicá cuántos valores de 2ax + b produce la ecuación del cuadrado.</p>
-
-              <div class="pr-widget" data-widget="discriminante-vieta"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con los signos cuando <span class="eq">b</span> es negativo:</strong> Si <span class="eq">b = &minus;6</span>, adelante en la
-              resolvente va <span class="eq">&minus;b = &minus;(&minus;6) = +6</span> positivo, y adentro del discriminante va
-              <span class="eq">(&minus;6)<sup>2</sup> = +36</span> positivo. Escribir <span class="eq">&minus;6<sup>2</sup> = &minus;36</span> arruina todo el discriminante.
-            </div>
-
-            <div class="lesson">
-              <h3>De la ecuación cuadrática al discriminante</h3>
-              <p>Cuando reconocer los factores no es directo, completar el cuadrado da una forma general de despejar las raíces y detectar cuándo existen.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">ax² + bx + c = 0</span> con <span class="eq">a ≠ 0</span>, multiplicá por <span class="eq">4a</span>, restá <span class="eq">4ac</span> y sumá <span class="eq">b²</span> en ambos miembros. Queda <span class="eq">4a²x² + 4abx + b² = b² − 4ac</span>.</li>
-                <li>La izquierda es <span class="eq">(2ax + b)²</span>. Si <span class="eq">Δ ≥ 0</span>, obtenés <span class="eq">2ax + b = ±√Δ</span>. Restá <span class="eq">b</span> y dividí por <span class="eq">2a</span> para recuperar <span class="eq">x = (−b ± √Δ)/(2a)</span>.</li>
-                <li>Para <span class="eq">−2x² + 3x + 2 = 0</span>, <span class="eq">Δ = 9 + 16 = 25</span>. La resolvente da 2 y −1/2. Su suma es <span class="eq">3/2 = −b/a</span> y su producto es <span class="eq">−1 = c/a</span>. Estas relaciones también se leen al desarrollar <span class="eq">a(x − x₁)(x − x₂)</span> y comparar coeficientes.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Si el coeficiente cuadrático se anula con un parámetro, tratá ese valor por separado porque la fórmula divide por <span class="eq">2a</span>. Un discriminante negativo descarta soluciones reales solo mientras la ecuación sea cuadrática.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>En <span class="eq">2x² + 5x + 2 = 0</span> ya calculaste <span class="eq">Δ = 9</span>. Terminá con la resolvente y comprobá la suma y el producto.</p>
-                <details><summary>Revisar el paso</summary><p><span class="eq">x = (−5 ± 3)/4</span> da −1/2 y −2. Suman −5/2 y multiplican 1, como indica Viète.</p></details>
-              </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Determiná para qué <span class="eq">k</span> la ecuación <span class="eq">(k − 1)x² + 2x − 3 = 0</span> tiene exactamente una solución real distinta.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>Si <span class="eq">k = 1</span>, queda <span class="eq">2x − 3 = 0</span>, con raíz 3/2. Para los demás valores <span class="eq">Δ = 4 + 12(k − 1) = 12k − 8</span>. Una raíz doble exige <span class="eq">k = 2/3</span>. Ambos valores sirven.</p></details>
-              </div>
-            </div>
-
-            <div data-check="sec-discriminante-vieta"></div>
           </section>
 
           <!-- ================================================================
@@ -835,83 +877,89 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                Acá es donde medio curso pierde puntos por mezclar los dos ejes. Imaginá que caminás sobre el gráfico de
-                <span class="eq">f(x) = &minus;(x + 3)<sup>2</sup> + 1</span> de izquierda a derecha: tus pies avanzan por el
-                <strong>piso (el eje X)</strong> y tu cabeza mide la <strong>altura (el eje Y)</strong>. Mientras venís desde
-                <span class="eq">&minus;&infin;</span> hasta el kilómetro <span class="eq">x = &minus;3</span>, estás subiendo la montaña:
-                por eso el intervalo de crecimiento es <span class="eq">I<sub>&uarr;</sub> = (&minus;&infin;; &minus;3)</span> y el de decrecimiento es
-                <span class="eq">I<sub>&darr;</sub> = (&minus;3; +&infin;)</span>, ¡mirando siempre el piso <span class="eq">X</span> en <span class="eq">x<sub>v</sub></span>,
-                nunca la altura <span class="eq">1</span>!
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    Acá es donde medio curso pierde puntos por mezclar los dos ejes. Imaginá que caminás sobre el gráfico de
+                    <span class="eq">f(x) = &minus;(x + 3)<sup>2</sup> + 1</span> de izquierda a derecha: tus pies avanzan por el
+                    <strong>piso (el eje X)</strong> y tu cabeza mide la <strong>altura (el eje Y)</strong>. Mientras venís desde
+                    <span class="eq">&minus;&infin;</span> hasta el kilómetro <span class="eq">x = &minus;3</span>, estás subiendo la montaña:
+                    por eso el intervalo de crecimiento es <span class="eq">I<sub>&uarr;</sub> = (&minus;&infin;; &minus;3)</span> y el de decrecimiento es
+                    <span class="eq">I<sub>&darr;</sub> = (&minus;3; +&infin;)</span>, ¡mirando siempre el piso <span class="eq">X</span> en <span class="eq">x<sub>v</sub></span>,
+                    nunca la altura <span class="eq">1</span>!
+                  </p>
 
-              <p>
-                En cambio, cuando te piden la <strong>Imagen</strong>, te preguntan qué alturas alcanza el dibujo sobre el eje Y.
-                A diferencia de las funciones exponenciales —donde la asíntota horizontal llevaba paréntesis abierto porque la curva jamás la tocaba—,
-                en una parábola con dominio ℝ el vértice pertenece a la gráfica. Por eso en <span class="eq">y<sub>v</sub></span>
-                va <strong>siempre corchete cerrado</strong>: <span class="eq">[y<sub>v</sub>; +&infin;)</span> si <span class="eq">a &gt; 0</span>, o
-                <span class="eq">(&minus;&infin;; y<sub>v</sub>]</span> si <span class="eq">a &lt; 0</span>.
-              </p>
+                  <p>
+                    En cambio, cuando te piden la <strong>Imagen</strong>, te preguntan qué alturas alcanza el dibujo sobre el eje Y.
+                    A diferencia de las funciones exponenciales —donde la asíntota horizontal llevaba paréntesis abierto porque la curva jamás la tocaba—,
+                    en una parábola con dominio ℝ el vértice pertenece a la gráfica. Por eso en <span class="eq">y<sub>v</sub></span>
+                    va <strong>siempre corchete cerrado</strong>: <span class="eq">[y<sub>v</sub>; +&infin;)</span> si <span class="eq">a &gt; 0</span>, o
+                    <span class="eq">(&minus;&infin;; y<sub>v</sub>]</span> si <span class="eq">a &lt; 0</span>.
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>Positividad (<span class="eq">C<sup>+</sup></span>), Negatividad (<span class="eq">C<sup>&minus;</sup></span>) y por qué restringimos el dominio para invertir</h4>
-                <p>
-                  &bull; <strong>Conjuntos de signos:</strong> Miramos en qué tramos del eje X la parábola vuela por encima del eje X (<span class="eq">C<sup>+</sup></span>)
-                  o se hunde por debajo (<span class="eq">C<sup>&minus;</sup></span>). Ojo cuando la parábola rebota en una raíz doble <span class="eq">x<sub>v</sub></span>
-                  (por ejemplo <span class="eq">f(x) = &minus;2(x &minus; 1)<sup>2</sup></span>): en <span class="eq">x = 1</span> vale exactamente <span class="eq">0</span>,
-                  así que para la negatividad hay que excluir ese punto: <span class="eq">C<sup>&minus;</sup> = (&minus;&infin;; 1) &cup; (1; +&infin;) = &Ropf; &minus; {1}</span>.<br />
-                  &bull; <strong>Biyectividad e Inversa:</strong> Ninguna cuadrática con dominio <span class="eq">&Ropf;</span> es inyectiva (dos valores simétricos
-                  <span class="eq">x<sub>v</sub> &minus; d</span> y <span class="eq">x<sub>v</sub> + d</span> tienen la misma altura) ni suryectiva en <span class="eq">&Ropf;</span>.
-                  Para hacerla biyectiva y poder invertirla con una raíz cuadrada, nos quedamos con <strong>una sola rama</strong> a partir del vértice:
-                  <span class="eq">[x<sub>v</sub>; +&infin;) &rarr; Im(f)</span> o <span class="eq">(&minus;&infin;; x<sub>v</sub>] &rarr; Im(f)</span>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>Positividad (<span class="eq">C<sup>+</sup></span>), Negatividad (<span class="eq">C<sup>&minus;</sup></span>) y por qué restringimos el dominio para invertir</h4>
+                    <p>
+                      &bull; <strong>Conjuntos de signos:</strong> Miramos en qué tramos del eje X la parábola vuela por encima del eje X (<span class="eq">C<sup>+</sup></span>)
+                      o se hunde por debajo (<span class="eq">C<sup>&minus;</sup></span>). Ojo cuando la parábola rebota en una raíz doble <span class="eq">x<sub>v</sub></span>
+                      (por ejemplo <span class="eq">f(x) = &minus;2(x &minus; 1)<sup>2</sup></span>): en <span class="eq">x = 1</span> vale exactamente <span class="eq">0</span>,
+                      así que para la negatividad hay que excluir ese punto: <span class="eq">C<sup>&minus;</sup> = (&minus;&infin;; 1) &cup; (1; +&infin;) = &Ropf; &minus; {1}</span>.<br />
+                      &bull; <strong>Biyectividad e Inversa:</strong> Ninguna cuadrática con dominio <span class="eq">&Ropf;</span> es inyectiva (dos valores simétricos
+                      <span class="eq">x<sub>v</sub> &minus; d</span> y <span class="eq">x<sub>v</sub> + d</span> tienen la misma altura) ni suryectiva en <span class="eq">&Ropf;</span>.
+                      Para hacerla biyectiva y poder invertirla con una raíz cuadrada, nos quedamos con <strong>una sola rama</strong> a partir del vértice:
+                      <span class="eq">[x<sub>v</sub>; +&infin;) &rarr; Im(f)</span> o <span class="eq">(&minus;&infin;; x<sub>v</sub>] &rarr; Im(f)</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec8-radiografia">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec8-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
+              </div>
+
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Predecí el cambio de signo al pasar de dos cortes a un único contacto. Luego recortá mentalmente una rama y justificá qué alturas conserva.</p>
+
+                <div class="pr-widget" data-widget="radiografia-cuadratica"></div>
+              </div>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con los dos errores clásicos de parcial en análisis de parábolas:</strong>
+                  1) Nunca pongas paréntesis abierto en <span class="eq">y<sub>v</sub></span> al escribir la Imagen (va corchete cerrado).
+                  2) Nunca metas <span class="eq">y<sub>v</sub></span> en los intervalos de crecimiento o decrecimiento (quiebran siempre en <span class="eq">x<sub>v</sub></span>).
+                </div>
+
+                <div class="lesson">
+                  <h3>De un gráfico a sus conjuntos y a su inversa</h3>
+                  <p>En un gráfico los intervalos de entrada se leen sobre el eje horizontal, las alturas alcanzadas sobre el vertical. Reutilizá <a href="funciones.html#estudio">la diferencia entre imagen y codominio</a> al invertir una rama.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">f(x) = (x − 2)² − 4</span>, el vértice es <span class="eq">(2; −4)</span>, la imagen es <span class="eq">[−4; +∞)</span> y la gráfica baja hasta 2 y sube a partir de 2.</li>
+                    <li>La diferencia de cuadrados da <span class="eq">f(x) = x(x − 4)</span>. Por los signos de ambos factores, los ceros son 0 y 4, se cumple <span class="eq">C⁺ = (−∞; 0) ∪ (4; +∞)</span> y <span class="eq">C⁻ = (0; 4)</span>.</li>
+                    <li>En la rama <span class="eq">x ≥ 2</span>, al despejar de <span class="eq">y + 4 = (x − 2)²</span>, queda <span class="eq">x = 2 + √(y + 4)</span>. Para <span class="eq">x ≤ 2</span>, se usa el signo menos. Cada rama con codominio <span class="eq">[−4; +∞)</span> es biyectiva.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La imagen cierra en la altura del vértice si el dominio lo incluye. Para <span class="eq">x &gt; 2</span>, el valor −4 es un ínfimo que no se alcanza y queda abierto. Los conjuntos de signo siempre contienen abscisas.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>En <span class="eq">g(x) = 9 − (x + 1)²</span>, restringí a <span class="eq">x ≥ −1</span>. El despeje da <span class="eq">|x + 1| = √(9 − y)</span>. Completá la inversa.</p>
+                    <details><summary>Revisar el paso</summary><p>Como <span class="eq">x + 1 ≥ 0</span>, resulta <span class="eq">g⁻¹(y) = −1 + √(9 − y)</span>, para <span class="eq">y ≤ 9</span>.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Analizá el signo, la imagen y la monotonía de <span class="eq">F(x) = (x + 2)²</span> en <span class="eq">x &lt; −2</span>.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>Es positiva y decreciente en todo el intervalo, su imagen es <span class="eq">(0; +∞)</span> y no tiene ceros allí. Al acercarse a −2 por izquierda, el cuadrado tiende a cero sin alcanzarlo.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-radiografia-cuadratica"></div>
               </div>
             </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec8-radiografia">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec8-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Predecí el cambio de signo al pasar de dos cortes a un único contacto. Luego recortá mentalmente una rama y justificá qué alturas conserva.</p>
-
-              <div class="pr-widget" data-widget="radiografia-cuadratica"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con los dos errores clásicos de parcial en análisis de parábolas:</strong>
-              1) Nunca pongas paréntesis abierto en <span class="eq">y<sub>v</sub></span> al escribir la Imagen (va corchete cerrado).
-              2) Nunca metas <span class="eq">y<sub>v</sub></span> en los intervalos de crecimiento o decrecimiento (quiebran siempre en <span class="eq">x<sub>v</sub></span>).
-            </div>
-
-            <div class="lesson">
-              <h3>De un gráfico a sus conjuntos y a su inversa</h3>
-              <p>En un gráfico los intervalos de entrada se leen sobre el eje horizontal, las alturas alcanzadas sobre el vertical. Reutilizá <a href="funciones.html#estudio">la diferencia entre imagen y codominio</a> al invertir una rama.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">f(x) = (x − 2)² − 4</span>, el vértice es <span class="eq">(2; −4)</span>, la imagen es <span class="eq">[−4; +∞)</span> y la gráfica baja hasta 2 y sube a partir de 2.</li>
-                <li>La diferencia de cuadrados da <span class="eq">f(x) = x(x − 4)</span>. Por los signos de ambos factores, los ceros son 0 y 4, se cumple <span class="eq">C⁺ = (−∞; 0) ∪ (4; +∞)</span> y <span class="eq">C⁻ = (0; 4)</span>.</li>
-                <li>En la rama <span class="eq">x ≥ 2</span>, al despejar de <span class="eq">y + 4 = (x − 2)²</span>, queda <span class="eq">x = 2 + √(y + 4)</span>. Para <span class="eq">x ≤ 2</span>, se usa el signo menos. Cada rama con codominio <span class="eq">[−4; +∞)</span> es biyectiva.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La imagen cierra en la altura del vértice si el dominio lo incluye. Para <span class="eq">x &gt; 2</span>, el valor −4 es un ínfimo que no se alcanza y queda abierto. Los conjuntos de signo siempre contienen abscisas.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>En <span class="eq">g(x) = 9 − (x + 1)²</span>, restringí a <span class="eq">x ≥ −1</span>. El despeje da <span class="eq">|x + 1| = √(9 − y)</span>. Completá la inversa.</p>
-                <details><summary>Revisar el paso</summary><p>Como <span class="eq">x + 1 ≥ 0</span>, resulta <span class="eq">g⁻¹(y) = −1 + √(9 − y)</span>, para <span class="eq">y ≤ 9</span>.</p></details>
-              </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Analizá el signo, la imagen y la monotonía de <span class="eq">F(x) = (x + 2)²</span> en <span class="eq">x &lt; −2</span>.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>Es positiva y decreciente en todo el intervalo, su imagen es <span class="eq">(0; +∞)</span> y no tiene ceros allí. Al acercarse a −2 por izquierda, el cuadrado tiende a cero sin alcanzarlo.</p></details>
-              </div>
-            </div>
-
-            <div data-check="sec-radiografia-cuadratica"></div>
           </section>
 
           <!-- ================================================================
@@ -925,80 +973,86 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                ¿Qué pasa cuando lanzamos un rayo láser recto <span class="eq">g(x) = mx + d</span> hacia una parábola
-                <span class="eq">f(x) = ax<sup>2</sup> + bx + c</span>? Buscar dónde se chocan es pedir que en el mismo valor horizontal <span class="eq">x</span>
-                ambas tengan exactamente la misma altura <span class="eq">y</span>: igualamos <span class="eq">ax<sup>2</sup> + bx + c = mx + d</span>.
-                Al restar <span class="eq">mx + d</span> en ambos lados para dejar un <span class="eq">0</span> a la derecha, nos queda una
-                <strong>nueva ecuación cuadrática diferencia</strong>:
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    ¿Qué pasa cuando lanzamos un rayo láser recto <span class="eq">g(x) = mx + d</span> hacia una parábola
+                    <span class="eq">f(x) = ax<sup>2</sup> + bx + c</span>? Buscar dónde se chocan es pedir que en el mismo valor horizontal <span class="eq">x</span>
+                    ambas tengan exactamente la misma altura <span class="eq">y</span>: igualamos <span class="eq">ax<sup>2</sup> + bx + c = mx + d</span>.
+                    Al restar <span class="eq">mx + d</span> en ambos lados para dejar un <span class="eq">0</span> a la derecha, nos queda una
+                    <strong>nueva ecuación cuadrática diferencia</strong>:
+                  </p>
 
-              <p class="eq">
-                ax<sup>2</sup> + (b &minus; m)x + (c &minus; d) = 0 &emsp;con&emsp; &Delta;<sub>int</sub> = (b &minus; m)<sup>2</sup> &minus; 4a(c &minus; d)
-              </p>
+                  <p class="eq">
+                    ax<sup>2</sup> + (b &minus; m)x + (c &minus; d) = 0 &emsp;con&emsp; &Delta;<sub>int</sub> = (b &minus; m)<sup>2</sup> &minus; 4a(c &minus; d)
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>Cómo usar <span class="eq">&Delta;<sub>int</sub> = 0</span> para cazar rectas tangentes con parámetro <span class="eq">k</span></h4>
-                <p>
-                  El discriminante de intersección <span class="eq">&Delta;<sub>int</sub></span> decide la geometría del encuentro:
-                  si <span class="eq">&Delta;<sub>int</sub> &gt; 0</span> la recta corta en <strong>2 puntos (es secante)</strong>;
-                  si <span class="eq">&Delta;<sub>int</sub> &lt; 0</span> no la toca nunca (<strong>exterior</strong>);
-                  y si <strong><span class="eq">&Delta;<sub>int</sub> = 0</span></strong> se tocan en <strong>1 único punto</strong> y tenemos una
-                  <span class="gloss-term" data-gloss="recta_tangente_parabola">recta tangente a una parábola</span>.
-                </p>
-                <p>
-                  Por ejemplo, para hallar qué pendiente <span class="eq">k</span> hace que la recta <span class="eq">y = kx &minus; 1</span> sea tangente a
-                  <span class="eq">y = x<sup>2</sup> + 2x + 3</span>, igualamos <span class="eq">x<sup>2</sup> + 2x + 3 = kx &minus; 1 &rArr; x<sup>2</sup> + (2 &minus; k)x + 4 = 0</span>.
-                  Exigimos <span class="eq">&Delta;<sub>int</sub> = (2 &minus; k)<sup>2</sup> &minus; 4 &middot; 1 &middot; 4 = 0 &rArr; (2 &minus; k)<sup>2</sup> = 16 &rArr; |2 &minus; k| = 4</span>,
-                  de donde brotan las dos rectas tangentes posibles: <span class="eq">k<sub>1</sub> = &minus;2</span> y <span class="eq">k<sub>2</sub> = 6</span>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>Cómo usar <span class="eq">&Delta;<sub>int</sub> = 0</span> para cazar rectas tangentes con parámetro <span class="eq">k</span></h4>
+                    <p>
+                      El discriminante de intersección <span class="eq">&Delta;<sub>int</sub></span> decide la geometría del encuentro:
+                      si <span class="eq">&Delta;<sub>int</sub> &gt; 0</span> la recta corta en <strong>2 puntos (es secante)</strong>;
+                      si <span class="eq">&Delta;<sub>int</sub> &lt; 0</span> no la toca nunca (<strong>exterior</strong>);
+                      y si <strong><span class="eq">&Delta;<sub>int</sub> = 0</span></strong> se tocan en <strong>1 único punto</strong> y tenemos una
+                      <span class="gloss-term" data-gloss="recta_tangente_parabola">recta tangente a una parábola</span>.
+                    </p>
+                    <p>
+                      Por ejemplo, para hallar qué pendiente <span class="eq">k</span> hace que la recta <span class="eq">y = kx &minus; 1</span> sea tangente a
+                      <span class="eq">y = x<sup>2</sup> + 2x + 3</span>, igualamos <span class="eq">x<sup>2</sup> + 2x + 3 = kx &minus; 1 &rArr; x<sup>2</sup> + (2 &minus; k)x + 4 = 0</span>.
+                      Exigimos <span class="eq">&Delta;<sub>int</sub> = (2 &minus; k)<sup>2</sup> &minus; 4 &middot; 1 &middot; 4 = 0 &rArr; (2 &minus; k)<sup>2</sup> = 16 &rArr; |2 &minus; k| = 4</span>,
+                      de donde brotan las dos rectas tangentes posibles: <span class="eq">k<sub>1</sub> = &minus;2</span> y <span class="eq">k<sub>2</sub> = 6</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec9-interseccion">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec9-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
+              </div>
+
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Antes de variar la ordenada, predecí cuántos puntos quedarán en común. Confirmá el pronóstico formando f − g y estudiando sus ceros.</p>
+
+                <div class="pr-widget" data-widget="interseccion-recta-parabola"></div>
+              </div>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con entregar solo la coordenada <span class="eq">x</span>:</strong> Un punto de intersección en el plano tiene dos coordenadas
+                  <span class="eq">(x; y)</span>. Después de resolver la ecuación cuadrática igualada para hallar <span class="eq">x</span>, reemplazá cada valor
+                  en la ecuación de la recta <span class="eq">y = mx + d</span> para encontrar su altura <span class="eq">y</span> correspondiente.
+                </div>
+
+                <div class="lesson">
+                  <h3>La diferencia explica el tipo de encuentro</h3>
+                  <p>Recuperá la <a href="sistemas.html#sec-metodos-interseccion">igualación de dos alturas a una misma abscisa</a>. En un sistema mixto el grado de la diferencia indica qué herramienta podés usar.</p>
+                  <ol class="lesson-steps">
+                    <li>Para <span class="eq">f(x) = x² − 4x + 4</span> y <span class="eq">g(x) = 2x − 5</span>, la diferencia es <span class="eq">f(x) − g(x) = x² − 6x + 9 = (x − 3)²</span>.</li>
+                    <li>Las alturas coinciden solo en <span class="eq">x = 3</span>. Evaluar <span class="eq">g(3) = 1</span> y <span class="eq">f(3) = 1</span> da el punto <span class="eq">(3; 1)</span>.</li>
+                    <li>La diferencia es positiva a ambos lados del contacto, así que la misma curva queda arriba en ambos lados. Si en cambio igualás <span class="eq">x² + 3x</span> con <span class="eq">x² + 1</span>, los términos de grado 2 se anulan y queda <span class="eq">3x = 1</span>. Hay un único cruce en <span class="eq">(1/3; 10/9)</span>, donde la diferencia lineal cambia de signo.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La regla del discriminante requiere una diferencia de grado 2. Si igualás dos parábolas con el mismo coeficiente principal, revisá el grado efectivo. Una vertical <span class="eq">x = k</span> requiere evaluar <span class="eq">f(k)</span> y no entra en la regla para rectas <span class="eq">y = mx + d</span>.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>Igualá <span class="eq">x² − x</span> con <span class="eq">x² − 3x + 2</span>. La diferencia es <span class="eq">2x − 2</span>. ¿Dónde se encuentran? ¿La diferencia cambia de signo?</p>
+                    <details><summary>Revisar el paso</summary><p>El punto es <span class="eq">(1; 0)</span>. La diferencia lineal es negativa antes de 1 y positiva después, así que las gráficas se cruzan.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Hallá el valor de <span class="eq">t</span> para que la recta <span class="eq">y = 4x + t</span> sea tangente a <span class="eq">y = x²</span>, y comprobá el punto de contacto.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">x² − 4x − t = 0</span> requiere <span class="eq">16 + 4t = 0</span>, así que <span class="eq">t = −4</span>. La diferencia queda <span class="eq">(x − 2)²</span> y ambas alturas valen 4 en <span class="eq">x = 2</span>.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-interseccion-recta-parabola"></div>
               </div>
             </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec9-interseccion">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec9-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Antes de variar la ordenada, predecí cuántos puntos quedarán en común. Confirmá el pronóstico formando f − g y estudiando sus ceros.</p>
-
-              <div class="pr-widget" data-widget="interseccion-recta-parabola"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con entregar solo la coordenada <span class="eq">x</span>:</strong> Un punto de intersección en el plano tiene dos coordenadas
-              <span class="eq">(x; y)</span>. Después de resolver la ecuación cuadrática igualada para hallar <span class="eq">x</span>, reemplazá cada valor
-              en la ecuación de la recta <span class="eq">y = mx + d</span> para encontrar su altura <span class="eq">y</span> correspondiente.
-            </div>
-
-            <div class="lesson">
-              <h3>La diferencia explica el tipo de encuentro</h3>
-              <p>Recuperá la <a href="sistemas.html#sec-metodos-interseccion">igualación de dos alturas a una misma abscisa</a>. En un sistema mixto el grado de la diferencia indica qué herramienta podés usar.</p>
-              <ol class="lesson-steps">
-                <li>Para <span class="eq">f(x) = x² − 4x + 4</span> y <span class="eq">g(x) = 2x − 5</span>, la diferencia es <span class="eq">f(x) − g(x) = x² − 6x + 9 = (x − 3)²</span>.</li>
-                <li>Las alturas coinciden solo en <span class="eq">x = 3</span>. Evaluar <span class="eq">g(3) = 1</span> y <span class="eq">f(3) = 1</span> da el punto <span class="eq">(3; 1)</span>.</li>
-                <li>La diferencia es positiva a ambos lados del contacto, así que la misma curva queda arriba en ambos lados. Si en cambio igualás <span class="eq">x² + 3x</span> con <span class="eq">x² + 1</span>, los términos de grado 2 se anulan y queda <span class="eq">3x = 1</span>. Hay un único cruce en <span class="eq">(1/3; 10/9)</span>, donde la diferencia lineal cambia de signo.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> La regla del discriminante requiere una diferencia de grado 2. Si igualás dos parábolas con el mismo coeficiente principal, revisá el grado efectivo. Una vertical <span class="eq">x = k</span> requiere evaluar <span class="eq">f(k)</span> y no entra en la regla para rectas <span class="eq">y = mx + d</span>.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>Igualá <span class="eq">x² − x</span> con <span class="eq">x² − 3x + 2</span>. La diferencia es <span class="eq">2x − 2</span>. ¿Dónde se encuentran? ¿La diferencia cambia de signo?</p>
-                <details><summary>Revisar el paso</summary><p>El punto es <span class="eq">(1; 0)</span>. La diferencia lineal es negativa antes de 1 y positiva después, así que las gráficas se cruzan.</p></details>
-              </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Hallá el valor de <span class="eq">t</span> para que la recta <span class="eq">y = 4x + t</span> sea tangente a <span class="eq">y = x²</span>, y comprobá el punto de contacto.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p><span class="eq">x² − 4x − t = 0</span> requiere <span class="eq">16 + 4t = 0</span>, así que <span class="eq">t = −4</span>. La diferencia queda <span class="eq">(x − 2)²</span> y ambas alturas valen 4 en <span class="eq">x = 2</span>.</p></details>
-              </div>
-            </div>
-
-            <div data-check="sec-interseccion-recta-parabola"></div>
           </section>
 
           <!-- ================================================================
@@ -1012,82 +1066,88 @@
               </h2>
             </header>
 
-            <div class="quad-prose">
-              <p>
-                En los problemas aplicados nadie te dice «calculá el vértice»; te preguntan <em>«¿cuál es la altura máxima que alcanza el proyectil?»</em>,
-                <em>«¿qué dimensiones maximizan el área del terreno cercado?»</em> o <em>«¿qué corte minimiza la superficie de la pieza?»</em>.
-                En cuanto armás la fórmula y ves que la variable aparece elevada al cuadrado (<span class="eq">x<sup>2</sup></span> o <span class="eq">t<sup>2</sup></span>),
-                si el coeficiente cuadrático es no nulo, la gráfica es una parábola. El <strong>vértice <span class="eq">(x<sub>v</sub>; y<sub>v</sub>)</span></strong> es candidato si pertenece al dominio físico:
-                <span class="eq">x<sub>v</sub></span> responde «para qué valor de la variable ocurre» e <span class="eq">y<sub>v</sub></span> responde «cuánto vale ese máximo o mínimo».
-              </p>
+            <div class="lesson-workbench">
+              <div class="lesson-workbench__intro">
+                <div class="quad-prose">
+                  <p>
+                    En los problemas aplicados nadie te dice «calculá el vértice»; te preguntan <em>«¿cuál es la altura máxima que alcanza el proyectil?»</em>,
+                    <em>«¿qué dimensiones maximizan el área del terreno cercado?»</em> o <em>«¿qué corte minimiza la superficie de la pieza?»</em>.
+                    En cuanto armás la fórmula y ves que la variable aparece elevada al cuadrado (<span class="eq">x<sup>2</sup></span> o <span class="eq">t<sup>2</sup></span>),
+                    si el coeficiente cuadrático es no nulo, la gráfica es una parábola. El <strong>vértice <span class="eq">(x<sub>v</sub>; y<sub>v</sub>)</span></strong> es candidato si pertenece al dominio físico:
+                    <span class="eq">x<sub>v</sub></span> responde «para qué valor de la variable ocurre» e <span class="eq">y<sub>v</sub></span> responde «cuánto vale ese máximo o mínimo».
+                  </p>
 
-              <div class="quad-step-box">
-                <h4>El problema estrella desarmado paso a paso: El cuadrado inscrito en un cuadrado de 16 cm</h4>
-                <p>
-                  Dentro de un cuadrado exterior de <span class="eq">16 cm</span> de lado inscribimos otro cuadrado <span class="eq">MNOP</span> marcando una distancia
-                  <span class="eq">x</span> desde cada esquina. En las cuatro esquinas quedan cuatro triángulos rectángulos idénticos cuyos catetos miden
-                  <span class="eq">x</span> y <span class="eq">16 &minus; x</span>.
-                </p>
-                <p>
-                  Por el Teorema de Pitágoras, el lado <span class="eq">L</span> del cuadrado interior cumple
-                  <span class="eq">L<sup>2</sup> = x<sup>2</sup> + (16 &minus; x)<sup>2</sup></span>. Y como el área del cuadrado interior es justamente
-                  <span class="eq">S(x) = L<sup>2</sup></span>, al desarrollar el binomio obtenemos la función cuadrática sobre su <strong>dominio físico <span class="eq">x &isin; [0; 16]</span></strong>:
-                </p>
-                <p class="eq">
-                  S(x) = x<sup>2</sup> + (256 &minus; 32x + x<sup>2</sup>) = 2x<sup>2</sup> &minus; 32x + 256
-                </p>
-                <p>
-                  Como <span class="eq">a = 2 &gt; 0</span>, la parábola abre hacia arriba y alcanza su <strong>área mínima</strong> en el punto medio
-                  <span class="eq">x<sub>v</sub> = &minus;(&minus;32) / (2 &middot; 2) = 8 cm</span>, donde vale <span class="eq">S(8) = 128 cm<sup>2</sup></span>
-                  (exactamente la mitad del cuadrado exterior). En cambio, el <strong>área máxima</strong> (<span class="eq">256 cm<sup>2</sup></span>) se alcanza en
-                  los bordes del dominio físico: <span class="eq">x = 0 cm</span> o <span class="eq">x = 16 cm</span>.
-                </p>
+                  <div class="quad-step-box">
+                    <h4>El problema estrella desarmado paso a paso: El cuadrado inscrito en un cuadrado de 16 cm</h4>
+                    <p>
+                      Dentro de un cuadrado exterior de <span class="eq">16 cm</span> de lado inscribimos otro cuadrado <span class="eq">MNOP</span> marcando una distancia
+                      <span class="eq">x</span> desde cada esquina. En las cuatro esquinas quedan cuatro triángulos rectángulos idénticos cuyos catetos miden
+                      <span class="eq">x</span> y <span class="eq">16 &minus; x</span>.
+                    </p>
+                    <p>
+                      Por el Teorema de Pitágoras, el lado <span class="eq">L</span> del cuadrado interior cumple
+                      <span class="eq">L<sup>2</sup> = x<sup>2</sup> + (16 &minus; x)<sup>2</sup></span>. Y como el área del cuadrado interior es justamente
+                      <span class="eq">S(x) = L<sup>2</sup></span>, al desarrollar el binomio obtenemos la función cuadrática sobre su <strong>dominio físico <span class="eq">x &isin; [0; 16]</span></strong>:
+                    </p>
+                    <p class="eq">
+                      S(x) = x<sup>2</sup> + (256 &minus; 32x + x<sup>2</sup>) = 2x<sup>2</sup> &minus; 32x + 256
+                    </p>
+                    <p>
+                      Como <span class="eq">a = 2 &gt; 0</span>, la parábola abre hacia arriba y alcanza su <strong>área mínima</strong> en el punto medio
+                      <span class="eq">x<sub>v</sub> = &minus;(&minus;32) / (2 &middot; 2) = 8 cm</span>, donde vale <span class="eq">S(8) = 128 cm<sup>2</sup></span>
+                      (exactamente la mitad del cuadrado exterior). En cambio, el <strong>área máxima</strong> (<span class="eq">256 cm<sup>2</sup></span>) se alcanza en
+                      los bordes del dominio físico: <span class="eq">x = 0 cm</span> o <span class="eq">x = 16 cm</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="vn-trigger-row">
+                  <button type="button" class="pr-btn" data-vn-trigger="sec10-optimizacion">
+                    ¿Por qué pasa esto? · Explicación de Alaska
+                  </button>
+                  <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec10-base">
+                    Base desde cero: lo que nadie te explica
+                  </button>
+                </div>
+              </div>
+
+              <div class="pr-workbench lesson-workbench__panel">
+                <p class="lesson-widget-prompt">Antes de mover el control, predecí qué ocurre si el intervalo deja fuera el vértice. Revisá cuál borde es entonces el mejor y justificá con la monotonía.</p>
+
+                <div class="pr-widget" data-widget="optimizacion-extremos"></div>
+              </div>
+
+              <div class="lesson-workbench__followup">
+                <div class="quad-warning-box">
+                  <strong>Cuidado con confundir <span class="eq">x<sub>v</sub></span> con <span class="eq">y<sub>v</sub></span> en la respuesta final:</strong>
+                  Leé con lupa si el enunciado pregunta <em>«¿cuánto debe medir el corte x?»</em> (respuesta: <span class="eq">x<sub>v</sub> = 8 cm</span>)
+                  o <em>«¿cuál es el área mínima alcanzada?»</em> (respuesta: <span class="eq">y<sub>v</sub> = 128 cm<sup>2</sup></span>).
+                </div>
+
+                <div class="lesson">
+                  <h3>Comparar candidatos dentro del dominio físico</h3>
+                  <p>El extremo en un intervalo cerrado se busca entre sus bordes y el vértice si está incluido. En cada rama de una cuadrática la función es monótona, lo que permite justificar por qué alcanza con comparar esos candidatos.</p>
+                  <ol class="lesson-steps">
+                    <li>Con 24 m de cerco, un rectángulo junto a una pared usa dos lados de ancho <span class="eq">x</span> y uno de largo <span class="eq">24 − 2x</span>. Supongamos que <span class="eq">2 ≤ x ≤ 5</span> por una restricción del terreno.</li>
+                    <li>El área es <span class="eq">A(x) = x(24 − 2x) = −2(x − 6)² + 72</span>. El vértice tiene <span class="eq">x = 6</span> y queda fuera. En el intervalo permitido, acercarse a 6 reduce el cuadrado y aumenta el área.</li>
+                    <li>Compará los extremos incluidos. <span class="eq">A(2) = 40 m²</span> y <span class="eq">A(5) = 70 m²</span>. El máximo realizable es 70 m² con ancho de 5 m y largo de 14 m.</li>
+                  </ol>
+                  <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Un borde excluido puede ser un valor al que te acercás sin alcanzarlo. Con la restricción <span class="eq">2 ≤ x &lt; 5</span>, los 70 m² son un supremo, pero no existe un máximo.</p>
+                  <div class="lesson-practice">
+                    <h4>Completá el razonamiento</h4>
+                    <p>Con el mismo cerco, ahora <span class="eq">2 ≤ x ≤ 8</span>. Evaluá el vértice y ambos bordes para hallar mínimo y máximo.</p>
+                    <details><summary>Revisar el paso</summary><p><span class="eq">A(2) = 40</span>, <span class="eq">A(6) = 72</span> y <span class="eq">A(8) = 64</span>, en m². El mínimo ocurre en 2 y el máximo en 6.</p></details>
+                  </div>
+                  <div class="lesson-practice">
+                    <h4>Resolvé por tu cuenta</h4>
+                    <p>Una pelota a altura <span class="eq">h(t) = −5(t − 2)² + 20</span> se observa solo durante <span class="eq">3 ≤ t ≤ 4</span>. Hallá la mayor altura observada y cuándo sucede.</p>
+                    <details><summary>Ver resolución para autocorregirte</summary><p>El vértice <span class="eq">t = 2</span> está fuera. La altura baja en el intervalo. En <span class="eq">t = 3</span> es 15 m y en <span class="eq">t = 4</span> es 0 m. La mayor observada es 15 m a los 3 s.</p></details>
+                  </div>
+                </div>
+
+                <div data-check="sec-optimizacion-extremos"></div>
               </div>
             </div>
-
-            <div class="vn-trigger-row">
-              <button type="button" class="pr-btn" data-vn-trigger="sec10-optimizacion">
-                ¿Por qué pasa esto? · Explicación de Alaska
-              </button>
-              <button type="button" class="pr-btn pr-btn-secondary" data-vn-trigger="sec10-base">
-                Base desde cero: lo que nadie te explica
-              </button>
-            </div>
-
-            <div class="pr-workbench">
-              <p class="lesson-widget-prompt">Antes de mover el control, predecí qué ocurre si el intervalo deja fuera el vértice. Revisá cuál borde es entonces el mejor y justificá con la monotonía.</p>
-
-              <div class="pr-widget" data-widget="optimizacion-extremos"></div>
-            </div>
-
-            <div class="quad-warning-box">
-              <strong>Cuidado con confundir <span class="eq">x<sub>v</sub></span> con <span class="eq">y<sub>v</sub></span> en la respuesta final:</strong>
-              Leé con lupa si el enunciado pregunta <em>«¿cuánto debe medir el corte x?»</em> (respuesta: <span class="eq">x<sub>v</sub> = 8 cm</span>)
-              o <em>«¿cuál es el área mínima alcanzada?»</em> (respuesta: <span class="eq">y<sub>v</sub> = 128 cm<sup>2</sup></span>).
-            </div>
-
-            <div class="lesson">
-              <h3>Comparar candidatos dentro del dominio físico</h3>
-              <p>El extremo en un intervalo cerrado se busca entre sus bordes y el vértice si está incluido. En cada rama de una cuadrática la función es monótona, lo que permite justificar por qué alcanza con comparar esos candidatos.</p>
-              <ol class="lesson-steps">
-                <li>Con 24 m de cerco, un rectángulo junto a una pared usa dos lados de ancho <span class="eq">x</span> y uno de largo <span class="eq">24 − 2x</span>. Supongamos que <span class="eq">2 ≤ x ≤ 5</span> por una restricción del terreno.</li>
-                <li>El área es <span class="eq">A(x) = x(24 − 2x) = −2(x − 6)² + 72</span>. El vértice tiene <span class="eq">x = 6</span> y queda fuera. En el intervalo permitido, acercarse a 6 reduce el cuadrado y aumenta el área.</li>
-                <li>Compará los extremos incluidos. <span class="eq">A(2) = 40 m²</span> y <span class="eq">A(5) = 70 m²</span>. El máximo realizable es 70 m² con ancho de 5 m y largo de 14 m.</li>
-              </ol>
-              <p class="lesson-conditions"><strong>Condiciones de laboratorio.</strong> Un borde excluido puede ser un valor al que te acercás sin alcanzarlo. Con la restricción <span class="eq">2 ≤ x &lt; 5</span>, los 70 m² son un supremo, pero no existe un máximo.</p>
-              <div class="lesson-practice">
-                <h4>Completá el razonamiento</h4>
-                <p>Con el mismo cerco, ahora <span class="eq">2 ≤ x ≤ 8</span>. Evaluá el vértice y ambos bordes para hallar mínimo y máximo.</p>
-                <details><summary>Revisar el paso</summary><p><span class="eq">A(2) = 40</span>, <span class="eq">A(6) = 72</span> y <span class="eq">A(8) = 64</span>, en m². El mínimo ocurre en 2 y el máximo en 6.</p></details>
-              </div>
-              <div class="lesson-practice">
-                <h4>Resolvé por tu cuenta</h4>
-                <p>Una pelota a altura <span class="eq">h(t) = −5(t − 2)² + 20</span> se observa solo durante <span class="eq">3 ≤ t ≤ 4</span>. Hallá la mayor altura observada y cuándo sucede.</p>
-                <details><summary>Ver resolución para autocorregirte</summary><p>El vértice <span class="eq">t = 2</span> está fuera. La altura baja en el intervalo. En <span class="eq">t = 3</span> es 15 m y en <span class="eq">t = 4</span> es 0 m. La mayor observada es 15 m a los 3 s.</p></details>
-              </div>
-            </div>
-
-            <div data-check="sec-optimizacion-extremos"></div>
           </section>
 
           <!-- ================================================================

@@ -764,10 +764,6 @@ export function initBlackboardController() {
   if (!content) return;
   const menuGlyph = String.fromCodePoint(0x2630);
   const closeGlyph = String.fromCodePoint(0x2715);
-  document.querySelectorAll(".pr-workbench").forEach((workbench) => {
-    const probe = workbench.querySelector(":scope > .pr-probe");
-    if (probe) workbench.insertBefore(probe, workbench.firstElementChild);
-  });
   const badge = h("span", {
     class: "seq-blackboard-toolbar__badge",
     id: "seq-board-badge",
