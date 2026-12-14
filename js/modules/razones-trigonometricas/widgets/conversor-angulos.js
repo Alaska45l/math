@@ -35,8 +35,8 @@ export function initConversorAngulos(host) {
 
   const store = createStore({
     mode: 'deg_to_rad', // 'deg_to_rad' | 'rad_to_deg' | 'arc'
-    angleDeg: 30,
-    radius: 3,
+    angleDeg: 45,
+    radius: 4,
   });
 
   const predictBox = createPredictBox({
@@ -98,31 +98,31 @@ export function initConversorAngulos(host) {
   );
 
   const PRESETS = [
-    ['p30', '30° (π/6)'],
-    ['p70', '70° (7π/18)'],
-    ['p120', '120° 30\' (241π/360)'],
-    ['p1rad', '1 rad (s = r)'],
-    ['p3rad', '3 rad (171° 53\' 14")'],
+    ['p45', '45°'],
+    ['p70', '70°'],
+    ['p135', '135° 30\''],
+    ['p1rad', '1 rad'],
+    ['p2rad', '2 rad'],
   ];
 
   const setPresetChip = addChips(
     board.controls,
     PRESETS,
-    'p30',
+    'p45',
     (id) => {
       playClick();
       predictBox.notifyInteraction();
-      if (id === 'p30') {
-        store.set({ angleDeg: 30, radius: 3 });
+      if (id === 'p45') {
+        store.set({ angleDeg: 45, radius: 4 });
       } else if (id === 'p70') {
         store.set({ angleDeg: 70 });
-      } else if (id === 'p120') {
-        store.set({ angleDeg: 120.5 });
+      } else if (id === 'p135') {
+        store.set({ angleDeg: 135.5 });
       } else if (id === 'p1rad') {
         store.set({ mode: 'arc', angleDeg: ONE_RAD_DEG });
         setModeChip('arc');
-      } else if (id === 'p3rad') {
-        store.set({ mode: 'rad_to_deg', angleDeg: (3 * 180) / Math.PI });
+      } else if (id === 'p2rad') {
+        store.set({ mode: 'rad_to_deg', angleDeg: (2 * 180) / Math.PI });
         setModeChip('rad_to_deg');
       }
       const st = store.get();
@@ -139,7 +139,7 @@ export function initConversorAngulos(host) {
     'Ángulo central θ (°)',
     0,
     360,
-    30,
+    45,
     1,
     (v) => `${fmtNumberEsAR(v, 1)}°`
   );
@@ -150,7 +150,7 @@ export function initConversorAngulos(host) {
     'Radio r (cm)',
     1,
     10,
-    3,
+    4,
     0.5,
     (v) => `${fmtNumberEsAR(v, 1)} cm`
   );
@@ -162,13 +162,13 @@ export function initConversorAngulos(host) {
 
   const btnReset = button('Reiniciar', 'reset', () => {
     playClick();
-    store.set({ mode: 'deg_to_rad', angleDeg: 30, radius: 3 });
+    store.set({ mode: 'deg_to_rad', angleDeg: 45, radius: 4 });
     setModeChip('deg_to_rad');
-    setPresetChip('p30');
-    sliderAngle.input.value = '30';
-    sliderAngle.output.textContent = '30°';
-    sliderR.input.value = '3';
-    sliderR.output.textContent = '3 cm';
+    setPresetChip('p45');
+    sliderAngle.input.value = '45';
+    sliderAngle.output.textContent = '45°';
+    sliderR.input.value = '4';
+    sliderR.output.textContent = '4 cm';
   });
   board.actions.append(btnReset);
 

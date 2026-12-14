@@ -1,7 +1,7 @@
 /**
  * Widget 8 · radiografia-cuadratica.js
  * Visor de Rayos X Cartesiano con 4 lentes interactivos:
- * 1) Imagen en Eje Y, 2) Monotonía I↑/I↓ en Eje X, 3) Signos C₀/C⁺/C⁻, 4) Prueba Horizontal y Rama Inversa.
+ * 1) Imagen en Eje Y, 2) Monotonía I↑/I↓ en Eje X, 3) Signos Z(f)/C⁺/C⁻, 4) Prueba Horizontal y Rama Inversa.
  */
 
 import { h, s, clear } from '../../../core/dom.js';
@@ -26,7 +26,7 @@ const PRESETS = [
 const LENSES = [
   { id: 'image', label: 'Lente 1 · Imagen en Eje Y (corchete cerrado)' },
   { id: 'monotonicity', label: 'Lente 2 · Monotonía I↑ / I↓ en Eje X' },
-  { id: 'signs', label: 'Lente 3 · Signos C₀ / C⁺ / C⁻' },
+  { id: 'signs', label: 'Lente 3 · Signos Z(f) / C⁺ / C⁻' },
   { id: 'bijectivity', label: 'Lente 4 · Prueba Horizontal y Rama Inversa' },
 ];
 
@@ -299,7 +299,7 @@ export function initRadiografiaCuadratica(host) {
           })
         );
       }
-      readoutLine1.textContent = `Lente Signos: C₀ = ${ana.C0} · C⁺ = ${ana.CPlus} · C⁻ = ${ana.CMinus}`;
+      readoutLine1.textContent = `Lente Signos: Z(f) = ${ana.C0} · C⁺ = ${ana.CPlus} · C⁻ = ${ana.CMinus}`;
       readoutLine2.textContent =
         ana.roots.length === 1
           ? `Ojo: en x = ${fmtNumClean(ana.roots[0])} la función vale 0 (rebota), por lo que debemos excluir ese punto de ${

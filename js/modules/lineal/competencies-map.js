@@ -23,7 +23,7 @@ export const LIN_COMPETENCIES = Object.freeze([
     order: 1,
     title: 'Definición, pendiente entre dos puntos, recta vertical y estudio completo',
     description:
-      'Interpreta f(x) = mx + b, calcula m = (y₂ − y₁)/(x₂ − x₁) distinguiendo rectas verticales sin pendiente (x₁ = x₂) y realiza el estudio analítico completo (Dom, Im, C₀, C⁺, C⁻, monotonía y biyectividad).',
+      'Interpreta f(x) = mx + b, calcula m = (y₂ − y₁)/(x₂ − x₁) distinguiendo rectas verticales sin pendiente (x₁ = x₂) y realiza el estudio analítico completo (Dom, Im, Z(f), C⁺, C⁻, monotonía y biyectividad).',
     prerequisiteIds: [],
     diagnosticIds: [
       'inverted_slope_dx_over_dy',
@@ -89,7 +89,7 @@ export const LIN_COMPETENCIES = Object.freeze([
     order: 5,
     title: 'Modelización lineal en contexto y función lineal por tramos',
     description:
-      'Traduce situaciones reales a modelos lineales, evalúa restricciones de dominio físico y analiza funciones definidas por tramos lineales (Dom, Im, C₀, C⁺, C⁻, saltos y biyectividad).',
+      'Traduce situaciones reales a modelos lineales, evalúa restricciones de dominio físico y analiza funciones definidas por tramos lineales (Dom, Im, Z(f), C⁺, C⁻, saltos y biyectividad).',
     prerequisiteIds: ['linear.definition_slope_and_intercept'],
     diagnosticIds: ['piecewise_boundary_inclusion_error', 'confused_x_and_y_in_linear_sets'],
     exerciseFamilies: ['piecewise_linear_eval_and_image', 'linear_modeling_context'],

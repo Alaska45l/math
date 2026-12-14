@@ -708,7 +708,7 @@ export const CHECKS_DATA = {
       diagnosticIds: ['used_yv_for_monotonicity_or_open_image'],
       kind: 'set',
       prompt:
-        'Dada la función cuadrática en forma factorizada f(x) = −2(x + 1)(x − 5), determiná su conjunto de ceros C₀ escribiendo las raíces entre llaves:',
+        'Dada la función cuadrática en forma factorizada f(x) = −2(x + 1)(x − 5), determiná su conjunto de ceros Z(f) escribiendo las raíces entre llaves:',
       expected: '{-1; 5}',
       placeholder: 'Ej: {-4; 7}',
       diagContext: { target: 'roots', a: -2, b: 8, c: 10, xv: 2, yv: 18 },
@@ -718,7 +718,7 @@ export const CHECKS_DATA = {
         'Escribí ambas soluciones encontradas entre llaves { ... } ordenadas de menor a mayor y separadas por punto y coma.',
       ],
       solution:
-        'Los factores se anulan en x = −1 y x = 5, por lo que el conjunto de ceros es C₀ = {−1; 5}.',
+        'Los factores se anulan en x = −1 y x = 5, por lo que Z(f) = {−1; 5}.',
     },
     {
       id: 'sec8-q2',

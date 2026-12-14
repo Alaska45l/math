@@ -31,7 +31,7 @@ export const VN_SCRIPTS = {
     balloon(
       'lentes-brillo',
       'La aduana del dominio',
-      'Antes de tachar cualquier paréntesis en (x<sup>2</sup> − 9)/(x − 3), anotá los valores prohibidos del denominador original. Aunque simplifiques a x + 3, en x = 3 la fórmula original sigue rota.',
+      'En [(x + 7)(x − 2)]/(x + 7), antes de cancelar anotá que x = −7 está prohibido. La regla corta es x − 2, pero solo donde existía el cociente original.',
       '[data-widget="inspector-dominio"]'
     ),
     balloon(
@@ -47,7 +47,7 @@ export const VN_SCRIPTS = {
     balloon(
       'complice',
       'Cuidado al dividir fracciones',
-      'Al dividir P/Q por R/S invertís la segunda fracción y multiplicás por S/R. Por eso el dominio excluye las raíces de Q, las de S y también las de R.'
+      'Antes de dividir P/Q por R/S, verificá que Q y S no valgan cero y que R/S tampoco valga cero. Solo entonces podés invertir el divisor.'
     ),
   ],
 
@@ -65,12 +65,12 @@ export const VN_SCRIPTS = {
     balloon(
       'pensativa',
       'Factorizar antes de mirar',
-      'Tu primer movimiento siempre es factorizar numerador y denominador. Recién cuando todo quedó escrito como multiplicación de paréntesis aparecen los factores comunes.'
+      'Si buscás reducir un cociente, factorizar suele revelar qué divide a todo el numerador y a todo el denominador. Antes fijá dónde existe la expresión original.'
     ),
     balloon(
       'evaluando',
       'La etiqueta que no se borra',
-      'Si cancelás (x − 3) arriba y abajo, la expresión se vuelve más cómoda para operar, pero lleva una etiqueta pegada: válida para x ≠ 3.'
+      'Cancelar un factor no borra la etiqueta del dominio original. Por ejemplo, cancelar (x + 7) nunca permite reincorporar x = −7.'
     ),
     balloon(
       'feliz',
@@ -91,22 +91,22 @@ export const VN_SCRIPTS = {
     balloon(
       'panico',
       'La trampa de multiplicar por cero',
-      'Multiplicar ambos miembros por M(x) puede fabricar soluciones que anulan el denominador original. Si al resolver el numerador aparece x = 1 cuando (x − 1) estaba abajo, se descarta sin piedad.'
+      'Multiplicar por M(x) es reversible en el dominio original porque allí M(x) no es cero. Si el despeje da x = −4 pero había un denominador x + 4, esa candidata queda afuera.'
     ),
     balloon(
       'sospecha',
-      'Nunca pases multiplicando en inecuaciones',
-      'En una inecuación como 7/(x + 6) ≤ 1 no podés pasar (x + 6) multiplicando al otro lado, porque no sabés si es positivo o negativo y si da vuelta la desigualdad.'
+      'Multiplicar requiere conocer el signo',
+      'Si multiplicás por una expresión que cambia de signo, separá los casos: con factor positivo conservás el sentido y con factor negativo lo invertís. Si es un denominador, donde vale cero la expresión original no existe.'
     ),
     balloon(
       'explicando',
       'Llevar todo a cero y estudiar signos',
-      'Restás 1, juntás todo en una única fracción (1 − x)/(x + 6) ≤ 0 y estudiás el signo de arriba y abajo en cada intervalo separado por las raíces.'
+      'En (x − 8)/(x + 4) > 0, marcá −4 y 8. Hay signo positivo fuera del intervalo entre esos valores y negativo dentro; −4 no existe y el cero en 8 no satisface >.'
     ),
     balloon(
       'lentes-brillo',
-      'Polos siempre abiertos',
-      'Aunque la inecuación diga ≤ o ≥, las raíces del denominador jamás entran en la solución. Un polo siempre lleva paréntesis abierto porque dividir por cero no existe.'
+      'El dominio pone el primer límite',
+      'Aunque la inecuación diga ≤ o ≥, los ceros del denominador original no entran. Aun si al simplificar se cancela el factor, la entrada sigue excluida.'
     ),
   ],
 
@@ -129,12 +129,12 @@ export const VN_SCRIPTS = {
     balloon(
       'evaluando',
       'Signo de un cociente',
-      'Para saber si N(x)/D(x) es positivo o negativo en un intervalo, elegí un número de prueba cualquiera de ese tramo y aplicá la regla de signos.'
+      'Entre ceros del numerador y exclusiones del denominador, un cociente de polinomios no puede cambiar de signo. En cada tramo alcanza con probar una entrada para fijar el signo.'
     ),
     balloon(
       'complice',
       'Corchete o paréntesis',
-      'Las raíces del numerador pueden llevar corchete si el signo es ≤ o ≥; las raíces del denominador llevan paréntesis abierto siempre, sin excepciones.'
+      'Con ≤ o ≥ entran los ceros que pertenecen al dominio. Si un valor anula también el denominador original, no entra. A veces un cero permitido es un punto aislado de la solución.'
     ),
   ],
 
@@ -145,18 +145,18 @@ export const VN_SCRIPTS = {
     balloon(
       'sospecha',
       'No todo cero abajo es asíntota',
-      'Compará (x<sup>2</sup> − 1)/(x − 1) con (x − 1)/(x − 1)<sup>2</sup>. En las dos funciones x = 1 anula arriba y abajo al mismo tiempo, pero sus gráficas hacen cosas opuestas.',
+      'En [(x + 4)(2x − 1)]/(x + 4) y en (x + 4)/(x + 4)<sup>3</sup>, los dos cocientes excluyen −4. En el segundo queda abajo un cuadrado: al acercarnos a −4, la altura sube sin cota de ambos lados.',
       '[data-widget="agujero-asintota"]'
     ),
     balloon(
       'explicando',
       'Duelo de multiplicidades',
-      'Gana quien tiene más copias del factor (x − a): si mult<sub>P</sub>(a) ≥ mult<sub>Q</sub>(a), el factor de abajo se cancela por completo y queda un punto agujero evitable.'
+      'Si el denominador se anula en a y el numerador contiene al menos tantas copias del factor (x − a), el factor desaparece del denominador reducido. La altura se acerca a un valor finito pero a sigue excluido.'
     ),
     balloon(
       'lentes-brillo',
       '¿Dónde queda el agujero?',
-      'La altura del hueco no se lee haciendo 0/0: se evalúa la fórmula simplificada en x = a. En (x<sup>2</sup> − 1)/(x − 1), simplificás a x + 1 y el agujero cae en (1; 2).'
+      'El primer cociente de la comparación queda como 2x − 1 para x ≠ −4. Su altura se acerca a −9, pero la entrada −4 no existe: queda un agujero en (−4; −9).'
     ),
     balloon(
       'evaluando',
@@ -166,7 +166,7 @@ export const VN_SCRIPTS = {
     balloon(
       'eureka',
       'Agujero sobre el eje X no es raíz',
-      'En 2x<sup>2</sup>/(x<sup>2</sup> + x), x = 0 deja un agujero en (0; 0). Como 0 no pertenece al dominio, no entra en C<sub>0</sub>: esa función tiene C<sub>0</sub> = ∅.'
+      'El cociente [(x + 4)<sup>2</sup>(x − 7)]/(x + 4) coincide con (x + 4)(x − 7) fuera de −4. Solo 7 es un cero de la función: la otra entrada no existe, aunque el agujero quede sobre el eje X.'
     ),
   ],
 
@@ -178,13 +178,13 @@ export const VN_SCRIPTS = {
     ),
     balloon(
       'explicando',
-      'La sonda numérica no miente',
-      'Si probás x = 1,01 y x = 0,99 y los resultados se quedan cerca de 2, hay un agujero en (1; 2). Si saltan a 100 y −100, hay una pared vertical infranqueable.'
+      'La sonda da pistas, no demuestra',
+      'Acercá la sonda varias veces por izquierda y por derecha. El patrón te permite conjeturar un hueco o un polo; dos valores cercanos, por muy grandes que sean, no prueban ninguno de los dos.'
     ),
     balloon(
       'pensativa',
       '¿Cuándo dos funciones son iguales?',
-      'No alcanza con que tengan la misma fórmula simplificada: deben tener exactamente el mismo dominio. Por eso (x<sup>2</sup> − 6x + 9)/(x − 3) y x − 3 son funciones distintas.'
+      'Con codominio común, dos funciones son iguales si tienen el mismo dominio y dan el mismo valor en cada entrada. (x<sup>2</sup> − 25)/(x + 5) y x − 5 coinciden para x ≠ −5, pero la segunda sí acepta −5.'
     ),
     balloon(
       'base',
@@ -205,23 +205,23 @@ export const VN_SCRIPTS = {
     balloon(
       'base',
       'Mirar los grados al infinito',
-      'Cuando |x| se vuelve enorme, solo mandan los términos de mayor grado de P(x) y Q(x). El cociente completo termina comportándose como la razón entre sus líderes.'
+      'Dividir arriba y abajo por la mayor potencia del denominador hace visibles los términos que tienden a cero. Los grados te dicen qué queda y si el cociente se aproxima a una altura fija.'
     ),
     balloon(
       'explicando',
       'Los tres casos por grado',
-      'Si gr(P) < gr(Q), la curva se aplasta sobre y = 0. Si gr(P) = gr(Q), tiende al cociente a<sub>n</sub>/b<sub>m</sub>. Si gr(P) > gr(Q), no hay asíntota horizontal.'
+      'Para polinomios no nulos P y Q: si gana el grado de abajo, el cociente tiende a 0; si empatan, tiende a la razón de sus coeficientes principales. Si gana el de arriba, no hay asíntota horizontal.'
     ),
     balloon(
       'lentes-brillo',
       'Denominador desordenado',
-      'En (2x + 1)/(3 − x) no leas 2/3 por mirar el primer número de abajo. Ordenado es (−x + 3), así que el coeficiente principal de abajo es −1 y la A.H. es y = −2.',
+      'En (−3x<sup>2</sup> + 7)/(9 + 2x<sup>2</sup>), el primer número de abajo no es el coeficiente principal. Dividí por x<sup>2</sup>: cuando |x| crece, el cociente se acerca a −3/2.',
       '[data-widget="explorador-asintotas"]'
     ),
     balloon(
       'evaluando',
       'La imagen y los huecos',
-      'En una homográfica sin huecos, la asíntota horizontal y = a/c queda fuera de la imagen. Y si la curva tiene un agujero cuya altura no se repite en otro x, ese y también sale de Im(f).'
+      'En L + C/(x − p), con C distinto de 0, la salida nunca es L. No es una regla para toda asíntota horizontal. Un agujero tampoco elimina una altura si otra entrada sí la alcanza.'
     ),
     balloon(
       'complice',
@@ -249,7 +249,7 @@ export const VN_SCRIPTS = {
     balloon(
       'evaluando',
       'Reconstruir desde un gráfico',
-      'De un gráfico de homográfica leés dos rectas punteadas enseguida: la vertical fija el cero del denominador y la horizontal fija la razón de coeficientes principales.'
+      'En la gráfica de una homográfica no constante, las asíntotas te dan una entrada excluida y la altura lejana. Para reconstruir la regla, además necesitás una altura en alguna entrada admitida.'
     ),
     balloon(
       'feliz',
@@ -265,12 +265,12 @@ export const VN_SCRIPTS = {
     balloon(
       'base',
       'La paridad del índice manda',
-      'En k · <sup>n</sup>√g(x), si n es impar el radicando puede ser negativo sin problema en ℝ. Si n es par, exigimos g(x) ≥ 0, y si la raíz divide abajo, exigimos g(x) > 0.'
+      'Una raíz de índice impar admite radicandos negativos. Si el índice es par, el radicando existente debe ser no negativo. Si la raíz par es el denominador entero, el radicando debe ser positivo para no dividir por cero.'
     ),
     balloon(
       'sospecha',
       'Ojo con el signo menos en el radicando',
-      'Para hallar el dominio de √(3 − x) planteás 3 − x ≥ 0. Al despejar −x ≥ −3 y multiplicar o dividir por −1, el sentido cambia a x ≤ 3: queda (−∞; 3].'
+      'Para √(8 − 2x), pedí 8 − 2x ≥ 0. Dividí −2x ≥ −8 por −2 y se invierte el signo: x ≤ 4. El extremo entra porque √0 existe.'
     ),
     balloon(
       'colapso',
@@ -280,13 +280,13 @@ export const VN_SCRIPTS = {
     balloon(
       'lentes-brillo',
       'El nacimiento de raíces extraviadas',
-      'Al resolver √(x + 6) = x elevando al cuadrado, resolvés también la rama fantasma −√(x + 6) = x. Ahí aparece x = −2, que hace 2 = −2 y debe descartarse.',
+      'Al cuadrar √(x + 8) = 4 − x aparecen x = 1 y x = 8. En 1 ambos miembros dan 3; en 8 dan 4 y −4. Los cuadrados coinciden, pero la ecuación original solo se cumple en 1.',
       '[data-widget="ecuaciones-irracionales"]'
     ),
     balloon(
       'eureka',
       'Verificación obligatoria al final',
-      'En toda ecuación irracional de índice par comprobá dos filtros sobre cada candidato: que viva dentro del dominio del radicando y que el miembro derecho sea ≥ 0.'
+      'Después de aislar una raíz de índice par, el radicando debe existir y ser no negativo, y el otro miembro debe ser no negativo. Si obtuviste candidatos al cuadrar, cotejalos con la ecuación original.'
     ),
   ],
 
@@ -299,7 +299,7 @@ export const VN_SCRIPTS = {
     balloon(
       'explicando',
       'Desigualdades cuadráticas en el radicando',
-      'Si adentro de una raíz cuadrada tenés x<sup>2</sup> − 6x + 8, primero buscás las raíces 2 y 4, y después te quedás con las zonas donde la parábola está arriba o sobre el eje X.'
+      'Si el radicando es (3 − x)(x + 4), buscá dónde el producto no es negativo. La parábola abre hacia abajo y corta en −4 y 3: el dominio de la raíz es [−4; 3].'
     ),
     balloon(
       'pensativa',
@@ -314,7 +314,7 @@ export const VN_SCRIPTS = {
     balloon(
       'feliz',
       'Mirá la rama fantasma en rosa',
-      'En el pizarrón de ecuaciones podés ver punteada en rosa la rama −√g(x): justo ahí es donde chocan las soluciones extraviadas.'
+      'En el pizarrón, la curva rosa muestra −√g(x). Una intersección con esa rama puede explicar una candidata extraviada; comprobá qué pasa con la raíz principal antes de descartarla.'
     ),
   ],
 
@@ -325,22 +325,22 @@ export const VN_SCRIPTS = {
     balloon(
       'explicando',
       'El punto de partida de la semirrecta curva',
-      'Toda gráfica de f(x) = k · √(ax + b) + c arranca en el punto donde el radicando vale 0: allí x = −b/a y la altura vale c. Ese vértice fija a la vez el borde del dominio y el de la imagen.'
+      'Si a no es cero, la gráfica de k · √(ax + b) + c empieza en x = −b/a, a altura c. Si a = 0, el radicando es constante: la fórmula es constante si b ≥ 0 y no existe en ℝ si b < 0.'
     ),
     balloon(
       'pensativa',
       'El techo o el piso en la imagen',
-      'Como √(ax + b) ≥ 0, si k > 0 sumás desde c hacia arriba y la imagen es [c; +∞). Si k < 0 (como en 2 − √(x + 1)), restás desde c hacia abajo y la imagen es (−∞; 2].'
+      'Cuando a no es cero y usás todo el dominio natural, la raíz recorre [0; +∞). Si k es positivo, la imagen es [c; +∞); si es negativo, (−∞; c]. Con k = 0 solo queda c donde la raíz existe.'
     ),
     balloon(
       'evaluando',
       'Reflexión horizontal cuando a < 0',
-      'En 2 − √(3 − x) el coeficiente de x dentro de la raíz es −1: la curva arranca en (3; 2) y crece hacia la izquierda en (−∞; 3], bajando desde 2 hacia −∞.'
+      'En 1 + 3√(12 − 2x), el radicando se anula en 6 y el dominio se extiende a la izquierda. Ahí la altura inicial es 1; al movernos hacia valores de x cada vez menores, la altura sube sin cota.'
     ),
     balloon(
       'sospecha',
       'Funciones por tramos mixtas',
-      'Cuando combinás una rama racional como 1/x para x < 0 con √x para x ∈ [0; 9], respetá estrictamente dónde cada borde está abierto o cerrado para no violar la unicidad.'
+      'Si una regla devuelve −2 para x < 0 y otra devuelve 1 + x para 0 ≤ x ≤ 2, las salidas son {−2} y [1; 3]. Aunque no haya corte en el dominio, hay un salto entre las alturas que pueden salir.'
     ),
     balloon(
       'orgullosa',
@@ -363,12 +363,12 @@ export const VN_SCRIPTS = {
     balloon(
       'pensativa',
       '¿Siempre corta al eje X?',
-      'No siempre. Si f(x) = 3 + √(x + 1), arranca en altura 3 y solo sube: jamás baja hasta y = 0, así que C<sub>0</sub> = ∅.'
+      'No siempre. Si f(x) = 3 + √(x + 1), arranca en altura 3 y solo sube: jamás baja hasta y = 0, así que Z(f) = ∅.'
     ),
     balloon(
       'evaluando',
       'Coser tramos sin superposiciones',
-      'En una función por partes, un mismo valor de x nunca puede pertenecer a dos tramos cerrados a distinta altura. Un borde va cerrado con corchete y el otro abierto o en otro x.'
+      'Si dos tramos incluyen la misma entrada, sus reglas deben dar el mismo valor allí. Con dos alturas distintas no habría función. Mirá por separado qué ocurre en la frontera de entrada y en la de salida.'
     ),
     balloon(
       'feliz',
@@ -414,7 +414,7 @@ export const DIAGNOSE_REACTIONS = Object.freeze({
   even_vs_odd_radical_domain_confusion: {
     pose: 'sospecha',
     tag: 'Paridad del índice',
-    text: 'Índice par exige radicando ≥ 0 (o > 0 si está en el denominador, invirtiendo al dividir por negativo); índice impar no restringe el signo.',
+    text: 'Para un índice par, el radicando tiene que existir y ser no negativo. Para uno impar puede ser negativo. Si hay división, el denominador entero además tiene que ser distinto de cero.',
   },
   accepted_extraneous_squaring_root: {
     pose: 'lentes-brillo',
@@ -429,7 +429,7 @@ export const DIAGNOSE_REACTIONS = Object.freeze({
   wrong_radical_image_or_piecewise_bound: {
     pose: 'pensativa',
     tag: 'Imagen y bordes',
-    text: 'Acordate de que √g(x) ≥ 0 acota la imagen en [c; +∞) si k > 0 o (−∞; c] si k < 0, y revisá corchetes abiertos/cerrados en tramos.',
+    text: 'Que √g(x) nunca sea negativa da una cota; no garantiza que todas las alturas de ese lado se alcancen. Revisá qué entradas admite cada tramo y qué alturas devuelve.',
   },
   domain_mismatch: {
     pose: 'lentes-brillo',
@@ -452,16 +452,16 @@ export const STREAK_REACTIONS = Object.freeze({
   2: {
     pose: 'feliz',
     tag: 'Racha ×2',
-    text: 'Dos seguidas sin pistas ni ayuda. Ya tenés el radar de dominios bien calibrado.',
+    text: 'Dos seguidas sin abrir pistas. Antes del próximo, probá justificar por qué una entrada queda afuera.',
   },
   4: {
     pose: 'orgullosa',
     tag: 'Racha ×4',
-    text: 'Cuatro al hilo en forma independiente. Ni agujeros ni soluciones extraviadas te hacen pisar el palito.',
+    text: 'Cuatro al hilo sin abrir pistas. Cambiá de familia y fijate qué decisiones se mantienen.',
   },
   6: {
     pose: 'eureka',
     tag: 'Racha ×6',
-    text: 'Seis seguidas sin ayudas. Dominás racionales e irracionales con rigor completo de Exactas.',
+    text: 'Seis seguidas sin abrir pistas. Para ir más allá del entrenador, probá un problema donde no se anuncie qué método usar.',
   },
 });

@@ -97,7 +97,7 @@ function triggerVnScript(vn, script, title = '') {
 const RATIONAL_TOKEN_NOTES = {
   num: {
     label: 'Numerador P(x)',
-    note: 'Sus raíces reales pertenecen a C₀ solo si NO anulan al denominador Q(x). Si se cancela con igual o mayor multiplicidad, produce un punto agujero.',
+    note: 'Sus raíces reales pertenecen a Z(f) solo si NO anulan al denominador Q(x). Si se cancela con igual o mayor multiplicidad, produce un punto agujero.',
   },
   den: {
     label: 'Denominador Q(x) ≠ 0',

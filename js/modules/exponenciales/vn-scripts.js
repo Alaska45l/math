@@ -785,7 +785,7 @@ export const VN_SCRIPTS = {
     line(
       "base",
       "Anotar con la notación de Exactas",
-      `En Exactas cuidamos la notación: los intervalos van siempre separados con punto y coma <span class="eq">(a; b)</span> para no confundirlos jamás con números decimales, y las raíces aisladas van escritas entre llaves <span class="eq">C<sub>0</sub> = { x<sub>0</sub> }</span>.`
+      `En Exactas cuidamos la notación: los intervalos van siempre separados con punto y coma <span class="eq">(a; b)</span> para no confundirlos jamás con números decimales, y las raíces aisladas van escritas entre llaves <span class="eq">Z(f) = { x<sub>0</sub> }</span>.`
     ),
     line(
       "feliz",

@@ -388,7 +388,7 @@ export const VN_SCRIPTS = {
     balloon(
       'explicando',
       'Cuando Δ es negativo',
-      'Y si Δ < 0, en los números reales no existe la raíz cuadrada de un negativo: eso significa geométricamente que la parábola flota entera por encima o por debajo del eje X sin cortarlo jamás, dándote conjunto de ceros vacío C₀ = ∅.'
+      'Y si Δ < 0, en los números reales no existe la raíz cuadrada de un negativo: eso significa geométricamente que la parábola flota entera por encima o por debajo del eje X sin cortarlo jamás, dándote conjunto de ceros vacío Z(f) = ∅.'
     ),
     balloon(
       'orgullosa',

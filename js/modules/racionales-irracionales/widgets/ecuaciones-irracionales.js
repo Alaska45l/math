@@ -31,7 +31,7 @@ import {
 } from '../logic.js';
 
 const EQ_PRESETS = [
-  ['eq_6', '√(x + 6) = x'],
+  ['eq_6', '√(x + 2) = 4 − x'],
   ['eq_2x3', '√(2x − 3) = x − 3'],
   ['eq_neg', '√(x − 1) = −5'],
   ['eq_odd', '∛(2x + 2) = 2'],
@@ -39,10 +39,10 @@ const EQ_PRESETS = [
 
 const GRAPH_PRESETS = [
   ['gr_ej14', '2 − √(x + 1)'],
-  ['gr_ej21', '2 − √(3 − x)'],
-  ['gr_ej17g', '3 − √(7x − 1)'],
+  ['gr_ej21', '4 − 2√(2 − x)'],
+  ['gr_ej17g', '2 − √(3x + 1)'],
   ['pw_15a', 'Tramos A (cuad + lineal)'],
-  ['pw_15b', 'Tramos B (1/x y √x)'],
+  ['pw_15b', 'Tramos B (−1/x y √x − 3)'],
 ];
 
 function getEqSpec(eqId) {
@@ -80,12 +80,12 @@ function getEqSpec(eqId) {
     };
   }
   return {
-    title: '√(x + 6) = x',
+    title: '√(x + 2) = 4 − x',
     index: 2,
     k: 1,
     d: 0,
-    gCoeffs: [6, 1],
-    rhsCoeffs: [0, 1],
+    gCoeffs: [2, 1],
+    rhsCoeffs: [4, -1],
     xRange: [-7, 7],
   };
 }
@@ -119,30 +119,30 @@ function getPiecewiseSpec(presetId) {
       ],
     };
   }
-  // pw_15b: g(x) = 1/x if x < 0; sqrt(x) if x in [0; 9]
+  // pw_15b: g(x) = -1/x if x < 0; sqrt(x) - 3 if x in [0; 4]
   return {
-    title: 'g(x) = { 1/x si x < 0;  √x si x ∈ [0; 9] }',
-    domText: '(−∞; 9]',
-    imText: '(−∞; 3]',
+    title: 'g(x) = { −1/x si x < 0;  √x − 3 si x ∈ [0; 4] }',
+    domText: '(−∞; 4]',
+    imText: '[−3; −1] ∪ (0; +∞)',
     pieces: [
       {
         minX: -Infinity,
         maxX: 0,
         minInclusive: false,
         maxInclusive: false,
-        fn: (x) => (Math.abs(x) < 1e-9 ? NaN : 1 / x),
+        fn: (x) => (Math.abs(x) < 1e-9 ? NaN : -1 / x),
       },
       {
         minX: 0,
-        maxX: 9,
+        maxX: 4,
         minInclusive: true,
         maxInclusive: true,
-        fn: (x) => (x < 0 ? NaN : Math.sqrt(x)),
+        fn: (x) => (x < 0 ? NaN : Math.sqrt(x) - 3),
       },
     ],
     endpoints: [
-      { x: 0, y: 0, closed: true },
-      { x: 9, y: 3, closed: true },
+      { x: 0, y: -3, closed: true },
+      { x: 4, y: -1, closed: true },
     ],
   };
 }
@@ -164,39 +164,39 @@ export function initEcuacionesIrracionales(host) {
     mode: 'equations', // 'equations' | 'graphs'
     eqId: 'eq_6',
     graphId: 'gr_ej21',
-    k: -1,
+    k: -2,
     a: -1,
-    b: 3,
-    c: 2,
+    b: 2,
+    c: 4,
     probeX: 1,
   });
 
   const predictBox = createPredictBox({
     classPrefix: 'ri',
     prompt:
-      'Al resolver √(x + 6) = x elevando ambos lados al cuadrado resultan x = 3 y x = −2. ¿Ambas raíces resuelven la ecuación original?',
+      'Al cuadrar √(x + 2) = 4 − x aparecen x = 2 y x = 7 como candidatas. ¿Cuáles verifican la ecuación original?',
     options: [
       {
-        label: 'Sí: ambas anulan x² − x − 6 = 0, así que S = {−2; 3}',
+        label: 'Ambas: x = 2 y x = 7 anulan x² − 9x + 14',
         correct: false,
         explanation:
-          'Elevar al cuadrado mezcla la rama real +√(x + 6) con la rama fantasma −√(x + 6). En x = −2 queda √4 = 2 ≠ −2: es solución extraviada.',
+          'No alcanza con igualar los cuadrados: en x = 7 la raíz vale 3 y el otro miembro vale −3.',
       },
       {
-        label: 'No: solo x = 3 verifica √9 = 3; x = −2 es extraviada porque da 2 = −2',
+        label: 'Solo x = 2: ambos miembros valen 2',
         correct: true,
         explanation:
-          '¡Exacto! La raíz cuadrada principal siempre es ≥ 0. En el gráfico ves que x = −2 corta a la rama fantasma punteada en rosa, no a la curva real.',
+          'En x = 7 se corta la rama negativa punteada, no la raíz principal. En x = 2 sí se cruza la curva de la raíz principal con la recta.',
       },
       {
         label: 'Ninguna verifica y S = ∅',
         correct: false,
         explanation:
-          'Probá x = 3: √(3 + 6) = √9 = 3 coincide exactamente con el miembro derecho x = 3.',
+          'Probá x = 2: √(2 + 2) = 2 y 4 − 2 = 2, así que sí hay una solución.',
       },
     ],
     onVerify: () => {
-      store.set({ mode: 'equations', eqId: 'eq_6', probeX: -2 });
+      store.set({ mode: 'equations', eqId: 'eq_6', probeX: 7 });
     },
   });
 
@@ -256,8 +256,8 @@ export function initEcuacionesIrracionales(host) {
       playClick();
       predictBox.notifyInteraction();
       if (graphId === 'gr_ej14') store.set({ mode: 'graphs', graphId, k: -1, a: 1, b: 1, c: 2, probeX: 1 });
-      else if (graphId === 'gr_ej21') store.set({ mode: 'graphs', graphId, k: -1, a: -1, b: 3, c: 2, probeX: 1 });
-      else if (graphId === 'gr_ej17g') store.set({ mode: 'graphs', graphId, k: -1, a: 7, b: -1, c: 3, probeX: 2 });
+      else if (graphId === 'gr_ej21') store.set({ mode: 'graphs', graphId, k: -2, a: -1, b: 2, c: 4, probeX: 1 });
+      else if (graphId === 'gr_ej17g') store.set({ mode: 'graphs', graphId, k: -1, a: 3, b: 1, c: 2, probeX: 2 });
       else if (graphId === 'pw_15a') store.set({ mode: 'graphs', graphId, probeX: 2.5 });
       else store.set({ mode: 'graphs', graphId, probeX: 4 });
     },
@@ -266,10 +266,10 @@ export function initEcuacionesIrracionales(host) {
 
   const slidersRow = document.createElement('div');
   slidersRow.className = 'ri-sliders-grid';
-  const kCtrl = addRange(slidersRow, store, 'k', 'k (reflejo / escala)', -3, 3, -1, 1);
+  const kCtrl = addRange(slidersRow, store, 'k', 'k (reflejo / escala)', -3, 3, -2, 1);
   const aCtrl = addRange(slidersRow, store, 'a', 'a (x adentro)', -3, 7, -1, 1);
-  const bCtrl = addRange(slidersRow, store, 'b', 'b (desplaz. x)', -5, 5, 3, 1);
-  const cCtrl = addRange(slidersRow, store, 'c', 'c (altura vértice)', -4, 5, 2, 1);
+  const bCtrl = addRange(slidersRow, store, 'b', 'b (desplaz. x)', -5, 5, 2, 1);
+  const cCtrl = addRange(slidersRow, store, 'c', 'c (altura vértice)', -4, 5, 4, 1);
 
   [kCtrl, aCtrl, bCtrl, cCtrl].forEach((ctrl) => {
     ctrl.input.addEventListener('input', () => {
@@ -284,7 +284,7 @@ export function initEcuacionesIrracionales(host) {
 
   const resetBtn = button('Reiniciar', 'reset', () => {
     playClick();
-    store.set({ mode: 'equations', eqId: 'eq_6', graphId: 'gr_ej21', k: -1, a: -1, b: 3, c: 2, probeX: 1 });
+    store.set({ mode: 'equations', eqId: 'eq_6', graphId: 'gr_ej21', k: -2, a: -1, b: 2, c: 4, probeX: 1 });
   }, 'chip chip--ghost');
   board.actions.append(resetBtn);
 
@@ -498,7 +498,7 @@ export function initEcuacionesIrracionales(host) {
 
       renderReadout(board.readout, `Función por tramos · ${pw.title}`, [
         ['Dominio e Imagen', `Dom = ${pw.domText} · Im = ${pw.imText}`],
-        ['Ceros y unicidad', `C₀ = ${analysis.zerosFormatted} · Función válida: ${analysis.isValidFunction ? 'Sí' : 'Colisión en bordes'}`],
+        ['Ceros y unicidad', `Z(f) = ${analysis.zerosFormatted} · Función válida: ${analysis.isValidFunction ? 'Sí' : 'Colisión en bordes'}`],
       ]);
       return;
     }
@@ -561,7 +561,7 @@ export function initEcuacionesIrracionales(host) {
     const radSign = st.b >= 0 ? `+ ${fmt(st.b)}` : `${MINUS} ${fmt(Math.abs(st.b))}`;
     renderReadout(board.readout, `Gráfica radical: f(x) = ${fmt(st.k)}·√(${fmt(aSafe)}x ${radSign}) ${st.c >= 0 ? `+ ${fmt(st.c)}` : `${MINUS} ${fmt(Math.abs(st.c))}`}`, [
       ['Dominio e Imagen', `Dom = ${study.domain.domainFormatted} · Im = ${study.image.formatted}`],
-      ['Ceros y punto inicial', `C₀ = ${study.zerosFormatted} · Vértice inicial: ${study.startPoint?.formatted || '—'}`],
+      ['Ceros y punto inicial', `Z(f) = ${study.zerosFormatted} · Vértice inicial: ${study.startPoint?.formatted || '—'}`],
     ]);
   };
 

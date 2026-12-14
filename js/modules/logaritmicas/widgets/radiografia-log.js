@@ -1,7 +1,7 @@
 /**
  * radiografia-log.js — Widget 5 (sec-5)
  * Radiografía funcional completa de f(x) = k · log_a(m·x + d) + c:
- * Dom, Im, asíntota vertical x = -d/m, C₀, P_y, C⁺, C⁻, monotonía y biyectividad.
+ * Dom, Im, asíntota vertical x = -d/m, Z(f), P_y, C⁺, C⁻, monotonía y biyectividad.
  * Incluye casos desplazados clásicos (log_{1/2}(x+1), log_2(4-x), intersección) y modo personalizado.
  */
 
@@ -26,42 +26,43 @@ import { analyzeLogFunction } from '../logic.js';
 
 const PRESETS = {
   log_half_shift: {
-    label: 'log_(1/2)(x + 1)',
-    k: 1, a: 0.5, m: 1, d: 1, c: 0,
-    formulaDisplay: 'f(x) = log_(1/2)(x + 1)',
-    note: 'Decreciente en (−1; +∞), A.V. x = −1, raíz y ordenada coinciden en (0; 0).',
+    label: 'log_(1/2)(x + 2)',
+    k: 1, a: 0.5, m: 1, d: 2, c: 0,
+    formulaDisplay: 'f(x) = log_(1/2)(x + 2)',
+    note: 'Decreciente en (−2; +∞), A.V. x = −2, cero en x = −1 y ordenada −1.',
   },
-  log_4_minus_x: {
-    label: 'log₂(4 − x)',
-    k: 1, a: 2, m: -1, d: 4, c: 0,
-    formulaDisplay: 'f(x) = log₂(4 − x)',
-    note: 'Argumento 4 − x > 0 ⇒ vive a la izquierda: Dom = (−∞; 4) y es decreciente.',
+  log_reflected: {
+    label: 'log₂(3 − x)',
+    k: 1, a: 2, m: -1, d: 3, c: 0,
+    formulaDisplay: 'f(x) = log₂(3 − x)',
+    note: 'Argumento 3 − x > 0 ⇒ vive a la izquierda: Dom = (−∞; 3) y es decreciente.',
   },
   ln_x: {
     label: 'ln(x)',
     k: 1, a: Math.E, m: 1, d: 0, c: 0,
     formulaDisplay: 'f(x) = ln(x)',
-    note: 'Logaritmo natural canónico: Dom = (0; +∞), sin P_y, C₀ = { 1 }.',
+    note: 'Logaritmo natural canónico: Dom = (0; +∞), sin P_y, Z(f) = { 1 }.',
   },
   intersection_case: {
-    label: 'Corte log₂(4x+8) y 3 + log₂(x−2)',
-    k: 1, a: 2, m: 4, d: 8, c: 0,
-    partner: { k: 1, a: 2, m: 1, d: -2, c: 3 },
-    formulaDisplay: 'f(x) = log₂(4x + 8)  vs  g(x) = 3 + log₂(x − 2)',
-    note: 'Se intersectan en el punto (6; 5), dentro del dominio común x > 2.',
+    label: 'Corte log₂(4x+4) y 3 + log₂(x−1)',
+    k: 1, a: 2, m: 4, d: 4, c: 0,
+    partner: { k: 1, a: 2, m: 1, d: -1, c: 3 },
+    intersection: [3, 4],
+    formulaDisplay: 'f(x) = log₂(4x + 4) y g(x) = 3 + log₂(x − 1)',
+    note: 'Se intersectan en el punto (3; 4), dentro del dominio común x > 1.',
   },
   custom: {
     label: 'Personalizado',
     k: 1, a: 2, m: 1, d: 1, c: 0,
     formulaDisplay: '',
-    note: 'Ajustá base, dirección del argumento y desplazamiento.',
+    note: 'Ajustá la dirección del argumento y el desplazamiento a partir del caso elegido.',
   },
 };
 
 const HIGHLIGHTS = [
   ['all', 'Vista general'],
   ['domain', 'Dominio y A.V.'],
-  ['root', 'Raíz C₀'],
+  ['root', 'Ceros Z(f)'],
   ['intercept', 'Ordenada P_y'],
   ['signs', 'C⁺ / C⁻'],
 ];
@@ -88,27 +89,27 @@ export function initWidget(container, options = {}) {
     highlight: 'all',
     a: 0.5,
     m: 1,
-    d: 1,
+    d: 2,
     probeX: 1,
   });
 
   // 0. POE 2 etapas
   const predictBox = createPredictBox({
-    prompt: 'Para f(x) = log₂(4 − x), ¿cuál es su dominio y sentido de crecimiento?',
+    prompt: 'Para f(x) = log₂(3 − x), ¿cuál es su dominio y sentido de crecimiento?',
     options: [
       {
-        label: 'Dom = (−∞; 4) y estrictamente decreciente',
+        label: 'Dom = (−∞; 3) y estrictamente decreciente',
         correct: true,
-        explanation: '¡Exacto! 4 − x > 0 exige x < 4, y al tener m = −1 con base 2 > 1 la curva decrece hacia −∞ cerca de x = 4.',
+        explanation: '¡Exacto! 3 − x > 0 exige x < 3, y al tener m = −1 con base 2 > 1 la curva decrece hacia −∞ cerca de x = 3.',
       },
       {
-        label: 'Dom = (4; +∞) y estrictamente creciente',
+        label: 'Dom = (3; +∞) y estrictamente creciente',
         correct: false,
-        explanation: 'Si x > 4 entonces 4 − x es negativo y el logaritmo no existe en ℝ.',
+        explanation: 'Si x > 3 entonces 3 − x es negativo y el logaritmo no existe en ℝ.',
       },
     ],
     onVerify: () => {
-      store.set({ preset: 'log_4_minus_x', highlight: 'domain', a: 2, m: -1, d: 4, probeX: 0 });
+      store.set({ preset: 'log_reflected', highlight: 'domain', a: 2, m: -1, d: 3, probeX: 0 });
     },
   });
   board.controls.prepend(predictBox);
@@ -207,14 +208,15 @@ export function initWidget(container, options = {}) {
     if (cfg.partner) {
       curvePartner.setAttribute('d', plotLogCurve(plane, cfg.partner));
       setVisible(curvePartner, true);
-      const pInt = clampToPlane(plane, plane.sx(6), plane.sy(5), 6);
+      const [x, y] = cfg.intersection;
+      const pInt = clampToPlane(plane, plane.sx(x), plane.sy(y), 6);
       ptIntersect.setAttribute('cx', String(pInt.cx));
       ptIntersect.setAttribute('cy', String(pInt.cy));
       const ancI = anchorPlaneLabel(plane, pInt.cx, pInt.cy, 80);
       lblIntersect.setAttribute('x', String(ancI.lx));
       lblIntersect.setAttribute('y', String(ancI.ly));
       lblIntersect.setAttribute('text-anchor', ancI.anchor);
-      setText(lblIntersect, 'Corte (6; 5)');
+      setText(lblIntersect, `Corte (${x}; ${y})`);
       setVisible(ptIntersect, true);
       setVisible(lblIntersect, true);
     } else {
@@ -255,7 +257,7 @@ export function initWidget(container, options = {}) {
     const pRoot = clampToPlane(plane, plane.sx(analysis.root), plane.sy(0), 6);
     ptRoot.setAttribute('cx', String(pRoot.cx));
     ptRoot.setAttribute('cy', String(pRoot.cy));
-    setText(lblRoot, `C₀ = { ${fmt(Number(analysis.root.toFixed(2)))} }`);
+    setText(lblRoot, `Z(f) = { ${fmt(Number(analysis.root.toFixed(2)))} }`);
     const showRoot = hl === 'all' || hl === 'root';
     setVisible(ptRoot, showRoot);
     setVisible(lblRoot, showRoot);
@@ -330,7 +332,7 @@ export function initWidget(container, options = {}) {
     renderReadout(board.readout, 'Radiografía Analítica Completa', [
       ['Fórmula', `${formulaTxt} (${cfg.note})`],
       ['1. Dominio e Imagen', `Dom(f) = ${analysis.domain}  |  Im(f) = ${analysis.image}  |  A.V.: ${analysis.asymptote}`],
-      ['2. Cortes y Signos', `C₀ = ${analysis.rootsSet}  |  P_y = ${hasPy ? `(0; ${fmt(Number(analysis.yIntercept.toFixed(2)))})` : 'No tiene (0 ∉ Dom)'}  |  C⁺ = ${analysis.cPos}  |  C⁻ = ${analysis.cNeg}`],
+      ['2. Cortes y Signos', `Z(f) = ${analysis.rootsSet}  |  P_y = ${hasPy ? `(0; ${fmt(Number(analysis.yIntercept.toFixed(2)))})` : 'No tiene (0 ∉ Dom)'}  |  C⁺ = ${analysis.cPos}  |  C⁻ = ${analysis.cNeg}`],
       ['3. Monotonía y Sonda', `Estrictamente ${analysis.monotonicity} · Biyectiva Dom(f) → ℝ · ${probeStatus}`],
     ]);
   };

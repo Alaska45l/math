@@ -149,7 +149,7 @@ export const CHECKS_DATA = {
       placeholder: 'Ej: (-inf; -4) U [7; +inf)',
       diagContext: { target: 'sign_set', yIntercept: '4' },
       hints: [
-        'Primero hallá la raíz C₀ resolviendo −(8/3)x + 4 = 0 para ubicar dónde la recta cruza al eje X.',
+        'Primero hallá la raíz resolviendo −(8/3)x + 4 = 0 para ubicar dónde la recta cruza al eje X.',
         'La raíz cae en x₀ = 4 · (3/8) = 3/2. Como la pendiente m = −8/3 es negativa, la recta baja de izquierda a derecha.',
         'Indicá la semirrecta abierta del eje X ubicada a la izquierda de x₀, donde las alturas f(x) son estrictamente positivas.',
       ],

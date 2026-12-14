@@ -124,18 +124,18 @@ export const polynomialClassifier = Object.freeze({
         'polynomials.arithmetic_and_degree_laws',
         'quadratics.sum_product_factoring',
       ],
-      prompt: `Observá los 5 puntos de la tabla: ${tableStr}. Ni Δy ni Δ²y son constantes ni los cocientes son fijos. Verificando Δ³y, ¿qué modelo describe esta relación? Escribí «lineal», «cuadratica», «polinomica» o «exponencial».`,
+      prompt: `Observá los 5 puntos de la tabla: ${tableStr}. Ni Δy ni Δ²y tienen valor constante y los cocientes tampoco. Usá Δ³y para elegir el modelo que ajusta estos datos entre «lineal», «cuadratica», «polinomica» de grado 3 y «exponencial».`,
       expected: 'polinomica',
       diagnostics: ['additive_vs_multiplicative_confusion'],
       hints: [
         'Calculá las primeras diferencias Δy, luego las segundas Δ²y y finalmente las terceras Δ³y.',
         `Con paso Δx = 1, las terceras diferencias Δ³y valen siempre ${d3Val} (constante y no nula).`,
-        'Nombrá la familia de grado superior (≥ 3) caracterizada por diferencias finitas de tercer orden constantes.',
+        'Buscá el modelo de grado 3, que con paso constante tiene terceras diferencias constantes y no nulas.',
       ],
-      explanation: `Las terceras diferencias son constantes Δ³y = ${d3Val} = 6a, por lo que corresponde a una función polinómica cúbica f(x) = ${a === 1 ? '' : a === -1 ? '−' : a}x³ ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}.`,
+      explanation: `Las terceras diferencias en la tabla valen Δ³y = ${d3Val} = 6a. El modelo polinómico cúbico f(x) = ${a === 1 ? '' : a === -1 ? '−' : a}x³ ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)} ajusta toda la muestra.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -165,8 +165,8 @@ export const polynomialClassifier = Object.freeze({
       ],
       explanation: `Al sumar P(x) + Q(x), los términos de grado ${deg} se cancelan (${lead} − ${lead} = 0) y el término no nulo de mayor exponente es ${subLead}x², por lo que gr(P + Q) = 2.`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 
@@ -183,7 +183,7 @@ export const polynomialClassifier = Object.freeze({
         'polynomials.factoring_and_gauss_roots',
         'rational.domain_holes_and_asymptotes',
       ],
-      prompt: `Mientras que el polinomio P(x) = x² − ${r * r} tiene dominio ℝ, la función racional R(x) = (x² − ${r * r}) / (x − ${r}) NO se simplifica a x + ${r} sin conservar su restricción. ¿Cuál es el dominio exacto de R(x) en notación Exactas? (ej: R - {1})`,
+      prompt: `El polinomio P(x) = x² − ${r * r} tiene dominio ℝ. La función R(x) = (x² − ${r * r}) / (x − ${r}) simplifica a x + ${r} en su dominio original. ¿Cuál es el dominio de R(x)? Usá un formato como R - {7}.`,
       expected: `R - {${r}}`,
       diagnostics: ['lost_domain_restriction_after_cancel'],
       hints: [
@@ -193,8 +193,8 @@ export const polynomialClassifier = Object.freeze({
       ],
       explanation: `El denominador x − ${r} se anula en x = ${r}. Aunque el factor (x − ${r}) se simplifica dejando un agujero evitable en (${r}; ${2 * r}), el dominio de R(x) sigue siendo ℝ − {${r}}.`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 

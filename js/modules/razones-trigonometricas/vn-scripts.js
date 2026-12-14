@@ -155,7 +155,7 @@ export const VN_SCRIPTS = {
       pose: 'sospecha',
       tag: 'Doble observación: ¿sumar o restar?',
       highlightSelector: '[data-widget="elevacion-depresion"]',
-      html: 'Cuando hay dos mediciones sobre el suelo, frená un segundo a mirar el croquis: si el árbol o montaña está <strong>entre</strong> los dos puntos, la distancia total suma ambas bases; si retrocedés del <strong>mismo lado</strong>, los <span class="eq">20&nbsp;m</span> son la resta.',
+      html: 'Cuando hay dos mediciones sobre el suelo, frená un segundo a mirar el croquis: si el árbol o montaña está <strong>entre</strong> los dos puntos, la distancia total suma ambas bases; si retrocedés del <strong>mismo lado</strong>, la distancia entre las dos posiciones es la resta. En ambos casos suponemos que las posiciones y el pie del blanco están alineados en la proyección horizontal y que el instrumento mantiene la misma cota.',
     },
     {
       pose: 'pensativa',
@@ -327,7 +327,7 @@ export const VN_SCRIPTS = {
       pose: 'base',
       tag: 'Cuando no hay ángulo de 90°',
       highlightSelector: '[data-widget="geometria-poligonos-arcos"]',
-      html: '¿Qué hacés cuando dos barcos salen de un puerto formando <span class="eq">125&deg;</span> o dos rutas se cruzan a <span class="eq">42&deg;</span>? No podés aplicar Pitágoras ni SOHCAHTOA directo porque el triángulo es oblicuángulo.',
+      html: '¿Qué hacés cuando dos lanchas parten del mismo muelle y sus rumbos forman <span class="eq">115&deg;</span>? No podés aplicar Pitágoras ni SOHCAHTOA directo porque el triángulo es oblicuángulo.',
     },
     {
       pose: 'explicando',
@@ -343,7 +343,7 @@ export const VN_SCRIPTS = {
     {
       pose: 'evaluando',
       tag: 'Cuidado con las unidades mezcladas',
-      html: 'Si una distancia viene en <span class="eq">0,426&nbsp;km</span> y la otra en <span class="eq">368&nbsp;m</span>, unificá ambas a metros (<span class="eq">426&nbsp;m</span>) antes de elevar al cuadrado. Mezclar kilómetros con metros destroza el resultado.',
+      html: 'Si una distancia viene en <span class="eq">0,24&nbsp;km</span> y la otra en <span class="eq">175&nbsp;m</span>, convertí la primera a <span class="eq">240&nbsp;m</span> antes de elevar al cuadrado. Mezclar kilómetros con metros destroza el resultado.',
     },
     {
       pose: 'orgullosa',
@@ -363,7 +363,7 @@ export const VN_SCRIPTS = {
       pose: 'explicando',
       tag: 'Qué pasa si abrís o cerrás las agujas',
       highlightSelector: '[data-widget="geometria-poligonos-arcos"]',
-      html: 'Pensá en dos varillas de largo fijo unidas por una bisagra. Si cerrás el ángulo a menos de <span class="eq">90&deg;</span>, las puntas se acercan; si lo abrís a <span class="eq">125&deg;</span>, se alejan mucho más que la diagonal de Pitágoras.',
+      html: 'Pensá en dos varillas de largo fijo unidas por una bisagra. Si cerrás el ángulo a menos de <span class="eq">90&deg;</span>, las puntas se acercan; si lo abrís a <span class="eq">115&deg;</span>, se alejan mucho más que la diagonal de Pitágoras.',
     },
     {
       pose: 'pensativa',

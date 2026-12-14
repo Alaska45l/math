@@ -160,8 +160,8 @@ export const rationalClassifier = Object.freeze({
         ],
         explanation: `Como x² − ${p * p} = (x − ${p})(x + ${p}), el factor (x − ${p}) tiene multiplicidad 1 arriba y 1 abajo: la discontinuidad en x = ${p} es un agujero evitable en (${p}; ${2 * p}).`,
         representation: 'symbolic',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 3,
       });
     } else {
@@ -186,8 +186,8 @@ export const rationalClassifier = Object.freeze({
         ],
         explanation: `La multiplicidad en el denominador (2) supera a la del numerador (1), por lo que tras simplificar queda 1/(x − ${p}): en x = ${p} hay una asíntota vertical.`,
         representation: 'symbolic',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 3,
       });
     }
@@ -217,8 +217,8 @@ export const rationalClassifier = Object.freeze({
       ],
       explanation: `Como gr(numerador) = gr(denominador) = 1, la asíntota horizontal es y = ${a} / 1 = ${a}.`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 

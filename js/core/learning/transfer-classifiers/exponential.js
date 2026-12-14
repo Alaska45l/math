@@ -145,7 +145,7 @@ export const exponentialClassifier = Object.freeze({
         'exponentials.tables_additive_vs_multiplicative',
         'quadratics.sum_product_factoring',
       ],
-      prompt: `Observá los puntos de la tabla: ${tableStr}. ¿Qué modelo describe esta relación? Escribí «lineal», «exponencial» o «cuadratica».`,
+      prompt: `Observá los 4 puntos de la tabla: ${tableStr}. ¿Cuál de estos modelos ajusta toda la muestra: «lineal», «exponencial» o «cuadratica»?`,
       expected: 'exponencial',
       diagnostics: ['linear_difference_instead_of_ratio'],
       hints: [
@@ -155,8 +155,8 @@ export const exponentialClassifier = Object.freeze({
       ],
       explanation: `El cociente entre valores consecutivos es constante r = ${base} en toda la muestra. Corresponde al modelo exponencial f(x) = ${k} · ${base}ˣ.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 
@@ -178,7 +178,7 @@ export const exponentialClassifier = Object.freeze({
         'exponentials.analytical_reconstruction_two_points',
         'exponentials.tables_additive_vs_multiplicative',
       ],
-      prompt: `Identificá el invariante de la tabla ${fitTable} (lineal, exponencial o cuadrática) y escribí la fórmula algebraica exacta de f(x) (ej: 2 * 3^x):`,
+      prompt: `Entre los modelos lineal, exponencial y cuadrático, encontrá cuál ajusta la tabla ${fitTable} y escribí su fórmula exacta:`,
       expected: formula,
       diagnostics: ['multiplied_k_and_base'],
       hints: [
@@ -188,8 +188,8 @@ export const exponentialClassifier = Object.freeze({
       ],
       explanation: `Los cocientes sucesivos son constantes e iguales a ${aFit} y la ordenada al origen es f(0) = ${kFit}, por lo que f(x) = ${kFit} · ${aFit}ˣ.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -220,8 +220,8 @@ export const exponentialClassifier = Object.freeze({
       ],
       explanation: `A diferencia de la parábola que toca su vértice (corchete cerrado), en g(x) = ${cShift} − (1/${baseInv})ˣ la recta y = ${cShift} es una asíntota horizontal inalcanzable, por lo que Im(g) = (−∞; ${cShift}).`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -250,9 +250,9 @@ export const exponentialClassifier = Object.freeze({
         'Seleccioná la función cuya variable independiente se ubica en el exponente con base mayor que 1.',
       ],
       explanation: `Por jerarquía de órdenes de crecimiento hacia +∞, toda exponencial con base a > 1 (${baseExp}ˣ) crece más rápido que cualquier polinomio de segundo grado (${aQuad}x²) y que cualquier función lineal (${mLin}x).`,
-      representation: 'verbal',
-      stage: 'transfer',
-      transferDistance: 'far',
+      representation: 'symbolic',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 

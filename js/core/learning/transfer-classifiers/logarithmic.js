@@ -173,8 +173,8 @@ export const logarithmicClassifier = Object.freeze({
       ],
       explanation: `La condición de existencia ${argStr} > 0 equivale a x > ${h}. En x = ${h} la curva tiene asíntota vertical, por lo que Dom(f) = (${h}; +∞).`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 
@@ -202,8 +202,8 @@ export const logarithmicClassifier = Object.freeze({
       ],
       explanation: `Al despejar x de y = ${bVal}ˣ + ${shift} queda x = log_${bVal}(y − ${shift}). Luego f⁻¹(x) = log(${bVal}, x − ${shift}) con dominio (${shift}; +∞) y asíntota vertical x = ${shift}.`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 

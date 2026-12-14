@@ -53,7 +53,7 @@ function randChoice(rng, arr) {
 export const CHALLENGE_TYPES = [
   {
     id: 'rational_simplify_and_lcm',
-    label: 'Simplificación racional con dominio y M(x)',
+    label: 'Simplificación racional y dominio',
     competencyId: 'rational.simplification_lcm_and_operations',
   },
   {
@@ -78,7 +78,7 @@ export const CHALLENGE_TYPES = [
   },
   {
     id: 'irrational_graphs_and_piecewise',
-    label: 'Imagen, ceros de radicales y funciones por tramos',
+    label: 'Dominio e imagen de radicales desplazados',
     competencyId: 'irrational.graphs_analysis_and_piecewise',
   },
 ];
@@ -124,7 +124,7 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
         competencyId: typeObj.competencyId,
         badge: 'Familia 1 · Simplificación y Dominio',
         representation: 'symbolic',
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         prompt: `Al simplificar f(x) = (${formatPoly(P)}) / (${formatPoly(Q)}), ¿cuál sigue siendo su dominio máximo en ℝ?`,
         inputKind: 'set_or_interval',
@@ -158,9 +158,9 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
       hints: [
         'Pista 1 (Orientación): Factorizá arriba por factor común y diferencia de cuadrados; abajo factorizá el producto de dos lineales.',
         `Pista 2 (Paso intermedio): Numerador = ${a}(x − ${r})(x + ${r}); Denominador = (x − ${r})(x + ${s}).`,
-        `Pista 3 (Remate): Cancelá el factor común (x − ${r}) multiplicando ambos miembros y conservá el coeficiente ${a} adelante.`,
+        `Pista 3 (Remate): Cancelá el factor común (x − ${r}) en el dominio original y conservá el coeficiente ${a} adelante.`,
       ],
-      explanation: `Factorizando ${a}(x − ${r})(x + ${r}) / ((x − ${r})(x + ${s})) y simplificando (x − ${r}) para x ≠ ${r} resulta ${expectedExpr}.`,
+      explanation: `Factorizando ${a}(x − ${r})(x + ${r}) / ((x − ${r})(x + ${s})) y simplificando (x − ${r}) resulta ${expectedExpr} en el dominio original: x ≠ ${r} y x ≠ −${s}.`,
     };
   }
 
@@ -190,7 +190,7 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
         placeholder: 'Ej: (-inf; -9) U [10; +inf)',
         diagContext: { target: 'rational_inequality', excludedRoots: [pole] },
         hints: [
-          'Pista 1 (Orientación): No pases (x + b) multiplicando. Pasá el 1 restando y juntá en una única fracción comparada con 0.',
+          'Pista 1 (Orientación): Reuní los términos en una sola fracción comparada con 0: multiplicar por el denominador sin distinguir su signo puede invertir incorrectamente la desigualdad.',
           `Pista 2 (Paso intermedio): Queda (${k - b} − x) / (x + ${b}) ≤ 0. Los puntos críticos son el polo x = ${pole} y la raíz del numerador x = ${numRoot}.`,
           `Pista 3 (Remate): Probá signos en cada uno de los tres intervalos; recordá que el polo x = ${pole} siempre lleva paréntesis abierto y x = ${numRoot} corchete cerrado.`,
         ],
@@ -212,7 +212,7 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
         competencyId: typeObj.competencyId,
         badge: 'Familia 2 · Ecuación con Raíz Prohibida',
         representation: 'symbolic',
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         prompt: `Resolvé en ℝ la ecuación: ${r} / (x − ${r}) = x / (x − ${r})`,
         inputKind: 'solution_set',
@@ -303,7 +303,7 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
       competencyId: typeObj.competencyId,
       badge: 'Familia 3 · Multiplicidades y Asíntota Vertical',
       representation: 'symbolic',
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       prompt: `En f(x) = (${formatPoly(P)}) / (${formatPoly(Q)}), ¿cuál es la ecuación de su asíntota vertical?`,
       inputKind: 'asymptote',
@@ -331,7 +331,7 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
         competencyId: typeObj.competencyId,
         badge: 'Familia 4 · Asíntota Horizontal (gr P < gr Q)',
         representation: 'symbolic',
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         prompt: `Determiná la ecuación de la asíntota horizontal de f(x) = (${a}x + 1) / (x² + ${c}):`,
         inputKind: 'asymptote',
@@ -355,7 +355,7 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
         competencyId: typeObj.competencyId,
         badge: 'Familia 4 · Asíntota Horizontal (gr P > gr Q)',
         representation: 'symbolic',
-        stage: 'retrieval',
+        stage: 'guided_practice',
         transferDistance: 'near',
         prompt: `¿Cuál es la asíntota horizontal de f(x) = (${k}x² − 1) / (x + 2)? (Si no posee, escribí "no tiene")`,
         inputKind: 'asymptote',
@@ -386,8 +386,8 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
       competencyId: typeObj.competencyId,
       badge: 'Familia 4 · Asíntota Horizontal (Líderes)',
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       prompt: `Indicá la asíntota horizontal de f(x) = (${a}x ${b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`}) / (${c} − ${d === 1 ? '' : d}x):`,
       inputKind: 'asymptote',
       expected: haStr,
@@ -437,15 +437,14 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
       };
     }
 
-    // Extraneous root equation: sqrt(x + k) = x + m crafted with valid & extraneous root
-    // Pick valid root xv and extraneous root xe such that xv + m >= 0 and xe + m < 0:
-    // (x + m)^2 = x + k => roots xv, xe => sum = xv + xe = 1 - 2m => m = (1 - (xv + xe))/2, ensure integer!
+    // sqrt(x + k) = x + m. Preserve seeded equations, but derive both
+    // feedback and grading from the solved equation (not hand-entered roots).
     const pairs = [
-      { xv: 3, xe: -2, m: 0, k: 6 },   // sqrt(x + 6) = x -> 3 valid, -2 extraneous
-      { xv: 6, xe: 2, m: -3, k: -3 },  // Wait: 2x - 3 = (x-3)^2; for x+k=(x+m)^2: xv+xe = 1-2m
-      { xv: 4, xe: -1, m: -1, k: 5 },  // (x-1)^2 = x+5 => x^2 - 3x - 4 = 0 -> x=4, -1; rhs(4)=3>=0, rhs(-1)=-2<0!
-      { xv: 5, xe: 0, m: -2, k: 4 },   // (x-2)^2 = x+4 => x^2 - 5x = 0 -> x=5, 0; rhs(5)=3>=0, rhs(0)=-2<0!
-      { xv: 2, xe: -3, m: 1, k: 7 },   // (x+1)^2 = x+7 => x^2 + x - 6 = 0 -> x=2, -3; rhs(2)=3>=0, rhs(-3)=-2<0!
+      { m: 0, k: 6 },
+      { m: -3, k: -3 },
+      { m: -1, k: 5 },
+      { m: -2, k: 4 },
+      { m: 1, k: 7 },
     ];
     const spec = randChoice(rng, pairs);
     const eqRes = solveIrrationalEquation({
@@ -457,26 +456,31 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
     });
     const rhsStr = spec.m === 0 ? 'x' : spec.m > 0 ? `x + ${spec.m}` : `x − ${Math.abs(spec.m)}`;
     const radStr = spec.k >= 0 ? `x + ${spec.k}` : `x − ${Math.abs(spec.k)}`;
+    const candidates = eqRes.candidates.map((candidate) => candidate.exact).join('; ');
+    const verification = [
+      ...eqRes.extraneousSolutions.map((root) => root.detail),
+      ...eqRes.validSolutions.map((root) => `x = ${root.exact} verifica: ambos miembros valen ${fmt(root.lhsVal)}.`),
+    ].join(' ');
 
     return {
       seed,
       type,
       competencyId: typeObj.competencyId,
-      badge: 'Familia 5 · Ecuación Irracional (Extraviadas)',
+      badge: 'Familia 5 · Ecuación Irracional',
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
-      prompt: `Resolvé en ℝ la ecuación irracional (descartando raíces extraviadas): √(${radStr}) = ${rhsStr}`,
+      stage: 'guided_practice',
+      transferDistance: 'near',
+      prompt: `Resolvé en ℝ: √(${radStr}) = ${rhsStr}`,
       inputKind: 'solution_set',
       expected: eqRes.solutionFormatted,
       placeholder: 'Ej: {9} (o sin solución)',
-      diagContext: { target: 'irrational_equation', extraneousRoots: [spec.xe] },
+      diagContext: { target: 'irrational_equation', extraneousRoots: eqRes.extraneousSolutions.map((root) => root.x) },
       hints: [
         `Pista 1 (Orientación): Planteá la condición de signo del miembro derecho antes de elevar al cuadrado: ${rhsStr} ≥ 0.`,
-        `Pista 2 (Paso intermedio): Al elevar al cuadrado obtenés las candidatas x = ${spec.xe} y x = ${spec.xv}.`,
-        'Pista 3 (Remate): Reemplazá ambas en la ecuación original y quedate únicamente con la que no produce un miembro derecho negativo.',
+        `Pista 2 (Paso intermedio): Al elevar ambos miembros al cuadrado, los valores candidatos de x son: ${candidates}.`,
+        'Pista 3 (Remate): Cotejá cada candidato en la ecuación original. Pueden verificar ambos, uno o ninguno: elevar al cuadrado no garantiza equivalencia sin controlar los signos.',
       ],
-      explanation: `Al verificar en √(${radStr}) = ${rhsStr}, x = ${spec.xe} resulta extraviada (da lado derecho negativo) y solo verifica x = ${spec.xv}: S = ${eqRes.solutionFormatted}.`,
+      explanation: `${verification} Conjunto solución: S = ${eqRes.solutionFormatted}.`,
     };
   }
 
@@ -511,8 +515,8 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
       type,
       competencyId: typeObj.competencyId,
       badge: 'Familia 6 · Imagen de Gráfica Radical',
-      representation: 'graphical',
-      stage: 'retrieval',
+      representation: 'symbolic',
+      stage: 'guided_practice',
       transferDistance: 'near',
       prompt: `Indicá el conjunto imagen Im(f) de la función f(x) = ${formulaStr}:`,
       inputKind: 'set_or_interval',
@@ -521,10 +525,10 @@ export function generateRiChallenge(seed, forcedType = 'all', problemIndex = 0) 
       diagContext: { target: 'irrational_image', wrongReflectionTrap: wrongTrap },
       hints: [
         'Pista 1 (Orientación): Recordá que √(...) siempre devuelve valores ≥ 0, con mínimo 0 en el inicio de la curva.',
-        `Pista 2 (Paso intermedio): Como delante de la raíz hay signo ${kSign < 0 ? 'negativo (−)' : 'positivo (+)'}, desde el valor inicial c = ${cVal} la curva ${kSign < 0 ? 'desciende' : 'asciende'}.`,
+        `Pista 2 (Paso intermedio): Como delante de la raíz hay signo ${kSign < 0 ? 'negativo (−)' : 'positivo (+)'}, la imagen queda ${kSign < 0 ? 'por debajo o en' : 'por encima o en'} c = ${cVal}.`,
         'Pista 3 (Remate): Incluí el borde c con corchete cerrado porque la raíz sí alcanza el valor 0 en su vértice de partida.',
       ],
-      explanation: `En x = ${hVal} la raíz vale 0 y f(${hVal}) = ${cVal}; como ${kSign < 0 ? '−√(...) ≤ 0' : '+√(...) ≥ 0'}, resulta Im(f) = ${fStudy.image.formatted}.`,
+      explanation: `En x = ${hVal} la raíz vale 0 y f(${hVal}) = ${cVal}; el radicando lineal toma todo valor no negativo en su dominio. Por eso la raíz recorre [0; +∞) y, después del signo y el desplazamiento, Im(f) = ${fStudy.image.formatted}.`,
     };
   }
 
@@ -925,8 +929,8 @@ export function mountRiRetos(root, { vn } = {}) {
           hintsUsed: hintIndex,
           solutionRevealed: true,
           representation: ch.representation || 'symbolic',
-          stage: ch.stage || 'transfer',
-          transferDistance: ch.transferDistance || 'far',
+          stage: ch.stage || 'guided_practice',
+          transferDistance: ch.transferDistance || 'near',
         });
         notifyCompetencyDashboardUpdate();
       } catch {}
@@ -979,8 +983,8 @@ export function mountRiRetos(root, { vn } = {}) {
             hintsUsed: hintIndex,
             solutionRevealed: false,
             representation: ch.representation || 'symbolic',
-            stage: ch.stage || 'transfer',
-            transferDistance: ch.transferDistance || 'far',
+            stage: ch.stage || 'guided_practice',
+            transferDistance: ch.transferDistance || 'near',
           });
           notifyCompetencyDashboardUpdate();
         } catch {}
@@ -1017,8 +1021,8 @@ export function mountRiRetos(root, { vn } = {}) {
           solutionRevealed: false,
           diagnosticId: diag?.id || null,
           representation: ch.representation || 'symbolic',
-          stage: ch.stage || 'transfer',
-          transferDistance: ch.transferDistance || 'far',
+          stage: ch.stage || 'guided_practice',
+          transferDistance: ch.transferDistance || 'near',
         });
         notifyCompetencyDashboardUpdate();
       } catch {}

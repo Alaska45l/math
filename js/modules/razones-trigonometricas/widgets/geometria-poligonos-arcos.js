@@ -31,36 +31,33 @@ export function initGeometriaPoligonosArcos(host) {
 
   const store = createStore({
     mode: 'polygon', // 'polygon' | 'chord' | 'prism3d' | 'oblique'
-    n: 8,
-    side: 20,
+    n: 10,
+    side: 18,
     chordAngle: 70,
     prismA: 6,
     gammaDeg: 125,
   });
 
   const predictBox = createPredictBox({
-    prompt: 'En un octógono regular de lado 20 m, ¿qué ángulo agudo entra al triángulo rectángulo formado por apotema, radio y medio lado?',
+    prompt: 'En un decágono regular de lado 18 m, ¿qué ángulo agudo entra al triángulo rectángulo formado por apotema, radio y medio lado?',
     options: [
       {
-        label: '22,5° = 360° / (2 · 8), porque la apotema parte a la mitad el ángulo central de 45°.',
+        label: '18° = 360° / (2 · 10), porque la apotema parte a la mitad el ángulo central de 36°.',
         correct: true,
         explanation:
-          'El ángulo central de un lado es 360°/8 = 45°, pero la apotema corta el triángulo isósceles al medio: cada triángulo rectángulo trabaja con 180°/8 = 22,5° y L/2 = 10 m.',
+          'El ángulo central de un lado es 360°/10 = 36°. La apotema corta el triángulo isósceles al medio: cada triángulo rectángulo trabaja con 18° y L/2 = 9 m.',
       },
       {
-        label: '45° = 360° / 8, el ángulo central completo de un lado.',
+        label: '36° = 360° / 10, el ángulo central completo de un lado.',
         correct: false,
         explanation:
           '45° es el ángulo completo entre dos radios consecutivos; si usás 45° dentro del triángulo rectángulo duplicás el ángulo real de la apotema.',
       },
     ],
     onVerify: () => {
-      store.set({ mode: 'polygon', n: 8, side: 20 });
+      store.set({ mode: 'polygon', n: 10, side: 18 });
       setModeChip('polygon');
-      sliderPrimary.input.value = '8';
-      sliderPrimary.output.textContent = '8';
-      sliderSecondary.input.value = '20';
-      sliderSecondary.output.textContent = '20';
+      syncSlidersForMode('polygon');
     },
   });
 
@@ -200,7 +197,7 @@ export function initGeometriaPoligonosArcos(host) {
 
   const btnReset = button('Reiniciar', 'reset', () => {
     playClick();
-    store.set({ mode: 'polygon', n: 8, side: 20, chordAngle: 70, prismA: 6, gammaDeg: 125 });
+    store.set({ mode: 'polygon', n: 10, side: 18, chordAngle: 70, prismA: 6, gammaDeg: 125 });
     setModeChip('polygon');
     syncSlidersForMode('polygon');
   });

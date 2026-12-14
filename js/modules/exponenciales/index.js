@@ -372,7 +372,7 @@ export const CHECKS_DATA = {
       ],
       solution: [
         "Violación de a ≠ 1 (a = 1): f(x) = k · 1ˣ = k · 1 = k. Para cualquier x real la función devuelve la constante k: es una recta horizontal con pendiente m = 0, no una curva exponencial.",
-        "Violación de k ≠ 0 (k = 0): f(x) = 0 · aˣ = 0. La función se anula idénticamente en toda la recta real (el eje X), teniendo infinitas raíces (C₀ = ℝ) y careciendo de semiplano de imagen.",
+        "Violación de k ≠ 0 (k = 0): f(x) = 0 · aˣ = 0. La función se anula idénticamente en toda la recta real (el eje X), teniendo infinitas raíces (Z(f) = ℝ) y careciendo de semiplano de imagen.",
         "Por ello, analyzeExponential() valida a ≠ 1 y k ≠ 0 con RangeError: el objeto resultante deja de pertenecer a la familia exponencial y pasa a ser una recta degenerada.",
       ],
     },
@@ -825,7 +825,7 @@ export const CHECKS_DATA = {
       solution: [
         "Igualamos a cero: 2 − (1/2)ˣ = 0 ⟹ (1/2)ˣ = 2.",
         "Como (1/2)ˣ = 2⁻ˣ, tenemos 2⁻ˣ = 2¹.",
-        "Por igualdad de bases: −x = 1 ⟹ x = −1. El conjunto de ceros es C₀ = { −1 }.",
+        "Por igualdad de bases: −x = 1 ⟹ x = −1. El conjunto de ceros es Z(f) = { −1 }.",
       ],
     },
     {
@@ -839,11 +839,11 @@ export const CHECKS_DATA = {
       transferDistance: "near",
       diagnosticIds: ["closed_bracket_on_asymptote"],
       type: "choice",
-      prompt: "Dada la función trasladada f(x) = 3 · 2ˣ + 1, ¿cuál es su conjunto de ceros C₀ y su conjunto de positividad C⁺?",
+      prompt: "Dada la función trasladada f(x) = 3 · 2ˣ + 1, ¿cuál es su conjunto de ceros Z(f) y su conjunto de positividad C⁺?",
       options: [
-        "C₀ = ∅ y C⁺ = ℝ, porque como k = 3 > 0 y c = 1 > 0, la imagen es (1; +∞) y la curva nunca corta al eje X",
-        "C₀ = { −1/3 } y C⁺ = (−1/3; +∞), igualando la potencia 2ˣ a −1/3",
-        "C₀ = { 0 } y C⁺ = (0; +∞), porque toda exponencial corta en su ordenada al origen",
+        "Z(f) = ∅ y C⁺ = ℝ, porque como k = 3 > 0 y c = 1 > 0, la imagen es (1; +∞) y la curva nunca corta al eje X",
+        "Z(f) = { −1/3 } y C⁺ = (−1/3; +∞), igualando la potencia 2ˣ a −1/3",
+        "Z(f) = { 0 } y C⁺ = (0; +∞), porque toda exponencial corta en su ordenada al origen",
       ],
       expected: 0,
       spec: { k: 3, a: 2, c: 1, c0: "vacio", cPos: "ℝ", expected: 0, context: "sin corte eje x: C0 = vacio, C+ = R" },
@@ -857,7 +857,7 @@ export const CHECKS_DATA = {
       solution: [
         "Al intentar hallar la raíz: 3 · 2ˣ + 1 = 0 ⟹ 2ˣ = −1/3.",
         "En el conjunto de los números reales ℝ, una potencia de base positiva es siempre estrictamente mayor que cero (2ˣ > 0). No existe ningún x ∈ ℝ tal que 2ˣ = −1/3.",
-        "Conclusión: el conjunto de ceros es vacío (C₀ = ∅) y, al estar toda la curva por encima de la asíntota y = 1 > 0, el conjunto de positividad es todo ℝ (C⁺ = ℝ) y C⁻ = ∅.",
+        "Conclusión: el conjunto de ceros es vacío (Z(f) = ∅) y, al estar toda la curva por encima de la asíntota y = 1 > 0, el conjunto de positividad es todo ℝ (C⁺ = ℝ) y C⁻ = ∅.",
       ],
     },
     {
@@ -889,7 +889,7 @@ export const CHECKS_DATA = {
       solution: [
         "Para todo x real, 3ˣ > 0. Al multiplicar por k = −2 < 0, se invierte el sentido: −2 · 3ˣ < 0.",
         "Restamos 4: f(x) = −2 · 3ˣ − 4 < −4. Todos los valores están estrictamente por debajo de la asíntota horizontal y = −4.",
-        "Conclusión: el conjunto imagen es Im(f) = (−∞; −4) con paréntesis abierto, y al ser todos los valores menores que −4 < 0, el conjunto de negatividad es C⁻ = ℝ y C₀ = ∅.",
+        "Conclusión: el conjunto imagen es Im(f) = (−∞; −4) con paréntesis abierto, y al ser todos los valores menores que −4 < 0, el conjunto de negatividad es C⁻ = ℝ y Z(f) = ∅.",
       ],
     },
   ],

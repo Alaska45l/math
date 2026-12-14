@@ -33,9 +33,9 @@ export const FUNCTIONS_COMPETENCIES = Object.freeze([
     sectionId: 'panel-scanner',
     chapter: 2,
     order: 2,
-    title: 'Dominio, imagen y conjuntos de ceros y signos (C₀, C⁺, C⁻)',
+    title: 'Dominio, imagen y conjuntos de ceros y signos (Z(f), C⁺, C⁻)',
     description:
-      'Lee dominio e imagen por proyección sobre los ejes X e Y excluyendo puntos abiertos y asíntotas, y determina C₀, C⁺ y C⁻ como subconjuntos del dominio sobre el eje X.',
+      'Lee dominio e imagen por proyección sobre los ejes X e Y excluyendo puntos abiertos y asíntotas, y determina Z(f), C⁺ y C⁻ como subconjuntos del dominio sobre el eje X.',
     prerequisiteIds: ['functions.concept_and_uniqueness'],
     diagnosticIds: ['read_y_axis_instead_of_x_for_sets', 'closed_bracket_on_excluded_point_or_extremum'],
     exerciseFamilies: ['domain_image_and_signs'],

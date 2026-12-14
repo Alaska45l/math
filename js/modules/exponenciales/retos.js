@@ -673,7 +673,7 @@ function createTrainer(root) {
       ["aleatorio", "Todas las familias (Aleatorio)"],
       ["adaptativo", "Modo Inteligente (Recomendado por Alaska)"],
       ["contrastivo", "Modo Contrastivo (Pares conceptuales)"],
-      ["transferencia", "Transferencia Inter-Módulo (Lineal vs. Exponencial vs. Cuadrática)"],
+      ["transferencia", "Práctica entre módulos"],
       ...CHALLENGE_TYPES.map((type) => [type, type.replaceAll("_", " ")]),
     ].map(([value, label]) => h("option", { value }, label)),
   );
@@ -902,6 +902,8 @@ function createTrainer(root) {
             hintsUsed: hintStep,
             solutionRevealed: false,
             representation: current.representation || "symbolic",
+            stage: current.stage,
+            transferDistance: current.transferDistance,
           });
           inputEl.disabled = true;
           reviseBtn.disabled = true;
@@ -922,6 +924,8 @@ function createTrainer(root) {
             hintsUsed: hintStep,
             solutionRevealed: false,
             representation: current.representation || "symbolic",
+            stage: current.stage,
+            transferDistance: current.transferDistance,
           });
         }
         return;
@@ -1113,6 +1117,8 @@ function createTrainer(root) {
           hintsUsed: hintStep,
           solutionRevealed: true,
           representation: current.representation || "symbolic",
+          stage: current.stage,
+          transferDistance: current.transferDistance,
         });
         clear(solutionEl);
         solutionEl.appendChild(h("h4", null, "Solución explicada:"));
@@ -1272,16 +1278,16 @@ function createTrainer(root) {
         });
       adaptiveNote.hidden = false;
       if (challenges.length === 0) {
-        adaptiveNote.textContent = "La transferencia inter-módulo se habilita cuando al menos una competencia de la unidad haya sido introducida.";
+        adaptiveNote.textContent = "La práctica entre módulos reúne familias que ya empezaste a estudiar.";
         cascadeList.appendChild(
           h(
             "li",
             { class: "exp-transfer-empty muted" },
-            "Todavía no hay competencias introducidas para transferencia inter-módulo. Explorá o resolvé al menos una sección de la unidad para desbloquear estos retos."
+            "Explorá un pizarrón de funciones para habilitar un primer reto."
           )
         );
       } else {
-        adaptiveNote.textContent = "Desafío de Transferencia Inter-Módulo: discriminación entre modelos Lineales, Exponenciales y Cuadráticos.";
+        adaptiveNote.textContent = "Compará modelos de las familias que ya estudiaste.";
       }
     } else if (requested === "contrastivo") {
       challenges = Array.from({ length: 8 }, (_, i) => {

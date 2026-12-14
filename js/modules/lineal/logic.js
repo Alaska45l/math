@@ -981,7 +981,7 @@ export const LINEAR_DIAGNOSTIC_DEFINITIONS = Object.freeze({
     pose: 'unamused',
     tag: 'Eje X vs Eje Y en C⁺/C⁻',
     message:
-      'Los conjuntos C₀, C⁺ y C⁻ se leen sobre el eje X alrededor de la raíz x₀ (y sin incluir la raíz con corchete en C⁺ o C⁻), nunca usando la ordenada al origen b.',
+      'Los conjuntos Z(f), C⁺ y C⁻ se leen sobre el eje X alrededor de la raíz x₀ (y sin incluir la raíz con corchete en C⁺ o C⁻), nunca usando la ordenada al origen b.',
   },
   piecewise_boundary_inclusion_error: {
     id: 'piecewise_boundary_inclusion_error',

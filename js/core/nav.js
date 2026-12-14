@@ -45,7 +45,7 @@ export const CURRICULUM_UNITS = [
     status: 'active',
     subtitle: 'Unicidad, dominio, imagen, positividad, partes y sucesiones',
     items: [
-      { id: 'funciones', href: 'funciones.html', label: 'Introducción a Funciones', detail: 'Escáner de unicidad, Dom/Im, C₀/C⁺/C⁻, monotonía, secante e inversa' },
+      { id: 'funciones', href: 'funciones.html', label: 'Introducción a Funciones', detail: 'Escáner de unicidad, Dom/Im, Z(f)/C⁺/C⁻, monotonía, secante e inversa' },
       { id: 'valor-absoluto', href: 'valor-absoluto.html', label: 'Valor Absoluto y Partes', detail: 'Transformaciones a|x − h| + k, funciones por tramos y escalonadas' },
       { id: 'sucesiones', href: 'sucesiones.html', label: 'Sucesiones (Dominio en ℕ)', detail: 'Fórmulas recursivas y explícitas como funciones discretas' },
     ],

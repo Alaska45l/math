@@ -31,7 +31,13 @@ export const TRIG_RATIOS_COMPETENCIES = Object.freeze([
       'calculator_rad_mode_for_degrees',
       'used_sine_instead_of_cosine',
     ],
-    exerciseFamilies: ['sohcahtoa_missing_side', 'inverse_trig_angle_dms', 'complementary_ratios'],
+    exerciseFamilies: [
+      'pythagorean_missing_leg',
+      'complementary_angles',
+      'sohcahtoa_missing_side',
+      'inverse_trig_angle_dms',
+      'complementary_ratios',
+    ],
     evidenceMechanisms: ['check_verification', 'retos_generator', 'diagnostic_detector'],
   },
   {

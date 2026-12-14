@@ -91,37 +91,37 @@ export const LESSON_SECTIONS = [
   {
     id: 'sec-1',
     chapter: 'Capítulo 1 · Fundamentos',
-    title: 'Definición, existencia en ℝ y bases especiales (log, ln)',
+    title: 'Encontrar el exponente',
     short: '1 · Definición y Bases',
   },
   {
     id: 'sec-2',
     chapter: 'Capítulo 1 · Fundamentos',
-    title: 'Las 5 propiedades operativas y cambio de base',
+    title: 'Deducir las propiedades y cambiar de base',
     short: '2 · Propiedades',
   },
   {
     id: 'sec-3',
     chapter: 'Capítulo 2 · Ecuaciones',
-    title: 'Ecuaciones logarítmicas, exponenciales no comunes y sistemas 2×2',
+    title: 'Resolver ecuaciones y sistemas',
     short: '3 · Ecuaciones y Sistemas',
   },
   {
     id: 'sec-4',
     chapter: 'Capítulo 3 · Función Logarítmica',
-    title: 'Inversa de la exponencial y reflexión respecto de y = x',
+    title: 'Invertir una función exponencial',
     short: '4 · Espejo e Inversa',
   },
   {
     id: 'sec-5',
     chapter: 'Capítulo 3 · Función Logarítmica',
-    title: 'Radiografía funcional, desplazamientos y cortes',
+    title: 'Reconstruir la gráfica logarítmica',
     short: '5 · Radiografía Log',
   },
   {
     id: 'sec-6',
     chapter: 'Capítulo 4 · Aplicaciones',
-    title: 'Modelos reales de tiempo y escalas logarítmicas (Richter)',
+    title: 'Comparar modelos de tiempo y escalas',
     short: '6 · Modelos y Escalas',
   },
 ];
@@ -188,7 +188,7 @@ export const CHECKS_DATA = {
       family: 'definicion_y_existencia',
       representation: 'verbal',
       difficulty: 2,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: ['non_positive_argument_accepted', 'invalid_log_base_accepted'],
       type: 'choice',
@@ -250,7 +250,7 @@ export const CHECKS_DATA = {
       family: 'propiedades_unificacion',
       representation: 'verbal',
       difficulty: 2,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: ['false_quotient_or_product_of_logs'],
       type: 'choice',
@@ -282,8 +282,8 @@ export const CHECKS_DATA = {
       family: 'cambio_de_base_exacto',
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       diagnosticIds: ['inverted_change_of_base'],
       type: 'text',
       prompt: 'Con `b > 0, b ≠ 1`, si `log_(√b)(2) − log_b(27)/3 = log_b(K)`, escribí el valor exacto de `K` como fracción irreducible:',
@@ -334,7 +334,7 @@ export const CHECKS_DATA = {
       solution: [
         'Existencia: x + 1 > 0 ∧ x − 2 > 0 ⇒ x > 2.',
         'Unificamos: log₂((x + 1)(x − 2)) = log₂(4) ⇒ x² − x − 6 = 0 ⇒ x₁ = 3, x₂ = −2.',
-        'Descartamos x = −2 por anular/negativizar argumentos: S = { 3 }.',
+        'Descartamos x = −2 porque hace negativos ambos argumentos: S = { 3 }.',
       ],
     },
     {
@@ -344,8 +344,8 @@ export const CHECKS_DATA = {
       family: 'ecuacion_log_con_filtro',
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       diagnosticIds: ['accepted_extraneous_root_in_log_eq'],
       type: 'text',
       prompt: 'Resolvé en ℝ usando sustitución `u = log₃(x − 1)` (notación `{ x₁; x₂ }`): `(log₃(x − 1))² + log₃(x − 1) = 6`',
@@ -377,7 +377,7 @@ export const CHECKS_DATA = {
       family: 'sistema_logaritmico',
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: ['non_positive_argument_accepted'],
       type: 'pair',
@@ -465,9 +465,9 @@ export const CHECKS_DATA = {
       competencyId: 'logarithms.function_inverse_and_analysis',
       prerequisiteIds: ['logarithms.definition_existence_and_special_bases'],
       family: 'inversa_explicita_exp_log',
-      representation: 'graphical',
+      representation: 'verbal',
       difficulty: 2,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: ['closed_bracket_or_horizontal_asymptote_confusion'],
       type: 'choice',
@@ -525,17 +525,17 @@ export const CHECKS_DATA = {
       competencyId: 'logarithms.function_inverse_and_analysis',
       prerequisiteIds: ['logarithms.definition_existence_and_special_bases'],
       family: 'radiografia_log_completa',
-      representation: 'graphical',
+      representation: 'symbolic',
       difficulty: 2,
-      stage: 'retrieval',
+      stage: 'guided_practice',
       transferDistance: 'near',
       diagnosticIds: ['closed_bracket_or_horizontal_asymptote_confusion'],
       type: 'choice',
-      prompt: 'Para `f(x) = log_(1/2)(x + 1)`, ¿cuál es su monotonía, raíz `C₀` y conjunto de positividad `C⁺`?',
+      prompt: 'Para `f(x) = log_(1/2)(x + 1)`, ¿cuál es su monotonía, conjunto de ceros `Z(f)` y conjunto de positividad `C⁺`?',
       options: [
-        'Decreciente en (−1; +∞), raíz C₀ = { 0 } y C⁺ = (−1; 0)',
-        'Creciente en (−1; +∞), raíz C₀ = { 0 } y C⁺ = (0; +∞)',
-        'Decreciente en [−1; +∞), raíz C₀ = { 1 } y C⁺ = (−1; 1)',
+        'Decreciente en (−1; +∞), conjunto de ceros Z(f) = { 0 } y C⁺ = (−1; 0)',
+        'Creciente en (−1; +∞), conjunto de ceros Z(f) = { 0 } y C⁺ = (0; +∞)',
+        'Decreciente en [−1; +∞), conjunto de ceros Z(f) = { 1 } y C⁺ = (−1; 1)',
       ],
       expected: 0,
       diagnosis: 'closed_bracket_or_horizontal_asymptote_confusion',
@@ -559,8 +559,8 @@ export const CHECKS_DATA = {
       family: 'radiografia_log_completa',
       representation: 'symbolic',
       difficulty: 3,
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       diagnosticIds: ['accepted_extraneous_root_in_log_eq'],
       type: 'pair',
       prompt: 'Calculá las coordenadas del punto de intersección `(x; y)` entre `f(x) = log₂(4x + 8)` y `g(x) = 3 + log₂(x − 2)`:',
@@ -616,8 +616,8 @@ export const CHECKS_DATA = {
       family: 'modelo_tiempo_y_escala_richter',
       representation: 'verbal',
       difficulty: 2,
-      stage: 'retrieval',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       diagnosticIds: ['linear_ratio_confusion_in_log_scale'],
       type: 'number',
       prompt: 'En un modelo de magnitudes decimales `M = log(A/A₀)`, donde A es una amplitud ajustada, ¿cuál es el cociente A₂ / A₁ si M₂ = `8,2` y M₁ = `4,1`? (Redondeá al entero más cercano)',
@@ -642,8 +642,8 @@ export const CHECKS_DATA = {
       family: 'modelo_tiempo_y_escala_richter',
       representation: 'verbal',
       difficulty: 3,
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'guided_practice',
+      transferDistance: 'near',
       diagnosticIds: [],
       type: 'number',
       prompt: 'Tras el primer mes, la altura (en cm) de un árbol sigue `h(t) = 25 + 12·log_(1,5)(t)` (`t` en meses). ¿Cuántos meses aproximados deben transcurrir para que alcance `2 metros` de altura? (Redondeá al entero)',
@@ -659,7 +659,7 @@ export const CHECKS_DATA = {
       solution: [
         'Convertimos 2 m = 200 cm y planteamos 25 + 12·log_(1,5)(t) = 200.',
         'Aislamos: log_(1,5)(t) = 175 / 12 ≈ 14,5833.',
-        'Despejamos t = 1,5^(175/12) ≈ 370 meses (30 años y 10 meses).',
+        'Despejamos t = 1,5^(175/12) ≈ 369,83 meses; al entero más cercano son 370 meses (30 años y 10 meses), suponiendo que el modelo siga siendo válido.',
       ],
     },
   ],
@@ -670,9 +670,14 @@ function initFadingExamples() {
     const buttons = qsa('[data-fade-btn]', box);
     const panels = qsa('[data-fade-panel]', box);
     buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
       btn.addEventListener('click', () => {
         const target = btn.dataset.fadeBtn;
-        buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.fadeBtn === target));
+        buttons.forEach((button) => {
+          const active = button.dataset.fadeBtn === target;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
         panels.forEach((p) => {
           p.hidden = p.dataset.fadePanel !== target;
         });

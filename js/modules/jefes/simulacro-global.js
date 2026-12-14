@@ -474,7 +474,7 @@ function validatePoleFilteredTrigEq(raw) {
   if (eq.equivalent) {
     return {
       ok: true,
-      feedback: '¡Transferencia impecable! Se excluye C_{π/2} porque cos(π/2) = 0 anula el denominador y es polo de tg(x), quedando C_{π/3} ∪ C_{4π/3}.',
+      feedback: '¡Correcto! Se excluye C_{π/2} porque cos(π/2) = 0 anula el denominador y es polo de tg(x), quedando C_{π/3} ∪ C_{4π/3}.',
     };
   }
 
@@ -607,7 +607,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
   bossId: 'simulacro-global',
   moduleId: 'simulacro-global',
   title: 'Simulacro Integrador Global · Unidades 01 a 11',
-  subtitle: 'Cinco encuentros integradores (Reconocer -> Predecir -> Modelar -> Resolver -> Transferir -> Debrief) sin cronómetro punitivo.',
+  subtitle: 'Cinco encuentros integradores (Reconocer -> Predecir -> Modelar -> Resolver -> Aplicar -> Debrief) sin cronómetro punitivo.',
   encounters: [
     {
       id: 'enc1',
@@ -620,8 +620,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'choice',
           competencyIds: ['rational.domain_holes_and_asymptotes'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Dada la función racional f(x) = (x² − x) / (x² − 1), identificá qué ocurre en x = 1 y en x = −1 según las multiplicidades de numerador y denominador:',
           options: [
             {
@@ -635,7 +635,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
               correct: false,
             },
             {
-              label: 'x = 1 pertenece al conjunto de ceros C₀ y x = −1 es un agujero evitable',
+              label: 'x = 1 pertenece al conjunto de ceros Z(f) y x = −1 es un agujero evitable',
               value: 'C',
               correct: false,
             },
@@ -647,7 +647,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           solution: 'Como (x − 1) tiene multiplicidad 1 en P y 1 en Q, en x = 1 hay un agujero evitable (en (1; 1/2)), mientras en x = −1 queda una asíntota vertical.',
           validator: (v) =>
             v === 'A'
-              ? { ok: true, feedback: '¡Correcto! x = 1 es agujero evitable y x = −1 es asíntota vertical; además C₀ = {0}.' }
+              ? { ok: true, feedback: '¡Correcto! x = 1 es agujero evitable y x = −1 es asíntota vertical; además Z(f) = {0}.' }
               : {
                   ok: false,
                   diagnosticId: 'hole_vs_va_multiplicity_confusion',
@@ -660,8 +660,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'choice',
           competencyIds: ['irrational.domain_and_radical_equations'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Antes de resolver la inecuación completa, predecí cómo es el dominio máximo real de f(x) = √(x² + 5x):',
           options: [
             {
@@ -700,8 +700,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'expression',
           competencyIds: ['polynomials.parameter_reconstruction_and_modeling'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Escribí en forma factorizada el polinomio P(x) de grado 4 sabiendo que es divisible por (x + 3), P(0) = 0, 2 es raíz doble y P(−1) = 6:',
           placeholder: 'Ej. de formato: 3x(x − 2)(x + 4)^2',
           hints: [
@@ -723,8 +723,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'expression',
           competencyIds: ['powers.radical_simplification_and_rationalization'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Calculá en forma exacta y en su mínima expresión: 4·∛81 − ⁶√9 + (1/2)·∛24 (podés escribir ∛ como root(3, ...) o ^(1/3)):',
           placeholder: 'Ej. de formato: 2*root(3, 5)',
           hints: [
@@ -736,25 +736,25 @@ export const SIMULACRO_GLOBAL_CONFIG = {
         },
         {
           id: 'sim-enc1-transferir',
-          phaseName: 'Transferir',
+          phaseName: 'Aplicar',
           kind: 'pair',
           competencyIds: ['rational.equations_and_inequalities', 'rational.domain_holes_and_asymptotes'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
-          prompt: 'Para f(x) = (2x + 1)/(3 − x), determiná su raíz x₀ (tal que C₀ = {x₀}) y la ordenada y_AH de su asíntota horizontal y = y_AH. Ingresá el par (x₀; y_AH):',
+          stage: 'interleaving',
+          transferDistance: 'near',
+          prompt: 'Para f(x) = (2x + 1)/(3 − x), determiná su raíz x₀ (tal que Z(f) = {x₀}) y la ordenada y_AH de su asíntota horizontal y = y_AH. Ingresá el par (x₀; y_AH):',
           placeholder: 'Ej. de formato: (−3; 7)',
           hints: [
             'La raíz x₀ anula el numerador 2x + 1 = 0 dentro del dominio ℝ − {3}.',
             'Para la asíntota horizontal, ordená numerador y denominador según la potencia de x: (2x + 1)/(−x + 3).',
           ],
-          solution: 'Dom(f) = ℝ − {3}, C₀ = {−1/2} y A.H.: y = 2/(−1) = −2, par (−1/2; −2).',
+          solution: 'Dom(f) = ℝ − {3}, Z(f) = {−1/2} y A.H.: y = 2/(−1) = −2, par (−1/2; −2).',
           validator: (raw) =>
             validatePair(
               raw,
               '(-1/2; -2)',
-              '¡Transferencia lograda! C₀ = {−1/2}, Dom(f) = ℝ − {3} y A.H.: y = −2.',
-              'Revisá el signo del coeficiente de x en el denominador (3 − x = −x + 3) y recordá que C₀ anula el numerador, no x = 0.',
+              '¡Correcto! Z(f) = {−1/2}, Dom(f) = ℝ − {3} y A.H.: y = −2.',
+              'Revisá el signo del coeficiente de x en el denominador (3 − x = −x + 3) y recordá que Z(f) anula el numerador, no x = 0.',
               (p) => (approxEqual(p.y, 2, 1e-4) ? 'inverted_ha_degree_or_coeff_ratio' : null),
               'hole_vs_va_multiplicity_confusion'
             ),
@@ -772,8 +772,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'choice',
           competencyIds: ['linear.definition_slope_and_intercept', 'linear.parallel_perpendicular_and_incidence'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Dada la función lineal f(x) = 5 − (3/2)x, ¿qué terna indica correctamente su pendiente m, su ordenada al origen b y la pendiente m_⊥ de una recta perpendicular?',
           options: [
             { label: 'm = −3/2, b = 5, m_⊥ = 2/3', value: 'A', correct: true },
@@ -803,8 +803,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'choice',
           competencyIds: ['quadratics.full_analysis_exactas', 'quadratics.canonical_form_and_vertex'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Sin desarrollar la fórmula f(x) = −4(x + 3)² + 1, predecí su conjunto imagen Im(f) y el tipo de extremo:',
           options: [
             { label: 'Im(f) = (−∞; 1] con corchete cerrado en 1, donde alcanza un máximo absoluto', value: 'A', correct: true },
@@ -834,8 +834,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'expression',
           competencyIds: ['systems.modeling_and_graph_reconstruction'],
           representation: 'verbal',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'En un laboratorio, 1 L de solución A requiere 2 g de ácido acético y 5 g de NaOH; 1 L de solución B requiere 4 g de ácido acético y 3 g de NaOH. Se dispone exactamente de 120 g de ácido acético y 195 g de NaOH. Escribí el sistema 2×2 (usá x, y o a, b separando las dos ecuaciones con ;):',
           placeholder: 'Ej. de formato: 3x + y = 10 ; x − 2y = 4',
           hints: [
@@ -851,8 +851,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'pair',
           competencyIds: ['systems.linear_2x2_graphical_and_analytical'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Resolvé el sistema { 2A + 4B = 120 ; 5A + 3B = 195 } e ingresá el par ordenado (A; B) con los litros de cada solución:',
           placeholder: 'Ej. de formato: (3; 5)',
           hints: [
@@ -864,12 +864,12 @@ export const SIMULACRO_GLOBAL_CONFIG = {
         },
         {
           id: 'sim-enc2-transferir',
-          phaseName: 'Transferir',
+          phaseName: 'Aplicar',
           kind: 'pair',
           competencyIds: ['quadratics.extremum_optimization', 'quadratics.canonical_form_and_vertex'],
           representation: 'verbal',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'interleaving',
+          transferDistance: 'near',
           prompt: 'La concentración de una enzima sigue C(t) = −2t² + 12t + 7 (t >= 0 en minutos). Determiná el instante t_máx de concentración máxima y el valor máximo C_máx, e ingresá el par (t_máx; C_máx):',
           placeholder: 'Ej. de formato: (3; 8)',
           hints: [
@@ -881,7 +881,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             validatePair(
               raw,
               '(3; 25)',
-              '¡Transferencia perfecta! La enzima alcanza su máximo de 25 unidades a los 3 minutos: (3; 25).',
+              '¡Correcto! La enzima alcanza su máximo de 25 unidades a los 3 minutos: (3; 25).',
               'Revisá el cálculo t_v = −b/(2a) con a = −2, b = 12 y evaluá C(t_v).',
               (p) => (approxEqual(p.x, -3, 1e-4) ? 'inverted_vertex_h_sign' : null),
               'used_yv_for_monotonicity_or_open_image'
@@ -900,8 +900,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'choice',
           competencyIds: ['logarithms.operative_properties_and_change_of_base'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Al simplificar log_a(√8) · log_a(4), un estudiante escribió: log_a(√8) + log_a(4) = (1/2)·log_a(32). ¿Cuál es el primer error conceptual?',
           options: [
             {
@@ -927,7 +927,7 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           solution: 'El producto de dos logaritmos NO se transforma en suma; la propiedad aplica al logaritmo de un producto.',
           validator: (v) =>
             v === 'A'
-              ? { ok: true, feedback: '¡Bien auditado! log_a(M)·log_a(N) ≠ log_a(M) + log_a(N).' }
+              ? { ok: true, feedback: '¡Bien auditado! Igualar el producto con la suma no es una identidad. En base 2, con M = N = 8, el producto vale 9 y la suma vale 6; con M = N = 4 ambas dan 4, pero eso es una coincidencia.' }
               : {
                   ok: false,
                   diagnosticId: 'false_quotient_or_product_of_logs',
@@ -944,8 +944,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             'exponentials.full_analytical_study',
           ],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Dada f(x) = 1 − (1/2)^x en ℝ, predecí su monotonía y su conjunto imagen sin armar una tabla:',
           options: [
             { label: 'Estrictamente creciente en todo ℝ e Im(f) = (−∞; 1) con extremo abierto en y = 1', value: 'A', correct: true },
@@ -975,8 +975,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'expression',
           competencyIds: ['exponentials.time_models_rates_and_euler_base'],
           representation: 'verbal',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Una población de bacterias crece un 3,5% cada 10 horas. Al cabo de 5 días había 200 g. Escribí la fórmula M(t) de la masa en gramos en función del tiempo t en horas:',
           placeholder: 'Ej. de formato: 50 * 1,06^(t/4)',
           hints: [
@@ -992,8 +992,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'set',
           competencyIds: ['logarithms.equations_and_systems'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Resolvé en ℝ la ecuación (log₃(x − 1))² + log₃(x − 1) = 6 e ingresá su conjunto solución entre llaves:',
           placeholder: 'Ej. de formato: {2/5; 8}',
           hints: [
@@ -1037,12 +1037,12 @@ export const SIMULACRO_GLOBAL_CONFIG = {
         },
         {
           id: 'sim-enc3-transferir',
-          phaseName: 'Transferir',
+          phaseName: 'Aplicar',
           kind: 'number',
           competencyIds: ['logarithms.real_world_time_and_scale_models'],
           representation: 'verbal',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'interleaving',
+          transferDistance: 'near',
           prompt: 'La tasa de desintegración de un isótopo sigue A(t) = 120 · e^(−0,05t) (t en horas). Calculá cuántas horas deben transcurrir para que la tasa sea de 40 unidades (exacto con ln o aproximado):',
           placeholder: 'Ej. de formato: 3*ln(2) o 2,08',
           hints: [
@@ -1068,8 +1068,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             'trig_functions.congruence_classes_and_cartesian_def',
           ],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Indicá cuál de estas cuatro afirmaciones sobre funciones trigonométricas y congruencia es la ÚNICA VERDADERA:',
           options: [
             { label: 'Los ángulos −870° y 31π/6 pertenecen a la misma clase de congruencia C_{7π/6}', value: 'A', correct: true },
@@ -1104,8 +1104,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'choice',
           competencyIds: ['trig_functions.pythagorean_identities_and_reduction'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Sabiendo que sen(α) = −3/4 y tg(α) > 0, predecí el cuadrante de α y el signo de sec(α) antes de calcular su valor exacto:',
           options: [
             { label: 'Cuadrante III y sec(α) < 0, porque sen(α) < 0 y tg(α) > 0 obligan a cos(α) < 0', value: 'A', correct: true },
@@ -1135,8 +1135,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             'trig_ratios.elevation_depression_and_indirect_measurement',
           ],
           representation: 'verbal',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'En un triángulo rectángulo, la altura trazada sobre la hipotenusa mide 1,9 cm y el cateto menor mide 2 cm. Calculá la longitud de la hipotenusa (en cm, con al menos 2 decimales):',
           placeholder: 'Ingresá un número o fracción',
           hints: [
@@ -1152,8 +1152,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'expression',
           competencyIds: ['trig_functions.pythagorean_identities_and_reduction'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Con los mismos datos sen(α) = −3/4 y tg(α) > 0, calculá el valor EXACTO y RACIONALIZADO de sec(α):',
           placeholder: 'Ej. de formato: 3*sqrt(7)/7',
           hints: [
@@ -1165,12 +1165,12 @@ export const SIMULACRO_GLOBAL_CONFIG = {
         },
         {
           id: 'sim-enc4-transferir',
-          phaseName: 'Transferir',
+          phaseName: 'Aplicar',
           kind: 'expression',
           competencyIds: ['trig_functions.periodic_equations_and_domain_checks'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'interleaving',
+          transferDistance: 'near',
           prompt: 'Resolvé en ℝ la ecuación ((1 − sen x)(√3 − tg x)) / cos x = 0 y expresá el conjunto solución como unión de clases C_α con representante principal en [0; 2π):',
           placeholder: 'Ej. de formato: C_{π/6} ∪ C_{7π/6}',
           hints: [
@@ -1198,8 +1198,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             'trig_functions.six_functions_domains_graphs_and_bijectivity',
           ],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: '¿Cuál de estas cuatro correspondencias entre fórmula, dominio máximo real y asíntota es COMPLETAMENTE CORRECTA?',
           options: [
             { label: 'g(x) = log₂(4 − x) tiene Dom = (−∞; 4) y asíntota vertical x = 4', value: 'A', correct: true },
@@ -1237,8 +1237,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             'exponentials.shifts_and_horizontal_asymptote',
           ],
           representation: 'verbal',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Antes de resolver ecuaciones, predecí cuál de estas cuatro funciones reales f: Dom(f) -> ℝ es SURYECTIVA sobre todo ℝ (Im(f) = ℝ):',
           options: [
             { label: 'f(x) = cotg(x), cuya imagen abarca todo ℝ aunque su dominio excluya C₀ ∪ C_π', value: 'A', correct: true },
@@ -1269,8 +1269,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
             'logarithms.equations_and_systems',
           ],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: '¿Qué transformación algebraica conserva EXACTAMENTE el conjunto de soluciones reales sin perder raíces ni introducir soluciones extraviadas?',
           options: [
             {
@@ -1309,8 +1309,8 @@ export const SIMULACRO_GLOBAL_CONFIG = {
           kind: 'set',
           competencyIds: ['trig_functions.periodic_equations_and_domain_checks'],
           representation: 'symbolic',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'guided_practice',
+          transferDistance: 'near',
           prompt: 'Resolvé 4·cos²(x) − 1 = 0 en el intervalo [0; 2π) e ingresá el conjunto solución entre llaves (en radianes):',
           placeholder: 'Ej. de formato: {0; π/2}',
           hints: [
@@ -1322,12 +1322,12 @@ export const SIMULACRO_GLOBAL_CONFIG = {
         },
         {
           id: 'sim-enc5-transferir',
-          phaseName: 'Transferir',
+          phaseName: 'Aplicar',
           kind: 'expression',
           competencyIds: ['rational.domain_holes_and_asymptotes'],
           representation: 'graphical',
-          stage: 'transfer',
-          transferDistance: 'far',
+          stage: 'interleaving',
+          transferDistance: 'near',
           prompt: 'Reconstruí la fórmula de la función racional homográfica f(x) sabiendo que tiene asíntota vertical x = −2, asíntota horizontal y = −1 y corta al eje X en x = −1 (con f(0) = −1/2):',
           placeholder: 'Ej. de formato: (3x − 2)/(x + 4)',
           hints: [

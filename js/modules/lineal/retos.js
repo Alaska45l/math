@@ -69,7 +69,7 @@ export const CHALLENGE_TYPES = [
   },
   {
     id: 'linear_study_c0_cp_cm',
-    label: 'Estudio analítico (C₀, C⁺, C⁻)',
+    label: 'Estudio analítico (Z(f), C⁺, C⁻)',
     competencyId: 'linear.definition_slope_and_intercept',
   },
   {
@@ -180,7 +180,7 @@ function _generateLinearChallengeRaw(seed, forcedType = 'all', problemIndex = 0)
       placeholder: 'Ej: (-inf; 2) o (2; +inf)',
       diagContext: { target: 'sign_set', yIntercept: fmtRat(b) },
       hints: [
-        `Pista 1: Buscá primero la raíz C₀ igualando f(x) = 0; ese punto sobre el eje X parte a ℝ en dos semirrectas abiertas.`,
+        `Pista 1: Buscá primero la raíz igualando f(x) = 0; ese punto sobre el eje X parte a ℝ en dos semirrectas abiertas.`,
         `Pista 2: La raíz de la función está en x₀ = ${fmtRat(study.root)} y la pendiente m = ${fmtRat(m)} es ${mNum > 0 ? 'positiva (sube de izquierda a derecha)' : 'negativa (baja de izquierda a derecha)'}.`,
         `Pista 3: Escribí como intervalo abierto la semirrecta del eje X donde las alturas f(x) resultan ${askPositive ? 'mayores' : 'menores'} que cero, sin incluir la raíz con corchete.`,
       ],

@@ -4,7 +4,7 @@
  * Incluye 4 Lentes Visuales dibujadas directamente sobre el plano cartesiano SVG:
  *   1. Lente Imagen Im(f) (proyección y corchete sobre el Eje Y)
  *   2. Lente Monotonía I↑ / I↓ (flechas en ramas + intervalos sobre el Eje X cortando en h)
- *   3. Lente Ceros C₀, Positividad C⁺ y Negatividad C⁻ (intervalos pintados sobre el Eje X)
+ *   3. Lente Ceros Z(f), Positividad C⁺ y Negatividad C⁻ (intervalos pintados sobre el Eje X)
  *   4. Lente Láser Horizontal y = c (arrastrable en el SVG + resolución algebraica)
  * Además incluye el demostrador interactivo √(x²) = |x|.
  */
@@ -34,7 +34,7 @@ export function initRadiografiaAbsWidget(container) {
     { id: 'all', label: 'Vista General + Láser y = c' },
     { id: 'range', label: 'Lente 1: Imagen Im(f) en Eje Y' },
     { id: 'monotonicity', label: 'Lente 2: Monotonía I↑ / I↓ en Eje X' },
-    { id: 'signs', label: 'Lente 3: C₀, C⁺ y C⁻ en Eje X' },
+    { id: 'signs', label: 'Lente 3: Z(f), C⁺ y C⁻ en Eje X' },
     { id: 'laser', label: 'Lente 4: Inecuaciones f(x) ⋚ c' },
   ];
 
@@ -232,7 +232,7 @@ export function initRadiografiaAbsWidget(container) {
         );
       }
 
-      // LENTE 3: CEROS C₀, POSITIVIDAD C⁺ Y NEGATIVIDAD C⁻ SOBRE EL EJE X
+      // LENTE 3: CEROS Z(f), POSITIVIDAD C⁺ Y NEGATIVIDAD C⁻ SOBRE EL EJE X
       if (state.lens === 'signs' || state.lens === 'all') {
         const info = analyzeAbs(a, hVal, kVal);
         const xLeft = plane.sx(-7);
@@ -390,7 +390,7 @@ export function initRadiografiaAbsWidget(container) {
             h('td', { class: 'small muted' }, `Eje X: rama donde la altura baja al avanzar hacia la derecha`)
           ),
           h('tr', { style: state.lens === 'signs' ? 'background: rgba(166, 227, 161, 0.10);' : '' },
-            h('td', null, h('strong', null, 'Ceros o Raíces C₀')),
+            h('td', null, h('strong', null, 'Ceros o Raíces Z(f)')),
             h('td', { class: 'eq' }, info.rootsText),
             h('td', { class: 'small muted' }, 'Cortes con el eje X (f(x) = 0)')
           ),

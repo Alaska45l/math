@@ -256,7 +256,7 @@ export function initDiscriminanteVieta(host) {
         ? `Δ = ${fmtNumClean(disc)} > 0 → 2 raíces reales distintas`
         : disc === 0
         ? 'Δ = 0 → 1 raíz real doble (tangente al eje X)'
-        : `Δ = ${fmtNumClean(disc)} < 0 → 0 raíces reales (C₀ = ∅)`;
+        : `Δ = ${fmtNumClean(disc)} < 0 → 0 raíces reales (Z(f) = ∅)`;
 
     board.overlayLayer.appendChild(
       s('rect', {

@@ -168,8 +168,8 @@ export const radicalClassifier = Object.freeze({
       ],
       explanation: `El radicando ${radicandStr} ≥ 0 exige x ≥ ${h}. Como √0 = 0 ∈ ℝ, el extremo ${h} está incluido: Dom(f) = [${h}; +∞).`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 
@@ -196,8 +196,8 @@ export const radicalClassifier = Object.freeze({
       ],
       explanation: `Para todo u ∈ ℝ se cumple √(u²) = |u|. Por lo tanto, √((x − ${a})²) = |x − ${a}| en todo ℝ (no x − ${a}, que sería negativo para x < ${a}).`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -234,8 +234,8 @@ export const radicalClassifier = Object.freeze({
       ],
       explanation: `Como y ≥ 0 y y² = ${k * k}x tiene primera diferencia constante Δ(y²) = ${k * k}, la relación corresponde al modelo radical f(x) = ${k}√x.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 

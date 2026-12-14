@@ -118,7 +118,7 @@ export const quadraticClassifier = Object.freeze({
           'quadratics.area_model_and_notable_products',
           'exponentials.tables_additive_vs_multiplicative',
         ],
-        prompt: `¡Cuidado con las apariencias! Observá los 4 puntos de la tabla: ${tableStr}. Analizando los 4 puntos completos, ¿qué modelo exacto sigue la tabla? Escribí «lineal», «exponencial» o «cuadratica».`,
+        prompt: `Observá los 4 puntos de la tabla: ${tableStr}. ¿Cuál de estos modelos ajusta toda la muestra: «lineal», «exponencial» o «cuadratica»?`,
         expected: 'cuadratica',
         diagnostics: ['impostor_quadratic_table'],
         hints: [
@@ -126,10 +126,10 @@ export const quadraticClassifier = Object.freeze({
           `Las primeras diferencias Δy son +${scale}, +${2 * scale}, +${3 * scale}. Calculá las segundas diferencias Δ²y = Δy_{i+1} − Δy_i.`,
           `Como las segundas diferencias valen siempre +${scale} constante y distinto de cero, nombrá el modelo polinómico de grado dos correspondiente.`,
         ],
-        explanation: `Aunque los primeros 3 puntos simulan duplicación, el 4.° punto rompe la razón geométrica (${pts[3].y}/${pts[2].y} ≠ 2) y revela segundas diferencias constantes Δ²y = ${scale}: es una función cuadrática impostora.`,
+        explanation: `Aunque los primeros 3 puntos simulan duplicación, el 4.° punto rompe la razón geométrica (${pts[3].y}/${pts[2].y} ≠ 2). En la muestra, Δ²y = ${scale} es constante. El modelo cuadrático ajusta los cuatro puntos.`,
         representation: 'tabular',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 3,
       });
     } else {
@@ -150,7 +150,7 @@ export const quadraticClassifier = Object.freeze({
           'quadratics.sum_product_factoring',
           'exponentials.tables_additive_vs_multiplicative',
         ],
-        prompt: `Observá los puntos de la tabla: ${tableStr}. ¿Qué modelo describe esta relación? Escribí «lineal», «exponencial» o «cuadratica».`,
+        prompt: `Observá los 4 puntos de la tabla: ${tableStr}. ¿Cuál de estos modelos ajusta toda la muestra: «lineal», «exponencial» o «cuadratica»?`,
         expected: 'cuadratica',
         diagnostics: ['additive_vs_multiplicative_confusion'],
         hints: [
@@ -160,8 +160,8 @@ export const quadraticClassifier = Object.freeze({
         ],
         explanation: `Las segundas diferencias Δ²y valen siempre ${delta2Val} (con Δ²y = 2a). Corresponde a la función cuadrática f(x) = ${a === 1 ? '' : a === -1 ? '−' : a}x² ${c >= 0 ? '+ ' + c : '− ' + Math.abs(c)}.`,
         representation: 'tabular',
-        stage: 'transfer',
-        transferDistance: 'far',
+        stage: 'interleaving',
+        transferDistance: 'near',
         difficulty: 2,
       });
     }
@@ -184,7 +184,7 @@ export const quadraticClassifier = Object.freeze({
         'quadratics.canonical_form_and_vertex',
         'exponentials.tables_additive_vs_multiplicative',
       ],
-      prompt: `Identificá el invariante de la tabla ${fitTable} (con vértice sobre el eje Y en x = 0) y escribí la fórmula algebraica exacta de f(x):`,
+      prompt: `Una función cuadrática con vértice en x = 0 ajusta la tabla ${fitTable}. Escribí su fórmula exacta:`,
       expected: formula,
       diagnostics: ['swapped_canonical_parameters'],
       hints: [
@@ -194,8 +194,8 @@ export const quadraticClassifier = Object.freeze({
       ],
       explanation: `Con segundas diferencias constantes Δ²y = ${2 * aFit} deducimos a = ${aFit}, y con f(0) = ${cFit} obtenemos el modelo cuadrático f(x) = ${formula}.`,
       representation: 'tabular',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -224,8 +224,8 @@ export const quadraticClassifier = Object.freeze({
       ],
       explanation: `En x = ${h}, f(${h}) = ${k} − 0 = ${k} (vértice alcanzado, Im(f) = (−∞; ${k}]). En cambio, (1/${baseInv})ˣ > 0 para todo x ∈ ℝ, por lo que y = ${k} es asíntota inalcanzable de g y su imagen es abierta (−∞; ${k}).`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 3,
     });
 
@@ -253,8 +253,8 @@ export const quadraticClassifier = Object.freeze({
       ],
       explanation: `Para paso unitario Δx = 1, toda parábola verifica Δ²y = 2a. Como Δ²y = ${delta2}, resulta a = ${delta2} / 2 = ${aVal}.`,
       representation: 'symbolic',
-      stage: 'transfer',
-      transferDistance: 'far',
+      stage: 'interleaving',
+      transferDistance: 'near',
       difficulty: 2,
     });
 

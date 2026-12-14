@@ -338,7 +338,7 @@ export function initCanonicaVertice(host) {
     const kSolve = -state.yv / state.a;
     const solveStr =
       kSolve < -1e-9
-        ? `(x − (${fmtNumClean(state.xv)}))² = ${fmtNumClean(kSolve)} < 0 → Sin raíces reales (C₀ = ∅)`
+        ? `(x − (${fmtNumClean(state.xv)}))² = ${fmtNumClean(kSolve)} < 0 → Sin raíces reales (Z(f) = ∅)`
         : Math.abs(kSolve) <= 1e-9
         ? `(x − (${fmtNumClean(state.xv)}))² = 0 → Raíz doble x = ${fmtNumClean(state.xv)}`
         : `(x − (${fmtNumClean(state.xv)}))² = ${fmtNumClean(kSolve)} ⇒ |x − (${fmtNumClean(

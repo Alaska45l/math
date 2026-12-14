@@ -174,12 +174,12 @@ export const VN_SCRIPTS = {
     line(
       "complice",
       "El salvavidas del cambio de base",
-      `¿Necesitás operar con <span class="eq">log<sub>&radic;b</sub>(2)</span> o calcular un logaritmo en base siete con calculadora? El cambio de base transforma cualquier base incómoda en un cociente limpio: <span class="eq">log<sub>a</sub>(x) = log<sub>b</sub>(x) / log<sub>b</sub>(a)</span>, siempre con el argumento arriba y la base abajo.`
+      `¿Necesitás hallar un logaritmo en base siete con una calculadora que solo trae teclas para logaritmo decimal y natural? El cambio de base transforma cualquier base incómoda en un cociente limpio: <span class="eq">log<sub>a</sub>(x) = log<sub>b</sub>(x) / log<sub>b</sub>(a)</span>, siempre con el argumento arriba y la base abajo.`
     ),
     line(
       "lentes-brillo",
       "Cuidado con las falsas distributivas",
-      `Acá cae la mayoría en los parciales: el logaritmo de una suma jamás se separa en suma de logaritmos, y multiplicar dos logaritmos sueltos tampoco se junta sumando sus argumentos. Ante cualquier duda, enchufá números sencillos y verificá que las cuentas no coinciden.`
+      `Acá cae la mayoría en los parciales: el logaritmo de una suma jamás se separa en suma de logaritmos, y el producto de dos logaritmos tampoco se convierte en un logaritmo único mediante las leyes de suma y resta. Ante cualquier duda, enchufá números sencillos y verificá que las cuentas no coinciden.`
     ),
     line(
       "evaluando",
@@ -201,12 +201,12 @@ export const VN_SCRIPTS = {
     line(
       "explicando",
       "Unificar y aplicar definición o inyectividad",
-      `Primero condensamos los logaritmos de igual base con las propiedades operativas hasta dejar un único logaritmo igualado a otro o a un número. En <span class="eq">log<sub>2</sub>(x+1) + log<sub>2</sub>(x&minus;2) = log<sub>2</sub>(4)</span>, la cuadrática arroja tres y menos dos, pero menos dos se descarta porque negativiza ambos argumentos.`
+      `Dentro del dominio podemos condensar una suma de logaritmos de la misma base. En <span class="eq">log<sub>2</sub>(x+2) + log<sub>2</sub>(x&minus;1) = log<sub>2</sub>(18)</span>, el dominio exige <span class="eq">x &gt; 1</span>. La cuadrática <span class="eq">x<sup>2</sup> + x &minus; 20 = 0</span> da cuatro y menos cinco. Solo cuatro pertenece al dominio; menos cinco hace negativos los dos argumentos, aunque su producto sea positivo.`
     ),
     line(
       "complice",
       "El contraste clave en las cuadráticas",
-      `¡Ojo con mezclar sustituciones! Cuando hacés <span class="eq">u = e<sup>x</sup></span>, solo sirven raíces positivas porque la exponencial jamás es negativa ni cero. En cambio, cuando sustituís <span class="eq">u = log<sub>3</sub>(x&minus;1)</span>, la imagen del logaritmo cubre todo el eje real, así que una u negativa sí produce una solución válida.`
+      `¡Ojo con mezclar sustituciones! Cuando hacés <span class="eq">u = e<sup>x</sup></span>, solo sirven raíces positivas porque la exponencial jamás es negativa ni cero. En cambio, en <span class="eq">u = log<sub>2</sub>(x+4)</span> con <span class="eq">x &gt; &minus;4</span>, todo número real es un valor posible de u. Por ejemplo, <span class="eq">u = &minus;2</span> corresponde a <span class="eq">x = &minus;15/4</span>.`
     ),
     line(
       "feliz",
@@ -238,12 +238,12 @@ export const VN_SCRIPTS = {
     line(
       "explicando",
       "La asíntota también gira noventa grados",
-      `Fijate qué le pasa a la frontera invisible: si la exponencial tenía una asíntota horizontal en <span class="eq">y = &minus;3</span> con imagen abierta desde menos tres a más infinito, su inversa logarítmica hereda una asíntota vertical en <span class="eq">x = &minus;3</span> con exactamente ese intervalo como dominio.`
+      `Fijate qué le pasa a la frontera invisible: si la exponencial tenía una asíntota horizontal en <span class="eq">y = &minus;2</span> con imagen abierta desde menos dos a más infinito, su inversa logarítmica hereda una asíntota vertical en <span class="eq">x = &minus;2</span> con exactamente ese intervalo como dominio.`
     ),
     line(
       "pensativa",
       "Receta limpia para despejar la inversa",
-      `Para hallar la fórmula explícita de la inversa de <span class="eq">f(x) = 2e<sup>x</sup> &minus; 3</span>, aislás la potencia sumando tres y dividiendo por dos, aplicás logaritmo natural y declarás sin falta el dominio restringido a los valores donde el argumento queda positivo.`
+      `Para hallar la fórmula explícita de la inversa de <span class="eq">f(x) = 3e<sup>x</sup> &minus; 2</span>, aislás la potencia sumando dos y dividiendo por tres, aplicás logaritmo natural y declarás sin falta el dominio restringido a los valores donde el argumento queda positivo.`
     ),
     line(
       "evaluando",
@@ -260,22 +260,22 @@ export const VN_SCRIPTS = {
     line(
       "base",
       "Leer la anatomía completa de un vistazo",
-      `Para estudiar cualquier función logarítmica desplazada, lo primero que mirás es el signo y el borde del argumento. Igualar lo de adentro a cero te entrega inmediatamente la ecuación de la asíntota vertical, y exigir que sea mayor que cero te da el dominio completo.`
+      `Para una función logarítmica con argumento afín, exigí que el argumento sea positivo. Si su pendiente y el factor exterior son distintos de cero, el punto donde se anula el argumento marca la asíntota vertical.`
     ),
     line(
       "sospecha",
       "Cuidado cuando la x tiene signo menos",
-      `Mirá el contraste entre <span class="eq">log<sub>2</sub>(x &minus; 4)</span> y <span class="eq">log<sub>2</sub>(4 &minus; x)</span>. En la segunda, la variable viene restando: para que cuatro menos equis sea positivo necesitás valores menores que cuatro, así que la curva vive a la izquierda de su asíntota vertical y cambia su sentido de crecimiento.`
+      `Compará <span class="eq">log<sub>2</sub>(x &minus; 3)</span> y <span class="eq">log<sub>2</sub>(3 &minus; x)</span>. En la segunda, para que tres menos equis sea positivo necesitás entradas menores que tres. La curva vive a la izquierda de la asíntota y decrece porque el argumento decrece y el logaritmo de base dos crece.`
     ),
     line(
       "explicando",
       "Ceros, ordenada y conjuntos de signos",
-      `Mientras la exponencial puede no tener raíz real cuando no cruza al eje equis, todo logaritmo tiene imagen igual a todos los reales y por eso corta exactamente una vez al eje horizontal. En cambio, puede no tener ordenada al origen si cero queda fuera de su dominio.`
+      `En las curvas logarítmicas desplazadas con pendiente interior y factor exterior distintos de cero, cada altura real aparece una vez. Por eso hay un único cero. Hay ordenada al origen cuando el dominio admite la entrada cero.`
     ),
     line(
       "complice",
       "Biyectividad natural e intersecciones",
-      `Si definís el codominio como todos los reales y el dominio como su intervalo maximal abierto, la función logarítmica es biyectiva sin tener que recortar ramas. Y para hallar el corte entre dos curvas logarítmicas, igualás sus fórmulas respetando la intersección de ambos dominios.`
+      `Con pendiente interior y factor exterior distintos de cero, la curva logarítmica es biyectiva si elegís como codominio todos los reales y como dominio el intervalo abierto donde el argumento es positivo. Y para hallar el corte entre dos curvas logarítmicas, igualás sus fórmulas respetando la intersección de ambos dominios.`
     ),
     line(
       "evaluando",
@@ -302,12 +302,12 @@ export const VN_SCRIPTS = {
     line(
       "unamused",
       "La trampa de la escala de Richter",
-      `Mucho cuidado cuando modelás terremotos con <span class="eq">M = log(p)</span>. Como la escala es logarítmica en base diez, cada punto entero que sube la magnitud multiplica la potencia por diez. Pasar de magnitud cuatro coma uno a ocho coma dos no duplica la fuerza: la multiplica por diez elevado a cuatro coma uno.`
+      `En el modelo decimal <span class="eq">M = log(A/A<sub>0</sub>)</span> para amplitudes ajustadas, cada unidad más de magnitud multiplica por diez la amplitud. Por ejemplo, pasar de 3,5 a 5,5 multiplica por cien la amplitud ajustada. Este cociente no describe la fuerza ni la energía liberada.`
     ),
     line(
       "pensativa",
       "Coherencia estricta de unidades",
-      `Antes de meter números en la fórmula, chequeá las unidades de medida del enunciado. Si la altura del árbol está en centímetros y te preguntan cuándo alcanza dos metros, convertí primero a doscientos centímetros; y si la presión pide altura en kilómetros, pasá tres mil quinientos metros a tres coma cinco kilómetros.`
+      `Antes de meter números en la fórmula, chequeá las unidades de medida del enunciado. Si un modelo recibe una altitud en kilómetros, los mil ochocientos metros de una estación se ingresan como 1,8 kilómetros.`
     ),
     line(
       "evaluando",
@@ -373,7 +373,7 @@ export const VN_SCRIPTS = {
     line(
       "feliz",
       "Probá siempre con números chicos",
-      `Si alguna vez en un examen dudás de una propiedad, no adivines a ciegas: elegí base dos, poné cuatro y ocho, y hacé las dos cuentas con números reales. En diez segundos sabés con certeza absoluta si la regla es verdadera o es una trampa.`
+      `Si alguna vez en un examen dudás de una propiedad, no adivines a ciegas: elegí base dos, poné cuatro y ocho, y hacé las dos cuentas con números reales. Un solo contraejemplo refuta una regla general. Si las cuentas coinciden, todavía necesitás justificar la regla.`
     ),
   ],
 
@@ -386,7 +386,7 @@ export const VN_SCRIPTS = {
     line(
       "sospecha",
       "El efecto colateral de juntar productos",
-      `Pensá en multiplicar dos números negativos: menos uno por menos cuatro da más cuatro positivo, aunque cada factor por separado era negativo. Al unir <span class="eq">log<sub>2</sub>(x+1) + log<sub>2</sub>(x&minus;2)</span> en un único producto adentro, dejaste colar valores de equis que vuelven negativos a los paréntesis originales.`
+      `Pensá en multiplicar dos números negativos: menos uno por menos seis da seis, aunque cada factor por separado sea negativo. Si juntás <span class="eq">log<sub>2</sub>(x+4) + log<sub>2</sub>(x&minus;1)</span> en un solo logaritmo, conservá las condiciones de ambos argumentos para excluir el par de factores negativos.`
     ),
     line(
       "explicando",
@@ -396,7 +396,7 @@ export const VN_SCRIPTS = {
     line(
       "base",
       "No confundas x con el valor del logaritmo",
-      `También recordá esta diferencia vital: una cosa es que el argumento adentro deba ser positivo, y otra muy distinta es cuánto puede valer el logaritmo entero. Si la incógnita sustituye al logaritmo completo <span class="eq">u = log<sub>3</sub>(x&minus;1)</span>, un resultado como u igual menos tres es perfectamente válido.`
+      `También recordá esta diferencia vital: una cosa es que el argumento adentro deba ser positivo, y otra muy distinta es cuánto puede valer el logaritmo entero. Si la incógnita sustituye al logaritmo completo <span class="eq">u = log<sub>2</sub>(x&minus;1)</span>, un resultado como u igual menos dos es perfectamente válido.`
     ),
     line(
       "feliz",

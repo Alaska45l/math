@@ -406,14 +406,14 @@ export const TRAPS = [
     correctResolution: {
       author: 'Resolución Rigurosa',
       steps: [
-        'La tabla da la división por (x + 1/3): C₀(x) = 3x² + x + 8/3 y R = −26/9.',
-        'Como 3x + 1 = 3·(x + 1/3), el cociente verdadero es C(x) = C₀(x) / 3.',
+        'La tabla da la división por (x + 1/3): C*(x) = 3x² + x + 8/3 y R = −26/9.',
+        'Como 3x + 1 = 3·(x + 1/3), el cociente verdadero es C(x) = C*(x) / 3.',
         'Resulta C(x) = x² + (1/3)x + 8/9, mientras el resto R = −26/9 no cambia.',
       ],
     },
     question: 'Si dividimos P(x) por (2x − 6) usando Ruffini con r = 3, ¿qué hay que hacer al final?',
     options: [
-      { label: 'Dividir solo el cociente C₀(x) por 2 y dejar el resto R intacto', correct: true, feedback: '¡Exacto! Porque P(x) = (x − 3)·C₀(x) + R = (2x − 6)·(C₀(x)/2) + R.' },
+      { label: 'Dividir solo el cociente C*(x) por 2 y dejar el resto R intacto', correct: true, feedback: '¡Exacto! Porque P(x) = (x − 3)·C*(x) + R = (2x − 6)·(C*(x)/2) + R.' },
       { label: 'Dividir tanto el cociente como el resto por 2', correct: false, diagnosticId: 'ruffini_unscaled_nonmonic_quotient', feedback: 'El resto R = P(3) NO se divide por 2; solo se divide el cociente.' },
       { label: 'Usar r = 6 directamente en la esquina de Ruffini', correct: false, feedback: 'La raíz de 2x − 6 = 0 es x = 6/2 = 3, no 6.' },
     ],

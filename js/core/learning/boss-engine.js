@@ -1,6 +1,6 @@
 /**
  * @file js/core/learning/boss-engine.js
- * Reusable 6-phase Boss / Integrator Engine (Reconocer, Predecir, Modelar, Resolver, Transferir, Debrief).
+ * Reusable 6-phase Boss / Integrator Engine (Reconocer, Predecir, Modelar, Resolver, Aplicar, Debrief).
  * Powers Jefe Integrador 1 (Stage C.2) and Simulacro Global (Stage E).
  *
  * Invariants (LEARNING_ARCHITECTURE.md §8 & PROJECT.md Contract 3):
@@ -34,7 +34,7 @@ export const BOSS_PHASES = Object.freeze([
   'Predecir',
   'Modelar',
   'Resolver',
-  'Transferir',
+  'Aplicar',
   'Debrief',
 ]);
 
@@ -43,7 +43,7 @@ export const ACTIVE_BOSS_PHASES = Object.freeze([
   'Predecir',
   'Modelar',
   'Resolver',
-  'Transferir',
+  'Aplicar',
 ]);
 
 const DEFAULT_UNIT_DIRECTORY = Object.freeze({
@@ -332,8 +332,8 @@ export function revealPhaseSolution(session) {
         assistance: ASSISTANCE_LEVELS.SOLUTION_REVEALED,
         diagnosticId: null,
         representation: phase.representation || 'symbolic',
-        stage: phase.stage || LEARNING_STAGES.TRANSFER,
-        transferDistance: phase.transferDistance || TRANSFER_DISTANCES.FAR,
+        stage: phase.stage || LEARNING_STAGES.GUIDED_PRACTICE,
+        transferDistance: phase.transferDistance || TRANSFER_DISTANCES.NEAR,
         durationMs: Math.max(0, Date.now() - (phaseState.startedAtMs || Date.now())),
       });
       recordResult = session.progressStore
@@ -441,8 +441,8 @@ export function submitPhaseAnswer(session, rawInput, { confidence } = {}) {
       assistance,
       diagnosticId,
       representation: phase.representation || 'symbolic',
-      stage: phase.stage || LEARNING_STAGES.TRANSFER,
-      transferDistance: phase.transferDistance || TRANSFER_DISTANCES.FAR,
+      stage: phase.stage || LEARNING_STAGES.GUIDED_PRACTICE,
+      transferDistance: phase.transferDistance || TRANSFER_DISTANCES.NEAR,
       durationMs: Math.max(0, Date.now() - (phaseState.startedAtMs || Date.now())),
     };
     if (confidence) eventPayload.confidence = confidence;
