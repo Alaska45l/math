@@ -37,7 +37,7 @@ const REGIMES = [
 ];
 
 const EXAM_PRESETS = [
-  ['ex_2025', '(2x+1)/(3−x)'],
+  ['ex_2025', '(−3x+2)/(4−2x)'],
   ['ex_unord', '(2−3x)/(x+5)'],
   ['ex_ej11', '4x/(2x−2)'],
   ['ex_neg', '−(x+1)/(x+2)'],
@@ -105,39 +105,39 @@ export function initExploradorAsintotas(host) {
 
   const store = createStore({
     mode: 'ex_2025',
-    a: 2,
-    b: 1,
-    c: -1,
-    d: 3,
+    a: -3,
+    b: 2,
+    c: -2,
+    d: 4,
     probeX: 5,
   });
 
   const predictBox = createPredictBox({
     classPrefix: 'ri',
     prompt:
-      'Para la función f(x) = (2x + 1)/(3 − x), ¿cuál es la ecuación de su asíntota horizontal?',
+      'Para la función f(x) = (−3x + 2)/(4 − 2x), ¿cuál es la ecuación de su asíntota horizontal?',
     options: [
       {
-        label: 'y = 2/3 (dividiendo los dos primeros números visibles)',
+        label: 'y = −3/4 (dividiendo los dos primeros números visibles)',
         correct: false,
         explanation:
-          'Cuidado: el denominador está desordenado (3 − x = −1·x + 3). El coeficiente principal de Q(x) es −1, no 3.',
+          'El denominador está desordenado: 4 − 2x = −2x + 4. El coeficiente principal de Q(x) es −2, no 4.',
       },
       {
-        label: 'y = −2 (razón 2 / (−1) entre los coeficientes de x)',
+        label: 'y = 3/2 (razón de los coeficientes de x)',
         correct: true,
         explanation:
-          '¡Impecable! Ordenando arriba y abajo por potencias decrecientes, 2x / (−x) = −2, así que la A.H. es y = −2.',
+          'Al dividir numerador y denominador por x, el cociente se acerca a (−3)/(−2) = 3/2. La asíntota horizontal es y = 3/2.',
       },
       {
-        label: 'x = −2 (recta vertical)',
+        label: 'x = 2 (recta vertical)',
         correct: false,
         explanation:
-          'La asíntota horizontal fija una altura y constante (y = −2). La asíntota vertical corta el eje X en x = 3.',
+          'x = 2 es la asíntota vertical, donde se anula el denominador pero no el numerador. La horizontal se escribe y = 3/2.',
       },
     ],
     onVerify: () => {
-      store.set({ mode: 'ex_2025', a: 2, b: 1, c: -1, d: 3, probeX: 6.5 });
+      store.set({ mode: 'ex_2025', a: -3, b: 2, c: -2, d: 4, probeX: 6.5 });
     },
   });
 
@@ -167,7 +167,7 @@ export function initExploradorAsintotas(host) {
       predictBox.notifyInteraction();
       if (regime === 'deg_lt') store.set({ mode: 'deg_lt', probeX: 4 });
       else if (regime === 'deg_gt') store.set({ mode: 'deg_gt', probeX: 2.5 });
-      else store.set({ mode: 'homographic_custom', a: 2, b: 1, c: -1, d: 3, probeX: 5 });
+      else store.set({ mode: 'homographic_custom', a: -3, b: 2, c: -2, d: 4, probeX: 5 });
     },
     'Régimen según grados de P(x) y Q(x)'
   );
@@ -179,7 +179,7 @@ export function initExploradorAsintotas(host) {
     (preset) => {
       playClick();
       predictBox.notifyInteraction();
-      if (preset === 'ex_2025') store.set({ mode: 'ex_2025', a: 2, b: 1, c: -1, d: 3, probeX: 5 });
+      if (preset === 'ex_2025') store.set({ mode: 'ex_2025', a: -3, b: 2, c: -2, d: 4, probeX: 5 });
       else if (preset === 'ex_unord') store.set({ mode: 'ex_unord', a: -3, b: 2, c: 1, d: 5, probeX: 4 });
       else if (preset === 'ex_ej11') store.set({ mode: 'ex_ej11', a: 4, b: 0, c: 2, d: -2, probeX: 4 });
       else if (preset === 'ex_neg') store.set({ mode: 'ex_neg', a: -1, b: -1, c: 1, d: 2, probeX: 3 });
@@ -192,10 +192,10 @@ export function initExploradorAsintotas(host) {
   slidersRow.className = 'ri-sliders-grid';
   board.controls.append(slidersRow);
 
-  const aCtrl = addRange(slidersRow, store, 'a', 'a (x arriba)', -4, 4, 2, 1);
-  const bCtrl = addRange(slidersRow, store, 'b', 'b (indep. arriba)', -5, 5, 1, 1);
-  const cCtrl = addRange(slidersRow, store, 'c', 'c (x abajo)', -3, 3, -1, 1);
-  const dCtrl = addRange(slidersRow, store, 'd', 'd (indep. abajo)', -5, 5, 3, 1);
+  const aCtrl = addRange(slidersRow, store, 'a', 'a (x arriba)', -4, 4, -3, 1);
+  const bCtrl = addRange(slidersRow, store, 'b', 'b (indep. arriba)', -5, 5, 2, 1);
+  const cCtrl = addRange(slidersRow, store, 'c', 'c (x abajo)', -3, 3, -2, 1);
+  const dCtrl = addRange(slidersRow, store, 'd', 'd (indep. abajo)', -5, 5, 4, 1);
 
   [aCtrl, bCtrl, cCtrl, dCtrl].forEach((ctrl) => {
     ctrl.input.addEventListener('input', () => {
@@ -211,7 +211,7 @@ export function initExploradorAsintotas(host) {
 
   const resetBtn = button('Reiniciar', 'reset', () => {
     playClick();
-    store.set({ mode: 'ex_2025', a: 2, b: 1, c: -1, d: 3, probeX: 5 });
+    store.set({ mode: 'ex_2025', a: -3, b: 2, c: -2, d: 4, probeX: 5 });
   }, 'chip chip--ghost');
   board.actions.append(resetBtn);
 
