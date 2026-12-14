@@ -33,6 +33,22 @@ const PAGES = [
   "simulacro-global.html",
 ];
 const LAB_PAGES = new Set(ACTIVE_CURRICULUM_MODULES.map(({ moduleId }) => `${moduleId}.html`));
+const WORKBENCH_PAGES = new Set([
+  "potencias-raices.html", "lineal.html", "sistemas.html", "cuadraticas.html",
+  "racionales-irracionales.html", "exponenciales.html", "logaritmicas.html",
+  "razones-trigonometricas.html", "funciones-trigonometricas.html",
+]);
+const readWorkbenchLayout = `(() => {
+  const panel = [...document.querySelectorAll('.lesson-workbench__panel, .exp-workbench .pr-probe')]
+    .find(element => element.getClientRects().length > 0);
+  if (!panel) return null;
+  const bounds = panel.getBoundingClientRect();
+  const workbench = panel.parentElement.getBoundingClientRect();
+  return {
+    sticky: getComputedStyle(panel).position === 'sticky',
+    rightColumn: bounds.left > workbench.left + workbench.width / 3 && bounds.right <= workbench.right + 1,
+  };
+})()`;
 
 const curriculum = initCurriculumRegistry();
 assert.equal(curriculum.validation.valid, true, "El grafo curricular debe ser válido");
@@ -321,6 +337,8 @@ for (const pageName of PAGES) {
   });
   await new Promise((r) => setTimeout(r, 150));
 
+  const mobileWorkbench = WORKBENCH_PAGES.has(pageName) ? await client.eval(readWorkbenchLayout) : null;
+
   const evalMobile320 = await client.eval(`(() => {
     const docScrollWidth = document.documentElement.scrollWidth;
     const bodyScrollWidth = document.body.scrollWidth;
@@ -379,6 +397,11 @@ for (const pageName of PAGES) {
     hasTwoIntegrators: document.querySelectorAll('#site-curriculum-drawer .site-nav__integrators a').length === 2,
     hasOptionalPrologue: Boolean(document.querySelector('#site-curriculum-drawer a[href="lenguaje-matematico.html"]')),
   }))()`);
+
+  const desktopWorkbench = WORKBENCH_PAGES.has(pageName) ? await client.eval(readWorkbenchLayout) : null;
+  const workbenchLayoutWorks = !WORKBENCH_PAGES.has(pageName) || Boolean(
+    mobileWorkbench?.sticky === false && desktopWorkbench?.sticky && desktopWorkbench.rightColumn,
+  );
 
   const lesson = await client.eval(`(() => {
     const study = document.getElementById('estudio');
@@ -455,6 +478,7 @@ for (const pageName of PAGES) {
     evalWide.hasOptionalPrologue &&
     (!LAB_PAGES.has(pageName) || lesson.hasStudyEntry) &&
     keyboardFeedbackWorks &&
+    workbenchLayoutWorks &&
     hiddenAuditAnchors.length === 0 &&
     !evalWide.overflow &&
     intermediateWidths.every((item) => !item.overflow);
@@ -486,6 +510,7 @@ for (const pageName of PAGES) {
   );
   console.log(`  Desktop 1280px desborde: ${evalDesktop.overflow}`);
   console.log(`  Desktop 1440px desborde: ${evalWide.overflow}`);
+  if (WORKBENCH_PAGES.has(pageName)) console.log(`  Simulador apilado en móvil y fijo a la derecha en escritorio: ${workbenchLayoutWorks}`);
   console.log(`  Mega menú: abre=${evalMobile.drawerOpens}, backdrop=${evalMobile.backdropCloses}, Escape=${evalMobile.escapeCloses}, 11 unidades=${evalWide.menuHasElevenUnits}, 2 integradores=${evalWide.hasTwoIntegrators}`);
   if (LAB_PAGES.has(pageName)) console.log(`  Entrada de estudio visible: ${lesson.hasStudyEntry}`);
   if (LAB_PAGES.has(pageName) || pageName === "lenguaje-matematico.html")

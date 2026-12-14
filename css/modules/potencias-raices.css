@@ -1459,34 +1459,8 @@ header[data-site-nav] {
   padding-top: 20px;
 }
 
-@media (min-width: 1120px) {
-  .pr-page .pr-workbench::after {
-    display: table;
-    clear: both;
-    content: "";
-  }
-
-  .pr-page .pr-probe {
-    float: right;
-    width: clamp(360px, 42%, 500px);
-    margin: 0 0 24px 28px;
-    padding: 14px 16px;
-    position: relative;
-    z-index: 2;
-    box-sizing: border-box;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .pr-page .seq-block--check {
-    clear: both;
-  }
-
-}
-
 @media (max-width: 1119px) {
   .pr-page .pr-probe {
-    float: none;
     width: 100%;
     margin: 16px 0;
     box-sizing: border-box;
